@@ -29,11 +29,11 @@
 </head>
 <body class="bg-[#F4F6FA] text-slate-900 dark:bg-[#060E1E] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-    <!-- Sticky Top Bar (B1/B2 Tier: Crimson / Rose-Coral Accent on PROVO Navy) -->
+  <!-- Sticky Top Bar (B1/B2 Tier: Crimson / Rose-Coral Accent on PROVO Navy) -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-rose-400/35 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Fila 1 izquierda: Logo + Píldora del tema -->
-      <div class="flex items-center gap-2.5 min-w-0 order-1">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Fila 1 izquierda: Logo + Etiqueta corta de nivel -->
+      <div class="flex items-center gap-2 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="PROVO">
           <img
             src="./provo-lab.svg"
@@ -43,22 +43,27 @@
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-rose-500/30 border border-rose-300/45 text-rose-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap truncate max-w-[145px] sm:max-w-none">
-          B1/B2
+        <span id="headerLevelBadge" class="px-2.5 py-0.5 rounded-full bg-rose-500/30 border border-rose-300/45 text-rose-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0">
+          B1
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-rose-200">
           01 · COVER &amp; BRIEFING
         </span>
       </div>
 
-      <!-- Fila 2 en móvil / Centro en escritorio: Números de los stages -->
+      <!-- Fila 2 en móvil/tablet / Centro en escritorio: Números de los stages -->
       <div
         id="stagePills"
-        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+        class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
       ></div>
 
-      <!-- Fila 1 derecha: Botones -->
-      <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
+      <!-- Fila 1 derecha: Selector B1/B2 + Botones -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
+        <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (B1 / B2)">
+          <button id="lvlBtnB1" type="button" onclick="setLessonLevel('B1')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-500 text-white transition">B1</button>
+          <button id="lvlBtnB2" type="button" onclick="setLessonLevel('B2')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B2</button>
+        </div>
+
         <button
           id="themeBtn"
           type="button"
@@ -69,7 +74,7 @@
         </button>
         <a
           href="index.html"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
         >
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">PORTAL</span>
@@ -95,41 +100,39 @@
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#060E1E]/90 via-[#060E1E]/25 to-transparent"></div>
           <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span class="text-xs font-bold tracking-widest text-rose-300 uppercase">PROVO · B1/B2 Grammar &amp; Speaking</span>
-            <p class="text-sm font-semibold text-slate-200">Headlines, Inventions, Processes, Crime &amp; Impersonal Reporting</p>
+            <span id="coverKicker" class="text-xs font-bold tracking-widest text-rose-300 uppercase">PROVO · B1 Core Grammar &amp; Speaking</span>
+            <p id="coverSub" class="text-sm font-semibold text-slate-200">Inventions, Everyday Processes, News &amp; Clear Forms</p>
           </div>
         </div>
 
         <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
-          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-700 dark:text-rose-300 text-xs font-bold tracking-wider">
+          <span id="coverPill" class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-700 dark:text-rose-300 text-xs font-bold tracking-wider">
             <i data-lucide="repeat" class="w-4 h-4"></i>
-            <span>PROVO STAGE LAB · B1 / B2 EDITION</span>
+            <span>PROVO STAGE LAB · B1 EDITION</span>
           </span>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
             <span class="text-rose-600 dark:text-rose-400">The Passive</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Learn when and why English speakers shift focus from the person doing an action to the action or result itself. Warm up with visual discussion prompts, explore our interactive Active → Passive visual machine, master 10 media &amp; process collocations, read a B2 news report, and test your reflexes in Passive Arena.
-          </p>
+          <p id="coverDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
             <button type="button" onclick="goStage(1)" class="p-3 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border-[1.5px] border-rose-500/20 hover:border-rose-400 text-left transition">
               <div class="font-extrabold text-rose-600 dark:text-rose-400">02 · SPEAKING</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">10 Visual Cards</div>
+              <div id="tileSpeakingLabel" class="font-bold text-[#002B5C] dark:text-white mt-0.5">6 Visual Cards</div>
             </button>
             <button type="button" onclick="goStage(2)" class="p-3 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border-[1.5px] border-rose-500/20 hover:border-rose-400 text-left transition">
               <div class="font-extrabold text-rose-600 dark:text-rose-400">03 · GRAMMAR</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Visual Lab &amp; Tenses</div>
+              <div id="tileGrammarLabel" class="font-bold text-[#002B5C] dark:text-white mt-0.5">Core Tenses</div>
             </button>
             <button type="button" onclick="goStage(4)" class="p-3 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border-[1.5px] border-rose-500/20 hover:border-rose-400 text-left transition">
               <div class="font-extrabold text-rose-600 dark:text-rose-400">05 · VOCAB</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">10 Illustrated Terms</div>
+              <div id="tileVocabLabel" class="font-bold text-[#002B5C] dark:text-white mt-0.5">6 Key Verbs</div>
             </button>
             <button type="button" onclick="goStage(6)" class="p-3 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border-[1.5px] border-rose-500/20 hover:border-rose-400 text-left transition">
               <div class="font-extrabold text-rose-600 dark:text-rose-400">07 · ARENA</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Passive Rush Game</div>
+              <div id="tileArenaLabel" class="font-bold text-[#002B5C] dark:text-white mt-0.5">5 Quick Rounds</div>
             </button>
           </div>
 
@@ -148,21 +151,21 @@
       </div>
     </section>
 
-    <!-- ==================== 02: 10 VISUAL CONVERSATION CARDS + VOICE RECORDER ==================== -->
+    <!-- ==================== 02: VISUAL CONVERSATION CARDS + VOICE RECORDER ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 02 · Speaking &amp; Context Warm-Up</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Inventions, Landmarks &amp; News (10 Cards)</h2>
+          <h2 id="qStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Inventions, Landmarks &amp; News (6 Cards)</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Discuss each prompt naturally—notice how passive forms appear in your answers.</p>
+        <p id="qStageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Give clear answers using simple passive verbs.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-2xl px-4 py-3 shadow-sm">
             <div class="flex items-center gap-2">
-              <span id="qBadge" class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">Q1 / 10</span>
+              <span id="qBadge" class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">Q1 / 6</span>
               <span id="qTag" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold"></span>
             </div>
             <div class="flex items-center gap-1.5">
@@ -187,7 +190,7 @@
               <div>
                 <button type="button" onclick="document.getElementById('qStartersBox').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300 hover:underline">
                   <i data-lucide="lightbulb" class="w-4 h-4"></i>
-                  <span>B1/B2 Passive Starters</span>
+                  <span>Passive Starters</span>
                 </button>
                 <div id="qStartersBox" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 text-xs space-y-1"></div>
               </div>
@@ -203,7 +206,7 @@
             <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Voice Note · Drive</span>
             <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Record a 30–45 second response using passive forms and send it to your teacher.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Record a short answer using passive forms and send it to your teacher.</p>
           <input
             id="studentNameInput"
             type="text"
@@ -239,7 +242,7 @@
       </div>
     </section>
 
-    <!-- ==================== 03: DEEP GRAMMAR LAB PART 1 — VISUAL TRANSFORMATION & WHEN TO USE ==================== -->
+    <!-- ==================== 03: DEEP GRAMMAR LAB PART 1 — VISUAL TRANSFORMATION ==================== -->
     <section data-stage="2" class="stage hidden stage-anim space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
@@ -249,17 +252,14 @@
         <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">Core Formula: BE + Past Participle (V3)</span>
       </div>
 
-      <!-- Visual SVG Flow Diagram: Active -> Passive Shift -->
       <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">VISUAL MECHANICS · ACTIVE → PASSIVE SHIFT</span>
           <div class="flex flex-wrap gap-1.5" id="tenseSelectorPills"></div>
         </div>
 
-        <!-- Custom Responsive SVG Structural Diagram -->
         <div class="rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 p-4 sm:p-6 overflow-x-auto">
           <svg viewBox="0 0 820 230" class="w-full min-w-[640px] h-auto" role="img" aria-label="Active to Passive sentence transformation diagram">
-            <!-- Active Row -->
             <text x="20" y="26" fill="#94A3B8" font-size="11" font-weight="800" letter-spacing="1.5">ACTIVE VOICE (FOCUS ON AGENT / DOER)</text>
             <rect x="20" y="38" width="210" height="54" rx="14" fill="#1E293B" stroke="#64748B" stroke-width="1.5" />
             <text x="125" y="59" fill="#94A3B8" font-size="10" font-weight="700" text-anchor="middle">SUBJECT (DOER)</text>
@@ -273,7 +273,6 @@
             <text x="665" y="59" fill="#FDA4AF" font-size="10" font-weight="700" text-anchor="middle">OBJECT (RECEIVER)</text>
             <text id="svgActObj" x="665" y="79" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">electric cars</text>
 
-            <!-- Crossover Arrows -->
             <defs>
               <marker id="arrowRose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
                 <path d="M0,0 L0,6 L7,3 z" fill="#F43F5E" />
@@ -286,7 +285,6 @@
             <path d="M 135 94 C 135 128, 665 110, 665 144" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4,4" marker-end="url(#arrowSlate)" />
             <line x1="385" y1="94" x2="385" y2="144" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowRose)" />
 
-            <!-- Passive Row -->
             <text x="20" y="222" fill="#FB7185" font-size="11" font-weight="800" letter-spacing="1.5">PASSIVE VOICE (FOCUS ON RECEIVER / RESULT)</text>
             <rect x="20" y="148" width="210" height="54" rx="14" fill="#881337" stroke="#FB7185" stroke-width="2" />
             <text x="125" y="169" fill="#FDA4AF" font-size="10" font-weight="700" text-anchor="middle">NEW SUBJECT (RECEIVER)</text>
@@ -302,7 +300,6 @@
           </svg>
         </div>
 
-        <!-- Live Audio & Tense Note Bar -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25">
           <div class="space-y-0.5 text-xs sm:text-sm">
             <div class="font-extrabold text-[#002B5C] dark:text-white" id="tenseFullPassive"></div>
@@ -315,14 +312,14 @@
         </div>
       </div>
 
-      <!-- 4 Core Reasons to Use the Passive (Illustrated Cards) -->
+      <!-- 4 Core Reasons to Use the Passive -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
           <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="Unknown agent mystery" class="h-32 w-full object-cover" />
           <div class="p-5 space-y-1.5 flex-1">
             <span class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400">1. UNKNOWN DOER</span>
             <h3 class="text-base font-extrabold text-[#002B5C] dark:text-white">We don't know who did it</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“My bike <strong>was stolen</strong> outside the station.”</em> (Adding <em>by someone</em> is redundant.)</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“My bike <strong>was stolen</strong> outside the station.”</em></p>
           </div>
         </div>
 
@@ -331,7 +328,7 @@
           <div class="p-5 space-y-1.5 flex-1">
             <span class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400">2. OBVIOUS DOER</span>
             <h3 class="text-base font-extrabold text-[#002B5C] dark:text-white">Context makes it obvious</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“The suspect <strong>was arrested</strong> at dawn.”</em> (Clearly by the police.)</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“The suspect <strong>was arrested</strong> at dawn.”</em></p>
           </div>
         </div>
 
@@ -340,7 +337,7 @@
           <div class="p-5 space-y-1.5 flex-1">
             <span class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400">3. PROCESSES &amp; FACTS</span>
             <h3 class="text-base font-extrabold text-[#002B5C] dark:text-white">Focus on the process/object</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“Coffee beans <strong>are roasted</strong> at 200 °C.”</em> (Common in science, essays, and reports.)</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“Coffee beans <strong>are roasted</strong> at 200 °C.”</em></p>
           </div>
         </div>
 
@@ -349,46 +346,42 @@
           <div class="p-5 space-y-1.5 flex-1">
             <span class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400">4. HIGHLIGHTING THE WORK</span>
             <h3 class="text-base font-extrabold text-[#002B5C] dark:text-white">Keep the topic as subject</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“Guernica <strong>was painted by</strong> Picasso in 1937.”</em> (Use <strong>by</strong> only when the agent adds vital info.)</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“Guernica <strong>was painted by</strong> Picasso in 1937.”</em></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 04: DEEP GRAMMAR LAB PART 2 — B2 STRUCTURES (MODALS, 2 OBJECTS, IMPERSONAL, CAUSATIVE) ==================== -->
+    <!-- ==================== 04: GRAMMAR LAB PART 2 (B1 ESSENTIALS vs B2 STRUCTURES) ==================== -->
     <section data-stage="3" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 04 · Grammar Architecture (2/2 · B2 Upgrade)</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Advanced B2 Passive Structures</h2>
+          <span id="stage4Kicker" class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 04 · Grammar Architecture (2/2 · B1 Key Patterns)</span>
+          <h2 id="stage4Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Key Passive Patterns for B1</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Step through the 4 B2 structures that elevate essays, reports, and formal speaking.</p>
+        <p id="stage4Sub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Clear, high-frequency patterns before moving to B2 structures.</p>
       </div>
 
       <div id="b2PassiveCardBox" class="max-w-4xl mx-auto w-full"></div>
 
-      <!-- Mini Check for Stage 04 -->
       <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl p-6 max-w-4xl mx-auto w-full space-y-3 shadow-md">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Quick B2 Concept Check</span>
-        <p class="text-sm font-bold text-[#002B5C] dark:text-white">Which sentence correctly uses an impersonal reporting passive?</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-semibold">
-          <button type="button" onclick="checkB2Mini('A')" class="p-3.5 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 hover:border-rose-400 text-left">A) It is widely believed that renewable energy reduces long-term costs.</button>
-          <button type="button" onclick="checkB2Mini('B')" class="p-3.5 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 hover:border-rose-400 text-left">B) It widely believes that renewable energy reduces long-term costs.</button>
-        </div>
+        <span id="mini4Label" class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Quick Concept Check</span>
+        <p id="mini4Question" class="text-sm font-bold text-[#002B5C] dark:text-white"></p>
+        <div id="mini4Opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-semibold"></div>
         <div id="b2MiniFb" class="hidden p-3 rounded-xl text-xs font-bold"></div>
       </div>
     </section>
 
-    <!-- ==================== 05: ILLUSTRATED B1/B2 VOCABULARY (10 TERMS) ==================== -->
+    <!-- ==================== 05: ILLUSTRATED VOCABULARY ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-rose-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 05 · Natural Passive Collocations</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">10 High-Frequency Passive Expressions</h2>
+          <h2 id="vocHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">6 High-Frequency Passive Expressions</h2>
         </div>
         <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 self-start sm:self-auto">
           <button id="btnVocSingle" type="button" onclick="setVocView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
-          <button id="btnVocGrid" type="button" onclick="setVocView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All 10 Cards</button>
+          <button id="btnVocGrid" type="button" onclick="setVocView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
         </div>
       </div>
 
@@ -396,12 +389,12 @@
       <div id="vocGridBox" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== 06: B2 READING & GRAMMAR X-RAY + TRANSFORMATION LAB ==================== -->
+    <!-- ==================== 06: READING & GRAMMAR X-RAY + TRANSFORMATION LAB ==================== -->
     <section data-stage="5" class="stage hidden stage-anim space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 06 · Reading in Context &amp; Transformations</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">News Report &amp; Active → Passive Drills</h2>
+          <h2 id="readHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Short Report &amp; Active → Passive Drills</h2>
         </div>
         <button type="button" onclick="speakPassiveArticle()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold self-start sm:self-auto">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
@@ -415,8 +408,8 @@
           <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
             <div class="space-y-2">
               <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold uppercase">NEWS BRIEF · GREEN TECH</span>
-              <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">How Solar Roads Are Being Tested</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300">Notice how formal news reports rely on present continuous passives, modal passives, and reporting structures.</p>
+              <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">How Solar Roads Are Tested</h3>
+              <p id="readCardDesc" class="text-xs text-slate-600 dark:text-slate-300"></p>
             </div>
             <button type="button" onclick="togglePassiveHighlights()" class="self-start px-3.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">
               Toggle Passive Highlights
@@ -424,19 +417,11 @@
           </div>
         </div>
 
-        <div class="lg:col-span-7 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl p-6 sm:p-8 space-y-4 shadow-md text-sm sm:text-base leading-relaxed">
-          <p>
-            Over the past decade, billions of euros <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">have been invested</span> in cleaner urban infrastructure. In several European cities, experimental cycle paths <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">are currently being fitted</span> with durable solar panels capable of powering street lights at night.
-          </p>
-          <p>
-            <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">It is widely believed</span> that smart surfaces could transform how electricity <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">is generated</span> in crowded neighbourhoods. However, engineers warn that installation costs <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">must be reduced</span> before the technology <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">can be rolled out</span> nationwide.
-          </p>
-        </div>
+        <div id="readingBodyBox" class="lg:col-span-7 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl p-6 sm:p-8 space-y-4 shadow-md text-sm sm:text-base leading-relaxed"></div>
       </div>
 
-      <!-- 4 Key-Word Transformations -->
       <div class="space-y-3">
-        <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-rose-700 dark:text-rose-300">B1/B2 Sentence Transformations (Active → Passive)</h3>
+        <h3 id="transformTitle" class="text-xs font-extrabold uppercase tracking-[0.2em] text-rose-700 dark:text-rose-300">Sentence Transformations (Active → Passive)</h3>
         <div id="transformGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
@@ -449,7 +434,7 @@
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Passive Arena: Form, Tense &amp; Agent Check!</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="arenaScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold">SCORE: 0 / 8</span>
+          <span id="arenaScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold">SCORE: 0 / 5</span>
           <span id="arenaStreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0B172E] border border-rose-500/25 text-xs font-extrabold">STREAK: 0 🔥</span>
         </div>
       </div>
@@ -460,7 +445,7 @@
         <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span id="arenaRoundBadge" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">ROUND 1 / 8</span>
+              <span id="arenaRoundBadge" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">ROUND 1 / 5</span>
               <button type="button" onclick="restartArena()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold">Reset Score</button>
             </div>
 
@@ -486,7 +471,7 @@
           <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 08 · Production Finale</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Newsroom &amp; Process Pitch Builder</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Choose a topic card, build a formal passive opening, and deliver your 45-second report.</p>
+        <p id="finaleSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -506,12 +491,12 @@
         <div class="lg:col-span-6 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
           <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Draft Your News / Process Paragraph</span>
           <textarea
+            id="finaleDraftTa"
             rows="6"
-            placeholder="Write 3–4 sentences using at least three different passive forms (e.g. present simple passive, past simple passive, modal passive, or impersonal passive)..."
             class="w-full p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-slate-200 dark:border-rose-400/25 text-xs sm:text-sm leading-relaxed outline-none focus:border-rose-400"
           ></textarea>
           <button type="button" onclick="document.getElementById('finaleModelBox').classList.toggle('hidden')" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold text-rose-700 dark:text-rose-300">
-            Show / Hide B2 Sample Report
+            Show / Hide Sample Report
           </button>
           <div id="finaleModelBox" class="hidden p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"></div>
         </div>
@@ -546,13 +531,14 @@
       "01 · COVER & BRIEFING",
       "02 · CONVERSATION CARDS",
       "03 · PASSIVE MECHANICS",
-      "04 · B2 STRUCTURES",
+      "04 · GRAMMAR PATTERNS",
       "05 · VOCABULARY LAB",
       "06 · READING & DRILLS",
       "07 · PASSIVE ARENA",
       "08 · PRODUCTION FINALE"
     ];
 
+    let currentLevel = localStorage.getItem('provoPassiveLevel') === 'B2' ? 'B2' : 'B1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
@@ -653,8 +639,82 @@
       }
     }
 
-    // ==================== 02: 10 CONVERSATION CARDS WITH IMAGES ====================
-    const Q_CARDS = [
+    // ==================== LEVEL META (B1 SIMPLE vs B2 FULL) ====================
+    const LEVEL_META = {
+      B1: {
+        badge: "B1",
+        kicker: "PROVO · B1 Core Grammar & Speaking",
+        sub: "Inventions, Processes, News & Clear Passive Forms",
+        pill: "PROVO STAGE LAB · B1 CORE MODE",
+        desc: "Focus on clear, everyday passive forms (present simple, past simple, future/modals) when the action or object matters more than who did it. Includes 6 visual speaking cards, core passive patterns, 6 high-frequency verbs, and 5 arena rounds.",
+        tileSpeaking: "6 Visual Cards",
+        tileGrammar: "Core Tenses",
+        tileVocab: "6 Key Verbs",
+        tileArena: "5 Quick Rounds",
+        qHeading: "Inventions, Landmarks & News (6 Cards)",
+        qSub: "Give clear answers using simple passive verbs.",
+        stage4Kicker: "Stage 04 · Grammar Architecture (2/2 · B1 Key Patterns)",
+        stage4Heading: "Key Passive Patterns for B1",
+        stage4Sub: "Focus on clear, everyday passive forms and omitting obvious agents.",
+        mini4Q: "Which sentence is more natural when the police are obviously the doers?",
+        mini4Opts: [
+          { key: "A", label: "A) The thief was arrested yesterday." },
+          { key: "B", label: "B) The thief was arrested by the police yesterday." }
+        ],
+        mini4Ok: "A",
+        mini4WhyOk: "✓ Yes! In B1/B2 English, we usually leave out 'by the police' when it is obvious.",
+        mini4WhyBad: "✗ Both are grammatically possible, but A is cleaner and more natural because the agent is obvious.",
+        vocHeading: "6 High-Frequency Passive Expressions",
+        readHeading: "Short Report & Active → Passive Drills",
+        readCardDesc: "Spot clear present, past, and modal passive forms in a short news report.",
+        readingParagraphs: [
+          `Over the last few years, new solar paths <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">have been tested</span> in several cities. Special panels <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">are installed</span> under the surface to power street lights.`,
+          `Many people think smart roads <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">will be used</span> more often in the future. However, costs <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">must be kept</span> low before projects expand.`
+        ],
+        readingSpeech: "Over the last few years, new solar paths have been tested in several cities. Special panels are installed under the surface to power street lights. Many people think smart roads will be used more often in the future. However, costs must be kept low before projects expand.",
+        transformTitle: "B1 Sentence Transformations (Active → Passive)",
+        finaleSub: "Choose a topic and write 2–3 clear passive sentences.",
+        finalePlaceholder: "Write 2–3 clear sentences using present simple, past simple, or modal passive..."
+      },
+      B2: {
+        badge: "B2",
+        kicker: "PROVO · B2 Grammar & Speaking",
+        sub: "Headlines, Inventions, Processes, Crime & Impersonal Reporting",
+        pill: "PROVO STAGE LAB · B2 EDITION",
+        desc: "Master when and why English speakers shift focus from the doer to the action or result. Explore all core tenses, 4 B2 structures (two-object verbs, impersonal reporting, past modals, causative), 10 collocations, a B2 news report, and 8 arena rounds.",
+        tileSpeaking: "10 Visual Cards",
+        tileGrammar: "Visual Lab + B2",
+        tileVocab: "10 Collocations",
+        tileArena: "8 Arena Rounds",
+        qHeading: "Inventions, Landmarks & News (10 Cards)",
+        qSub: "Discuss each prompt naturally—notice how passive forms appear in your answers.",
+        stage4Kicker: "Stage 04 · Grammar Architecture (2/2 · B2 Upgrade)",
+        stage4Heading: "Advanced B2 Passive Structures",
+        stage4Sub: "Step through the 4 B2 structures that elevate essays, reports, and formal speaking.",
+        mini4Q: "Which sentence correctly uses an impersonal reporting passive?",
+        mini4Opts: [
+          { key: "A", label: "A) It is widely believed that renewable energy reduces long-term costs." },
+          { key: "B", label: "B) It widely believes that renewable energy reduces long-term costs." }
+        ],
+        mini4Ok: "A",
+        mini4WhyOk: "✓ Spot on! 'It is widely believed that...' uses the passive form of 'believe'.",
+        mini4WhyBad: "✗ Watch out: 'It widely believes' is active! You need BE + V3 ('It is widely believed').",
+        vocHeading: "10 High-Frequency Passive Expressions",
+        readHeading: "News Report & Active → Passive Drills",
+        readCardDesc: "Notice how formal news reports rely on present continuous passives, modal passives, and reporting structures.",
+        readingParagraphs: [
+          `Over the past decade, billions of euros <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">have been invested</span> in cleaner urban infrastructure. In several European cities, experimental cycle paths <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">are currently being fitted</span> with durable solar panels capable of powering street lights at night.`,
+          `<span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">It is widely believed</span> that smart surfaces could transform how electricity <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">is generated</span> in crowded neighbourhoods. However, engineers warn that installation costs <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">must be reduced</span> before the technology <span class="pas-hl bg-rose-400/25 px-1 rounded font-semibold">can be rolled out</span> nationwide.`
+        ],
+        readingSpeech: "Over the past decade, billions of euros have been invested in cleaner urban infrastructure. In several European cities, experimental cycle paths are currently being fitted with durable solar panels capable of powering street lights at night. It is widely believed that smart surfaces could transform how electricity is generated in crowded neighbourhoods. However, engineers warn that installation costs must be reduced before the technology can be rolled out nationwide.",
+        transformTitle: "B2 Sentence Transformations (Active → Passive)",
+        finaleSub: "Choose a topic card, build a formal passive opening, and deliver your 45-second report.",
+        finalePlaceholder: "Write 3–4 sentences using at least three different passive forms (e.g. present simple passive, past simple passive, modal passive, or impersonal passive)..."
+      }
+    };
+
+    // ==================== 02: CONVERSATION CARDS ====================
+    const Q_CARDS_B2 = [
       { tag: "Inventions", q: "Which modern invention could you not live without, and do you know who it was invented by?", follow: "How was everyday life changed after it was introduced?", photo: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=950&q=80", starters: ["• One invention I rely on daily is..., which was invented by...", "• Before it was developed, people had to..."] },
       { tag: "Landmarks & Architecture", q: "What is the most famous building or monument in your city or country, and when was it built?", follow: "Why do you think it was designed that way?", photo: "https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=950&q=80", starters: ["• One iconic landmark is..., which was built in...", "• It is visited by millions of people every year because..."] },
       { tag: "Local Food & Craft", q: "Think of a traditional dish or local product from your region: how is it made?", follow: "Describe the main steps without worrying about who makes it.", photo: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=950&q=80", starters: ["• First, the ingredients are mixed together and...", "• Traditionally, it is served with..."] },
@@ -666,30 +726,44 @@
       { tag: "Urban Legends", q: "Is there a famous rumour or myth in your country that is often repeated even though it isn't true?", follow: "Why do people still believe it?", photo: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=950&q=80", starters: ["• It is often claimed that..., but in reality...", "• People have been told this story for generations."] },
       { tag: "Getting Things Done", q: "Do you prefer fixing things yourself or having them repaired by a professional?", follow: "When was the last time you had something checked or serviced?", photo: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=950&q=80", starters: ["• When it comes to electronics or cars, I prefer to have them...", "• Last month I had my ___ repaired/checked because..."] }
     ];
+
+    const Q_CARDS_B1 = Q_CARDS_B2.slice(0, 6);
+
+    function getActiveQCards() {
+      return currentLevel === 'B1' ? Q_CARDS_B1 : Q_CARDS_B2;
+    }
+
     let qIdx = 0;
 
     function renderQ(idx) {
-      qIdx = (idx + Q_CARDS.length) % Q_CARDS.length;
-      const c = Q_CARDS[qIdx];
-      document.getElementById('qBadge').textContent = `Q${qIdx + 1} / ${Q_CARDS.length}`;
+      const cards = getActiveQCards();
+      qIdx = ((idx % cards.length) + cards.length) % cards.length;
+      const c = cards[qIdx];
+      document.getElementById('qBadge').textContent = `Q${qIdx + 1} / ${cards.length}`;
       document.getElementById('qTag').textContent = c.tag;
       document.getElementById('qText').textContent = c.q;
       document.getElementById('qFollow').textContent = c.follow;
       document.getElementById('qStartersBox').innerHTML = c.starters.map(s => `<div>${s}</div>`).join('');
       document.getElementById('qStartersBox').classList.add('hidden');
       mountPhoto(document.getElementById('qPhotoBox'), c.photo, c.tag, c.tag);
-      document.getElementById('qPills').innerHTML = Q_CARDS.map((_, i) => `
+      document.getElementById('qPills').innerHTML = cards.map((_, i) => `
         <button type="button" onclick="renderQ(${i})" class="w-8 h-8 rounded-lg text-xs font-extrabold ${
           i === qIdx ? 'bg-[#002B5C] text-white' : 'bg-white dark:bg-[#0B172E] border border-rose-500/20'
         }">${i + 1}</button>
       `).join('');
     }
     window.stepQ = (d) => renderQ(qIdx + d);
-    window.shuffleQ = () => renderQ(Math.floor(Math.random() * Q_CARDS.length));
-    window.speakQ = () => speakText(`${Q_CARDS[qIdx].q} ${Q_CARDS[qIdx].follow}`);
+    window.shuffleQ = () => {
+      const cards = getActiveQCards();
+      renderQ(Math.floor(Math.random() * cards.length));
+    };
+    window.speakQ = () => {
+      const c = getActiveQCards()[qIdx];
+      speakText(`${c.q} ${c.follow}`);
+    };
 
     // ==================== 03: INTERACTIVE SVG TENSE MATRIX ====================
-    const TENSE_MATRIX = [
+    const TENSE_MATRIX_B2 = [
       {
         label: "Present Simple",
         actSubj: "Engineers", actVerb: "design", actObj: "electric cars",
@@ -733,11 +807,20 @@
         tip: "After will / must / can / should, always use bare infinitive BE + Past Participle."
       }
     ];
+
+    const TENSE_MATRIX_B1 = [TENSE_MATRIX_B2[0], TENSE_MATRIX_B2[2], TENSE_MATRIX_B2[5]];
+
+    function getTenseMatrix() {
+      return currentLevel === 'B1' ? TENSE_MATRIX_B1 : TENSE_MATRIX_B2;
+    }
+
     let selectedTenseIdx = 0;
 
     function renderTenseDiagram() {
-      const t = TENSE_MATRIX[selectedTenseIdx];
-      document.getElementById('tenseSelectorPills').innerHTML = TENSE_MATRIX.map((item, i) => `
+      const list = getTenseMatrix();
+      selectedTenseIdx = selectedTenseIdx % list.length;
+      const t = list[selectedTenseIdx];
+      document.getElementById('tenseSelectorPills').innerHTML = list.map((item, i) => `
         <button type="button" onclick="selectedTenseIdx=${i}; renderTenseDiagram();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
           i === selectedTenseIdx
             ? 'bg-rose-600 text-white'
@@ -754,9 +837,9 @@
       document.getElementById('tenseFullPassive').textContent = t.full;
       document.getElementById('tenseGrammarTip').textContent = t.tip;
     }
-    window.speakSelectedTense = () => speakText(TENSE_MATRIX[selectedTenseIdx].full);
+    window.speakSelectedTense = () => speakText(getTenseMatrix()[selectedTenseIdx].full);
 
-    // ==================== 04: ADVANCED B2 PASSIVE STRUCTURES (CARD-BY-CARD) ====================
+    // ==================== 04: PASSIVE PATTERNS (B1 SIMPLE vs B2 FULL) ====================
     const B2_STRUCTURES = [
       {
         tag: "01 · TWO-OBJECT VERBS (GIVE, OFFER, SEND, AWARD)",
@@ -791,11 +874,36 @@
         photo: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80"
       }
     ];
+
+    const B1_STRUCTURES = [
+      {
+        tag: "01 · PRESENT & PAST PASSIVE",
+        title: "Everyday Facts & Past Events",
+        desc: "Use am/is/are + V3 for regular actions or facts, and was/were + V3 for finished events in the past.",
+        ex1: "Present: English is spoken in many countries.",
+        ex2: "Past: This bridge was built in 1995.",
+        photo: "https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        tag: "02 · MODALS IN THE PASSIVE",
+        title: "Can / Must / Should + be + V3",
+        desc: "Keep 'be' in its base form after modal verbs to talk about rules, advice, or possibilities.",
+        ex1: "Rule: ID cards must be shown at the entrance.",
+        ex2: "Advice: Tickets should be booked early.",
+        photo: "https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    function getStage4Cards() {
+      return currentLevel === 'B1' ? B1_STRUCTURES : B2_STRUCTURES;
+    }
+
     let b2Idx = 0;
 
     function renderB2Card() {
-      b2Idx = (b2Idx + B2_STRUCTURES.length) % B2_STRUCTURES.length;
-      const item = B2_STRUCTURES[b2Idx];
+      const cards = getStage4Cards();
+      b2Idx = ((b2Idx % cards.length) + cards.length) % cards.length;
+      const item = cards[b2Idx];
 
       document.getElementById('b2PassiveCardBox').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 shadow-xl">
@@ -803,7 +911,7 @@
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">STRUCTURE ${b2Idx + 1} / ${B2_STRUCTURES.length}</span>
+                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">PATTERN ${b2Idx + 1} / ${cards.length}</span>
                 <button type="button" onclick="speakText('${item.ex2.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1 text-xs font-bold text-rose-600 dark:text-rose-300">
                   <i data-lucide="volume-2" class="w-4 h-4"></i> Hear Example
                 </button>
@@ -820,7 +928,7 @@
             <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-rose-400/15">
               <button type="button" onclick="b2Idx--; renderB2Card();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold">← Prev</button>
               <div class="flex gap-1.5">
-                ${B2_STRUCTURES.map((_, i) => `<button type="button" onclick="b2Idx=${i}; renderB2Card();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === b2Idx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071224]'}">${i + 1}</button>`).join('')}
+                ${cards.map((_, i) => `<button type="button" onclick="b2Idx=${i}; renderB2Card();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === b2Idx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071224]'}">${i + 1}</button>`).join('')}
               </div>
               <button type="button" onclick="b2Idx++; renderB2Card();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
             </div>
@@ -828,23 +936,31 @@
         </div>
       `;
       mountPhoto(document.getElementById('b2PhotoBox'), item.photo, item.title, item.title);
+
+      const meta = LEVEL_META[currentLevel];
+      document.getElementById('mini4Question').textContent = meta.mini4Q;
+      document.getElementById('mini4Opts').innerHTML = meta.mini4Opts.map(o => `
+        <button type="button" onclick="checkB2Mini('${o.key}')" class="p-3.5 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 hover:border-rose-400 text-left">${o.label}</button>
+      `).join('');
+      document.getElementById('b2MiniFb').classList.add('hidden');
       lucide.createIcons();
     }
 
     window.checkB2Mini = (picked) => {
+      const meta = LEVEL_META[currentLevel];
       const fb = document.getElementById('b2MiniFb');
       fb.classList.remove('hidden');
-      if (picked === 'A') {
+      if (picked === meta.mini4Ok) {
         fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = '✓ Spot on! "It is widely believed that..." uses the passive form of "believe".';
+        fb.textContent = meta.mini4WhyOk;
       } else {
         fb.className = 'p-3 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = '✗ Watch out: "It widely believes" is active! You need BE + V3 ("It is widely believed").';
+        fb.textContent = meta.mini4WhyBad;
       }
     };
 
-    // ==================== 05: 10 ILLUSTRATED PASSIVE VOCABULARY CARDS ====================
-    const PASSIVE_VOCAB = [
+    // ==================== 05: ILLUSTRATED PASSIVE VOCABULARY ====================
+    const PASSIVE_VOCAB_B2 = [
       { term: "be held (in / at)", tag: "Events & Conferences", def: "Take place or be organized in a specific venue or city.", ex: "The next climate summit will be held in Geneva.", photo: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80" },
       { term: "be launched", tag: "Tech & Products", def: "Be introduced to the public or market for the first time.", ex: "The new satellite was launched from French Guiana last night.", photo: "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=900&q=80" },
       { term: "be founded (in / by)", tag: "Companies & History", def: "Be established or started as an organization or institution.", ex: "The university was founded over four hundred years ago.", photo: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80" },
@@ -856,6 +972,20 @@
       { term: "be renovated / restored", tag: "Buildings & Art", def: "Be repaired and brought back to excellent condition.", ex: "The historic theatre is currently being renovated.", photo: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80" },
       { term: "be widely regarded as", tag: "B2 Academic / Essay", def: "Be generally considered by most people or experts to be.", ex: "He is widely regarded as one of the finest architects of his generation.", photo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" }
     ];
+
+    const PASSIVE_VOCAB_B1 = [
+      PASSIVE_VOCAB_B2[0],
+      PASSIVE_VOCAB_B2[1],
+      PASSIVE_VOCAB_B2[2],
+      PASSIVE_VOCAB_B2[3],
+      PASSIVE_VOCAB_B2[5],
+      PASSIVE_VOCAB_B2[6]
+    ];
+
+    function getVocabList() {
+      return currentLevel === 'B1' ? PASSIVE_VOCAB_B1 : PASSIVE_VOCAB_B2;
+    }
+
     let vocIdx = 0;
     let vocView = 'single';
 
@@ -873,8 +1003,9 @@
     };
 
     function renderVocab() {
-      vocIdx = (vocIdx + PASSIVE_VOCAB.length) % PASSIVE_VOCAB.length;
-      const v = PASSIVE_VOCAB[vocIdx];
+      const list = getVocabList();
+      vocIdx = ((vocIdx % list.length) + list.length) % list.length;
+      const v = list[vocIdx];
       const safeEx = v.ex.replace(/'/g, "\\'");
 
       document.getElementById('vocSingleBox').innerHTML = `
@@ -884,7 +1015,7 @@
             <div class="space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">TERM ${vocIdx + 1} / ${PASSIVE_VOCAB.length}</span>
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">TERM ${vocIdx + 1} / ${list.length}</span>
                   <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">${v.tag}</span>
                 </div>
                 <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">
@@ -901,7 +1032,7 @@
             <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-rose-400/15">
               <button type="button" onclick="vocIdx--; renderVocab();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold">← Prev</button>
               <div class="flex flex-wrap gap-1">
-                ${PASSIVE_VOCAB.map((_, i) => `<button type="button" onclick="vocIdx=${i}; renderVocab();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === vocIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071224]'}">${i + 1}</button>`).join('')}
+                ${list.map((_, i) => `<button type="button" onclick="vocIdx=${i}; renderVocab();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === vocIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071224]'}">${i + 1}</button>`).join('')}
               </div>
               <button type="button" onclick="vocIdx++; renderVocab();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
             </div>
@@ -910,7 +1041,7 @@
       `;
       mountPhoto(document.getElementById('vocPhotoBox'), v.photo, v.term, v.term.toUpperCase());
 
-      document.getElementById('vocGridBox').innerHTML = PASSIVE_VOCAB.map(item => `
+      document.getElementById('vocGridBox').innerHTML = list.map(item => `
         <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
           <img src="${item.photo}" alt="${item.term}" class="h-36 w-full object-cover" loading="lazy" />
           <div class="p-5 flex-1 flex flex-col justify-between gap-3">
@@ -931,14 +1062,14 @@
 
     // ==================== 06: READING & TRANSFORMATIONS ====================
     window.speakPassiveArticle = () => {
-      speakText("Over the past decade, billions of euros have been invested in cleaner urban infrastructure. In several European cities, experimental cycle paths are currently being fitted with durable solar panels capable of powering street lights at night. It is widely believed that smart surfaces could transform how electricity is generated in crowded neighbourhoods. However, engineers warn that installation costs must be reduced before the technology can be rolled out nationwide.");
+      speakText(LEVEL_META[currentLevel].readingSpeech);
     };
 
     window.togglePassiveHighlights = () => {
       document.querySelectorAll('.pas-hl').forEach(el => el.classList.toggle('bg-rose-400/25'));
     };
 
-    const TRANSFORM_DRILLS = [
+    const TRANSFORM_B2 = [
       {
         orig: "1. Active: Someone stole my laptop from the library yesterday.",
         cue: "Rewrite in Passive (omit unnecessary agent):",
@@ -961,18 +1092,39 @@
       }
     ];
 
-    document.getElementById('transformGrid').innerHTML = TRANSFORM_DRILLS.map(t => `
-      <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl p-5 space-y-3 shadow-md">
-        <p class="text-sm font-bold text-[#002B5C] dark:text-white">${t.orig}</p>
-        <p class="text-xs font-extrabold text-rose-600 dark:text-rose-400">${t.cue}</p>
-        <input type="text" placeholder="Type your passive sentence..." class="w-full px-3.5 py-2 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] border border-slate-200 dark:border-rose-400/25 text-xs outline-none focus:border-rose-400" />
-        <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Reveal Model Answer</button>
-        <div class="hidden p-3 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-bold">${t.ans}</div>
-      </div>
-    `).join('');
+    const TRANSFORM_B1 = [
+      {
+        orig: "1. Active: Someone stole my bike near the station.",
+        cue: "Rewrite in Past Simple Passive:",
+        ans: "✓ My bike was stolen near the station."
+      },
+      {
+        orig: "2. Active: Workers build thousands of cars here every year.",
+        cue: "Rewrite in Present Simple Passive:",
+        ans: "✓ Thousands of cars are built here every year."
+      }
+    ];
 
-    // ==================== 07: PASSIVE ARENA GAME (8 ROUNDS WITH IMAGES) ====================
-    const ARENA_ROUNDS = [
+    function renderReadingAndTransforms() {
+      const meta = LEVEL_META[currentLevel];
+      document.getElementById('readCardDesc').textContent = meta.readCardDesc;
+      document.getElementById('readingBodyBox').innerHTML = meta.readingParagraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('transformTitle').textContent = meta.transformTitle;
+
+      const drills = currentLevel === 'B1' ? TRANSFORM_B1 : TRANSFORM_B2;
+      document.getElementById('transformGrid').innerHTML = drills.map(t => `
+        <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl p-5 space-y-3 shadow-md">
+          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${t.orig}</p>
+          <p class="text-xs font-extrabold text-rose-600 dark:text-rose-400">${t.cue}</p>
+          <input type="text" placeholder="Type your passive sentence..." class="w-full px-3.5 py-2 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] border border-slate-200 dark:border-rose-400/25 text-xs outline-none focus:border-rose-400" />
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Reveal Model Answer</button>
+          <div class="hidden p-3 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-bold">${t.ans}</div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 07: PASSIVE ARENA GAME ====================
+    const ARENA_ROUNDS_B2 = [
       {
         prompt: "1. Choose the correct passive form: “The Sistine Chapel ceiling ___ by Michelangelo.”",
         opts: ["A) was painted", "B) painted", "C) has painted"],
@@ -1030,15 +1182,36 @@
         photo: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
       }
     ];
+
+    const ARENA_ROUNDS_B1 = [
+      ARENA_ROUNDS_B2[0],
+      ARENA_ROUNDS_B2[1],
+      ARENA_ROUNDS_B2[3],
+      ARENA_ROUNDS_B2[5],
+      {
+        prompt: "5. “Spanish ___ in many countries around the world.”",
+        opts: ["A) is spoken", "B) speaks", "C) are spoken"],
+        ans: 0,
+        why: "Singular subject ('Spanish') + present simple passive ('is spoken').",
+        photo: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    function getArenaRounds() {
+      return currentLevel === 'B1' ? ARENA_ROUNDS_B1 : ARENA_ROUNDS_B2;
+    }
+
     let arenaIdx = 0;
     let arenaScore = 0;
     let arenaStreak = 0;
     const arenaSolved = new Set();
 
     function renderArena() {
-      arenaIdx = (arenaIdx + ARENA_ROUNDS.length) % ARENA_ROUNDS.length;
-      const r = ARENA_ROUNDS[arenaIdx];
-      document.getElementById('arenaRoundBadge').textContent = `ROUND ${arenaIdx + 1} / ${ARENA_ROUNDS.length}`;
+      const rounds = getArenaRounds();
+      arenaIdx = ((arenaIdx % rounds.length) + rounds.length) % rounds.length;
+      const r = rounds[arenaIdx];
+      document.getElementById('arenaRoundBadge').textContent = `ROUND ${arenaIdx + 1} / ${rounds.length}`;
+      document.getElementById('arenaScoreBadge').textContent = `SCORE: ${arenaScore} / ${rounds.length}`;
       document.getElementById('arenaPrompt').textContent = r.prompt;
       document.getElementById('arenaFeedback').classList.add('hidden');
       mountPhoto(document.getElementById('arenaPhotoBox'), r.photo, `Round ${arenaIdx + 1}`, `ROUND ${arenaIdx + 1}`);
@@ -1048,12 +1221,14 @@
     }
 
     window.pickArenaOption = (picked) => {
-      const r = ARENA_ROUNDS[arenaIdx];
+      const rounds = getArenaRounds();
+      const r = rounds[arenaIdx];
       const fb = document.getElementById('arenaFeedback');
       fb.classList.remove('hidden');
+      const key = `${currentLevel}-${arenaIdx}`;
       if (picked === r.ans) {
-        if (!arenaSolved.has(arenaIdx)) {
-          arenaSolved.add(arenaIdx);
+        if (!arenaSolved.has(key)) {
+          arenaSolved.add(key);
           arenaScore++;
         }
         arenaStreak++;
@@ -1064,7 +1239,7 @@
         fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
         fb.textContent = `✗ Not quite — ${r.why}`;
       }
-      document.getElementById('arenaScoreBadge').textContent = `SCORE: ${arenaScore} / ${ARENA_ROUNDS.length}`;
+      document.getElementById('arenaScoreBadge').textContent = `SCORE: ${arenaScore} / ${rounds.length}`;
       document.getElementById('arenaStreakBadge').textContent = `STREAK: ${arenaStreak} 🔥`;
     };
     window.stepArena = (d) => { arenaIdx += d; renderArena(); };
@@ -1073,7 +1248,6 @@
       arenaStreak = 0;
       arenaSolved.clear();
       arenaIdx = 0;
-      document.getElementById('arenaScoreBadge').textContent = `SCORE: 0 / ${ARENA_ROUNDS.length}`;
       document.getElementById('arenaStreakBadge').textContent = `STREAK: 0 🔥`;
       renderArena();
     };
@@ -1118,18 +1292,67 @@
       document.getElementById('finaleTitle').textContent = f.title;
       document.getElementById('finaleTask').textContent = f.task;
       document.getElementById('finalePrompts').innerHTML = f.prompts.map(p => `<div>${p}</div>`).join('');
-      document.getElementById('finaleModelBox').innerHTML = `<strong>B2 Sample Report:</strong> ${f.model}`;
+      document.getElementById('finaleModelBox').innerHTML = `<strong>${currentLevel} Sample Report:</strong> ${f.model}`;
       document.getElementById('finaleModelBox').classList.add('hidden');
     }
 
+    // ==================== LEVEL SWITCHER ====================
+    function applyLevelUI() {
+      const meta = LEVEL_META[currentLevel];
+      const isB1 = currentLevel === 'B1';
+
+      document.getElementById('lvlBtnB1').className = isB1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-500 text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+      document.getElementById('lvlBtnB2').className = !isB1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-500 text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+
+      document.getElementById('headerLevelBadge').textContent = meta.badge;
+      document.getElementById('coverKicker').textContent = meta.kicker;
+      document.getElementById('coverSub').textContent = meta.sub;
+      document.getElementById('coverPill').innerHTML = `<i data-lucide="repeat" class="w-4 h-4"></i><span>${meta.pill}</span>`;
+      document.getElementById('coverDesc').textContent = meta.desc;
+      document.getElementById('tileSpeakingLabel').textContent = meta.tileSpeaking;
+      document.getElementById('tileGrammarLabel').textContent = meta.tileGrammar;
+      document.getElementById('tileVocabLabel').textContent = meta.tileVocab;
+      document.getElementById('tileArenaLabel').textContent = meta.tileArena;
+
+      document.getElementById('qStageHeading').textContent = meta.qHeading;
+      document.getElementById('qStageSub').textContent = meta.qSub;
+      document.getElementById('stage4Kicker').textContent = meta.stage4Kicker;
+      document.getElementById('stage4Heading').textContent = meta.stage4Heading;
+      document.getElementById('stage4Sub').textContent = meta.stage4Sub;
+      document.getElementById('vocHeading').textContent = meta.vocHeading;
+      document.getElementById('readHeading').textContent = meta.readHeading;
+      document.getElementById('finaleSub').textContent = meta.finaleSub;
+      document.getElementById('finaleDraftTa').placeholder = meta.finalePlaceholder;
+
+      qIdx = 0;
+      selectedTenseIdx = 0;
+      b2Idx = 0;
+      vocIdx = 0;
+      arenaIdx = 0;
+      renderQ(0);
+      renderTenseDiagram();
+      renderB2Card();
+      renderVocab();
+      renderReadingAndTransforms();
+      renderArena();
+      renderFinale();
+      lucide.createIcons();
+    }
+
+    window.setLessonLevel = (lvl) => {
+      if (lvl !== 'B1' && lvl !== 'B2') return;
+      currentLevel = lvl;
+      localStorage.setItem('provoPassiveLevel', currentLevel);
+      applyLevelUI();
+    };
+
     // Init
     goStage(0);
-    renderQ(0);
-    renderTenseDiagram();
-    renderB2Card();
-    renderVocab();
-    renderArena();
-    renderFinale();
+    applyLevelUI();
     lucide.createIcons();
   </script>
 </body>

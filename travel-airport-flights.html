@@ -29,20 +29,20 @@
 </head>
 <body class="bg-[#FFF7ED] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Sticky Top Bar -->
-  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-orange-400/35 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
+    <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-orange-400/35 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Fila 1 izquierda: Logo + Píldora del tema -->
+      <div class="flex items-center gap-2 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="PROVO">
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
-            class="h-8 w-auto object-contain block"
+            class="h-7 sm:h-8 w-auto object-contain block"
             onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-300/45 text-orange-100 text-[11px] font-bold tracking-wider">
+        <span class="px-2 sm:px-2.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-300/45 text-orange-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap truncate max-w-[105px] sm:max-w-none">
           TRAVEL · AIRPORT
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-orange-200">
@@ -50,13 +50,18 @@
         </span>
       </div>
 
-      <div id="stagePills" class="flex items-center gap-1 overflow-x-auto py-1"></div>
+      <!-- Fila 2 en móvil/tablet / Centro en escritorio: Números de los stages -->
+      <div
+        id="stagePills"
+        class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
+      ></div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Fila 1 derecha: Selector de nivel A1-A2/B1-B2 + Botones -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
         <!-- Global Multilevel Switch -->
         <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Lesson Level">
-          <button id="lvlBtnA" type="button" onclick="setTravelLevel('A')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-orange-500 text-slate-950 transition">A1–A2</button>
-          <button id="lvlBtnB" type="button" onclick="setTravelLevel('B')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-white/80 hover:text-white transition">B1–B2</button>
+          <button id="lvlBtnA" type="button" onclick="setTravelLevel('A')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-orange-500 text-slate-950 transition">A1–A2</button>
+          <button id="lvlBtnB" type="button" onclick="setTravelLevel('B')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B1–B2</button>
         </div>
 
         <button
@@ -69,7 +74,7 @@
         </button>
         <a
           href="index.html"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
         >
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">PORTAL</span>

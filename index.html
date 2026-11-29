@@ -41,7 +41,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -329,13 +329,30 @@
       background: var(--surface);
       color: var(--text);
       border-radius: 18px;
-      padding: 1.2rem;
+      overflow: hidden;
       border: 1.5px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0;
       min-width: 0;
+    }
+
+    .sample-thumb {
+      width: 100%;
+      height: 104px;
+      object-fit: cover;
+      display: block;
+      background: #091726;
+    }
+
+    .sample-body {
+      padding: 0.95rem 1.05rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex: 1;
     }
 
     .sample-card.cta-sample {
@@ -348,15 +365,15 @@
 
     .sample-cat {
       display: inline-block;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.24rem 0.6rem;
+      padding: 0.2rem 0.55rem;
       border-radius: 7px;
       background: var(--ice);
       color: var(--ocean);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.35rem;
     }
 
     .sample-cat.kids { background: #FEF3C7; color: #B45309; }
@@ -368,13 +385,14 @@
     .sample-cat.cta-badge { background: rgba(255, 255, 255, 0.18); color: #A5F3FC; }
 
     .sample-card h3 {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.2rem;
     }
 
     .sample-card p {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
+      line-height: 1.4;
       color: var(--muted);
     }
 
@@ -385,9 +403,9 @@
       text-decoration: none;
       background: linear-gradient(135deg, var(--navy), var(--ocean));
       color: #FFFFFF;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 0.62rem 0.9rem;
+      padding: 0.55rem 0.85rem;
       border-radius: 10px;
       transition: opacity 0.16s ease;
     }
@@ -679,15 +697,15 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.35rem;
     }
 
     .card {
       background: var(--surface);
       border-radius: 18px;
+      overflow: hidden;
       border: 1.5px solid var(--border);
-      padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -710,21 +728,37 @@
     .card[data-category="business"]:hover { border-color: #6366F1; }
     .card[data-category="travel"]:hover { border-color: #F97316; }
 
+    .card-thumb {
+      width: 100%;
+      height: 114px;
+      object-fit: cover;
+      display: block;
+      background: #091726;
+    }
+
+    .card-body {
+      padding: 1.15rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
     .card-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
     }
 
     .tag {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.28rem 0.7rem;
+      padding: 0.24rem 0.62rem;
       border-radius: 8px;
       background: var(--ice);
       color: var(--ocean);
@@ -748,23 +782,24 @@
     }
 
     .status {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--teal);
       white-space: nowrap;
     }
 
     .card h2 {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.4rem;
       overflow-wrap: break-word;
     }
 
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
       color: var(--muted);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.15rem;
       overflow-wrap: break-word;
     }
 
@@ -774,13 +809,13 @@
       justify-content: center;
       gap: 0.5rem;
       width: 100%;
-      padding: 0.8rem 1.2rem;
+      padding: 0.72rem 1rem;
       border-radius: 11px;
       background: linear-gradient(135deg, var(--navy), var(--ocean));
       color: #FFFFFF;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       transition: opacity 0.2s ease;
     }
 
@@ -930,75 +965,99 @@
 
         <div class="sample-grid">
           <article class="sample-card">
-            <div>
-              <span class="sample-cat kids">Kids</span>
-              <h3>Days of the Week</h3>
-              <p data-i18n="s1_desc">Playful song, number matching, chant train, and speaking for young learners.</p>
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80" alt="Days of the Week sample lesson" class="sample-thumb" loading="lazy">
+            <div class="sample-body">
+              <div>
+                <span class="sample-cat kids">Kids</span>
+                <h3>Days of the Week</h3>
+                <p data-i18n="s1_desc">Playful song, number matching, chant train, and speaking for young learners.</p>
+              </div>
+              <a href="kids-days-of-the-week.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
             </div>
-            <a href="kids-days-of-the-week.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
           </article>
 
           <article class="sample-card">
-            <div>
-              <span class="sample-cat">A1–A2</span>
-              <h3>Feelings &amp; Moods</h3>
-              <p data-i18n="s2_desc">Everyday emotions, mood shifts, and natural expressions for talking about how you feel.</p>
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80" alt="Feelings and Moods sample lesson" class="sample-thumb" loading="lazy">
+            <div class="sample-body">
+              <div>
+                <span class="sample-cat">A1–A2</span>
+                <h3>Feelings &amp; Moods</h3>
+                <p data-i18n="s2_desc">Everyday emotions, mood shifts, and natural expressions for talking about how you feel.</p>
+              </div>
+              <a href="a1-a2-feelings-moods.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
             </div>
-            <a href="a1-a2-feelings-moods.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
           </article>
 
           <article class="sample-card">
-            <div>
-              <span class="sample-cat b1-b2">B1 / B2</span>
-              <h3>Mastering The Passive</h3>
-              <p data-i18n="s3_desc">Shift focus to actions, processes, and natural B1–B2 structures in context.</p>
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" alt="Mastering The Passive sample lesson" class="sample-thumb" loading="lazy">
+            <div class="sample-body">
+              <div>
+                <span class="sample-cat b1-b2">B1 / B2</span>
+                <h3>Mastering The Passive</h3>
+                <p data-i18n="s3_desc">Shift focus to actions, processes, and natural B1–B2 structures in context.</p>
+              </div>
+              <a href="b1-b2-passive-voice.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
             </div>
-            <a href="b1-b2-passive-voice.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
           </article>
 
           <article class="sample-card">
-            <div>
-              <span class="sample-cat ote">OTE Prep</span>
-              <h3>Mastering the OTE Essay</h3>
-              <p data-i18n="s4_desc">Structure clear arguments, organize paragraphs, and write effectively for the exam.</p>
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80" alt="Mastering the OTE Essay sample lesson" class="sample-thumb" loading="lazy">
+            <div class="sample-body">
+              <div>
+                <span class="sample-cat ote">OTE Prep</span>
+                <h3>Mastering the OTE Essay</h3>
+                <p data-i18n="s4_desc">Structure clear arguments, organize paragraphs, and write effectively for the exam.</p>
+              </div>
+              <a href="ote-writing-essay.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
             </div>
-            <a href="ote-writing-essay.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
           </article>
 
           <article class="sample-card">
-            <div>
-              <span class="sample-cat teens">Teens</span>
-              <h3>Social Media &amp; Your Feed</h3>
-              <p data-i18n="s5_desc">Relatable conversation prompts about feeds, trends, algorithms, and online habits.</p>
+            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=700&q=80" alt="Social Media and Your Feed sample lesson" class="sample-thumb" loading="lazy">
+            <div class="sample-body">
+              <div>
+                <span class="sample-cat teens">Teens</span>
+                <h3>Social Media &amp; Your Feed</h3>
+                <p data-i18n="s5_desc">Relatable conversation prompts about feeds, trends, algorithms, and online habits.</p>
+              </div>
+              <a href="teens-social-media.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
             </div>
-            <a href="teens-social-media.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
           </article>
 
           <article class="sample-card">
-            <div>
-              <span class="sample-cat business">Business English</span>
-              <h3>Writing &amp; Replying to Emails</h3>
-              <p data-i18n="s6_desc">Clear workplace emails, polite tone adjustments, and practical follow-ups.</p>
+            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80" alt="Writing and Replying to Emails sample lesson" class="sample-thumb" loading="lazy">
+            <div class="sample-body">
+              <div>
+                <span class="sample-cat business">Business English</span>
+                <h3>Writing &amp; Replying to Emails</h3>
+                <p data-i18n="s6_desc">Clear workplace emails, polite tone adjustments, and practical follow-ups.</p>
+              </div>
+              <a href="business-emails.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
             </div>
-            <a href="business-emails.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
           </article>
 
           <article class="sample-card">
-            <div>
-              <span class="sample-cat travel">Travel English</span>
-              <h3>Airport &amp; Flights: Smooth Takeoff</h3>
-              <p data-i18n="s7_desc">Multilevel check-in, security, gates, and delays with A1–A2 and B1–B2 switching.</p>
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=700&q=80" alt="Airport and Flights sample lesson" class="sample-thumb" loading="lazy">
+            <div class="sample-body">
+              <div>
+                <span class="sample-cat travel">Travel English</span>
+                <h3>Airport &amp; Flights: Smooth Takeoff</h3>
+                <p data-i18n="s7_desc">Multilevel check-in, security, gates, and delays with A1–A2 and B1–B2 switching.</p>
+              </div>
+              <a href="travel-airport-flights.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
             </div>
-            <a href="travel-airport-flights.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
           </article>
 
           <article class="sample-card cta-sample">
-            <div>
-              <span class="sample-cat cta-badge">Full Access</span>
-              <h3>Unlock PROVO Lab</h3>
-              <p data-i18n="s8_desc">Want access to all 25+ interactive lessons, audio exercises, and new weekly releases?</p>
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="Unlock full PROVO Lab access" class="sample-thumb" loading="lazy">
+            <div class="sample-body">
+              <div>
+                <span class="sample-cat cta-badge">Full Access</span>
+                <h3>Unlock PROVO Lab</h3>
+                <p data-i18n="s8_desc">Want access to all 25+ interactive lessons, audio exercises, and new weekly releases?</p>
+              </div>
+              <a href="https://provo.cat/#contact" class="sample-link" data-i18n="s8_btn">Request Access →</a>
             </div>
-            <a href="https://provo.cat/#contact" class="sample-link" data-i18n="s8_btn">Request Access →</a>
           </article>
         </div>
       </section>
@@ -1007,14 +1066,14 @@
 
   <!-- Top Bar -->
   <header>
-   <a href="index.html" class="brand" title="PROVO Lab">
-        <img
-          src="./provo-lab.svg"
-          alt="PROVO Lab"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
-        >
-        <span style="display: none;">PROVO Lab</span>
-      </a>
+    <a href="index.html" class="brand" title="PROVO Lab">
+      <img
+        src="./provo-lab.svg"
+        alt="PROVO Lab"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+      >
+      <span style="display: none;">PROVO Lab</span>
+    </a>
 
     <div class="header-actions">
       <span id="signedUserChip" class="user-chip" style="display: none;"></span>
@@ -1063,327 +1122,402 @@
     <div class="grid" id="lessonGrid">
       <!-- TRAVEL: DIRECTIONS & CITY TRANSPORT -->
       <article class="card" data-category="travel">
-        <div>
-          <div class="card-top">
-            <span class="tag travel">Travel English · Multilevel</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=700&q=80" alt="City transit and directions" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag travel">Travel English · Multilevel</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Directions &amp; Transit: Finding Your Way</h2>
+            <p>Multilevel English for street directions, metro and bus tickets, transfers, and station alerts—with instant switching between A1–A2 and B1–B2.</p>
           </div>
-          <h2>Directions &amp; Transit: Finding Your Way</h2>
-          <p>Multilevel English for street directions, metro and bus tickets, transfers, and station alerts—with instant switching between A1–A2 and B1–B2.</p>
+          <a href="travel-directions-transport.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="travel-directions-transport.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- TRAVEL: RESTAURANTS & DINING -->
       <article class="card" data-category="travel">
-        <div>
-          <div class="card-top">
-            <span class="tag travel">Travel English · Multilevel</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Restaurant dining table" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag travel">Travel English · Multilevel</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Restaurants &amp; Dining: Table for Two</h2>
+            <p>Multilevel English for getting a table, ordering meals and drinks, checking dietary options, and splitting the bill—with instant switching between A1–A2 and B1–B2.</p>
           </div>
-          <h2>Restaurants &amp; Dining: Table for Two</h2>
-          <p>Multilevel English for getting a table, ordering meals and drinks, checking dietary options, and splitting the bill—with instant switching between A1–A2 and B1–B2.</p>
+          <a href="travel-restaurants-food.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="travel-restaurants-food.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- TRAVEL: HOTELS & ACCOMMODATION -->
       <article class="card" data-category="travel">
-        <div>
-          <div class="card-top">
-            <span class="tag travel">Travel English · Multilevel</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80" alt="Hotel lobby and check-in" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag travel">Travel English · Multilevel</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Hotels &amp; Stays: Smooth Check-In</h2>
+            <p>Multilevel English for hotel reception, check-in, room requests, Wi-Fi, luggage storage, and late check-out—with instant switching between A1–A2 and B1–B2.</p>
           </div>
-          <h2>Hotels &amp; Stays: Smooth Check-In</h2>
-          <p>Multilevel English for hotel reception, check-in, room requests, Wi-Fi, luggage storage, and late check-out—with instant switching between A1–A2 and B1–B2.</p>
+          <a href="travel-hotels-accommodation.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="travel-hotels-accommodation.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- TRAVEL: AIRPORT & FLIGHTS -->
       <article class="card" data-category="travel">
-        <div>
-          <div class="card-top">
-            <span class="tag travel">Travel English · Multilevel</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=700&q=80" alt="Airport terminal and flights" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag travel">Travel English · Multilevel</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Airport &amp; Flights: Smooth Takeoff</h2>
+            <p>Practical, multilevel English for check-in, security, boarding gates, flight delays, and baggage claims—with instant switching between A1–A2 survival lines and B1–B2 polite expressions.</p>
           </div>
-          <h2>Airport &amp; Flights: Smooth Takeoff</h2>
-          <p>Practical, multilevel English for check-in, security, boarding gates, flight delays, and baggage claims—with instant switching between A1–A2 survival lines and B1–B2 polite expressions.</p>
+          <a href="travel-airport-flights.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="travel-airport-flights.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- KIDS SCHOOL MATERIAL -->
       <article class="card" data-category="kids">
-        <div>
-          <div class="card-top">
-            <span class="tag kids">Kids</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?auto=format&fit=crop&w=700&q=80" alt="School supplies and notebooks" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag kids">Kids</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>School Material &amp; What's This?</h2>
+            <p>Fun classroom speaking with school items, what's this / this is a, sounds A B C D, and the What's This? song.</p>
           </div>
-          <h2>School Material &amp; What's This?</h2>
-          <p>Fun classroom speaking with school items, what's this / this is a, sounds A B C D, and the What's This? song.</p>
+          <a href="kids-school-material.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="kids-school-material.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- B1/B2 ELECTION DAY -->
       <article class="card" data-category="b1-b2">
-        <div>
-          <div class="card-top">
-            <span class="tag b1-b2">B1 / B2 · Conversation Class</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=700&q=80" alt="Ballot box on election day" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag b1-b2">B1 / B2 · Conversation Class</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Election Day: Behind the Scenes</h2>
+            <p>A practical, neutral look at how an election day runs from morning setup to the evening count, with civic vocabulary, process passive, and logistics dilemmas.</p>
           </div>
-          <h2>Election Day: Behind the Scenes</h2>
-          <p>A practical, neutral look at how an election day runs from morning setup to the evening count, with civic vocabulary, process passive, and logistics dilemmas.</p>
+          <a href="b1-b2-election-day.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="b1-b2-election-day.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- A1-A2 BLACK FRIDAY -->
       <article class="card" data-category="a1-a2">
-        <div>
-          <div class="card-top">
-            <span class="tag">A1–A2 · Conversation &amp; Grammar</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Shopping bags and sales" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag">A1–A2 · Conversation &amp; Grammar</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Black Friday &amp; Big Sales</h2>
+            <p>Simple, friendly English for talking about November sales, discounts, comparing prices with comparatives, shopping online or in stores, and smart everyday buys.</p>
           </div>
-          <h2>Black Friday &amp; Big Sales</h2>
-          <p>Simple, friendly English for talking about November sales, discounts, comparing prices with comparatives, shopping online or in stores, and smart everyday buys.</p>
+          <a href="a1-a2-black-friday.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="a1-a2-black-friday.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- A1-A2 FEELINGS & MOODS -->
       <article class="card" data-category="a1-a2">
-        <div>
-          <div class="card-top">
-            <span class="tag">A1–A2 · Moods &amp; Speaking</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80" alt="Expressive smile and everyday moods" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag">A1–A2 · Moods &amp; Speaking</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Feelings &amp; Moods</h2>
+            <p>A friendly session on talking about everyday emotions, how moods shift through the day, and how to sound more expressive when someone asks how you're doing.</p>
           </div>
-          <h2>Feelings &amp; Moods</h2>
-          <p>A friendly session on talking about everyday emotions, how moods shift through the day, and how to sound more expressive when someone asks how you're doing.</p>
+          <a href="a1-a2-feelings-moods.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="a1-a2-feelings-moods.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- B1/B2 BLACK FRIDAY -->
       <article class="card" data-category="b1-b2">
-        <div>
-          <div class="card-top">
-            <span class="tag b1-b2">B1 / B2 · Conversation Class</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=700&q=80" alt="Sale tags and consumer shopping" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag b1-b2">B1 / B2 · Conversation Class</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Black Friday &amp; Consumer Traps</h2>
+            <p>A lively look at sales culture, impulse buying, and clever marketing tricks, plus how to talk about smart shopping habits and consumer choices.</p>
           </div>
-          <h2>Black Friday &amp; Consumer Traps</h2>
-          <p>A lively look at sales culture, impulse buying, and clever marketing tricks, plus how to talk about smart shopping habits and consumer choices.</p>
+          <a href="b1-b2-black-friday.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="b1-b2-black-friday.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- KIDS DAYS OF THE WEEK -->
       <article class="card" data-category="kids">
-        <div>
-          <div class="card-top">
-            <span class="tag kids">Kids</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80" alt="Learning days of the week in class" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag kids">Kids</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Days of the Week</h2>
+            <p>A fun, upbeat session for young learners to recognize, hear, and say the seven days of the week in English through songs, routines, and games.</p>
           </div>
-          <h2>Days of the Week</h2>
-          <p>A fun, upbeat session for young learners to recognize, hear, and say the seven days of the week in English through songs, routines, and games.</p>
+          <a href="kids-days-of-the-week.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="kids-days-of-the-week.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- B1/B2 PASSIVE VOICE -->
       <article class="card" data-category="b1-b2">
-        <div>
-          <div class="card-top">
-            <span class="tag b1-b2">B1 / B2 · Grammar Lab</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" alt="Grammar and structured notes" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag b1-b2">B1 / B2 · Grammar Lab</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Mastering The Passive</h2>
+            <p>A clear guide to shifting focus from who does an action to what happens—ideal for news stories, inventions, processes, and more natural B2 phrasing.</p>
           </div>
-          <h2>Mastering The Passive</h2>
-          <p>A clear guide to shifting focus from who does an action to what happens—ideal for news stories, inventions, processes, and more natural B2 phrasing.</p>
+          <a href="b1-b2-passive-voice.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="b1-b2-passive-voice.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- OTE WRITING ESSAY -->
       <article class="card" data-category="ote">
-        <div>
-          <div class="card-top">
-            <span class="tag ote">OTE Prep (B1 / B2)</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80" alt="Writing an essay with pen and paper" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag ote">OTE Prep (B1 / B2)</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Mastering the OTE Essay</h2>
+            <p>Practical preparation for writing well-organized essays under exam conditions, building clear arguments, and polishing tone and accuracy.</p>
           </div>
-          <h2>Mastering the OTE Essay</h2>
-          <p>Practical preparation for writing well-organized essays under exam conditions, building clear arguments, and polishing tone and accuracy.</p>
+          <a href="ote-writing-essay.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="ote-writing-essay.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- PRESENT CONTINUOUS -->
       <article class="card" data-category="a1-a2">
-        <div>
-          <div class="card-top">
-            <span class="tag">A1–A2 Grammar</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Actions happening right now" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag">A1–A2 Grammar</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Present Continuous</h2>
+            <p>A clear, approachable look at what is happening right now, temporary plans around us, and how to form -ing verbs without getting tripped up.</p>
           </div>
-          <h2>Present Continuous</h2>
-          <p>A clear, approachable look at what is happening right now, temporary plans around us, and how to form -ing verbs without getting tripped up.</p>
+          <a href="present-continuous.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="present-continuous.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- BUSINESS EMAILS -->
       <article class="card" data-category="business">
-        <div>
-          <div class="card-top">
-            <span class="tag business">Business English</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80" alt="Workplace communication and emails" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag business">Business English</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Writing &amp; Replying to Emails</h2>
+            <p>Practical workplace English for structuring clear emails, adjusting tone, handling follow-ups politely, and replying with confidence.</p>
           </div>
-          <h2>Writing &amp; Replying to Emails</h2>
-          <p>Practical workplace English for structuring clear emails, adjusting tone, handling follow-ups politely, and replying with confidence.</p>
+          <a href="business-emails.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="business-emails.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- TIME FILLERS -->
       <article class="card" data-category="ote">
-        <div>
-          <div class="card-top">
-            <span class="tag ote">OTE Prep (B1 / B2)</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80" alt="Speaking practice and fluency" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag ote">OTE Prep (B1 / B2)</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Speaking Warm-Ups &amp; Time Fillers</h2>
+            <p>Helpful ways to buy thinking time smoothly while speaking so you never freeze when a question catches you off guard.</p>
           </div>
-          <h2>Speaking Warm-Ups &amp; Time Fillers</h2>
-          <p>Helpful ways to buy thinking time smoothly while speaking so you never freeze when a question catches you off guard.</p>
+          <a href="time-fillers.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="time-fillers.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- PRESENT SIMPLE VS CONTINUOUS -->
       <article class="card" data-category="a1-a2">
-        <div>
-          <div class="card-top">
-            <span class="tag">A1–A2 Grammar</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=700&q=80" alt="Routines versus ongoing actions" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag">A1–A2 Grammar</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Present Simple vs. Present Continuous</h2>
+            <p>Side-by-side practice to help you tell routines and general truths apart from actions taking place right now or temporarily.</p>
           </div>
-          <h2>Present Simple vs. Present Continuous</h2>
-          <p>Side-by-side practice to help you tell routines and general truths apart from actions taking place right now or temporarily.</p>
+          <a href="present-simple-vs-continuous.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="present-simple-vs-continuous.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- PRESENT SIMPLE -->
       <article class="card" data-category="a1-a2">
-        <div>
-          <div class="card-top">
-            <span class="tag">A1–A2 Grammar</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=80" alt="Daily habits and routines" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag">A1–A2 Grammar</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Present Simple</h2>
+            <p>Everyday routines, habits, and facts in English, with friendly examples to help you talk about your week smoothly.</p>
           </div>
-          <h2>Present Simple</h2>
-          <p>Everyday routines, habits, and facts in English, with friendly examples to help you talk about your week smoothly.</p>
+          <a href="present-simple.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="present-simple.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- POSSESSIVE ADJECTIVES -->
       <article class="card" data-category="a1-a2">
-        <div>
-          <div class="card-top">
-            <span class="tag">A1–A2 Grammar</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="People and everyday belongings" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag">A1–A2 Grammar</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Possessive Adjectives</h2>
+            <p>Simple, everyday practice with <em>my, your, his, her, its, our,</em> and <em>their</em> so talking about people and things feels effortless.</p>
           </div>
-          <h2>Possessive Adjectives</h2>
-          <p>Simple, everyday practice with <em>my, your, his, her, its, our,</em> and <em>their</em> so talking about people and things feels effortless.</p>
+          <a href="possessive-adjectives.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="possessive-adjectives.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- KIDS COLORS -->
       <article class="card" data-category="kids">
-        <div>
-          <div class="card-top">
-            <span class="tag kids">Kids</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" alt="Bright colors and art supplies" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag kids">Kids</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Colors</h2>
+            <p>A playful, colorful session for young learners to recognize, hear, and say colors around them in English.</p>
           </div>
-          <h2>Colors</h2>
-          <p>A playful, colorful session for young learners to recognize, hear, and say colors around them in English.</p>
+          <a href="kids-colors.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="kids-colors.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- TEENS DAILY ROUTINE -->
       <article class="card" data-category="teens">
-        <div>
-          <div class="card-top">
-            <span class="tag teens">Teens</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=80" alt="Daily study and morning routine" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag teens">Teens</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>My Daily Routine</h2>
+            <p>Relatable prompts and everyday English for talking about mornings, school, free time, and how your typical day really looks.</p>
           </div>
-          <h2>My Daily Routine</h2>
-          <p>Relatable prompts and everyday English for talking about mornings, school, free time, and how your typical day really looks.</p>
+          <a href="teens-daily-routine.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="teens-daily-routine.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- TEENS SOCIAL MEDIA -->
       <article class="card" data-category="teens">
-        <div>
-          <div class="card-top">
-            <span class="tag teens">Teens · Conversation Class</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=700&q=80" alt="Social media feeds and apps" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag teens">Teens · Conversation Class</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Social Media &amp; Your Feed</h2>
+            <p>An open, relatable conversation space about algorithms, group chats, highlight reels, and how people actually use their feeds.</p>
           </div>
-          <h2>Social Media &amp; Your Feed</h2>
-          <p>An open, relatable conversation space about algorithms, group chats, highlight reels, and how people actually use their feeds.</p>
+          <a href="teens-social-media.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="teens-social-media.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- BUSINESS CALLS -->
       <article class="card" data-category="business">
-        <div>
-          <div class="card-top">
-            <span class="tag business">Business English</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=700&q=80" alt="Business calls and meetings" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag business">Business English</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Making &amp; Receiving Calls</h2>
+            <p>Practical phone English for handling calls politely, clarifying names or numbers, and sounding clear and assured on the line.</p>
           </div>
-          <h2>Making &amp; Receiving Calls</h2>
-          <p>Practical phone English for handling calls politely, clarifying names or numbers, and sounding clear and assured on the line.</p>
+          <a href="business-phone-calls.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="business-phone-calls.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- A1-A2 EATING OUT -->
       <article class="card" data-category="a1-a2">
-        <div>
-          <div class="card-top">
-            <span class="tag">A1–A2 · Conversation Class</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80" alt="Eating out and sharing food" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag">A1–A2 · Conversation Class</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Eating Out</h2>
+            <p>A warm conversation class about restaurants, favorite dishes, flavors, and sharing food experiences in English.</p>
           </div>
-          <h2>Eating Out</h2>
-          <p>A warm conversation class about restaurants, favorite dishes, flavors, and sharing food experiences in English.</p>
+          <a href="a1-a2-eating-out.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="a1-a2-eating-out.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- A1-A2 SHOPPING & CLOTHES -->
       <article class="card" data-category="a1-a2">
-        <div>
-          <div class="card-top">
-            <span class="tag">A1–A2 · Conversation Class</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80" alt="Clothing store and shopping" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag">A1–A2 · Conversation Class</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Shopping &amp; Clothes</h2>
+            <p>Everyday talk about style, shopping habits, finding the right fit, and sharing opinions on clothes and trends.</p>
           </div>
-          <h2>Shopping &amp; Clothes</h2>
-          <p>Everyday talk about style, shopping habits, finding the right fit, and sharing opinions on clothes and trends.</p>
+          <a href="a1-a2-shopping-clothes.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="a1-a2-shopping-clothes.html" class="card-btn">Start Lesson →</a>
       </article>
 
       <!-- OTE READING STRATEGY -->
       <article class="card" data-category="ote">
-        <div>
-          <div class="card-top">
-            <span class="tag ote">OTE Prep (B1 / B2)</span>
-            <span class="status">● Available</span>
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80" alt="Reading comprehension and exam strategy" class="card-thumb" loading="lazy">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="tag ote">OTE Prep (B1 / B2)</span>
+              <span class="status">● Available</span>
+            </div>
+            <h2>Reading Strategy &amp; Exam Execution</h2>
+            <p>Smart habits for reading exam texts calmly, spotting tricky wording, and managing time without second-guessing every line.</p>
           </div>
-          <h2>Reading Strategy &amp; Exam Execution</h2>
-          <p>Smart habits for reading exam texts calmly, spotting tricky wording, and managing time without second-guessing every line.</p>
+          <a href="ote-reading-strategy.html" class="card-btn">Start Lesson →</a>
         </div>
-        <a href="ote-reading-strategy.html" class="card-btn">Start Lesson →</a>
       </article>
     </div>
 
@@ -1693,7 +1827,7 @@
     })();
   </script>
 
-<script>
+  <script>
     // Automatic Most Visited Tracker (cumulative in localStorage, clean tag only)
     (function () {
       const VISITS_KEY = 'provoLessonVisits';

@@ -29,22 +29,22 @@
 </head>
 <body class="bg-[#F2F4FC] text-slate-900 dark:bg-[#070E21] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-    <!-- Sticky Top Bar (Business Indigo Accent on PROVO Navy) -->
+  <!-- Sticky Top Bar -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-indigo-400/35 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Fila 1 izquierda: Logo + Píldora del tema -->
+      <!-- Fila 1 izquierda: Logo + Etiqueta corta de nivel -->
       <div class="flex items-center gap-2.5 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="PROVO">
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
-            class="h-7 sm:h-8 w-auto object-contain block"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
             onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-300/45 text-indigo-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap truncate max-w-[145px] sm:max-w-none">
-          BUSINESS
+        <span id="headerLevelBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-300/45 text-indigo-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
+          B1
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-indigo-200">
           01 · INBOX BRIEFING
@@ -57,8 +57,13 @@
         class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
       ></div>
 
-      <!-- Fila 1 derecha: Botones -->
-      <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
+      <!-- Fila 1 derecha: Selector B1/B2 + Botones -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 md:order-3">
+        <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (B1 / B2)">
+          <button id="lvlBtnB1" type="button" onclick="setLessonLevel('B1')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-indigo-400 text-slate-950 transition">B1</button>
+          <button id="lvlBtnB2" type="button" onclick="setLessonLevel('B2')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B2</button>
+        </div>
+
         <button
           id="themeBtn"
           type="button"
@@ -77,7 +82,7 @@
       </div>
     </div>
     <div class="w-full h-1.5 bg-black/25">
-      <div id="stageProgress" class="h-full bg-indigo-400 transition-all duration-300" style="width: 14.28%"></div>
+      <div id="stageProgress" class="h-full bg-indigo-400 transition-all duration-300" style="width: 12.5%"></div>
     </div>
   </header>
 
@@ -89,30 +94,28 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 dark:border-indigo-400/25 shadow-xl">
         <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1050&q=80"
+            src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
             alt="Writing workplace emails on a laptop"
             class="w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#070E21]/90 via-[#070E21]/25 to-transparent"></div>
           <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span class="text-xs font-bold tracking-widest text-indigo-300 uppercase">PROVO · Workplace Communication</span>
-            <p class="text-sm font-semibold text-slate-200">Subject Lines · Openings · Replies · Follow-Ups · Sign-Offs</p>
+            <span id="coverKicker" class="text-xs font-bold tracking-widest text-indigo-300 uppercase"></span>
+            <p id="coverSub" class="text-sm font-semibold text-slate-200"></p>
           </div>
         </div>
 
         <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
           <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/35 text-indigo-700 dark:text-indigo-300 text-xs font-bold tracking-wider">
             <i data-lucide="mail" class="w-4 h-4"></i>
-            <span>PROVO STAGE LAB · BUSINESS ENGLISH</span>
+            <span id="coverPillText"></span>
           </span>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
             Writing &amp; Replying to <span class="text-indigo-600 dark:text-indigo-400">Emails</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Write clear, polite, and direct emails without sounding stiff or overly casual. Practice warm-up questions about inbox habits, build structured email blocks, master 12 high-utility email phrases card by card, fix tone &amp; clarity traps, play Inbox Triage Rush, and draft real replies.
-          </p>
+          <p id="coverDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
             <button type="button" onclick="goStage(1)" class="p-3 rounded-2xl bg-[#F2F4FC] dark:bg-[#081227] border-[1.5px] border-indigo-500/20 hover:border-indigo-400 text-left transition">
@@ -152,9 +155,9 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-indigo-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Stage 02 · Warm-Up Discussion</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Inbox Habits &amp; Email Realities (8 Cards)</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Inbox Habits &amp; Email Realities</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Compare how you handle messages, delays, tone, and quick replies at work.</p>
+        <p id="inboxStageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 shadow-xl max-w-4xl mx-auto w-full">
@@ -201,10 +204,9 @@
           <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Stage 03 · Anatomy of a Clear Email</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">The 5-Part Workplace Email Blueprint</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">Clarity First · Polite &amp; Actionable</span>
+        <span id="blueprintBadge" class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold"></span>
       </div>
 
-      <!-- Visual SVG Anatomy Diagram -->
       <div class="bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">VISUAL STRUCTURE · CLICK ANY STEP</span>
@@ -253,47 +255,46 @@
         </div>
       </div>
 
-      <!-- Illustrated Tone Guide Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl overflow-hidden shadow-md">
-          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=700&q=80" alt="Friendly colleague handshake" class="h-32 w-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Friendly colleague handshake" class="h-32 w-full object-cover" />
           <div class="p-5 space-y-1.5">
             <span class="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">WARM &amp; COLLABORATIVE</span>
             <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">Internal Teams &amp; Regular Contacts</h4>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“Hi Sam, quick update on the deck—could you take a look before 4 p.m.? Best, Alex”</em></p>
+            <p id="toneCard1" class="text-xs text-slate-600 dark:text-slate-300"></p>
           </div>
         </div>
 
         <div class="bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl overflow-hidden shadow-md">
-          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80" alt="Client meeting discussion" class="h-32 w-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Client meeting discussion" class="h-32 w-full object-cover" />
           <div class="p-5 space-y-1.5">
             <span class="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">POLITE &amp; CLEAR</span>
             <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">Clients, Suppliers &amp; External Partners</h4>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“Dear Ms. Patel, thank you for sending over the quote. Please let me know if Tuesday at 10:00 works. Kind regards,”</em></p>
+            <p id="toneCard2" class="text-xs text-slate-600 dark:text-slate-300"></p>
           </div>
         </div>
 
         <div class="bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl overflow-hidden shadow-md">
-          <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=700&q=80" alt="Calendar deadline check" class="h-32 w-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Calendar deadline check" class="h-32 w-full object-cover" />
           <div class="p-5 space-y-1.5">
             <span class="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">FIRM WITHOUT BEING RUDE</span>
             <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">Reminders, Delays &amp; Pushback</h4>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><em>“Just checking in on the invoice attached earlier—let me know if anything is missing on our end.”</em></p>
+            <p id="toneCard3" class="text-xs text-slate-600 dark:text-slate-300"></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 04: 12 ILLUSTRATED EMAIL PHRASE CARDS (1 BY 1 OR GRID) ==================== -->
+    <!-- ==================== 04: 12 ILLUSTRATED EMAIL PHRASE CARDS (1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
     <section data-stage="3" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-indigo-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Stage 04 · Ready-to-Use Email Toolkit</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">12 High-Utility Email Phrases</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">High-Utility Email Phrases</h2>
         </div>
         <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 self-start sm:self-auto">
           <button id="btnEpSingle" type="button" onclick="setEpView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">1 by 1 Card</button>
-          <button id="btnEpGrid" type="button" onclick="setEpView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All 12 Cards</button>
+          <button id="btnEpGrid" type="button" onclick="setEpView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
         </div>
       </div>
 
@@ -306,9 +307,9 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-indigo-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Stage 05 · Editing &amp; Tone Lab</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Fix Blunt or Confusing Emails (6 Cards)</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Fix Blunt or Confusing Emails</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Turn blunt or unclear drafts into smooth, professional workplace English.</p>
+        <p id="fixerSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
       </div>
 
       <div id="emailFixerCardBox" class="max-w-4xl mx-auto w-full"></div>
@@ -327,22 +328,27 @@
         </div>
       </div>
 
-      <div class="bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl p-6 sm:p-9 max-w-4xl mx-auto w-full space-y-6 shadow-xl">
-        <div class="flex items-center justify-between gap-2">
-          <span id="triRoundBadge" class="px-3.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold">ROUND 1 / 6</span>
-          <button type="button" onclick="restartTriage()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-indigo-400/25 text-xs font-bold">
-            Restart
-          </button>
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 max-w-4xl mx-auto w-full shadow-xl">
+        <div id="triPhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+        <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="triRoundBadge" class="px-3.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold">ROUND 1 / 6</span>
+              <button type="button" onclick="restartTriage()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-indigo-400/25 text-xs font-bold">
+                Restart
+              </button>
+            </div>
 
-        <h3 id="triPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-        <div id="triOptions" class="grid grid-cols-1 gap-2.5"></div>
-        <div id="triFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+            <h3 id="triPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="triOptions" class="grid grid-cols-1 gap-2.5"></div>
+            <div id="triFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          </div>
 
-        <div class="flex justify-end">
-          <button type="button" onclick="nextTriage()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-indigo-600 text-white text-xs sm:text-sm font-bold">
-            Next Email →
-          </button>
+          <div class="flex justify-end">
+            <button type="button" onclick="nextTriage()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-indigo-600 text-white text-xs sm:text-sm font-bold">
+              Next Email →
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -358,30 +364,33 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-5 bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
-          <div class="space-y-1.5">
-            <label for="inboxScenarioSelect" class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">
-              1. Pick an Incoming Email
-            </label>
-            <select
-              id="inboxScenarioSelect"
-              onchange="renderIncomingEmail()"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F4FC] dark:bg-[#081227] border-[1.5px] border-indigo-500/25 text-xs sm:text-sm font-bold outline-none focus:border-indigo-400"
-            >
-              <option value="0">Scenario 1: Reschedule Client Call</option>
-              <option value="1">Scenario 2: Late Deliverable / Update</option>
-              <option value="2">Scenario 3: Clarify Invoice / Scope</option>
-            </select>
+        <div class="lg:col-span-5 bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Replying to a work email" class="h-32 w-full object-cover" />
+          <div class="p-6 space-y-4">
+            <div class="space-y-1.5">
+              <label for="inboxScenarioSelect" class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">
+                1. Pick an Incoming Email
+              </label>
+              <select
+                id="inboxScenarioSelect"
+                onchange="renderIncomingEmail()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F4FC] dark:bg-[#081227] border-[1.5px] border-indigo-500/25 text-xs sm:text-sm font-bold outline-none focus:border-indigo-400"
+              >
+                <option value="0">Scenario 1: Reschedule Client Call</option>
+                <option value="1">Scenario 2: Late Deliverable / Update</option>
+                <option value="2">Scenario 3: Clarify Invoice / Scope</option>
+              </select>
+            </div>
+
+            <div id="incomingEmailCard" class="p-4 rounded-2xl bg-[#F2F4FC] dark:bg-[#081227] border border-indigo-500/25 space-y-2.5 text-xs sm:text-sm"></div>
+
+            <input
+              id="emailStudentName"
+              type="text"
+              placeholder="Your name (e.g. Sofía Vidal)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F4FC] dark:bg-[#081227] border border-slate-200 dark:border-indigo-400/25 text-sm outline-none focus:border-indigo-400"
+            />
           </div>
-
-          <div id="incomingEmailCard" class="p-4 rounded-2xl bg-[#F2F4FC] dark:bg-[#081227] border border-indigo-500/25 space-y-2.5 text-xs sm:text-sm"></div>
-
-          <input
-            id="emailStudentName"
-            type="text"
-            placeholder="Your name (e.g. Sofía Vidal)"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F4FC] dark:bg-[#081227] border border-slate-200 dark:border-indigo-400/25 text-sm outline-none focus:border-indigo-400"
-          />
         </div>
 
         <div class="lg:col-span-7 bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
@@ -422,6 +431,23 @@
       </div>
     </section>
 
+    <!-- ==================== 08: QUICK CHECKLIST CARDS (1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-indigo-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Stage 08 · Pre-Send Checklist</span>
+          <h2 id="chkHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+        </div>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 self-start sm:self-auto">
+          <button id="btnChkSingle" type="button" onclick="setChkView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">1 by 1 Card</button>
+          <button id="btnChkGrid" type="button" onclick="setChkView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        </div>
+      </div>
+
+      <div id="chkSingleBox" class="max-w-4xl mx-auto w-full"></div>
+      <div id="chkGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
   </main>
 
   <!-- Bottom Navigation -->
@@ -433,7 +459,7 @@
       </button>
 
       <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
-        01 / 07
+        01 / 08
       </span>
 
       <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-indigo-700 disabled:opacity-30 text-xs font-bold text-white transition">
@@ -453,9 +479,11 @@
       "04 · 12 EMAIL PHRASES",
       "05 · TONE FIXER",
       "06 · TRIAGE RUSH",
-      "07 · REPLY STUDIO"
+      "07 · REPLY STUDIO",
+      "08 · QUICK CHECKLIST"
     ];
 
+    let currentLevel = localStorage.getItem('provoEmailsLevel') === 'B2' ? 'B2' : 'B1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
@@ -556,27 +584,63 @@
       }
     }
 
+    // ==================== LEVEL META (SAME MATERIAL, B1 CLEAR vs B2 NUANCED) ====================
+    const LEVEL_META = {
+      B1: {
+        badge: "B1",
+        kicker: "PROVO · B1 Business English",
+        sub: "Subject Lines · Openings · Replies · Follow-Ups · Sign-Offs",
+        pillText: "B1 · CLEAR & POLITE EMAILS",
+        desc: "Write clear, polite work emails in simple, natural English. Practice 8 inbox cards, the 5-part email structure, 12 useful phrases, tone fixes, Inbox Triage Rush, live replies, and pre-send cards.",
+        inboxSub: "Talk about how you answer messages and keep emails clear.",
+        blueprintBadge: "Clear Structure · B1",
+        tone1: "<em>“Hi Sam, quick note on the slides—can you check them today? Best, Alex”</em>",
+        tone2: "<em>“Hello Ms. Patel, thanks for sending the price. Is Tuesday at 10:00 good? Kind regards,”</em>",
+        tone3: "<em>“Just checking in on the file from earlier—let me know if you need anything.”</em>",
+        fixerSub: "Choose the clearer and more polite email line.",
+        chkHeading: "Pre-Send Checklist Cards (B1)"
+      },
+      B2: {
+        badge: "B2",
+        kicker: "PROVO · B2 Workplace Communication",
+        sub: "Subject Lines · Openings · Replies · Follow-Ups · Sign-Offs",
+        pillText: "B2 · NUANCED & ACTIONABLE",
+        desc: "Write clear, polite, and direct emails without sounding stiff or overly casual. Practice warm-up questions about inbox habits, build structured email blocks, master 12 high-utility email phrases card by card, fix tone & clarity traps, play Inbox Triage Rush, draft real replies, and review pre-send cards.",
+        inboxSub: "Compare how you handle messages, delays, tone, and quick replies at work.",
+        blueprintBadge: "Clarity First · Polite & Actionable",
+        tone1: "<em>“Hi Sam, quick update on the deck—could you take a look before 4 p.m.? Best, Alex”</em>",
+        tone2: "<em>“Dear Ms. Patel, thank you for sending over the quote. Please let me know if Tuesday at 10:00 works. Kind regards,”</em>",
+        tone3: "<em>“Just checking in on the invoice attached earlier—let me know if anything is missing on our end.”</em>",
+        fixerSub: "Turn blunt or unclear drafts into smooth, professional workplace English.",
+        chkHeading: "Pre-Send Checklist Cards (B2)"
+      }
+    };
+
     // ==================== 02: 8 INBOX CONVERSATION CARDS ====================
     const INBOX_CARDS = [
-      { tag: "Inbox Zero vs. Chaos", q: "Do you keep your work inbox tidy and organized, or do unread messages pile up?", follow: "How do you decide what gets answered first?", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=950&q=80", starters: ["• I usually reply to quick questions first and flag...", "• When things get busy, unread emails build up fast."] },
-      { tag: "Tone Misreadings", q: "Have you ever thought a short email sounded cold or annoyed when the sender was just in a rush?", follow: "How do you avoid sounding blunt in English?", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=950&q=80", starters: ["• Short replies can easily sound a bit abrupt if...", "• Adding a quick 'Thanks for the update' softens the tone."] },
-      { tag: "Email vs. Chat", q: "When is an email better than a quick message on Slack, Teams, or WhatsApp?", follow: "Think about decisions, attachments, and paper trails.", photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=950&q=80", starters: ["• Email works better when there are files or details to...", "• Chat is faster for quick questions, while email keeps..."] },
-      { tag: "Long Walls of Text", q: "How do you react when you open a huge email with zero bullet points or clear ask?", follow: "What makes an email easy to scan in 20 seconds?", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=950&q=80", starters: ["• If it's a huge block of text, I scan for...", "• Short bullets and a clear question at the bottom help."] },
-      { tag: "Subject Lines", q: "What makes a good subject line—and what kind of subject lines get ignored?", follow: "Give an example of a clear subject line.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=950&q=80", starters: ["• A good subject line tells you the topic and...", "• Vague subjects like 'Quick question' or 'Hello' are easy to miss."] },
-      { tag: "Follow-Ups", q: "How long do you wait before sending a polite follow-up when nobody replies?", follow: "How do you nudge someone without sounding impatient?", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=950&q=80", starters: ["• Usually after two or three working days I...", "• Framing it as 'bumping this to the top of your inbox' helps."] },
-      { tag: "CC & Reply All", q: "When is 'Reply All' helpful, and when does it just flood everyone's inbox?", follow: "Who actually needs to be CC'd?", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=950&q=80", starters: ["• Only hit Reply All if everyone needs the answer, otherwise...", "• I CC people when they need visibility on a decision."] },
-      { tag: "Spanglish Habits", q: "What phrasing habits from Spanish or Catalan tend to sneak into your English emails?", follow: "For example, overly literal greetings or long run-on sentences?", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=950&q=80", starters: ["• Sometimes I translate too literally from...", "• In English I try to keep sentences shorter and more direct."] }
+      { tag: "Inbox Zero vs. Chaos", qB1: "Do you answer emails fast or leave them for later?", qB2: "Do you keep your work inbox tidy and organized, or do unread messages pile up?", fB1: "How do you pick which email to answer first?", fB2: "How do you decide what gets answered first?", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• I answer short emails first.", "• Sometimes unread messages grow fast."], sB2: ["• I usually reply to quick questions first and flag...", "• When things get busy, unread emails build up fast."] },
+      { tag: "Tone Misreadings", qB1: "Can a short email look cold when the writer is in a hurry?", qB2: "Have you ever thought a short email sounded cold or annoyed when the sender was just in a rush?", fB1: "How do you sound friendly and clear?", fB2: "How do you avoid sounding blunt in English?", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• A short message can look cold if...", "• Adding 'Thanks' makes it warmer."], sB2: ["• Short replies can easily sound a bit abrupt if...", "• Adding a quick 'Thanks for the update' softens the tone."] },
+      { tag: "Email vs. Chat", qB1: "When do you use email instead of chat?", qB2: "When is an email better than a quick message on Slack, Teams, or WhatsApp?", fB1: "Think about files and dates.", fB2: "Think about decisions, attachments, and paper trails.", photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• Email is good for files and details.", "• Chat is quick for small questions."], sB2: ["• Email works better when there are files or details to...", "• Chat is faster for quick questions, while email keeps..."] },
+      { tag: "Long Walls of Text", qB1: "What do you do when an email is very long?", qB2: "How do you react when you open a huge email with zero bullet points or clear ask?", fB1: "What helps you read a message fast?", fB2: "What makes an email easy to scan in 20 seconds?", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• I look for the main point or question.", "• Short lines and bullet points help."], sB2: ["• If it's a huge block of text, I scan for...", "• Short bullets and a clear question at the bottom help."] },
+      { tag: "Subject Lines", qB1: "What makes a good email subject?", qB2: "What makes a good subject line—and what kind of subject lines get ignored?", fB1: "Give a simple example.", fB2: "Give an example of a clear subject line.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• A good subject shows the topic.", "• 'Hello' or 'Question' is not clear."], sB2: ["• A good subject line tells you the topic and...", "• Vague subjects like 'Quick question' or 'Hello' are easy to miss."] },
+      { tag: "Follow-Ups", qB1: "When do you send a reminder email?", qB2: "How long do you wait before sending a polite follow-up when nobody replies?", fB1: "How do you ask nicely?", fB2: "How do you nudge someone without sounding impatient?", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• After two or three days, I send a note.", "• I keep it friendly and short."], sB2: ["• Usually after two or three working days I...", "• Framing it as 'bumping this to the top of your inbox' helps."] },
+      { tag: "CC & Reply All", qB1: "When do you use 'Reply All'?", qB2: "When is 'Reply All' helpful, and when does it just flood everyone's inbox?", fB1: "Who needs to see the reply?", fB2: "Who actually needs to be CC'd?", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• Only when everyone needs the answer.", "• If it is just for one person, I reply to one."], sB2: ["• Only hit Reply All if everyone needs the answer, otherwise...", "• I CC people when they need visibility on a decision."] },
+      { tag: "Language Habits", qB1: "What mistakes do you make in English emails?", qB2: "What phrasing habits from Spanish or Catalan tend to sneak into your English emails?", fB1: "Long sentences or word-for-word translation?", fB2: "For example, overly literal greetings or long run-on sentences?", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• Sometimes I translate too directly.", "• Shorter sentences are easier to read."], sB2: ["• Sometimes I translate too literally from...", "• In English I try to keep sentences shorter and more direct."] }
     ];
     let inboxIdx = 0;
+
+    function getInboxQ(c) { return currentLevel === 'B1' ? c.qB1 : c.qB2; }
+    function getInboxFollow(c) { return currentLevel === 'B1' ? c.fB1 : c.fB2; }
+    function getInboxStarters(c) { return currentLevel === 'B1' ? c.sB1 : c.sB2; }
 
     function renderInboxCard() {
       inboxIdx = (inboxIdx + INBOX_CARDS.length) % INBOX_CARDS.length;
       const c = INBOX_CARDS[inboxIdx];
       document.getElementById('inboxBadge').textContent = `CARD ${inboxIdx + 1} / ${INBOX_CARDS.length}`;
       document.getElementById('inboxTag').textContent = c.tag;
-      document.getElementById('inboxQuestion').textContent = c.q;
-      document.getElementById('inboxFollow').textContent = c.follow;
-      document.getElementById('inboxStarters').innerHTML = c.starters.map(s => `<div>${s}</div>`).join('');
+      document.getElementById('inboxQuestion').textContent = getInboxQ(c);
+      document.getElementById('inboxFollow').textContent = getInboxFollow(c);
+      document.getElementById('inboxStarters').innerHTML = getInboxStarters(c).map(s => `<div>${s}</div>`).join('');
       document.getElementById('inboxStarters').classList.add('hidden');
       mountPhoto(document.getElementById('inboxPhotoBox'), c.photo, c.tag, c.tag);
       document.getElementById('inboxDots').innerHTML = INBOX_CARDS.map((_, i) => `
@@ -586,51 +650,56 @@
       `).join('');
     }
     window.stepInbox = (d) => { inboxIdx += d; renderInboxCard(); };
-    window.speakInboxQ = () => speakText(`${INBOX_CARDS[inboxIdx].q} ${INBOX_CARDS[inboxIdx].follow}`);
+    window.speakInboxQ = () => speakText(`${getInboxQ(INBOX_CARDS[inboxIdx])} ${getInboxFollow(INBOX_CARDS[inboxIdx])}`);
 
     // ==================== 03: 5-PART BLUEPRINT ====================
     const EMAIL_STEPS = [
-      { pill: "1. Subject", title: "1. Subject Line: Topic + Action / Date", desc: "Busy readers decide whether to open or delay based on the subject line. State what it's about clearly.", ex: "Example: “Q1 Budget Review — Feedback needed by Thursday”" },
-      { pill: "2. Opening", title: "2. Opening: State Your Purpose Early", desc: "Don't bury why you're writing at paragraph four. Name the context and goal right away.", ex: "Example: “I'm writing to follow up on yesterday's call regarding the onboarding timeline.”" },
-      { pill: "3. Key Details", title: "3. Key Details: Keep It Easy to Scan", desc: "Use short sentences or 2–3 bullet points when sharing dates, figures, or multiple items.", ex: "Example: “• Draft sent to legal on Monday • Final sign-off expected Friday”" },
-      { pill: "4. Next Step", title: "4. Next Step: Make the Action Unmistakable", desc: "Specify what you need from the reader—approval, a time slot, or an answer—and by when.", ex: "Example: “Could you confirm if 11:00 a.m. works for you?”" },
-      { pill: "5. Sign-Off", title: "5. Sign-Off: Match the Relationship", desc: "Use 'Best' or 'Thanks' with teammates, and 'Kind regards' or 'Best regards' with clients or new contacts.", ex: "Example: “Thanks again for your help, / Best regards,”" }
+      { pill: "1. Subject", tB1: "1. Subject: Topic + Day", tB2: "1. Subject Line: Topic + Action / Date", dB1: "Write what the email is about in a few words.", dB2: "Busy readers decide whether to open or delay based on the subject line. State what it's about clearly.", eB1: "Example: “Thursday meeting — time check”", eB2: "Example: “Q1 Budget Review — Feedback needed by Thursday”" },
+      { pill: "2. Opening", tB1: "2. Opening: Say Why You Write", tB2: "2. Opening: State Your Purpose Early", dB1: "Start with the reason for your email in the first line.", dB2: "Don't bury why you're writing at paragraph four. Name the context and goal right away.", eB1: "Example: “I am writing about the meeting on Thursday.”", eB2: "Example: “I'm writing to follow up on yesterday's call regarding the onboarding timeline.”" },
+      { pill: "3. Key Details", tB1: "3. Key Details: Keep It Short", tB2: "3. Key Details: Keep It Easy to Scan", dB1: "Use short sentences or bullet points for facts and dates.", dB2: "Use short sentences or 2–3 bullet points when sharing dates, figures, or multiple items.", eB1: "Example: “• Draft ready on Monday • Final check on Friday”", eB2: "Example: “• Draft sent to legal on Monday • Final sign-off expected Friday”" },
+      { pill: "4. Next Step", tB1: "4. Next Step: Ask Clearly", tB2: "4. Next Step: Make the Action Unmistakable", dB1: "Say what you need and when you need it.", dB2: "Specify what you need from the reader—approval, a time slot, or an answer—and by when.", eB1: "Example: “Is 11:00 good for you?”", eB2: "Example: “Could you confirm if 11:00 a.m. works for you?”" },
+      { pill: "5. Sign-Off", tB1: "5. Sign-Off: Polite Close", tB2: "5. Sign-Off: Match the Relationship", dB1: "Use 'Best' or 'Thanks' with coworkers, and 'Kind regards' with clients.", dB2: "Use 'Best' or 'Thanks' with teammates, and 'Kind regards' or 'Best regards' with clients or new contacts.", eB1: "Example: “Thanks for your help, / Best,”", eB2: "Example: “Thanks again for your help, / Best regards,”" }
     ];
     let esIdx = 0;
 
     function renderEmailStep() {
+      const isB1 = currentLevel === 'B1';
       const s = EMAIL_STEPS[esIdx];
       document.getElementById('emailStepPills').innerHTML = EMAIL_STEPS.map((item, i) => `
         <button type="button" onclick="esIdx=${i}; renderEmailStep();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
           i === esIdx ? 'bg-indigo-600 text-white' : 'bg-[#F2F4FC] dark:bg-[#081227] border border-indigo-500/20'
         }">${item.pill}</button>
       `).join('');
-      document.getElementById('emailStepTitle').textContent = s.title;
-      document.getElementById('emailStepDesc').textContent = s.desc;
-      document.getElementById('emailStepEx').textContent = s.ex;
+      document.getElementById('emailStepTitle').textContent = isB1 ? s.tB1 : s.tB2;
+      document.getElementById('emailStepDesc').textContent = isB1 ? s.dB1 : s.dB2;
+      document.getElementById('emailStepEx').textContent = isB1 ? s.eB1 : s.eB2;
     }
-    window.speakEmailStep = () => speakText(EMAIL_STEPS[esIdx].ex.replace(/^Example:\s*[“”]?|[“”]?$/g, ''));
+    window.speakEmailStep = () => {
+      const raw = currentLevel === 'B1' ? EMAIL_STEPS[esIdx].eB1 : EMAIL_STEPS[esIdx].eB2;
+      speakText(raw.replace(/^Example:\s*[“”]?|[“”]?$/g, ''));
+    };
 
-    // ==================== 04: 12 ILLUSTRATED EMAIL PHRASE CARDS ====================
+    // ==================== 04: 12 ILLUSTRATED EMAIL PHRASE CARDS (1 BY 1 DEFAULT OR ALL CARDS) ====================
     const EMAIL_PHRASES = [
-      { phrase: "I'm reaching out regarding...", cat: "Opening", use: "Natural, modern way to start an email about a specific topic or issue.", ex: "I'm reaching out regarding the updated schedule for next week.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "Thanks for getting back to me so quickly.", cat: "Replying", use: "Warm appreciation when replying to a fast or helpful answer.", ex: "Thanks for getting back to me so quickly—that clears it up.", photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "Please find ... attached.", cat: "Attachments", use: "Standard workplace phrasing when sending a document, report, or PDF.", ex: "Please find the updated proposal attached for your review.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "Just circling back on...", cat: "Follow-Up", use: "Friendly, low-friction way to follow up on an earlier message.", ex: "Just circling back on this to see if you had any thoughts.", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "Would ... work for you?", cat: "Scheduling", use: "Polite, flexible way to propose a meeting time or deadline.", ex: "Would Wednesday at 2:30 p.m. work for you?", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "To clarify, what I meant was...", cat: "Clarifying", use: "Helpful when clearing up a misunderstanding calmly.", ex: "To clarify, what I meant was the draft version, not the final one.", photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "Let me double-check with ... and get back to you.", cat: "Buying Time", use: "Honest, reliable reply when you need to confirm facts first.", ex: "Let me double-check with finance and get back to you by noon.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "Sorry for the delay in replying.", cat: "Apologies", use: "Clean, natural apology for a late response without over-apologizing.", ex: "Sorry for the delay in replying—it's been a hectic week.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "Unfortunately, we won't be able to...", cat: "Saying No Politely", use: "Clear, respectful way to decline a request or tight deadline.", ex: "Unfortunately, we won't be able to hit Friday's deadline.", photo: "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "Could you share your thoughts on...?", cat: "Asking Input", use: "Invites feedback or collaboration in a constructive tone.", ex: "Could you share your thoughts on the new layout?", photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "I'll take care of ... on my end.", cat: "Ownership", use: "Shows clear responsibility for your part of a task.", ex: "I'll take care of booking the room on my end.", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80" },
-      { phrase: "Please let me know if anything else is needed.", cat: "Closing", use: "Smooth, helpful wrap-up line before your sign-off.", ex: "Please let me know if anything else is needed before we start.", photo: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" }
+      { phrase: "I'm reaching out regarding...", cat: "Opening", uB1: "A friendly way to start about a topic.", uB2: "Natural, modern way to start an email about a specific topic or issue.", eB1: "I'm reaching out regarding the new schedule.", eB2: "I'm reaching out regarding the updated schedule for next week.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "Thanks for getting back to me so quickly.", cat: "Replying", uB1: "Use this when someone replies fast.", uB2: "Warm appreciation when replying to a fast or helpful answer.", eB1: "Thanks for getting back to me so quickly.", eB2: "Thanks for getting back to me so quickly—that clears it up.", photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "Please find ... attached.", cat: "Attachments", uB1: "Use this when you attach a file.", uB2: "Standard workplace phrasing when sending a document, report, or PDF.", eB1: "Please find the report attached.", eB2: "Please find the updated proposal attached for your review.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "Just circling back on...", cat: "Follow-Up", uB1: "A soft reminder about an earlier email.", uB2: "Friendly, low-friction way to follow up on an earlier message.", eB1: "Just circling back on this email.", eB2: "Just circling back on this to see if you had any thoughts.", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "Would ... work for you?", cat: "Scheduling", uB1: "Ask if a time or day is good.", uB2: "Polite, flexible way to propose a meeting time or deadline.", eB1: "Would Wednesday at 2:30 work for you?", eB2: "Would Wednesday at 2:30 p.m. work for you?", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "To clarify, what I meant was...", cat: "Clarifying", uB1: "Explain your idea more clearly.", uB2: "Helpful when clearing up a misunderstanding calmly.", eB1: "To clarify, what I meant was the draft.", eB2: "To clarify, what I meant was the draft version, not the final one.", photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "Let me double-check with ... and get back to you.", cat: "Buying Time", uB1: "Say you will check and reply soon.", uB2: "Honest, reliable reply when you need to confirm facts first.", eB1: "Let me double-check and get back to you.", eB2: "Let me double-check with finance and get back to you by noon.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "Sorry for the delay in replying.", cat: "Apologies", uB1: "Apologize for a late reply.", uB2: "Clean, natural apology for a late response without over-apologizing.", eB1: "Sorry for the delay in replying.", eB2: "Sorry for the delay in replying—it's been a hectic week.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "Unfortunately, we won't be able to...", cat: "Saying No Politely", uB1: "Say no politely when you cannot do something.", uB2: "Clear, respectful way to decline a request or tight deadline.", eB1: "Unfortunately, we won't be able to finish today.", eB2: "Unfortunately, we won't be able to hit Friday's deadline.", photo: "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "Could you share your thoughts on...?", cat: "Asking Input", uB1: "Ask someone what they think.", uB2: "Invites feedback or collaboration in a constructive tone.", eB1: "Could you share your thoughts on this?", eB2: "Could you share your thoughts on the new layout?", photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "I'll take care of ... on my end.", cat: "Ownership", uB1: "Say you will do your part of the work.", uB2: "Shows clear responsibility for your part of a task.", eB1: "I'll take care of the booking on my end.", eB2: "I'll take care of booking the room on my end.", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { phrase: "Please let me know if anything else is needed.", cat: "Closing", uB1: "Offer more help at the end.", uB2: "Smooth, helpful wrap-up line before your sign-off.", eB1: "Please let me know if anything else is needed.", eB2: "Please let me know if anything else is needed before we start.", photo: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
     ];
     let epIdx = 0;
-    let epView = 'single';
+
+    function getPhraseUse(p) { return currentLevel === 'B1' ? p.uB1 : p.uB2; }
+    function getPhraseEx(p) { return currentLevel === 'B1' ? p.eB1 : p.eB2; }
 
     window.setEpView = (mode) => {
-      epView = mode;
       document.getElementById('epSingleBox').classList.toggle('hidden', mode !== 'single');
       const gridEl = document.getElementById('epGridBox');
       gridEl.classList.toggle('hidden', mode !== 'grid');
@@ -647,7 +716,9 @@
     function renderEmailPhrases() {
       epIdx = (epIdx + EMAIL_PHRASES.length) % EMAIL_PHRASES.length;
       const p = EMAIL_PHRASES[epIdx];
-      const safeEx = p.ex.replace(/'/g, "\\'");
+      const useText = getPhraseUse(p);
+      const exText = getPhraseEx(p);
+      const safeEx = exText.replace(/'/g, "\\'");
 
       document.getElementById('epSingleBox').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 shadow-xl">
@@ -664,9 +735,9 @@
                 </button>
               </div>
               <h3 class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white">${p.phrase}</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300">${p.use}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300">${useText}</p>
               <div class="p-4 rounded-2xl bg-[#F2F4FC] dark:bg-[#081227] border border-indigo-500/20">
-                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-indigo-200">“${p.ex}”</p>
+                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-indigo-200">“${exText}”</p>
               </div>
             </div>
 
@@ -682,99 +753,45 @@
       `;
       mountPhoto(document.getElementById('epPhotoBox'), p.photo, p.phrase, p.cat.toUpperCase());
 
-      document.getElementById('epGridBox').innerHTML = EMAIL_PHRASES.map(item => `
-        <div class="bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
-          <img src="${item.photo}" alt="${item.phrase}" class="h-32 w-full object-cover" loading="lazy" />
-          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">${item.phrase}</h4>
-                <button type="button" onclick="speakText('${item.ex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#F2F4FC] dark:bg-[#081227] text-indigo-600 dark:text-indigo-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+      document.getElementById('epGridBox').innerHTML = EMAIL_PHRASES.map(item => {
+        const uStr = getPhraseUse(item);
+        const eStr = getPhraseEx(item);
+        return `
+          <div class="bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+            <img src="${item.photo}" alt="${item.phrase}" class="h-32 w-full object-cover" loading="lazy" />
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">${item.phrase}</h4>
+                  <button type="button" onclick="speakText('${eStr.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#F2F4FC] dark:bg-[#081227] text-indigo-600 dark:text-indigo-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                </div>
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${item.cat}</span>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${uStr}</p>
               </div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${item.cat}</span>
-              <p class="text-xs text-slate-600 dark:text-slate-300">${item.use}</p>
+              <p class="text-xs italic text-[#002B5C] dark:text-indigo-200 border-t border-slate-100 dark:border-indigo-400/15 pt-2">“${eStr}”</p>
             </div>
-            <p class="text-xs italic text-[#002B5C] dark:text-indigo-200 border-t border-slate-100 dark:border-indigo-400/15 pt-2">“${item.ex}”</p>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
       lucide.createIcons();
     }
 
     // ==================== 05: TONE FIXER LAB ====================
     const EMAIL_FIXERS = [
-      {
-        bad: '❌ "Send me the report now."',
-        q: "1. Make this request polite and clear for a colleague:",
-        opts: [
-          "A) Could you send over the report when you get a chance today?",
-          "B) You must send report now please."
-        ],
-        ans: "A",
-        why: "'Could you send over... when you get a chance today?' is polite, clear, and natural.",
-        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        bad: '❌ "I cannot come to the meeting on Friday."',
-        q: "2. Upgrade this to a helpful reply that offers an alternative:",
-        opts: [
-          "A) I won't make Friday's meeting—could we catch up on Monday morning instead?",
-          "B) No Friday meeting for me."
-        ],
-        ans: "A",
-        why: "Pairing a clear 'won't make' with an alternative ('could we... instead?') keeps collaboration moving.",
-        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        bad: '❌ "You didn\'t answer my email from two days ago."',
-        q: "3. Turn this accusation into a smooth follow-up:",
-        opts: [
-          "A) Just bumping this to the top of your inbox in case it got buried.",
-          "B) Why didn't you reply to me?"
-        ],
-        ans: "A",
-        why: "Blaming a busy inbox rather than the person avoids unnecessary friction.",
-        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        bad: '❌ "Attached is the file that I attach."',
-        q: "4. Fix the repetition:",
-        opts: [
-          "A) Please find the signed contract attached.",
-          "B) I attach the attached file here."
-        ],
-        ans: "A",
-        why: "'Please find [document] attached' is crisp and avoids repeating 'attach'.",
-        photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        bad: '❌ "I don\'t know the answer, ask someone else."',
-        q: "5. Give a constructive workplace reply:",
-        opts: [
-          "A) I'm not sure off the top of my head, but I'll check with the team and get back to you.",
-          "B) Not my problem, ask another person."
-        ],
-        ans: "A",
-        why: "'Off the top of my head' + offering to check sounds helpful and professional.",
-        photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        bad: '❌ "Thanks for nothing, the deadline passed."',
-        q: "6. Keep a missed-deadline email calm and solution-focused:",
-        opts: [
-          "A) Since the original deadline has passed, let's confirm a realistic new date for delivery.",
-          "B) You ruined the deadline completely."
-        ],
-        ans: "A",
-        why: "Focusing on the next step ('confirm a realistic new date') keeps things productive.",
-        photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80"
-      }
+      { bad: '❌ "Send me the report now."', qB1: "1. Choose a polite request:", qB2: "1. Make this request polite and clear for a colleague:", opts: ["A) Could you send over the report when you get a chance today?", "B) You must send report now please."], ans: "A", wB1: "Option A is polite and easy to read.", wB2: "'Could you send over... when you get a chance today?' is polite, clear, and natural.", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { bad: '❌ "I cannot come to the meeting on Friday."', qB1: "2. Choose a polite reply with a new time:", qB2: "2. Upgrade this to a helpful reply that offers an alternative:", opts: ["A) I won't make Friday's meeting—could we catch up on Monday morning instead?", "B) No Friday meeting for me."], ans: "A", wB1: "Option A says no and suggests another day.", wB2: "Pairing a clear 'won't make' with an alternative ('could we... instead?') keeps collaboration moving.", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { bad: '❌ "You didn\'t answer my email from two days ago."', qB1: "3. Choose a friendly reminder:", qB2: "3. Turn this accusation into a smooth follow-up:", opts: ["A) Just bumping this to the top of your inbox in case it got buried.", "B) Why didn't you reply to me?"], ans: "A", wB1: "Option A is calm and friendly.", wB2: "Blaming a busy inbox rather than the person avoids unnecessary friction.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { bad: '❌ "Attached is the file that I attach."', qB1: "4. Choose the natural sentence:", qB2: "4. Fix the repetition:", opts: ["A) Please find the signed contract attached.", "B) I attach the attached file here."], ans: "A", wB1: "Option A is short and clear.", wB2: "'Please find [document] attached' is crisp and avoids repeating 'attach'.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { bad: '❌ "I don\'t know the answer, ask someone else."', qB1: "5. Choose a helpful reply:", qB2: "5. Give a constructive workplace reply:", opts: ["A) I'm not sure off the top of my head, but I'll check with the team and get back to you.", "B) Not my problem, ask another person."], ans: "A", wB1: "Option A offers to check and reply.", wB2: "'Off the top of my head' + offering to check sounds helpful and professional.", photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { bad: '❌ "Thanks for nothing, the deadline passed."', qB1: "6. Choose a calm reply about a late task:", qB2: "6. Keep a missed-deadline email calm and solution-focused:", opts: ["A) Since the original deadline has passed, let's confirm a realistic new date for delivery.", "B) You ruined the deadline completely."], ans: "A", wB1: "Option A focuses on a new date.", wB2: "Focusing on the next step ('confirm a realistic new date') keeps things productive.", photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" }
     ];
     let efIdx = 0;
 
     function renderEmailFixer() {
+      const isB1 = currentLevel === 'B1';
       efIdx = (efIdx + EMAIL_FIXERS.length) % EMAIL_FIXERS.length;
       const d = EMAIL_FIXERS[efIdx];
+      const qStr = isB1 ? d.qB1 : d.qB2;
 
       document.getElementById('emailFixerCardBox').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 shadow-xl">
@@ -786,7 +803,7 @@
                 <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">TONE &amp; CLARITY</span>
               </div>
               <div class="text-xs font-extrabold text-rose-600 dark:text-rose-400">${d.bad}</div>
-              <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">${d.q}</p>
+              <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">${qStr}</p>
               <div class="space-y-2">
                 ${d.opts.map(op => `
                   <button type="button" onclick="checkEmailFixer('${op[0]}')" class="w-full text-left px-4 py-2.5 rounded-xl bg-[#F2F4FC] dark:bg-[#081227] hover:border-indigo-400 border-[1.5px] border-indigo-500/20 text-xs sm:text-sm font-semibold transition">${op}</button>
@@ -805,31 +822,32 @@
           </div>
         </div>
       `;
-      mountPhoto(document.getElementById('efPhotoBox'), d.photo, d.q, `DRILL ${efIdx + 1}`);
+      mountPhoto(document.getElementById('efPhotoBox'), d.photo, qStr, `DRILL ${efIdx + 1}`);
       lucide.createIcons();
     }
 
     window.checkEmailFixer = (picked) => {
       const d = EMAIL_FIXERS[efIdx];
+      const why = currentLevel === 'B1' ? d.wB1 : d.wB2;
       const fb = document.getElementById('efFb');
       fb.classList.remove('hidden');
       if (picked === d.ans) {
         fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = `✓ Great call! ${d.why}`;
+        fb.textContent = `✓ Great call! ${why}`;
       } else {
         fb.className = 'p-3 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = `✗ Try again. ${d.why}`;
+        fb.textContent = `✗ Try again. ${why}`;
       }
     };
 
     // ==================== 06: INBOX TRIAGE RUSH GAME ====================
     const TRIAGE_ROUNDS = [
-      { prompt: "You're attaching a slide deck to a colleague. Which line fits best?", opts: ["A) Please find the updated slide deck attached.", "B) Look at the file I put."], ans: 0, why: "'Please find ... attached' is standard and clear." },
-      { prompt: "A client asks if you can meet on Thursday at 9:00 a.m., but you're free at 11:00 a.m.:", opts: ["A) No, 9 is bad.", "B) Thursday at 9 doesn't work for me—would 11:00 a.m. suit you?"], ans: 1, why: "Polite decline + concrete alternative keeps scheduling smooth." },
-      { prompt: "You need to confirm a detail with your manager before answering a client:", opts: ["A) Let me double-check with my manager and get back to you shortly.", "B) Wait, I ask boss now."], ans: 0, why: "'Double-check ... and get back to you' sets clear expectations." },
-      { prompt: "Nobody has replied to your email after three working days:", opts: ["A) Just circling back on this—any updates on your side?", "B) Hello? Are you there?"], ans: 0, why: "'Circling back on this' is a natural, calm follow-up." },
-      { prompt: "You want to close a helpful email to a client:", opts: ["A) Please let me know if you have any questions. Kind regards,", "B) Bye bye now,"], ans: 0, why: "Matches a polite client tone cleanly." },
-      { prompt: "A colleague asks a vague question and you want to make sure you answer the right thing:", opts: ["A) To make sure I'm on the same page, do you mean...?", "B) Say it clearly next time."], ans: 0, why: "'To make sure I'm on the same page...' checks alignment politely." }
+      { pB1: "You send a file to a coworker. Which line is best?", pB2: "You're attaching a slide deck to a colleague. Which line fits best?", opts: ["A) Please find the updated slide deck attached.", "B) Look at the file I put."], ans: 0, why: "'Please find ... attached' is standard and clear.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { pB1: "Thursday at 9:00 is busy, but 11:00 is free. What do you say?", pB2: "A client asks if you can meet on Thursday at 9:00 a.m., but you're free at 11:00 a.m.:", opts: ["A) No, 9 is bad.", "B) Thursday at 9 doesn't work for me—would 11:00 a.m. suit you?"], ans: 1, why: "Polite decline + concrete alternative keeps scheduling smooth.", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { pB1: "You need to ask your manager before answering a client:", pB2: "You need to confirm a detail with your manager before answering a client:", opts: ["A) Let me double-check with my manager and get back to you shortly.", "B) Wait, I ask boss now."], ans: 0, why: "'Double-check ... and get back to you' sets clear expectations.", photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { pB1: "No answer after three days. How do you follow up?", pB2: "Nobody has replied to your email after three working days:", opts: ["A) Just circling back on this—any updates on your side?", "B) Hello? Are you there?"], ans: 0, why: "'Circling back on this' is a natural, calm follow-up.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { pB1: "How do you end a polite email to a client?", pB2: "You want to close a helpful email to a client:", opts: ["A) Please let me know if you have any questions. Kind regards,", "B) Bye bye now,"], ans: 0, why: "Matches a polite client tone cleanly.", photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { pB1: "You want to check you understood a question:", pB2: "A colleague asks a vague question and you want to make sure you answer the right thing:", opts: ["A) To make sure I'm on the same page, do you mean...?", "B) Say it clearly next time."], ans: 0, why: "'To make sure I'm on the same page...' checks alignment politely.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
     ];
     let triIdx = 0;
     let triScore = 0;
@@ -841,8 +859,9 @@
       const r = TRIAGE_ROUNDS[idx];
       triDone = false;
       document.getElementById('triRoundBadge').textContent = `ROUND ${idx + 1} / ${TRIAGE_ROUNDS.length}`;
-      document.getElementById('triPrompt').textContent = r.prompt;
+      document.getElementById('triPrompt').textContent = currentLevel === 'B1' ? r.pB1 : r.pB2;
       document.getElementById('triFeedback').classList.add('hidden');
+      mountPhoto(document.getElementById('triPhotoBox'), r.photo, `Round ${idx + 1}`, `ROUND ${idx + 1}`);
       document.getElementById('triOptions').innerHTML = r.opts.map((op, i) => `
         <button type="button" onclick="pickTriage(${i})" class="w-full text-left p-4 rounded-2xl bg-[#F2F4FC] dark:bg-[#081227] border-[1.5px] border-indigo-500/20 hover:border-indigo-400 text-xs sm:text-sm font-bold transition">${op}</button>
       `).join('');
@@ -884,32 +903,36 @@
         from: "From: Hannah Brooks <h.brooks@northstar-client.co.uk>",
         subj: "Subject: Catch-up call on Thursday",
         body: "Hi,\n\nSomething urgent came up on Thursday morning. Could we move our 10:00 a.m. call to later that afternoon or Friday morning instead?\n\nBest,\nHannah",
-        tip: "Reply with a clear confirmation/choice, suggest a specific slot, and close politely."
+        tipB1: "Say if afternoon or Friday works and end politely.",
+        tipB2: "Reply with a clear confirmation/choice, suggest a specific slot, and close politely."
       },
       {
         code: "Email-Reply-StatusUpdate",
         from: "From: Daniel Meyer <d.meyer@partnerops.com>",
         subj: "Subject: Summary slides for tomorrow's sync",
         body: "Hi,\n\nAre the summary slides ready to share ahead of tomorrow's meeting, or should we expect them later today?\n\nThanks,\nDaniel",
-        tip: "Give a direct status update, state when it will be sent, and confirm next steps."
+        tipB1: "Say when you will send the slides.",
+        tipB2: "Give a direct status update, state when it will be sent, and confirm next steps."
       },
       {
         code: "Email-Reply-Clarification",
         from: "From: Claire Moreau <cmoreau@ateliernord.eu>",
         subj: "Subject: Order #408 — delivery address",
         body: "Hello,\n\nBefore we dispatch order #408, could you confirm whether it should go to the warehouse or the main office?\n\nKind regards,\nClaire",
-        tip: "Answer the question clearly in line one and confirm what happens next."
+        tipB1: "Give the address clearly in the first lines.",
+        tipB2: "Answer the question clearly in line one and confirm what happens next."
       }
     ];
 
     function renderIncomingEmail() {
       const idx = Number(document.getElementById('inboxScenarioSelect').value || 0);
       const item = INCOMING_EMAILS[idx];
+      const tip = currentLevel === 'B1' ? item.tipB1 : item.tipB2;
       document.getElementById('incomingEmailCard').innerHTML = `
         <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">${item.from}</div>
         <div class="text-xs font-extrabold text-[#002B5C] dark:text-white">${item.subj}</div>
         <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-700 dark:text-slate-200 pt-2 border-t border-slate-200 dark:border-indigo-400/15">${item.body}</pre>
-        <p class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 pt-1">${item.tip}</p>
+        <p class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 pt-1">${tip}</p>
       `;
     }
 
@@ -972,7 +995,7 @@
       }
       const idx = Number(document.getElementById('inboxScenarioSelect').value || 0);
       const sc = INCOMING_EMAILS[idx];
-      const formatted = `PROVO · BUSINESS EMAIL REPLY\nStudent: ${studentName}\n${sc.subj}\n\n${body}`;
+      const formatted = `PROVO · BUSINESS EMAIL REPLY (${currentLevel})\nStudent: ${studentName}\n${sc.subj}\n\n${body}`;
       const bytes = new TextEncoder().encode(formatted);
       let bin = '';
       bytes.forEach(b => { bin += String.fromCharCode(b); });
@@ -986,7 +1009,7 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             studentName,
-            lessonTitle: sc.code,
+            lessonTitle: `${currentLevel}-${sc.code}`,
             questionNumber: idx + 1,
             mimeType: 'text/plain',
             textContent: formatted,
@@ -1004,14 +1027,119 @@
       }
     };
 
+    // ==================== 08: QUICK CHECKLIST CARDS (1 BY 1 DEFAULT OR ALL CARDS) ====================
+    const CHECKLIST_CARDS = [
+      { title: "Clear Subject Line", tag: "Step 1", bB1: "Name the topic and day or action clearly.", bB2: "Pair the main topic with a clear action, decision, or deadline.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { title: "Direct Opening", tag: "Step 2", bB1: "Say why you are writing in the first sentence.", bB2: "State your purpose and context right at the start so nothing gets buried.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { title: "Easy-to-Scan Body", tag: "Step 3", bB1: "Keep sentences short and use bullet points.", bB2: "Break dense details into short paragraphs or clean bullet points.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { title: "Clear Action & Sign-Off", tag: "Step 4–5", bB1: "Ask clearly for the next step and close politely.", bB2: "Specify who does what and by when, then match your sign-off to the relationship.", photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
+    ];
+    let chkIdx = 0;
+
+    window.setChkView = (mode) => {
+      document.getElementById('chkSingleBox').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('chkGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnChkSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnChkGrid').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderChkCards();
+    };
+
+    function renderChkCards() {
+      chkIdx = ((chkIdx % CHECKLIST_CARDS.length) + CHECKLIST_CARDS.length) % CHECKLIST_CARDS.length;
+      const cur = CHECKLIST_CARDS[chkIdx];
+      const body = currentLevel === 'B1' ? cur.bB1 : cur.bB2;
+
+      document.getElementById('chkSingleBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 shadow-xl">
+          <div id="chkPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${chkIdx + 1} / ${CHECKLIST_CARDS.length}</span>
+                <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold">${cur.tag}</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${cur.title}</h3>
+              <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">${body}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-indigo-400/15">
+              <button type="button" onclick="chkIdx--; renderChkCards();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-indigo-400/25 text-xs font-bold">← Prev</button>
+              <button type="button" onclick="speakText('${(cur.title + '. ' + body).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">
+                <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
+              </button>
+              <button type="button" onclick="chkIdx++; renderChkCards();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      mountPhoto(document.getElementById('chkPhotoBox'), cur.photo, cur.title, cur.title.toUpperCase());
+
+      document.getElementById('chkGridBox').innerHTML = CHECKLIST_CARDS.map(item => {
+        const bText = currentLevel === 'B1' ? item.bB1 : item.bB2;
+        return `
+          <div class="bg-white dark:bg-[#0D1A36] border-[1.5px] border-indigo-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+            <img src="${item.photo}" alt="${item.title}" class="h-32 w-full object-cover" loading="lazy" />
+            <div class="p-4 space-y-1.5 flex-1">
+              <span class="text-[11px] font-extrabold uppercase text-indigo-600 dark:text-indigo-400">${item.tag}</span>
+              <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">${item.title}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${bText}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== LEVEL SWITCHER ====================
+    function applyLevelUI() {
+      const meta = LEVEL_META[currentLevel];
+      const isB1 = currentLevel === 'B1';
+
+      document.getElementById('lvlBtnB1').className = isB1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-indigo-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+      document.getElementById('lvlBtnB2').className = !isB1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-indigo-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+
+      document.getElementById('headerLevelBadge').textContent = meta.badge;
+      document.getElementById('coverKicker').textContent = meta.kicker;
+      document.getElementById('coverSub').textContent = meta.sub;
+      document.getElementById('coverPillText').textContent = meta.pillText;
+      document.getElementById('coverDesc').textContent = meta.desc;
+      document.getElementById('inboxStageSub').textContent = meta.inboxSub;
+      document.getElementById('blueprintBadge').textContent = meta.blueprintBadge;
+      document.getElementById('toneCard1').innerHTML = meta.tone1;
+      document.getElementById('toneCard2').innerHTML = meta.tone2;
+      document.getElementById('toneCard3').innerHTML = meta.tone3;
+      document.getElementById('fixerSub').textContent = meta.fixerSub;
+      document.getElementById('chkHeading').textContent = meta.chkHeading;
+
+      renderInboxCard();
+      renderEmailStep();
+      renderEmailPhrases();
+      renderEmailFixer();
+      renderTriage();
+      renderIncomingEmail();
+      renderChkCards();
+      lucide.createIcons();
+    }
+
+    window.setLessonLevel = (lvl) => {
+      if (lvl !== 'B1' && lvl !== 'B2') return;
+      currentLevel = lvl;
+      localStorage.setItem('provoEmailsLevel', currentLevel);
+      applyLevelUI();
+    };
+
     // Init
     goStage(0);
-    renderInboxCard();
-    renderEmailStep();
-    setEpView('single');
-    renderEmailFixer();
-    renderTriage();
-    renderIncomingEmail();
+    applyLevelUI();
     updateReplyCount();
     lucide.createIcons();
   </script>

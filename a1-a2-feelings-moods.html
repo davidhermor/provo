@@ -247,14 +247,14 @@
       </div>
     </section>
 
-    <!-- ==================== 03: VISUAL GRAMMAR LAB 1 — MORE WAYS TO SAY HOW YOU'RE FEELING ==================== -->
+    <!-- ==================== 03: VISUAL GRAMMAR LAB 1 — WAYS TO SAY HOW YOU'RE FEELING ==================== -->
     <section data-stage="2" class="stage hidden stage-anim space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 03 · Grammar Visual Lab (1/2)</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Ways to Express Your Feelings</h2>
+          <h2 id="waysHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Ways to Express Your Feelings</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-extrabold">6 Natural Ways to Say It</span>
+        <span id="waysBadge" class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-extrabold"></span>
       </div>
 
       <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
@@ -268,12 +268,12 @@
             <rect x="20" y="24" width="235" height="96" rx="18" fill="#002B5C" stroke="#38BDF8" stroke-width="2" />
             <text x="137" y="48" fill="#7DD3FC" font-size="11" font-weight="800" text-anchor="middle">SUBJECT + “TO BE”</text>
             <text id="svgBeBlock" x="137" y="82" fill="#FFFFFF" font-size="22" font-weight="800" text-anchor="middle">I'm</text>
-            <text x="137" y="106" fill="#CBD5E1" font-size="11" font-weight="600" text-anchor="middle">am / is / are (+ not)</text>
+            <text id="svgBeSub" x="137" y="106" fill="#CBD5E1" font-size="11" font-weight="600" text-anchor="middle">am / is / are (+ not)</text>
 
             <rect x="285" y="24" width="235" height="96" rx="18" fill="#0F766E" stroke="#2DD4BF" stroke-width="2" />
             <text x="402" y="48" fill="#99F6E4" font-size="11" font-weight="800" text-anchor="middle">VERB PHRASE</text>
             <text id="svgVerbBlock" x="402" y="82" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">feeling</text>
-            <text x="402" y="106" fill="#CCFBF1" font-size="11" font-weight="600" text-anchor="middle">feeling / starting to feel</text>
+            <text id="svgVerbSub" x="402" y="106" fill="#CCFBF1" font-size="11" font-weight="600" text-anchor="middle">feeling / starting to feel</text>
 
             <rect x="550" y="24" width="250" height="96" rx="18" fill="#0369A1" stroke="#7DD3FC" stroke-width="2" />
             <text x="675" y="48" fill="#BAE6FD" font-size="11" font-weight="800" text-anchor="middle">FEELING ADJECTIVE</text>
@@ -294,47 +294,23 @@
         </div>
       </div>
 
-      <!-- Illustrated Examples Strip -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md">
-          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Friends celebrating happily" class="h-32 w-full object-cover" />
-          <div class="p-4 flex items-center justify-between gap-2">
-            <span class="text-sm font-extrabold text-[#002B5C] dark:text-white">I'm <span class="text-[#0089A7] dark:text-cyan-400">feeling happy</span>.</span>
-            <button type="button" onclick="speakText('I am feeling happy.')" class="p-2 rounded-xl bg-cyan-500/15 text-[#0089A7] dark:text-cyan-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md">
-          <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Getting ready and excited" class="h-32 w-full object-cover" />
-          <div class="p-4 flex items-center justify-between gap-2">
-            <span class="text-sm font-extrabold text-[#002B5C] dark:text-white">I'm <span class="text-[#0089A7] dark:text-cyan-400">starting to feel</span> better.</span>
-            <button type="button" onclick="speakText('I am starting to feel better.')" class="p-2 rounded-xl bg-cyan-500/15 text-[#0089A7] dark:text-cyan-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md">
-          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Calm and not stressed" class="h-32 w-full object-cover" />
-          <div class="p-4 flex items-center justify-between gap-2">
-            <span class="text-sm font-extrabold text-[#002B5C] dark:text-white">I'm <span class="text-[#0089A7] dark:text-cyan-400">not feeling</span> tired today.</span>
-            <button type="button" onclick="speakText('I am not feeling tired today.')" class="p-2 rounded-xl bg-cyan-500/15 text-[#0089A7] dark:text-cyan-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-          </div>
-        </div>
-      </div>
+      <!-- Illustrated Examples Strip (Adapted for A1 vs A2) -->
+      <div id="waysExamplesStrip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== 04: VISUAL GRAMMAR LAB 2 — MORE ADVERB & QUESTION OPTIONS ==================== -->
+    <!-- ==================== 04: VISUAL GRAMMAR LAB 2 — ADVERBS & QUESTION OPTIONS ==================== -->
     <section data-stage="3" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 04 · Grammar Visual Lab (2/2)</span>
           <h2 id="advHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Adverbs &amp; Ways to Ask</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 text-xs font-extrabold">pretty · quite · very · really · so</span>
+        <span id="advPillList" class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 text-xs font-extrabold"></span>
       </div>
 
       <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-300">INTENSITY &amp; QUESTION OPTIONS</span>
+          <span id="advSwitcherLabel" class="text-xs font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-300"></span>
           <div class="flex flex-wrap gap-1.5" id="adverbSwitcher"></div>
         </div>
 
@@ -348,7 +324,7 @@
             <rect x="270" y="24" width="240" height="96" rx="18" fill="#6D28D9" stroke="#C4B5FD" stroke-width="2" />
             <text x="390" y="48" fill="#DDD6FE" font-size="11" font-weight="800" text-anchor="middle">ADVERB (DEGREE)</text>
             <text id="svgAdvWord" x="390" y="82" fill="#FFFFFF" font-size="24" font-weight="800" text-anchor="middle">very</text>
-            <text x="390" y="106" fill="#EDE9FE" font-size="11" font-weight="600" text-anchor="middle">pretty · quite · very · really · so</text>
+            <text id="svgAdvSubnote" x="390" y="106" fill="#EDE9FE" font-size="11" font-weight="600" text-anchor="middle"></text>
 
             <rect x="540" y="24" width="260" height="96" rx="18" fill="#0369A1" stroke="#7DD3FC" stroke-width="2" />
             <text x="670" y="48" fill="#BAE6FD" font-size="11" font-weight="800" text-anchor="middle">FEELING ADJECTIVE</text>
@@ -400,17 +376,24 @@
       <div id="moodsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== 06: PRACTICE LAB ==================== -->
+    <!-- ==================== 06: PRACTICE LAB (1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
     <section data-stage="5" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-cyan-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 06 · Interactive Practice</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Choose the Right Feeling &amp; Form (6 Drills)</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Read carefully—the right answer isn't always option A!</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25">
+            <button id="btnPrSingle" type="button" onclick="setPracticeView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
+            <button id="btnPrAll" type="button" onclick="setPracticeView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Read carefully—the right answer isn't always option A!</p>
+        </div>
       </div>
 
-      <div id="practiceGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="practiceSingleBox" class="max-w-3xl mx-auto w-full"></div>
+      <div id="practiceGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- ==================== 07: GAMIFIED CHALLENGE — "MOOD RUSH" ==================== -->
@@ -655,25 +638,31 @@
       }
     }
 
-    // ==================== LEVEL CONTENT DATA (SAME MATERIAL, SIMPLER A1 vs RICHER A2) ====================
+    // ==================== LEVEL CONTENT DATA (A1 SIMPLE vs A2 FULL) ====================
     const LEVEL_META = {
       A1: {
         badge: "A1",
         kicker: "PROVO · A1 Starter Conversation",
         sub: "How Are You Feeling? · Mood Options · Adverbs · Writing",
         pill: "PROVO STAGE LAB · A1 SIMPLE MODE",
-        desc: "Talk about feelings and moods with short, clear sentences. Practice all 10 speaking cards, 6 ways to say how you feel, intensity adverbs, 32 mood cards, practice drills, Mood Rush, and a short note.",
+        desc: "Talk about feelings and moods with short, clear sentences. Practice all 10 speaking cards, basic ways to say how you feel, simple adverbs, 32 mood cards, practice drills, Mood Rush, and a short note.",
         tileWriting: "30–60 words",
         qHeading: "Mood Situations (10 Cards · A1)",
         qSub: "Short answers + one reason.",
-        advHeading: "Adverbs & Questions (A1)",
+        waysHeading: "Basic Ways to Say How You Feel",
+        waysBadge: "Core A1 Patterns",
+        waysSub: "Use 'I'm feeling...' or 'I'm not feeling...' in short sentences.",
+        advHeading: "Basic Adverbs & Questions",
+        advPillList: "very · really · so",
+        advSubnote: "very · really · so",
+        advSwitcherLabel: "A1 DEGREE WORDS · TAP ANY OPTION",
         advMiniQ: "Which sentence is natural in A1?",
         advMiniOpts: [
           { key: "A", label: "A) I am very tired today." },
           { key: "B", label: "B) I am much tired today." }
         ],
         advMiniOk: "A",
-        advMiniWhyOk: "✓ Yes! We say “very tired” or “really tired”, not “much tired”.",
+        advMiniWhyOk: "✓ Yes! In A1 we say “very tired” or “really tired”, not “much tired”.",
         advMiniWhyBad: "✗ Not quite—option A (“I am very tired today.”) is natural.",
         writeHeading: "Short Mood Note (30–60 Words)",
         writeTopBadge: "Target: 30–60 words",
@@ -691,11 +680,17 @@
         kicker: "PROVO · A2 Conversation & Grammar",
         sub: "How Are You Feeling? · Mood Options · Intensity Adverbs · Writing",
         pill: "PROVO STAGE LAB · A2 MODE",
-        desc: "Talk about real situations, mood swings, and what changes how you feel. Explore 6 ways to say how you're feeling, intensity adverbs (pretty, quite, really, so, very), 32 mood cards with questions, practice drills, Mood Rush, and a short note under 80–100 words.",
+        desc: "Talk about real situations, mood swings, and what changes how you feel. Explore ways to say how you're feeling, intensity adverbs (pretty, quite, really, so, very), 32 mood cards with questions, practice drills, Mood Rush, and a short note under 80–100 words.",
         tileWriting: "Under 80–100w",
         qHeading: "Real Mood Situations (10 Cards · A2)",
         qSub: "Share a real example and why your mood changed.",
+        waysHeading: "Ways to Express Your Feelings",
+        waysBadge: "6 Natural Ways to Say It",
+        waysSub: "Shift from 'I'm fine' to natural A2 expressions and gradual changes.",
         advHeading: "More Adverbs & Ways to Ask",
+        advPillList: "pretty · quite · very · really · so",
+        advSubnote: "pretty · quite · very · really · so",
+        advSwitcherLabel: "INTENSITY & QUESTION OPTIONS · TAP ANY OPTION",
         advMiniQ: "Which reply means “not extremely, just moderately”?",
         advMiniOpts: [
           { key: "A", label: "A) I'm so exhausted I can't move." },
@@ -717,7 +712,7 @@
       }
     };
 
-    // ==================== 02: 10 CONVERSATION CARDS (1 BY 1 OR ALL CARDS) ====================
+    // ==================== 02: 10 CONVERSATION CARDS (1 BY 1 DEFAULT OR ALL CARDS) ====================
     const Q_CARDS = [
       { tag: "Mood Flip", qA1: "What changes your mood fast?", qA2: "What's something that can turn your mood around in ten minutes—from tired or grumpy to upbeat?", followA1: "Music, food, or a walk?", followA2: "A playlist, food, a walk, a shower, or talking to a friend?", photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Music changes my mood fast.", "• A walk helps me feel good."], startersA2: ["• Putting on ___ usually shifts my mood right away.", "• If I'm feeling a bit down, ___ helps a lot."] },
       { tag: "Train or Bus Delays", qA1: "How do you feel when a bus or train is late?", qA2: "You're already running late and your bus or train gets delayed. How do you react—annoyed, calm, or stressed?", followA1: "Annoyed or calm?", followA2: "Do you stay quiet or get irritated?", photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• I feel a bit annoyed.", "• I try to stay calm."], startersA2: ["• When a train is delayed and I'm in a rush, I feel...", "• I try to stay calm, though sometimes I get..."] },
@@ -732,14 +727,12 @@
     ];
 
     let qIdx = 0;
-    let qViewMode = 'single';
 
     function getQPrompt(c) { return currentLevel === 'A1' ? c.qA1 : c.qA2; }
     function getQFollow(c) { return currentLevel === 'A1' ? c.followA1 : c.followA2; }
     function getQStarters(c) { return currentLevel === 'A1' ? c.startersA1 : c.startersA2; }
 
     window.setQView = (mode) => {
-      qViewMode = mode;
       document.getElementById('qSingleWrap').classList.toggle('hidden', mode !== 'single');
       const g = document.getElementById('qAllGrid');
       g.classList.toggle('hidden', mode !== 'grid');
@@ -792,57 +785,104 @@
     window.stepQ = (d) => renderQ(qIdx + d);
     window.speakQ = () => speakText(`${getQPrompt(Q_CARDS[qIdx])} ${getQFollow(Q_CARDS[qIdx])}`);
 
-    // ==================== 03: MORE WAYS TO SAY HOW YOU'RE FEELING ====================
+    // ==================== 03: WAYS TO SAY HOW YOU'RE FEELING (ADAPTED A1 vs A2) ====================
     const FEELING_PRESETS = [
-      { label: "I'm feeling...", be: "I'm", verb: "feeling", adj: "happy.", nA1: "Simple feeling", nA2: "Everyday & natural", pair: "“How are you feeling?” → “I'm feeling happy.”" },
-      { label: "Not feeling...", be: "I'm not", verb: "feeling", adj: "stressed.", nA1: "Negative feeling", nA2: "Negative mood check", pair: "“Are you feeling stressed?” → “No, I'm not feeling stressed.”" },
-      { label: "Starting to feel...", be: "I'm", verb: "starting to feel", adj: "better.", nA1: "Change now", nA2: "Gradual change", pair: "“How are you feeling now?” → “I'm starting to feel better.”" },
-      { label: "She's feeling...", be: "She's", verb: "feeling", adj: "excited.", nA1: "She / He", nA2: "Third person singular", pair: "“How is she feeling?” → “She's feeling excited.”" },
-      { label: "They're feeling...", be: "They're", verb: "feeling", adj: "confident.", nA1: "They / We", nA2: "Plural group mood", pair: "“How are they feeling?” → “They're feeling confident.”" },
-      { label: "Getting a bit...", be: "I'm", verb: "getting a bit", adj: "tired.", nA1: "A little bit", nA2: "Casual & gradual", pair: "“How are you doing?” → “I'm getting a bit tired.”" }
+      { labelA1: "I'm feeling...", labelA2: "I'm feeling...", be: "I'm", verb: "feeling", adjA1: "happy.", adjA2: "pumped.", nA1: "Basic feeling", nA2: "Everyday & natural", pairA1: "“How are you feeling?” → “I'm feeling happy.”", pairA2: "“How are you feeling?” → “I'm feeling pumped.”" },
+      { labelA1: "Not feeling...", labelA2: "Not feeling...", be: "I'm not", verb: "feeling", adjA1: "tired.", adjA2: "stressed.", nA1: "Negative feeling", nA2: "Negative mood check", pairA1: "“Are you feeling tired?” → “No, I'm not feeling tired.”", pairA2: "“Are you feeling stressed?” → “No, I'm not feeling stressed at all.”" },
+      { labelA1: "Starting to feel...", labelA2: "Starting to feel...", be: "I'm", verb: "starting to feel", adj: "better.", nA1: "Change now", nA2: "Gradual change", pairA1: "“How are you now?” → “I'm starting to feel better.”", pairA2: "“How are you feeling now?” → “I'm starting to feel better.”" },
+      { labelA1: "She is feeling...", labelA2: "She's feeling...", beA1: "She is", beA2: "She's", verb: "feeling", adj: "excited.", nA1: "She / He", nA2: "Third person singular", pairA1: "“How is she?” → “She is feeling excited.”", pairA2: "“How is she feeling?” → “She's feeling excited.”" },
+      { labelA1: "They are feeling...", labelA2: "They're feeling...", beA1: "They are", beA2: "They're", verb: "feeling", adj: "calm.", nA1: "They / We", nA2: "Plural group mood", pairA1: "“How are they?” → “They are feeling calm.”", pairA2: "“How are they feeling?” → “They're feeling confident.”" },
+      { labelA1: "A bit...", labelA2: "Getting a bit...", be: "I'm", verbA1: "feeling a bit", verbA2: "getting a bit", adj: "tired.", nA1: "A little bit", nA2: "Casual & gradual", pairA1: "“How are you?” → “I'm feeling a bit tired.”", pairA2: "“How are you doing?” → “I'm getting a bit tired.”" }
     ];
     let fpIdx = 0;
 
     function renderFeelingBuilder() {
+      const isA1 = currentLevel === 'A1';
       const p = FEELING_PRESETS[fpIdx];
-      document.getElementById('feelingBuilderPresets').innerHTML = FEELING_PRESETS.map((item, i) => `
-        <button type="button" onclick="fpIdx=${i}; renderFeelingBuilder();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-          i === fpIdx ? 'bg-[#0089A7] text-white' : 'bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20'
-        }">${item.label}</button>
+      const lbl = isA1 ? p.labelA1 : p.labelA2;
+      const beVal = (!isA1 && p.beA2) ? p.beA2 : (isA1 && p.beA1) ? p.beA1 : p.be;
+      const verbVal = (!isA1 && p.verbA2) ? p.verbA2 : (isA1 && p.verbA1) ? p.verbA1 : p.verb;
+      const adjVal = isA1 ? (p.adjA1 || p.adj) : (p.adjA2 || p.adj);
+      const nuance = isA1 ? p.nA1 : p.nA2;
+      const pairVal = isA1 ? p.pairA1 : p.pairA2;
+
+      document.getElementById('feelingBuilderPresets').innerHTML = FEELING_PRESETS.map((item, i) => {
+        const itemLbl = isA1 ? item.labelA1 : item.labelA2;
+        return `
+          <button type="button" onclick="fpIdx=${i}; renderFeelingBuilder();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+            i === fpIdx ? 'bg-[#0089A7] text-white' : 'bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20'
+          }">${itemLbl}</button>
+        `;
+      }).join('');
+
+      document.getElementById('svgBeBlock').textContent = beVal;
+      document.getElementById('svgVerbBlock').textContent = verbVal;
+      document.getElementById('svgAdjBlock').textContent = adjVal;
+      document.getElementById('svgBeSub').textContent = isA1 ? 'I am / he is / they are' : 'am / is / are (+ not)';
+      document.getElementById('svgVerbSub').textContent = isA1 ? 'feeling / starting to feel' : 'feeling / starting to feel / getting';
+      document.getElementById('feelingNuanceLabel').textContent = `${nuance} · ${lbl}`;
+      document.getElementById('feelingPairText').textContent = pairVal;
+
+      const stripCards = isA1
+        ? [
+            { photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=700&amp;q=80", alt: "Happy friends", html: "I'm <span class='text-[#0089A7] dark:text-cyan-400'>feeling happy</span>.", speak: "I am feeling happy." },
+            { photo: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&amp;fit=crop&amp;w=700&amp;q=80", alt: "Feeling better", html: "I'm <span class='text-[#0089A7] dark:text-cyan-400'>starting to feel</span> better.", speak: "I am starting to feel better." },
+            { photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=700&amp;q=80", alt: "Not tired", html: "I'm <span class='text-[#0089A7] dark:text-cyan-400'>not feeling</span> tired.", speak: "I am not feeling tired." }
+          ]
+        : [
+            { photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=700&amp;q=80", alt: "Friends celebrating happily", html: "I'm <span class='text-[#0089A7] dark:text-cyan-400'>feeling pumped</span>.", speak: "I am feeling pumped." },
+            { photo: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&amp;fit=crop&amp;w=700&amp;q=80", alt: "Getting ready and excited", html: "I'm <span class='text-[#0089A7] dark:text-cyan-400'>starting to feel</span> better.", speak: "I am starting to feel better." },
+            { photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=700&amp;q=80", alt: "Calm and not stressed", html: "I'm <span class='text-[#0089A7] dark:text-cyan-400'>not feeling</span> stressed at all.", speak: "I am not feeling stressed at all." }
+          ];
+
+      document.getElementById('waysExamplesStrip').innerHTML = stripCards.map(sc => `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md">
+          <img src="${sc.photo}" alt="${sc.alt}" class="h-32 w-full object-cover" />
+          <div class="p-4 flex items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-[#002B5C] dark:text-white">${sc.html}</span>
+            <button type="button" onclick="speakText('${sc.speak}')" class="p-2 rounded-xl bg-cyan-500/15 text-[#0089A7] dark:text-cyan-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>
       `).join('');
-
-      document.getElementById('svgBeBlock').textContent = p.be;
-      document.getElementById('svgVerbBlock').textContent = p.verb;
-      document.getElementById('svgAdjBlock').textContent = p.adj;
-      const nuance = currentLevel === 'A1' ? p.nA1 : p.nA2;
-      document.getElementById('feelingNuanceLabel').textContent = `${nuance} · Question & Answer`;
-      document.getElementById('feelingPairText').textContent = p.pair;
+      lucide.createIcons();
     }
-    window.speakFeelingPair = () => speakText(FEELING_PRESETS[fpIdx].pair.replace(/[“”→]/g, ' '));
+    window.speakFeelingPair = () => {
+      const p = FEELING_PRESETS[fpIdx];
+      const pairVal = currentLevel === 'A1' ? p.pairA1 : p.pairA2;
+      speakText(pairVal.replace(/[“”→]/g, ' '));
+    };
 
-    // ==================== 04: MORE ADVERBS & QUESTION OPTIONS ====================
+    // ==================== 04: ADVERBS & QUESTION OPTIONS (ADAPTED A1 vs A2) ====================
     const ADV_EXAMPLES = [
-      { subj: "I'm", adv: "pretty", mood: "tired.", line: "“How are you?” → “I'm pretty tired.”", noteA1: "‘Pretty tired’ means a bit tired.", noteA2: "‘Pretty’ and ‘quite’ are great everyday A2 options for a moderate degree." },
-      { subj: "I'm", adv: "quite", mood: "relaxed.", line: "“How are you holding up?” → “I'm quite relaxed.”", noteA1: "‘Quite relaxed’ means fairly relaxed.", noteA2: "‘How are you holding up?’ is a natural way to ask how someone is coping." },
-      { subj: "I'm", adv: "really", mood: "excited.", line: "“How are you feeling today?” → “I'm really excited.”", noteA1: "‘Really excited’ means very excited.", noteA2: "‘Really’ adds strong emphasis in spoken English." },
-      { subj: "They're", adv: "so", mood: "disappointed.", line: "“How are they?” → “They're so disappointed.”", noteA1: "‘So disappointed’ is strong.", noteA2: "‘So’ sounds expressive and immediate before strong adjectives." },
-      { subj: "He's", adv: "very", mood: "curious.", line: "“How is he?” → “He's very curious about it.”", noteA1: "‘Very’ makes the word strong.", noteA2: "‘Very’ is classic, clear, and neutral across all contexts." }
+      { subj: "I'm", adv: "pretty", mood: "tired.", lineA1: "“How are you?” → “I'm pretty tired.”", lineA2: "“How are you?” → “I'm pretty tired.”", noteA1: "‘Pretty tired’ means a bit tired.", noteA2: "‘Pretty’ and ‘quite’ are great everyday A2 options for a moderate degree." },
+      { subj: "I'm", adv: "quite", mood: "relaxed.", lineA1: "“How are you?” → “I'm quite relaxed.”", lineA2: "“How are you holding up?” → “I'm quite relaxed.”", noteA1: "‘Quite relaxed’ means fairly relaxed.", noteA2: "‘How are you holding up?’ is a natural way to ask how someone is coping." },
+      { subj: "I'm", adv: "really", mood: "excited.", lineA1: "“How are you feeling?” → “I'm really excited.”", lineA2: "“How are you feeling today?” → “I'm really excited.”", noteA1: "‘Really excited’ means very excited.", noteA2: "‘Really’ adds strong emphasis in spoken English." },
+      { subj: "They're", adv: "so", mood: "disappointed.", lineA1: "“How are they?” → “They're so sad.”", lineA2: "“How are they?” → “They're so disappointed.”", moodA1: "sad.", noteA1: "‘So sad’ is a strong feeling.", noteA2: "‘So’ sounds expressive and immediate before strong adjectives." },
+      { subj: "He's", adv: "very", mood: "curious.", lineA1: "“How is he?” → “He's very happy.”", lineA2: "“How is he?” → “He's very curious about it.”", moodA1: "happy.", noteA1: "‘Very’ makes the adjective strong.", noteA2: "‘Very’ is classic, clear, and neutral across all contexts." }
     ];
     let advIdx = 0;
 
     function renderAdvBuilder() {
+      const isA1 = currentLevel === 'A1';
       const item = ADV_EXAMPLES[advIdx];
-      document.getElementById('adverbSwitcher').innerHTML = ADV_EXAMPLES.map((ex, i) => `
-        <button type="button" onclick="advIdx=${i}; renderAdvBuilder();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-          i === advIdx ? 'bg-purple-600 text-white' : 'bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20'
-        }">${ex.adv} ${ex.mood.replace('.', '')}</button>
-      `).join('');
+      const moodWord = isA1 && item.moodA1 ? item.moodA1 : item.mood;
+      const lineVal = isA1 ? item.lineA1 : item.lineA2;
+      const noteVal = isA1 ? item.noteA1 : item.noteA2;
+
+      document.getElementById('adverbSwitcher').innerHTML = ADV_EXAMPLES.map((ex, i) => {
+        const mw = isA1 && ex.moodA1 ? ex.moodA1 : ex.mood;
+        return `
+          <button type="button" onclick="advIdx=${i}; renderAdvBuilder();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+            i === advIdx ? 'bg-purple-600 text-white' : 'bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20'
+          }">${ex.adv} ${mw.replace('.', '')}</button>
+        `;
+      }).join('');
 
       document.getElementById('svgAdvSubj').textContent = item.subj;
       document.getElementById('svgAdvWord').textContent = item.adv;
-      document.getElementById('svgAdvMood').textContent = item.mood;
-      document.getElementById('advDialogueLine').textContent = item.line;
-      document.getElementById('advScaleNote').textContent = currentLevel === 'A1' ? item.noteA1 : item.noteA2;
+      document.getElementById('svgAdvMood').textContent = moodWord;
+      document.getElementById('advDialogueLine').textContent = lineVal;
+      document.getElementById('advScaleNote').textContent = noteVal;
 
       const meta = LEVEL_META[currentLevel];
       document.getElementById('advMiniQuestion').textContent = meta.advMiniQ;
@@ -851,7 +891,11 @@
       `).join('');
       document.getElementById('advMiniFb').classList.add('hidden');
     }
-    window.speakAdvLine = () => speakText(ADV_EXAMPLES[advIdx].line.replace(/[“”→]/g, ' '));
+    window.speakAdvLine = () => {
+      const item = ADV_EXAMPLES[advIdx];
+      const lineVal = currentLevel === 'A1' ? item.lineA1 : item.lineA2;
+      speakText(lineVal.replace(/[“”→]/g, ' '));
+    };
 
     window.checkAdvMini = (picked) => {
       const meta = LEVEL_META[currentLevel];
@@ -903,7 +947,6 @@
     ];
 
     let moodFilterMode = 'all';
-    let moodViewMode = 'single';
     let moodCardIdx = 0;
 
     function getMoodQ(m) {
@@ -915,8 +958,6 @@
     }
 
     window.setMoodView = (mode) => {
-      moodViewMode = mode;
-      moodCardIdx = 0;
       document.getElementById('moodSingleBox').classList.toggle('hidden', mode !== 'single');
       document.getElementById('moodsGrid').classList.toggle('hidden', mode !== 'grid');
       document.getElementById('btnMoodSingle').className = mode === 'single'
@@ -995,7 +1036,7 @@
       lucide.createIcons();
     }
 
-    // ==================== 06: 6 PRACTICE DRILLS ====================
+    // ==================== 06: 6 PRACTICE DRILLS (1 BY 1 DEFAULT OR ALL CARDS) ====================
     const PRACTICE_ITEMS = [
       { qA1: "1. I am ___ happy today.", qA2: "1. “How are you feeling today?” — “I'm ___ excited about our trip!”", opts: ["A) much", "B) really"], ans: 1, whyA1: "Use 'really' or 'very' before an adjective.", whyA2: "Use 'really', 'very', or 'so' before adjectives like 'excited'." },
       { qA1: "2. You need sleep. You feel...", qA2: "2. You didn't sleep well last night and your eyes feel heavy. You are...", opts: ["A) proud", "B) tired", "C) cheerful"], ans: 1, whyA1: "'Tired' means needing rest or sleep.", whyA2: "'Tired' means needing rest or sleep." },
@@ -1005,34 +1046,70 @@
       { qA1: "6. A friend helps you. You feel...", qA2: "6. Someone helps you out when you are in a hurry. You feel...", opts: ["A) furious", "B) bored", "C) grateful"], ans: 2, whyA1: "'Grateful' says thank you.", whyA2: "'Grateful' expresses thanks for help or kindness." }
     ];
 
-    function renderPractice() {
-      document.getElementById('practiceGrid').innerHTML = PRACTICE_ITEMS.map((item, idx) => {
-        const prompt = currentLevel === 'A1' ? item.qA1 : item.qA2;
-        return `
-          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl p-5 space-y-3 shadow-md">
-            <p class="text-sm font-bold text-[#002B5C] dark:text-white">${prompt}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
-              ${item.opts.map((op, i) => `
-                <button type="button" onclick="checkPractice(${idx}, ${i})" class="p-3 rounded-xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20 hover:border-cyan-400 text-left transition">${op}</button>
-              `).join('')}
-            </div>
-            <div id="prFb${idx}" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+    let prCardIdx = 0;
+    const prFeedbackMap = {};
+
+    function buildPracticeCardHtml(item, idx) {
+      const prompt = currentLevel === 'A1' ? item.qA1 : item.qA2;
+      const fb = prFeedbackMap[idx];
+      const fbHtml = fb
+        ? `<div class="p-3 rounded-xl text-xs font-bold ${fb.ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">${fb.msg}</div>`
+        : '';
+
+      return `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl p-5 sm:p-6 space-y-3.5 shadow-md">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold">DRILL ${idx + 1} / ${PRACTICE_ITEMS.length}</span>
           </div>
-        `;
-      }).join('');
+          <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">${prompt}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
+            ${item.opts.map((op, i) => `
+              <button type="button" onclick="checkPractice(${idx}, ${i})" class="p-3 rounded-xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20 hover:border-cyan-400 text-left transition">${op}</button>
+            `).join('')}
+          </div>
+          ${fbHtml}
+        </div>
+      `;
     }
+
+    function renderPractice() {
+      document.getElementById('practiceGrid').innerHTML = PRACTICE_ITEMS.map((item, idx) => buildPracticeCardHtml(item, idx)).join('');
+
+      prCardIdx = ((prCardIdx % PRACTICE_ITEMS.length) + PRACTICE_ITEMS.length) % PRACTICE_ITEMS.length;
+      const cur = PRACTICE_ITEMS[prCardIdx];
+      document.getElementById('practiceSingleBox').innerHTML = `
+        <div class="space-y-4">
+          ${buildPracticeCardHtml(cur, prCardIdx)}
+          <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-2xl px-4 py-3 shadow-sm">
+            <button type="button" onclick="prCardIdx--; renderPractice();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Prev Card</button>
+            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">CARD ${prCardIdx + 1} / ${PRACTICE_ITEMS.length}</span>
+            <button type="button" onclick="prCardIdx++; renderPractice();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.setPracticeView = (mode) => {
+      document.getElementById('practiceSingleBox').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('practiceGrid').classList.toggle('hidden', mode !== 'grid');
+      document.getElementById('btnPrSingle').className = mode === 'single'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnPrAll').className = mode === 'grid'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderPractice();
+    };
+
     window.checkPractice = (idx, picked) => {
       const item = PRACTICE_ITEMS[idx];
       const why = currentLevel === 'A1' ? item.whyA1 : item.whyA2;
-      const fb = document.getElementById(`prFb${idx}`);
-      fb.classList.remove('hidden');
       if (picked === item.ans) {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = `✓ Correct! ${why}`;
+        prFeedbackMap[idx] = { ok: true, msg: `✓ Correct! ${why}` };
       } else {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = `✗ Try again. ${why}`;
+        prFeedbackMap[idx] = { ok: false, msg: `✗ Try again. ${why}` };
       }
+      renderPractice();
     };
 
     // ==================== 07: MOOD RUSH GAME ====================
@@ -1243,7 +1320,12 @@
 
       document.getElementById('qStageHeading').textContent = meta.qHeading;
       document.getElementById('qStageSub').textContent = meta.qSub;
+      document.getElementById('waysHeading').textContent = meta.waysHeading;
+      document.getElementById('waysBadge').textContent = meta.waysBadge;
       document.getElementById('advHeading').textContent = meta.advHeading;
+      document.getElementById('advPillList').textContent = meta.advPillList;
+      document.getElementById('svgAdvSubnote').textContent = meta.advSubnote;
+      document.getElementById('advSwitcherLabel').textContent = meta.advSwitcherLabel;
 
       document.getElementById('writeHeading').textContent = meta.writeHeading;
       document.getElementById('writeTopBadge').textContent = meta.writeTopBadge;

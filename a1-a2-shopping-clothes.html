@@ -29,30 +29,41 @@
 </head>
 <body class="bg-[#F2F6FA] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Sticky Top Bar (A1-A2 Ocean / Teal PROVO Stage Lab Palette) -->
+  <!-- Sticky Top Bar -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-cyan-300/20 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Fila 1 izquierda: Logo + Etiqueta corta de nivel -->
+      <div class="flex items-center gap-2.5 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="PROVO">
           <img
-            src="https://i.postimg.cc/vBt4qH44/download.png"
-            alt="PROVO"
-            class="h-8 w-auto object-contain block"
+            src="./provo-lab.svg"
+            alt="PROVO Lab"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
             onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-[#0089A7]/30 border border-cyan-300/35 text-cyan-100 text-[11px] font-bold tracking-wider">
-          A1–A2 · SHOPPING &amp; CLOTHES
+        <span id="headerLevelBadge" class="px-2.5 py-0.5 rounded-full bg-[#0089A7]/30 border border-cyan-300/35 text-cyan-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
+          A1
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-cyan-200">
           01 · COVER &amp; ROADMAP
         </span>
       </div>
 
-      <div id="stagePills" class="flex items-center gap-1 overflow-x-auto py-1"></div>
+      <!-- Fila 2 en móvil/tablet / Centro en escritorio: Números de los stages -->
+      <div
+        id="stagePills"
+        class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
+      ></div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Fila 1 derecha: Selector A1/A2 + Botones -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
+        <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (A1 / A2)">
+          <button id="lvlBtnA1" type="button" onclick="setLessonLevel('A1')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-cyan-400 text-slate-950 transition">A1</button>
+          <button id="lvlBtnA2" type="button" onclick="setLessonLevel('A2')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">A2</button>
+        </div>
+
         <button
           id="themeBtn"
           type="button"
@@ -63,7 +74,7 @@
         </button>
         <a
           href="index.html"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
         >
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">PORTAL</span>
@@ -83,30 +94,28 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 shadow-xl">
         <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1050&q=80"
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
             alt="Clothing store racks and shopping"
             class="w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/25 to-transparent"></div>
           <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span class="text-xs font-bold tracking-widest text-cyan-300 uppercase">A1–A2 Vocabulary &amp; Speaking</span>
-            <p class="text-sm font-semibold text-slate-200">Stores, Style Opposites &amp; Shopping Habits Around the World</p>
+            <span id="coverKicker" class="text-xs font-bold tracking-widest text-cyan-300 uppercase"></span>
+            <p id="coverSub" class="text-sm font-semibold text-slate-200"></p>
           </div>
         </div>
 
         <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
           <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#0089A7]/15 border border-[#0089A7]/30 text-[#005A8D] dark:text-cyan-300 text-xs font-bold tracking-wider">
             <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-            <span>PROVO STAGE LAB · A1–A2</span>
+            <span id="coverPillText"></span>
           </span>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
             Shopping &amp; <span class="text-[#0089A7]">Clothes</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Talk about your shopping habits, test your store vocabulary in the <strong>Shopping Quiz</strong>, match <strong>8 pairs of style &amp; price opposites</strong>, guess famous markets and shopping districts, read four personal style stories, and present your favorite outfit.
-          </p>
+          <p id="coverDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
             <button type="button" onclick="goStage(1)" class="p-3 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 hover:border-[#0089A7] text-left transition">
@@ -141,17 +150,23 @@
       </div>
     </section>
 
-    <!-- ==================== 02: LEAD-IN CONVERSATION CARDS (12 CARDS, HIDDEN STARTERS) ==================== -->
+    <!-- ==================== 02: LEAD-IN CONVERSATION CARDS (1 BY 1 OR ALL CARDS) ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#0089A7]/20 dark:border-cyan-400/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#0089A7]/20 dark:border-cyan-400/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-[#0089A7] uppercase">Stage 02 · Lead-In</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Warm-Up Speaking Questions</h2>
+          <h2 id="leadStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Discuss each question freely first; reveal the help starter only if you need a boost.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25">
+            <button id="btnLeadSingle" type="button" onclick="setLeadView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
+            <button id="btnLeadAll" type="button" onclick="setLeadView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+          </div>
+          <p id="leadStageHint" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+        </div>
       </div>
 
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden max-w-5xl mx-auto w-full shadow-xl">
+      <div id="leadSingleWrap" class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden max-w-5xl mx-auto w-full shadow-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12">
           <div id="leadPhotoBox" class="lg:col-span-5 h-60 sm:h-72 lg:h-auto bg-[#091726] overflow-hidden"></div>
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
@@ -186,6 +201,8 @@
           </div>
         </div>
       </div>
+
+      <div id="leadAllGrid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ==================== 03: SHOPPING QUIZ (1 BY 1 INTERACTIVE WITH PHOTOS) ==================== -->
@@ -234,7 +251,7 @@
         <div>
           <span class="text-xs font-bold tracking-widest text-[#0089A7] uppercase">Stage 04 · Vocabulary Opposites</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Match the Opposite Shopping &amp; Style Words</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Tap a word on the left, then tap its opposite on the right to lock in the pair.</p>
+          <p id="oppSubText" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
         </div>
         <div class="flex items-center gap-2">
           <span id="oppScoreBadge" class="px-3.5 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold">MATCHED: 0 / 8</span>
@@ -247,7 +264,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-4 bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden shadow-lg">
           <div class="h-40 bg-[#091726] overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80" alt="Clothes and fabrics" class="w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Clothes and fabrics" class="w-full h-full object-cover" />
           </div>
           <div class="p-5 space-y-2.5">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0089A7]">Word Inspector</span>
@@ -283,51 +300,28 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#0089A7]/20 dark:border-cyan-400/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-[#0089A7] uppercase">Stage 05 · Speaking &amp; Vocabulary</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Are You a Window Shopper or a Bargain Hunter?</h2>
+          <h2 id="talkHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Use the style &amp; price adjectives from Stage 04 in your answers!</p>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Use the style &amp; price words from Stage 04 in your answers.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 shadow-xl max-w-5xl mx-auto w-full">
         <div class="lg:col-span-5 h-60 sm:h-auto bg-[#091726] overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Friends carrying shopping bags" class="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Friends carrying shopping bags" class="w-full h-full object-cover" />
         </div>
 
         <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
           <div class="p-4 rounded-2xl bg-[#0089A7]/15 border-[1.5px] border-[#0089A7]/30 space-y-1">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold uppercase tracking-wider text-[#005A8D] dark:text-cyan-300">Key Expression · Window Shopping</span>
-              <button type="button" onclick="speakText('Window shopping. Window shopping means looking at things in shop windows without buying anything.')" class="text-xs font-bold text-[#0089A7] inline-flex items-center gap-1">
+              <button type="button" onclick="speakText(document.getElementById('windowDefText').innerText)" class="text-xs font-bold text-[#0089A7] inline-flex items-center gap-1">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Listen
               </button>
             </div>
-            <p class="text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-white">
-              <strong>Window shopping</strong> — looking at clothes and products in store windows for fun without buying anything.
-            </p>
+            <p id="windowDefText" class="text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-white"></p>
           </div>
 
-          <div class="space-y-2.5">
-            <div class="p-3.5 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
-              <span class="text-sm font-extrabold text-[#002B5C] dark:text-white">1. Do you enjoy window shopping, or do you only go into stores when you need something?</span>
-              <button type="button" onclick="speakText('Do you enjoy window shopping, or do you only go into stores when you need something?')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
-              <span class="text-sm font-extrabold text-[#002B5C] dark:text-white">2. What is the best bargain you have ever found in the sales?</span>
-              <button type="button" onclick="speakText('What is the best bargain you have ever found in the sales?')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
-              <span class="text-sm font-extrabold text-[#002B5C] dark:text-white">3. Do you prefer buying brand-new clothes or second-hand / vintage items?</span>
-              <button type="button" onclick="speakText('Do you prefer buying brand-new clothes or second-hand vintage items?')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
-              <span class="text-sm font-extrabold text-[#002B5C] dark:text-white">4. Have you ever bought something online that didn't fit when it arrived?</span>
-              <button type="button" onclick="speakText('Have you ever bought something online that did not fit when it arrived?')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
-              <span class="text-sm font-extrabold text-[#002B5C] dark:text-white">5. What is more important when you buy shoes: comfort, price, or style?</span>
-              <button type="button" onclick="speakText('What is more important when you buy shoes: comfort, price, or style?')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-            </div>
-          </div>
+          <div id="talkQuestionsBox" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
@@ -339,7 +333,7 @@
           <span class="text-xs font-bold tracking-widest text-[#0089A7] uppercase">Stage 06 · Shopping Places &amp; Items</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Can You Name These 3 Shopping Places?</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Look at each picture: What kind of place is it? What can you buy there?</p>
+        <p id="shopPicsSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
       </div>
 
       <div id="shopPicsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
@@ -391,24 +385,17 @@
           <span class="text-xs font-bold tracking-widest text-[#0089A7] uppercase">Stage 08 · Final Speaking Task</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">My Favorite Outfit or Purchase</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Tell your classmates about an item of clothing or outfit you love wearing.</p>
+        <p id="outfitSubText" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-6 bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden shadow-lg">
           <div class="h-44 bg-[#091726] overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80" alt="Folded casual clothes" class="w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Folded casual clothes" class="w-full h-full object-cover" />
           </div>
           <div class="p-6 space-y-3">
             <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Use These 6 Points to Help You:</h3>
-            <ul class="space-y-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
-              <li class="p-2.5 rounded-xl bg-[#F0F6FA] dark:bg-[#071627]">1. What is the item or outfit? (jacket, trainers, dress, etc.)</li>
-              <li class="p-2.5 rounded-xl bg-[#F0F6FA] dark:bg-[#071627]">2. Where and when did you buy it? (online, mall, market, in the sales)</li>
-              <li class="p-2.5 rounded-xl bg-[#F0F6FA] dark:bg-[#071627]">3. What color, size, and material is it? (cotton, denim, leather, etc.)</li>
-              <li class="p-2.5 rounded-xl bg-[#F0F6FA] dark:bg-[#071627]">4. Was it expensive or a good bargain?</li>
-              <li class="p-2.5 rounded-xl bg-[#F0F6FA] dark:bg-[#071627]">5. When do you usually wear it? (every day, weekends, special events)</li>
-              <li class="p-2.5 rounded-xl bg-[#F0F6FA] dark:bg-[#071627]">6. Why is it so comfortable or special to you?</li>
-            </ul>
+            <ul id="outfitPointsList" class="space-y-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200"></ul>
           </div>
         </div>
 
@@ -454,7 +441,7 @@
           </div>
 
           <div id="soOutputBox" class="p-4 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 text-sm font-medium text-[#002B5C] dark:text-white leading-relaxed">
-            Fill in your notes above and click "Build My Presentation" to practice your 30-second talk!
+            Fill in your notes above and click "Build My Presentation" to practice your talk!
           </div>
         </div>
       </div>
@@ -547,6 +534,7 @@
       "09 · CHECKOUT RUSH"
     ];
 
+    let currentLevel = localStorage.getItem('provoShoppingLevel') === 'A2' ? 'A2' : 'A1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
@@ -596,77 +584,108 @@
       window.speechSynthesis.speak(u);
     }
 
-    // ==================== 02: 12 LEAD-IN QUESTIONS ====================
-    const LEAD_QUESTIONS = [
-      {
-        q: "1. Do you prefer shopping alone or with friends / family?",
-        starter: "I usually prefer shopping alone because I can look quickly, or with friends when I want an honest opinion...",
-        photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+    // ==================== LEVEL DIFFERENCES (SAME MATERIAL, SIMPLER A1 vs RICHER A2) ====================
+    const LEVEL_META = {
+      A1: {
+        badge: "A1",
+        kicker: "A1 Vocabulary & Speaking",
+        sub: "Clothes, Basic Opposites & Shopping Places",
+        pill: "A1 · SIMPLE SENTENCES",
+        desc: "Talk about clothes and shopping with short, clear sentences. Practice 12 speaking cards, 5 quiz questions, 8 opposite pairs, stories, an outfit presentation, and Checkout Rush.",
+        leadHeading: "Warm-Up Questions (12 Cards · A1)",
+        leadHint: "Give a short answer first; open the help starter if needed.",
+        oppSub: "Match each simple word on the left with its opposite on the right.",
+        talkHeading: "Do You Like Window Shopping?",
+        windowDef: "<strong>Window shopping</strong> — looking at clothes in shop windows without buying.",
+        talkQs: [
+          "1. Do you like window shopping?",
+          "2. What is a good bargain you bought?",
+          "3. Do you like new clothes or second-hand clothes?",
+          "4. Have you bought a wrong size online?",
+          "5. For shoes: is comfort, price, or style first?"
+        ],
+        shopPicsSub: "Look at the photo: What place is it? What can you buy there?",
+        outfitSub: "Say 4–5 simple sentences about an item of clothing you like.",
+        outfitPoints: [
+          "1. What is the item? (jacket, shoes, shirt...)",
+          "2. Where and when did you buy it?",
+          "3. What color and size is it?",
+          "4. Was it cheap or expensive?",
+          "5. When do you wear it?",
+          "6. Why do you like it?"
+        ]
       },
-      {
-        q: "2. What is your favorite clothing store or shopping center?",
-        starter: "My favorite store is... because their clothes are comfortable and the prices are reasonable.",
-        photo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        q: "3. Do you prefer shopping in physical stores or buying online?",
-        starter: "For shoes and jeans, I prefer physical stores so I can try them on, whereas online is great for...",
-        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        q: "4. How often do you buy new clothes or shoes?",
-        starter: "I don't buy clothes very often—usually once a season or when I need something specific like trainers.",
-        photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        q: "5. Do you usually pay by card, with your phone, or in cash?",
-        starter: "Almost always with my phone or debit card because it's faster, though I keep some cash for small markets.",
-        photo: "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        q: "6. Do you like waiting for the sales, or do you buy things whenever you see them?",
-        starter: "If it's an expensive jacket or coat, I definitely wait for the winter or summer sales!",
-        photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        q: "7. What colors do you wear most often?",
-        starter: "My wardrobe is full of dark blue, black, and grey, though in summer I wear brighter colors like...",
-        photo: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        q: "8. Do you prefer casual clothes (like hoodies and jeans) or smart clothes?",
-        starter: "On normal days I always choose casual, comfortable clothes, and I only dress smartly for...",
-        photo: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        q: "9. Have you ever bought something and never worn it?",
-        starter: "Yes! Once I bought a shirt that looked great in the store, but at home I realized it didn't match anything...",
-        photo: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        q: "10. Do you like visiting street markets or flea markets when you travel?",
-        starter: "Yes, street markets are fun because you can find local crafts, vintage items, and tasty street snacks.",
-        photo: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        q: "11. Do you always keep your receipt after buying clothes?",
-        starter: "Yes, I always keep the receipt for a few weeks just in case I need to exchange the size or get a refund.",
-        photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        q: "12. What is the oldest item of clothing in your wardrobe that you still wear?",
-        starter: "I still wear an old sweatshirt / jacket from five years ago because it's super soft and comfortable!",
-        photo: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=80"
+      A2: {
+        badge: "A2",
+        kicker: "A2 Vocabulary & Speaking",
+        sub: "Stores, Style Opposites & Shopping Habits Around the World",
+        pill: "A2 · FULL EXPRESSIONS",
+        desc: "Talk about your shopping habits, test your store vocabulary in the Shopping Quiz, match 8 pairs of style & price opposites, guess famous markets and shopping districts, read four personal style stories, and present your favorite outfit.",
+        leadHeading: "Warm-Up Speaking Questions (12 Cards · A2)",
+        leadHint: "Discuss each question freely first; reveal the help starter only if you need a boost.",
+        oppSub: "Tap a word on the left, then tap its opposite on the right to lock in the pair.",
+        talkHeading: "Are You a Window Shopper or a Bargain Hunter?",
+        windowDef: "<strong>Window shopping</strong> — looking at clothes and products in store windows for fun without buying anything.",
+        talkQs: [
+          "1. Do you enjoy window shopping, or do you only go into stores when you need something?",
+          "2. What is the best bargain you have ever found in the sales?",
+          "3. Do you prefer buying brand-new clothes or second-hand / vintage items?",
+          "4. Have you ever bought something online that didn't fit when it arrived?",
+          "5. What is more important when you buy shoes: comfort, price, or style?"
+        ],
+        shopPicsSub: "Look at each picture: What kind of place is it? What can you buy there?",
+        outfitSub: "Tell your classmates about an item of clothing or outfit you love wearing.",
+        outfitPoints: [
+          "1. What is the item or outfit? (jacket, trainers, dress, etc.)",
+          "2. Where and when did you buy it? (online, mall, market, in the sales)",
+          "3. What color, size, and material is it? (cotton, denim, leather, etc.)",
+          "4. Was it expensive or a good bargain?",
+          "5. When do you usually wear it? (every day, weekends, special events)",
+          "6. Why is it so comfortable or special to you?"
+        ]
       }
+    };
+
+    // ==================== 02: 12 LEAD-IN QUESTIONS (1 BY 1 DEFAULT OR ALL CARDS) ====================
+    const LEAD_QUESTIONS = [
+      { qA1: "1. Do you like shopping alone or with friends?", qA2: "1. Do you prefer shopping alone or with friends / family?", sA1: "I like shopping alone / with friends.", sA2: "I usually prefer shopping alone because I can look quickly, or with friends when I want an honest opinion...", photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "2. What is your favorite clothes shop?", qA2: "2. What is your favorite clothing store or shopping center?", sA1: "My favorite shop is... The clothes are good.", sA2: "My favorite store is... because their clothes are comfortable and the prices are reasonable.", photo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "3. Do you like shops or buying online?", qA2: "3. Do you prefer shopping in physical stores or buying online?", sA1: "I like shops for shoes. Online is easy.", sA2: "For shoes and jeans, I prefer physical stores so I can try them on, whereas online is great for...", photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "4. How often do you buy new clothes?", qA2: "4. How often do you buy new clothes or shoes?", sA1: "I buy clothes every few months.", sA2: "I don't buy clothes very often—usually once a season or when I need something specific like trainers.", photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "5. Do you pay by card, phone, or cash?", qA2: "5. Do you usually pay by card, with your phone, or in cash?", sA1: "I pay by card or phone.", sA2: "Almost always with my phone or debit card because it's faster, though I keep some cash for small markets.", photo: "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "6. Do you wait for the sales?", qA2: "6. Do you like waiting for the sales, or do you buy things whenever you see them?", sA1: "Yes, I like discounts in the sales.", sA2: "If it's an expensive jacket or coat, I definitely wait for the winter or summer sales!", photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "7. What colors do you wear a lot?", qA2: "7. What colors do you wear most often?", sA1: "I wear black, blue, and grey.", sA2: "My wardrobe is full of dark blue, black, and grey, though in summer I wear brighter colors like...", photo: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "8. Do you like casual or smart clothes?", qA2: "8. Do you prefer casual clothes (like hoodies and jeans) or smart clothes?", sA1: "I like casual clothes like jeans.", sA2: "On normal days I always choose casual, comfortable clothes, and I only dress smartly for...", photo: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "9. Have you bought clothes you don't wear?", qA2: "9. Have you ever bought something and never worn it?", sA1: "Yes, one shirt / No, I wear my clothes.", sA2: "Yes! Once I bought a shirt that looked great in the store, but at home I realized it didn't match anything...", photo: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "10. Do you like street markets?", qA2: "10. Do you like visiting street markets or flea markets when you travel?", sA1: "Yes, street markets are fun.", sA2: "Yes, street markets are fun because you can find local crafts, vintage items, and tasty street snacks.", photo: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "11. Do you keep your receipt?", qA2: "11. Do you always keep your receipt after buying clothes?", sA1: "Yes, I keep the receipt.", sA2: "Yes, I always keep the receipt for a few weeks just in case I need to exchange the size or get a refund.", photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
+      { qA1: "12. What is an old item of clothing you wear?", qA2: "12. What is the oldest item of clothing in your wardrobe that you still wear?", sA1: "I have an old jacket / T-shirt.", sA2: "I still wear an old sweatshirt / jacket from five years ago because it's super soft and comfortable!", photo: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&amp;fit=crop&amp;w=900&amp;q=80" }
     ];
     let leadIdx = 0;
 
+    function getLeadQ(item) { return currentLevel === 'A1' ? item.qA1 : item.qA2; }
+    function getLeadStarter(item) { return currentLevel === 'A1' ? item.sA1 : item.sA2; }
+
+    window.setLeadView = (mode) => {
+      document.getElementById('leadSingleWrap').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('leadAllGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnLeadSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnLeadAll').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderLead();
+    };
+
     function renderLead() {
-      leadIdx = (leadIdx + LEAD_QUESTIONS.length) % LEAD_QUESTIONS.length;
+      leadIdx = ((leadIdx % LEAD_QUESTIONS.length) + LEAD_QUESTIONS.length) % LEAD_QUESTIONS.length;
       const item = LEAD_QUESTIONS[leadIdx];
       document.getElementById('leadBadge').textContent = `QUESTION ${leadIdx + 1} / ${LEAD_QUESTIONS.length}`;
-      document.getElementById('leadQuestionText').textContent = item.q;
-      document.getElementById('leadStarterText').textContent = item.starter;
+      document.getElementById('leadQuestionText').textContent = getLeadQ(item);
+      document.getElementById('leadStarterText').textContent = getLeadStarter(item);
       document.getElementById('leadPhotoBox').innerHTML = `<img src="${item.photo}" alt="Shopping conversation" class="w-full h-full object-cover" loading="lazy" />`;
       document.getElementById('leadHelpBox').classList.add('hidden');
       document.getElementById('btnToggleLeadHelpLabel').textContent = 'Show Help Starter';
@@ -675,9 +694,26 @@
           i === leadIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071627]'
         }">${i + 1}</button>
       `).join('');
+
+      document.getElementById('leadAllGrid').innerHTML = LEAD_QUESTIONS.map((qItem, i) => `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="${qItem.photo}" alt="Question ${i + 1}" class="h-36 w-full object-cover" loading="lazy" />
+          <div class="p-5 space-y-2.5 flex-1 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold">Q${i + 1}</span>
+                <button type="button" onclick="speakText('${getLeadQ(qItem).replace(/^\d+\.\s*/, '').replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#0089A7]/15 text-[#0089A7] dark:text-cyan-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <h4 class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">${getLeadQ(qItem)}</h4>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 p-2.5 rounded-xl bg-[#F0F6FA] dark:bg-[#071627]">${getLeadStarter(qItem)}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
     }
     window.stepLead = (d) => { leadIdx += d; renderLead(); };
-    window.speakLeadQ = () => speakText(LEAD_QUESTIONS[leadIdx].q);
+    window.speakLeadQ = () => speakText(getLeadQ(LEAD_QUESTIONS[leadIdx]).replace(/^\d+\.\s*/, ''));
     window.toggleLeadHelp = () => {
       const box = document.getElementById('leadHelpBox');
       const hidden = box.classList.toggle('hidden');
@@ -687,49 +723,62 @@
     // ==================== 03: SHOPPING QUIZ (5 QUESTIONS) ====================
     const SHOP_QUIZ_ITEMS = [
       {
-        q: "1. What do we call the small room in a clothing store where you put clothes on to check the size?",
+        qA1: "1. Where do you try clothes on in a shop?",
+        qA2: "1. What do we call the small room in a clothing store where you put clothes on to check the size?",
         opts: ["A. waiting room", "B. fitting room", "C. dressing table"],
         ans: "B",
-        why: "In a shop, you try clothes on inside the 'fitting room' (or 'changing room').",
-        photo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80"
+        whyA1: "You try clothes on in the 'fitting room'.",
+        whyA2: "In a shop, you try clothes on inside the 'fitting room' (or 'changing room').",
+        photo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
-        q: "2. What is the piece of paper that proves you paid for an item in a store?",
+        qA1: "2. What paper shows you paid in a shop?",
+        qA2: "2. What is the piece of paper that proves you paid for an item in a store?",
         opts: ["A. recipe", "B. ticket", "C. receipt"],
         ans: "C",
-        why: "Careful! A 'recipe' is for cooking food; a 'receipt' (silent 'p') is proof of purchase.",
-        photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80"
+        whyA1: "Proof of payment is a 'receipt'.",
+        whyA2: "Careful! A 'recipe' is for cooking food; a 'receipt' (silent 'p') is proof of purchase.",
+        photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
-        q: "3. If a jacket costs half its normal price, we say it is a great...",
+        qA1: "3. A very good, low price is a...",
+        qA2: "3. If a jacket costs half its normal price, we say it is a great...",
         opts: ["A. bargain", "B. bill", "C. budget"],
         ans: "A",
-        why: "A 'bargain' is something you buy for a much lower price than usual.",
-        photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80"
+        whyA1: "A low price deal is a 'bargain'.",
+        whyA2: "A 'bargain' is something you buy for a much lower price than usual.",
+        photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
-        q: "4. When you return a broken item to a shop and they give your money back, you get a...",
+        qA1: "4. Money back when you return a bag is a...",
+        qA2: "4. When you return a broken item to a shop and they give your money back, you get a...",
         opts: ["A. discount", "B. refund", "C. tip"],
         ans: "B",
-        why: "A 'refund' is the money returned to you when you take an item back.",
-        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80"
+        whyA1: "Money back is a 'refund'.",
+        whyA2: "A 'refund' is the money returned to you when you take an item back.",
+        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
-        q: "5. What do we call the person who works in a shop and helps customers?",
+        qA1: "5. Who helps you in a shop?",
+        qA2: "5. What do we call the person who works in a shop and helps customers?",
         opts: ["A. shop assistant", "B. customer", "C. cashier manager"],
         ans: "A",
-        why: "A 'shop assistant' (or 'sales assistant') helps customers find sizes and items.",
-        photo: "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=800&q=80"
+        whyA1: "A 'shop assistant' helps customers.",
+        whyA2: "A 'shop assistant' (or 'sales assistant') helps customers find sizes and items.",
+        photo: "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       }
     ];
     let sqIdx = 0;
     const sqSolved = new Set();
 
+    function getSqText(item) { return currentLevel === 'A1' ? item.qA1 : item.qA2; }
+    function getSqWhy(item) { return currentLevel === 'A1' ? item.whyA1 : item.whyA2; }
+
     function renderShopQuiz() {
       sqIdx = (sqIdx + SHOP_QUIZ_ITEMS.length) % SHOP_QUIZ_ITEMS.length;
       const item = SHOP_QUIZ_ITEMS[sqIdx];
       document.getElementById('sqBadge').textContent = `QUESTION ${sqIdx + 1} / ${SHOP_QUIZ_ITEMS.length}`;
-      document.getElementById('sqQuestionText').textContent = item.q;
+      document.getElementById('sqQuestionText').textContent = getSqText(item);
       document.getElementById('sqPhotoBox').innerHTML = `<img src="${item.photo}" alt="Shopping quiz visual" class="w-full h-full object-cover" loading="lazy" />`;
       document.getElementById('sqFeedbackBox').classList.add('hidden');
 
@@ -744,7 +793,7 @@
         }">${i + 1}</button>
       `).join('');
     }
-    window.speakShopQuiz = () => speakText(SHOP_QUIZ_ITEMS[sqIdx].q);
+    window.speakShopQuiz = () => speakText(getSqText(SHOP_QUIZ_ITEMS[sqIdx]).replace(/^\d+\.\s*/, ''));
     window.stepShopQuiz = (d) => { sqIdx += d; renderShopQuiz(); };
     window.answerShopQuiz = (letter) => {
       const item = SHOP_QUIZ_ITEMS[sqIdx];
@@ -754,33 +803,36 @@
         sqSolved.add(sqIdx);
         document.getElementById('sqScoreBadge').textContent = `SCORE: ${sqSolved.size} / ${SHOP_QUIZ_ITEMS.length}`;
         fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = `✓ Correct (${item.ans})! ${item.why}`;
+        fb.textContent = `✓ Correct (${item.ans})! ${getSqWhy(item)}`;
       } else {
         fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = `✗ Not quite. ${item.why}`;
+        fb.textContent = `✗ Not quite. ${getSqWhy(item)}`;
       }
     };
 
     // ==================== 04: VOCABULARY OPPOSITES (8 PAIRS) ====================
     const OPPOSITE_PAIRS = [
-      { a: "cheap", b: "expensive", exA: "These cotton T-shirts are very cheap.", exB: "Designer leather coats are expensive." },
-      { a: "tight", b: "loose", exA: "These jeans are too tight around my waist.", exB: "I prefer loose, comfortable hoodies." },
-      { a: "casual", b: "smart / formal", exA: "Trainers and jeans are casual clothes.", exB: "He wears a smart suit to job interviews." },
-      { a: "brand-new", b: "second-hand", exA: "She bought a brand-new backpack for school.", exB: "I found a great second-hand jacket at the market." },
-      { a: "plain", b: "patterned", exA: "I usually wear a plain white shirt.", exB: "She loves colorful, patterned dresses." },
-      { a: "light", b: "heavy", exA: "Pack a light jacket for spring evenings.", exB: "This wool winter coat is very heavy." },
-      { a: "long", b: "short", exA: "The sleeves on this sweater are too long.", exB: "In summer, everyone wears short sleeves." },
-      { a: "in stock", b: "sold out", exA: "Good news—your size is still in stock!", exB: "Sorry, those popular boots are completely sold out." }
+      { a: "cheap", b: "expensive", exA1: "T-shirts are cheap.", exB1: "Coats are expensive.", exA2: "These cotton T-shirts are very cheap.", exB2: "Designer leather coats are expensive." },
+      { a: "tight", b: "loose", exA1: "These jeans are tight.", exB1: "This hoodie is loose.", exA2: "These jeans are too tight around my waist.", exB2: "I prefer loose, comfortable hoodies." },
+      { a: "casual", b: "smart / formal", exA1: "Jeans are casual.", exB1: "A suit is smart.", exA2: "Trainers and jeans are casual clothes.", exB2: "He wears a smart suit to job interviews." },
+      { a: "brand-new", b: "second-hand", exA1: "A brand-new bag.", exB1: "A second-hand jacket.", exA2: "She bought a brand-new backpack for school.", exB2: "I found a great second-hand jacket at the market." },
+      { a: "plain", b: "patterned", exA1: "A plain white shirt.", exB1: "A patterned dress.", exA2: "I usually wear a plain white shirt.", exB2: "She loves colorful, patterned dresses." },
+      { a: "light", b: "heavy", exA1: "A light jacket.", exB1: "A heavy coat.", exA2: "Pack a light jacket for spring evenings.", exB2: "This wool winter coat is very heavy." },
+      { a: "long", b: "short", exA1: "Long sleeves.", exB1: "Short sleeves.", exA2: "The sleeves on this sweater are too long.", exB2: "In summer, everyone wears short sleeves." },
+      { a: "in stock", b: "sold out", exA1: "Your size is in stock.", exB1: "The boots are sold out.", exA2: "Good news—your size is still in stock!", exB2: "Sorry, those popular boots are completely sold out." }
     ];
 
     let selectedLeft = null;
     let matchedPairs = new Set();
     let shuffledRight = [];
 
+    function getOppExA(p) { return currentLevel === 'A1' ? p.exA1 : p.exA2; }
+    function getOppExB(p) { return currentLevel === 'A1' ? p.exB1 : p.exB2; }
+
     window.initOppositesGame = () => {
       selectedLeft = null;
       matchedPairs = new Set();
-      shuffledRight = OPPOSITE_PAIRS.map((p, idx) => ({ word: p.b, pairIdx: idx, ex: p.exB })).sort(() => Math.random() - 0.5);
+      shuffledRight = OPPOSITE_PAIRS.map((p, idx) => ({ word: p.b, pairIdx: idx })).sort(() => Math.random() - 0.5);
       document.getElementById('oppScoreBadge').textContent = `MATCHED: 0 / ${OPPOSITE_PAIRS.length}`;
       document.getElementById('oppFeedbackMsg').textContent = "Select a word in Column A, then match its opposite in Column B.";
       renderOppositesColumns();
@@ -820,13 +872,14 @@
     window.pickLeftOpp = (idx) => {
       selectedLeft = idx;
       const p = OPPOSITE_PAIRS[idx];
-      inspectOppWord(p.a, p.exA);
+      inspectOppWord(p.a, getOppExA(p));
       renderOppositesColumns();
     };
 
     window.pickRightOpp = (rIdx) => {
       const rightItem = shuffledRight[rIdx];
-      inspectOppWord(rightItem.word, rightItem.ex);
+      const pairObj = OPPOSITE_PAIRS[rightItem.pairIdx];
+      inspectOppWord(rightItem.word, getOppExB(pairObj));
       if (selectedLeft === null) {
         document.getElementById('oppFeedbackMsg').textContent = "First tap a word in Column A, then tap its opposite here!";
         return;
@@ -842,57 +895,85 @@
       renderOppositesColumns();
     };
 
+    // ==================== 05: DISCUSSION & WINDOW SHOPPING TALK ====================
+    function renderTalkStage() {
+      const meta = LEVEL_META[currentLevel];
+      document.getElementById('talkHeading').textContent = meta.talkHeading;
+      document.getElementById('windowDefText').innerHTML = meta.windowDef;
+      document.getElementById('talkQuestionsBox').innerHTML = meta.talkQs.map(qStr => {
+        const cleanQ = qStr.replace(/^\d+\.\s*/, '');
+        return `
+          <div class="p-3.5 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-[#002B5C] dark:text-white">${qStr}</span>
+            <button type="button" onclick="speakText('${cleanQ.replace(/'/g, "\\'")}')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
     // ==================== 06: 3 SHOPPING PLACES PICTURES ====================
     const SHOP_PICS = [
       {
         num: "PICTURE 1",
         name: "Street Market / Open-Air Market",
-        desc: "Outdoor stalls selling fresh fruit, local food, handmade bags, and souvenirs.",
-        tip: "Great for finding unique gifts and chatting with local sellers.",
-        photo: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=800&q=80"
+        descA1: "Outdoor stalls with food, bags, and gifts.",
+        descA2: "Outdoor stalls selling fresh fruit, local food, handmade bags, and souvenirs.",
+        tipA1: "Good for local items and bargains.",
+        tipA2: "Great for finding unique gifts and chatting with local sellers.",
+        photo: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
         num: "PICTURE 2",
         name: "Shopping Mall / Department Store",
-        desc: "A large indoor building with dozens of clothing stores, shoe shops, and cafés.",
-        tip: "Convenient on rainy days because everything is under one roof.",
-        photo: "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=800&q=80"
+        descA1: "A big indoor building with many shops.",
+        descA2: "A large indoor building with dozens of clothing stores, shoe shops, and cafés.",
+        tipA1: "Easy when it rains.",
+        tipA2: "Convenient on rainy days because everything is under one roof.",
+        photo: "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
         num: "PICTURE 3",
         name: "Vintage / Second-Hand Boutique",
-        desc: "A smaller shop selling pre-loved clothes, retro denim jackets, and classic accessories.",
-        tip: "Ideal for sustainable shopping and finding one-of-a-kind pieces.",
-        photo: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=800&q=80"
+        descA1: "A small shop with old-style or used clothes.",
+        descA2: "A smaller shop selling pre-loved clothes, retro denim jackets, and classic accessories.",
+        tipA1: "Nice for special or retro clothes.",
+        tipA2: "Ideal for sustainable shopping and finding one-of-a-kind pieces.",
+        photo: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       }
     ];
 
     function renderShopPics() {
-      document.getElementById('shopPicsGrid').innerHTML = SHOP_PICS.map((d) => `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden shadow-lg flex flex-col">
-          <div class="h-52 bg-[#091726] overflow-hidden">
-            <img src="${d.photo}" alt="${d.num}" class="w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
-            <div class="space-y-2">
-              <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-bold">${d.num}</span>
-              <p class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
-                Name the shopping place and say what you can buy there!
-              </p>
+      document.getElementById('shopPicsSub').textContent = LEVEL_META[currentLevel].shopPicsSub;
+      document.getElementById('shopPicsGrid').innerHTML = SHOP_PICS.map((d) => {
+        const desc = currentLevel === 'A1' ? d.descA1 : d.descA2;
+        const tip = currentLevel === 'A1' ? d.tipA1 : d.tipA2;
+        return `
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden shadow-lg flex flex-col">
+            <div class="h-52 bg-[#091726] overflow-hidden">
+              <img src="${d.photo}" alt="${d.num}" class="w-full h-full object-cover" loading="lazy" />
             </div>
-            <div class="space-y-2">
-              <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full py-2 rounded-xl bg-[#0089A7]/15 hover:bg-[#0089A7]/25 text-[#005A8D] dark:text-cyan-300 text-xs font-bold">
-                Reveal Place &amp; Vocabulary
-              </button>
-              <div class="hidden p-3 rounded-xl bg-[#F0F6FA] dark:bg-[#071627] text-xs space-y-1">
-                <div class="font-extrabold text-[#002B5C] dark:text-white">${d.name}</div>
-                <div class="text-slate-600 dark:text-slate-300">${d.desc}</div>
-                <div class="font-bold text-[#0089A7]">Note: ${d.tip}</div>
+            <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-bold">${d.num}</span>
+                <p class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+                  Name the shopping place and say what you can buy there!
+                </p>
+              </div>
+              <div class="space-y-2">
+                <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full py-2 rounded-xl bg-[#0089A7]/15 hover:bg-[#0089A7]/25 text-[#005A8D] dark:text-cyan-300 text-xs font-bold">
+                  Reveal Place &amp; Vocabulary
+                </button>
+                <div class="hidden p-3 rounded-xl bg-[#F0F6FA] dark:bg-[#071627] text-xs space-y-1">
+                  <div class="font-extrabold text-[#002B5C] dark:text-white">${d.name}</div>
+                  <div class="text-slate-600 dark:text-slate-300">${desc}</div>
+                  <div class="font-bold text-[#0089A7]">Note: ${tip}</div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     // ==================== 07: 4 SHOPPING STORIES + 5 COMPREHENSION QUESTIONS ====================
@@ -900,33 +981,43 @@
       {
         title: "SNEAKERS IN LONDON",
         author: "Liam, 25, UK",
-        text: "I collect casual trainers, and London is an amazing city for shoe lovers. Last Saturday, I went to a famous sports store near Oxford Street. I wanted a pair of white and green sneakers, but my size was sold out on the shelf. Luckily, a friendly shop assistant checked the computer and found one last pair in the stockroom! They were comfortable and even had a 20% student discount. I wore them all the way home.",
-        followUp: "Do you own a pair of shoes or trainers that you wear almost every day?",
-        photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+        textA1: "Liam likes trainers. Last Saturday in London, his size was sold out in the shop. A helper found one pair in the back with a 20% discount. Liam wore them home.",
+        textA2: "I collect casual trainers, and London is an amazing city for shoe lovers. Last Saturday, I went to a famous sports store near Oxford Street. I wanted a pair of white and green sneakers, but my size was sold out on the shelf. Luckily, a friendly shop assistant checked the computer and found one last pair in the stockroom! They were comfortable and even had a 20% student discount. I wore them all the way home.",
+        followUpA1: "What shoes do you wear a lot?",
+        followUpA2: "Do you own a pair of shoes or trainers that you wear almost every day?",
+        photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
         title: "NIGHT MARKET IN BANGKOK",
         author: "Nadia, 23, Thailand",
-        text: "In Bangkok, night markets are the best places to shop when the weather gets cooler. Every Friday evening, my friends and I walk past hundreds of small stalls with colorful lights. You can find light cotton shirts, handmade bags, and sunglasses at very cheap prices. If you buy two or three items from the same stall, the seller often gives you a special discount. After shopping, we always stop for fresh mango and sticky rice!",
-        followUp: "Do you like bargaining for a better price at markets, or do you prefer fixed prices?",
-        photo: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=900&q=80"
+        textA1: "In Bangkok, night markets open in the evening. Nadia and friends walk past small stalls with lights. They buy shirts, bags, and sunglasses for cheap prices, then eat mango and rice.",
+        textA2: "In Bangkok, night markets are the best places to shop when the weather gets cooler. Every Friday evening, my friends and I walk past hundreds of small stalls with colorful lights. You can find light cotton shirts, handmade bags, and sunglasses at very cheap prices. If you buy two or three items from the same stall, the seller often gives you a special discount. After shopping, we always stop for fresh mango and sticky rice!",
+        followUpA1: "Do you like street markets?",
+        followUpA2: "Do you like bargaining for a better price at markets, or do you prefer fixed prices?",
+        photo: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
         title: "VINTAGE TREASURES IN LYON",
         author: "Camille, 29, France",
-        text: "Three years ago, I stopped buying fast fashion and started shopping in second-hand boutiques. In my neighborhood in Lyon, there is a small vintage shop with clothes from the 1980s and 1990s. Every jacket and sweater is unique, and the quality of the fabric is often much better than modern cheap clothes. Last month, I found a heavy wool coat for only twenty-five euros. It looked brand-new!",
-        followUp: "What do you think are the best reasons to buy second-hand clothes?",
-        photo: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=80"
+        textA1: "Camille buys second-hand clothes in Lyon. A small shop has old jackets and sweaters. Last month, she bought a warm wool coat for €25.",
+        textA2: "Three years ago, I stopped buying fast fashion and started shopping in second-hand boutiques. In my neighborhood in Lyon, there is a small vintage shop with clothes from the 1980s and 1990s. Every jacket and sweater is unique, and the quality of the fabric is often much better than modern cheap clothes. Last month, I found a heavy wool coat for only twenty-five euros. It looked brand-new!",
+        followUpA1: "Do you like second-hand shops?",
+        followUpA2: "What do you think are the best reasons to buy second-hand clothes?",
+        photo: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
         title: "ONLINE SALES IN MADRID",
         author: "Hugo, 26, Spain",
-        text: "I hate crowded shopping malls on weekends, so I buy almost everything online. Before the winter sales start, I save the items I like in my online wishlist. When the prices drop at midnight, I order quickly before my size sells out. Last January, I ordered two shirts and a pair of trousers. One shirt was a little too tight around the shoulders, so I printed the return label and exchanged it for a larger size the next day.",
-        followUp: "What is the best or worst experience you have had buying clothes online?",
-        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
+        textA1: "Hugo likes shopping online. Before sales, he saves items in his list. He bought two shirts and trousers in January. One shirt was tight, so he changed the size.",
+        textA2: "I hate crowded shopping malls on weekends, so I buy almost everything online. Before the winter sales start, I save the items I like in my online wishlist. When the prices drop at midnight, I order quickly before my size sells out. Last January, I ordered two shirts and a pair of trousers. One shirt was a little too tight around the shoulders, so I printed the return label and exchanged it for a larger size the next day.",
+        followUpA1: "Do you buy clothes online?",
+        followUpA2: "What is the best or worst experience you have had buying clothes online?",
+        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       }
     ];
     let currentStoryIdx = 0;
+
+    function getStoryBodyText(st) { return currentLevel === 'A1' ? st.textA1 : st.textA2; }
 
     window.selectShopStory = (idx) => {
       currentStoryIdx = idx;
@@ -939,32 +1030,17 @@
       document.getElementById('storyPhotoBox').innerHTML = `<img src="${st.photo}" alt="${st.title}" class="w-full h-full object-cover" />`;
       document.getElementById('storyAuthorBadge').textContent = st.author;
       document.getElementById('storyHeading').textContent = st.title;
-      document.getElementById('storyParagraph').textContent = st.text;
-      document.getElementById('storyFollowUpQ').textContent = st.followUp;
+      document.getElementById('storyParagraph').textContent = getStoryBodyText(st);
+      document.getElementById('storyFollowUpQ').textContent = currentLevel === 'A1' ? st.followUpA1 : st.followUpA2;
     };
-    window.speakShopStory = () => speakText(SHOP_STORIES[currentStoryIdx].text);
+    window.speakShopStory = () => speakText(getStoryBodyText(SHOP_STORIES[currentStoryIdx]));
 
     const COMP_QUESTIONS = [
-      {
-        q: "1. Where did the shop assistant find Liam's sneaker size in London?",
-        ans: "In the stockroom (after checking the computer)."
-      },
-      {
-        q: "2. When do Nadia and her friends visit the night market in Bangkok?",
-        ans: "Every Friday evening (when the weather gets cooler)."
-      },
-      {
-        q: "3. How much did Camille pay for her heavy wool coat in Lyon?",
-        ans: "Only twenty-five euros (€25)."
-      },
-      {
-        q: "4. Why did Hugo exchange one of the shirts he ordered online?",
-        ans: "Because it was a little too tight around the shoulders."
-      },
-      {
-        q: "5. What discount did Liam get on his white and green sneakers?",
-        ans: "A 20% student discount."
-      }
+      { q: "1. Where did the shop assistant find Liam's sneaker size in London?", ans: "In the stockroom." },
+      { q: "2. When do Nadia and her friends visit the night market in Bangkok?", ans: "Every Friday evening." },
+      { q: "3. How much did Camille pay for her heavy wool coat in Lyon?", ans: "€25 (twenty-five euros)." },
+      { q: "4. Why did Hugo exchange one of the shirts he ordered online?", ans: "Because it was too tight." },
+      { q: "5. What discount did Liam get on his sneakers?", ans: "A 20% discount." }
     ];
 
     function renderCompQuestions() {
@@ -979,87 +1055,38 @@
       `).join('') + `
         <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-2xl p-4 space-y-2 shadow-sm">
           <p class="text-xs sm:text-sm font-extrabold text-[#0089A7]">6. Your Question (Ask a classmate!)</p>
-          <input type="text" placeholder="Write your own comprehension question about Liam, Nadia, Camille, or Hugo..." class="w-full px-3.5 py-2 rounded-xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 text-xs sm:text-sm outline-none" />
+          <input type="text" placeholder="Write your own question about the stories..." class="w-full px-3.5 py-2 rounded-xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 text-xs sm:text-sm outline-none" />
         </div>
       `;
     }
 
     // ==================== 08: FAVORITE OUTFIT SPEECH BUILDER ====================
     window.buildOutfitTalk = () => {
-      const item = document.getElementById('soItem').value.trim() || "my dark blue denim jacket";
-      const where = document.getElementById('soWhere').value.trim() || "at a small second-hand shop last autumn";
-      const style = document.getElementById('soStyle').value.trim() || "casual, loose, and soft cotton";
-      const price = document.getElementById('soPrice').value.trim() || "a great bargain because it was half price";
-      const when = document.getElementById('soWhen').value.trim() || "almost every weekend when I go out with friends";
-      const why = document.getElementById('soWhy').value.trim() || "it goes with everything and is super comfortable";
+      const item = document.getElementById('soItem').value.trim() || "my blue jacket";
+      const where = document.getElementById('soWhere').value.trim() || "in a shop last month";
+      const style = document.getElementById('soStyle').value.trim() || "casual and comfortable";
+      const price = document.getElementById('soPrice').value.trim() || "a good bargain";
+      const when = document.getElementById('soWhen').value.trim() || "at the weekend";
+      const why = document.getElementById('soWhy').value.trim() || "it is very comfortable";
 
-      document.getElementById('soOutputBox').textContent =
-        `One of my favorite items to wear is ${item}. I bought it ${where}. It is ${style}, and it was ${price}. I usually wear it ${when}, and I love it because ${why}.`;
+      document.getElementById('soOutputBox').textContent = currentLevel === 'A1'
+        ? `My favorite item is ${item}. I bought it ${where}. It is ${style} and it was ${price}. I wear it ${when} because ${why}.`
+        : `One of my favorite items to wear is ${item}. I bought it ${where}. It is ${style}, and it was ${price}. I usually wear it ${when}, and I love it because ${why}.`;
     };
     window.speakOutfitTalk = () => speakText(document.getElementById('soOutputBox').textContent);
 
-    // ==================== 09: CHECKOUT RUSH GAME ====================
+    // ==================== 09: CHECKOUT RUSH GAME (10 ROUNDS) ====================
     const SH_GAME_ROUNDS = [
-      {
-        prompt: "Customer: 'Excuse me, where can I put this jacket on to check the size?' — Where should they go?",
-        opts: ["To the fitting room.", "To the waiting room.", "To the stockroom."],
-        ans: 0,
-        explain: "The 'fitting room' is where customers try clothes on in a store."
-      },
-      {
-        prompt: "You want to return a sweater that doesn't fit. What piece of paper do you need to show the cashier?",
-        opts: ["The recipe.", "The receipt.", "The menu."],
-        ans: 1,
-        explain: "A 'receipt' is the proof of purchase from a store."
-      },
-      {
-        prompt: "These jeans feel uncomfortable because they are too small around the legs. They are too...",
-        opts: ["loose", "tight", "plain"],
-        ans: 1,
-        explain: "The opposite of 'loose' is 'tight'."
-      },
-      {
-        prompt: "Shop Assistant: 'Sorry, we don't have any medium T-shirts left today.' — They are...",
-        opts: ["in stock", "sold out", "second-hand"],
-        ans: 1,
-        explain: "When zero items remain in the store, they are 'sold out'."
-      },
-      {
-        prompt: "A winter coat usually costs €120, but today it is €50! That price is a fantastic...",
-        opts: ["bargain", "refund", "receipt"],
-        ans: 0,
-        explain: "A 'bargain' is something bought at a much lower price than normal."
-      },
-      {
-        prompt: "In Camille's story, where does she like buying clothes in Lyon?",
-        opts: ["At a large airport duty-free shop.", "In a small vintage / second-hand boutique.", "Only in supermarkets."],
-        ans: 1,
-        explain: "Camille shops in a small vintage shop with 1980s and 1990s clothes."
-      },
-      {
-        prompt: "What does 'window shopping' mean?",
-        opts: ["Buying new windows for your house.", "Looking at items in shop windows without buying anything.", "Shopping online late at night."],
-        ans: 1,
-        explain: "'Window shopping' means browsing displays just for fun without buying."
-      },
-      {
-        prompt: "A T-shirt with one single color and no stripes, flowers, or drawings is...",
-        opts: ["patterned", "plain", "heavy"],
-        ans: 1,
-        explain: "'Plain' (one solid color) is the opposite of 'patterned'."
-      },
-      {
-        prompt: "In Hugo's story, how does he prepare before the online winter sales begin?",
-        opts: ["He saves the items he likes in his online wishlist.", "He sleeps until noon the next day.", "He calls the warehouse."],
-        ans: 0,
-        explain: "Hugo saves his favorite items in his wishlist so he can order fast at midnight."
-      },
-      {
-        prompt: "You bring back a broken pair of headphones and ask for your money back. You ask for a...",
-        opts: ["discount", "refund", "bargain"],
-        ans: 1,
-        explain: "Getting your money back when returning a product is called a 'refund'."
-      }
+      { promptA1: "Where do you try on a jacket in a shop?", promptA2: "Customer: 'Excuse me, where can I put this jacket on to check the size?' — Where should they go?", opts: ["To the fitting room.", "To the waiting room.", "To the stockroom."], ans: 0, explain: "You try clothes on in the 'fitting room'." },
+      { promptA1: "What paper shows you paid in a shop?", promptA2: "You want to return a sweater that doesn't fit. What piece of paper do you need to show the cashier?", opts: ["The recipe.", "The receipt.", "The menu."], ans: 1, explain: "A 'receipt' is proof of purchase." },
+      { promptA1: "Jeans that are too small on your legs are...", promptA2: "These jeans feel uncomfortable because they are too small around the legs. They are too...", opts: ["loose", "tight", "plain"], ans: 1, explain: "The opposite of 'loose' is 'tight'." },
+      { promptA1: "No medium T-shirts are left. They are...", promptA2: "Shop Assistant: 'Sorry, we don't have any medium T-shirts left today.' — They are...", opts: ["in stock", "sold out", "second-hand"], ans: 1, explain: "When none are left, they are 'sold out'." },
+      { promptA1: "A €120 coat for €50 is a great...", promptA2: "A winter coat usually costs €120, but today it is €50! That price is a fantastic...", opts: ["bargain", "refund", "receipt"], ans: 0, explain: "A low price deal is a 'bargain'." },
+      { promptA1: "Where does Camille buy clothes in Lyon?", promptA2: "In Camille's story, where does she like buying clothes in Lyon?", opts: ["At an airport shop.", "In a small vintage shop.", "In a supermarket."], ans: 1, explain: "Camille shops in a small vintage shop." },
+      { promptA1: "What is 'window shopping'?", promptA2: "What does 'window shopping' mean?", opts: ["Buying windows.", "Looking at shop windows without buying.", "Shopping at night."], ans: 1, explain: "'Window shopping' is looking at shop displays without buying." },
+      { promptA1: "A shirt with one color and no patterns is...", promptA2: "A T-shirt with one single color and no stripes, flowers, or drawings is...", opts: ["patterned", "plain", "heavy"], ans: 1, explain: "One solid color is 'plain'." },
+      { promptA1: "What does Hugo save before online sales?", promptA2: "In Hugo's story, how does he prepare before the online winter sales begin?", opts: ["Items in his wishlist.", "Nothing at all.", "A phone call."], ans: 0, explain: "Hugo saves items in his wishlist." },
+      { promptA1: "You return a bag and get money back. This is a...", promptA2: "You bring back a broken pair of headphones and ask for your money back. You ask for a...", opts: ["discount", "refund", "bargain"], ans: 1, explain: "Money back is a 'refund'." }
     ];
 
     let shRound = 0;
@@ -1084,12 +1111,14 @@
       }, 1000);
     }
 
+    function getShPrompt(r) { return currentLevel === 'A1' ? r.promptA1 : r.promptA2; }
+
     function renderShGame() {
       const idx = shRound % SH_GAME_ROUNDS.length;
       const r = SH_GAME_ROUNDS[idx];
       shAnswered = false;
       document.getElementById('shRoundBadge').textContent = `ROUND ${idx + 1} / ${SH_GAME_ROUNDS.length}`;
-      document.getElementById('shGamePrompt').textContent = r.prompt;
+      document.getElementById('shGamePrompt').textContent = getShPrompt(r);
       document.getElementById('shGameFeedback').classList.add('hidden');
       document.getElementById('shGameOptions').innerHTML = r.opts.map((opt, i) => `
         <button type="button" onclick="pickShGameOption(${i})" class="text-left p-4 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] hover:border-[#0089A7] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 text-sm font-bold transition">
@@ -1099,7 +1128,7 @@
       if (currentStage === 8) startShGameClock();
     }
 
-    window.speakShGame = () => speakText(SH_GAME_ROUNDS[shRound % SH_GAME_ROUNDS.length].prompt);
+    window.speakShGame = () => speakText(getShPrompt(SH_GAME_ROUNDS[shRound % SH_GAME_ROUNDS.length]));
 
     window.pickShGameOption = (picked) => {
       if (shAnswered) return;
@@ -1132,15 +1161,50 @@
       renderShGame();
     };
 
+    // ==================== LEVEL SWITCHER ====================
+    function applyLevelUI() {
+      const meta = LEVEL_META[currentLevel];
+      const isA1 = currentLevel === 'A1';
+
+      document.getElementById('lvlBtnA1').className = isA1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-cyan-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+      document.getElementById('lvlBtnA2').className = !isA1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-cyan-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+
+      document.getElementById('headerLevelBadge').textContent = meta.badge;
+      document.getElementById('coverKicker').textContent = meta.kicker;
+      document.getElementById('coverSub').textContent = meta.sub;
+      document.getElementById('coverPillText').textContent = meta.pill;
+      document.getElementById('coverDesc').textContent = meta.desc;
+      document.getElementById('leadStageHeading').textContent = meta.leadHeading;
+      document.getElementById('leadStageHint').textContent = meta.leadHint;
+      document.getElementById('oppSubText').textContent = meta.oppSub;
+      document.getElementById('outfitSubText').textContent = meta.outfitSub;
+      document.getElementById('outfitPointsList').innerHTML = meta.outfitPoints.map(pt => `<li class="p-2.5 rounded-xl bg-[#F0F6FA] dark:bg-[#071627]">${pt}</li>`).join('');
+
+      renderLead();
+      renderShopQuiz();
+      renderTalkStage();
+      renderShopPics();
+      selectShopStory(currentStoryIdx);
+      renderShGame();
+      lucide.createIcons();
+    }
+
+    window.setLessonLevel = (lvl) => {
+      if (lvl !== 'A1' && lvl !== 'A2') return;
+      currentLevel = lvl;
+      localStorage.setItem('provoShoppingLevel', currentLevel);
+      applyLevelUI();
+    };
+
     // Init all stages
-    renderShGame();
     goStage(0);
-    renderLead();
-    renderShopQuiz();
     initOppositesGame();
-    renderShopPics();
-    selectShopStory(0);
     renderCompQuestions();
+    applyLevelUI();
     lucide.createIcons();
   </script>
 </body>

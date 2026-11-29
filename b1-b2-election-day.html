@@ -31,28 +31,39 @@
 
   <!-- Sticky Top Bar -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-rose-400/35 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Fila 1 izquierda: Logo + Etiqueta corta de nivel -->
+      <div class="flex items-center gap-2.5 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="PROVO">
           <img
-            src="https://i.postimg.cc/vBt4qH44/download.png"
-            alt="PROVO"
-            class="h-8 w-auto object-contain block"
+            src="./provo-lab.svg"
+            alt="PROVO Lab"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
             onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-300/45 text-rose-100 text-[11px] font-bold tracking-wider">
-          B1 / B2 · CIVIC LIFE
+        <span id="headerLevelBadge" class="px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-300/45 text-rose-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
+          B1
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-rose-200">
           01 · BRIEFING
         </span>
       </div>
 
-      <div id="stagePills" class="flex items-center gap-1 overflow-x-auto py-1"></div>
+      <!-- Fila 2 en móvil/tablet / Centro en escritorio: Números de los stages -->
+      <div
+        id="stagePills"
+        class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
+      ></div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Fila 1 derecha: Selector B1/B2 + Botones -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
+        <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (B1 / B2)">
+          <button id="lvlBtnB1" type="button" onclick="setLessonLevel('B1')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-400 text-slate-950 transition">B1</button>
+          <button id="lvlBtnB2" type="button" onclick="setLessonLevel('B2')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B2</button>
+        </div>
+
         <button
           id="themeBtn"
           type="button"
@@ -63,7 +74,7 @@
         </button>
         <a
           href="index.html"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
         >
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">PORTAL</span>
@@ -71,7 +82,7 @@
       </div>
     </div>
     <div class="w-full h-1.5 bg-black/25">
-      <div id="stageProgress" class="h-full bg-rose-400 transition-all duration-300" style="width: 14.28%"></div>
+      <div id="stageProgress" class="h-full bg-rose-400 transition-all duration-300" style="width: 12.5%"></div>
     </div>
   </header>
 
@@ -83,39 +94,33 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
         <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1050&q=80"
+            src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
             alt="Ballot box on election day"
             class="w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/25 to-transparent"></div>
           <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span class="text-xs font-bold tracking-widest text-rose-300 uppercase">PROVO · Civic &amp; Practical English</span>
-            <p class="text-sm font-semibold text-slate-200">Polling Stations · Ballots · Turnout · Process &amp; Logistics</p>
+            <span id="coverKicker" class="text-xs font-bold tracking-widest text-rose-300 uppercase"></span>
+            <p id="coverSub" class="text-sm font-semibold text-slate-200"></p>
           </div>
         </div>
 
         <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
           <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-700 dark:text-rose-300 text-xs font-bold tracking-wider">
             <i data-lucide="landmark" class="w-4 h-4"></i>
-            <span>B1 / B2 · CONVERSATION CLASS</span>
+            <span id="coverPillText"></span>
           </span>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
             Election Day: <span class="text-rose-600 dark:text-rose-400">Behind the Scenes</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Explore how an election day actually runs from morning setup to the evening count—focusing on civic logistics, voter habits, institutional vocabulary, passive process structures, and practical dilemmas.
-          </p>
+          <p id="coverDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
 
           <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 space-y-2">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Neutral Warm-Up Prompt</div>
-            <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">
-              “How does the atmosphere in a town or city change on an election Sunday compared to a regular weekend?”
-            </p>
-            <p class="text-xs text-slate-600 dark:text-slate-300">
-              Discourse frame: <em>“What stands out to me on election Sundays is...”</em> or <em>“In my neighborhood, people usually...”</em>
-            </p>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Warm-Up Prompt</div>
+            <p id="warmupPromptText" class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white"></p>
+            <p id="warmupFrameText" class="text-xs text-slate-600 dark:text-slate-300"></p>
           </div>
 
           <div class="pt-1">
@@ -132,113 +137,134 @@
       </div>
     </section>
 
-    <!-- ==================== 02: 10 NEUTRAL SPEAKING CARDS + VOICE RECORDER ==================== -->
+    <!-- ==================== 02: CONVERSATION CARDS (1 BY 1 OR ALL CARDS) + VOICE RECORDER ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-rose-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 02 · Civic Conversation &amp; Voice Notes</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">10 Discussion Cards: Process, Habits &amp; Logistics</h2>
+          <h2 id="elStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Share observations about how voting works in practice.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25">
+            <button id="btnElSingle" type="button" onclick="setElView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
+            <button id="btnElAll" type="button" onclick="setElView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+          </div>
+          <p id="elStageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl max-w-4xl mx-auto w-full">
-        <div id="elPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div id="elSingleWrap" class="grid grid-cols-1 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
+            <div class="grid grid-cols-1 md:grid-cols-12">
+              <div id="elPhotoBox" class="md:col-span-5 h-56 md:h-auto bg-[#091726] relative overflow-hidden"></div>
 
-        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span id="elBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 10</span>
-                <span id="elTag" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold"></span>
+              <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span id="elBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 10</span>
+                      <span id="elTag" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold"></span>
+                    </div>
+                    <button type="button" onclick="speakElQ()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                      <span>Listen</span>
+                    </button>
+                  </div>
+
+                  <h3 id="elQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+                  <p id="elFollow" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+
+                  <div>
+                    <button type="button" onclick="document.getElementById('elStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300 hover:underline">
+                      <i data-lucide="message-square" class="w-4 h-4"></i>
+                      <span id="elStartersBtnLabel"></span>
+                    </button>
+                    <div id="elStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 text-xs space-y-1"></div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+                  <button type="button" onclick="stepEl(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+                  <div id="elDots" class="flex flex-wrap gap-1"></div>
+                  <button type="button" onclick="stepEl(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+                </div>
               </div>
-              <button type="button" onclick="speakElQ()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                <span>Listen</span>
-              </button>
-            </div>
-
-            <h3 id="elQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-            <p id="elFollow" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
-
-            <div>
-              <button type="button" onclick="document.getElementById('elStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300 hover:underline">
-                <i data-lucide="message-square" class="w-4 h-4"></i>
-                <span>B1 / B2 Discourse Frames</span>
-              </button>
-              <div id="elStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 text-xs space-y-1"></div>
-            </div>
-
-            <!-- Voice Note Recorder -->
-            <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Optional Voice Note</span>
-                <span id="recTimer" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Ready</span>
-              </div>
-
-              <input
-                id="elStudentName"
-                type="text"
-                placeholder="Your name (e.g. Marc Soler)"
-                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-rose-400"
-              />
-
-              <div class="flex flex-wrap items-center gap-2">
-                <button
-                  id="btnRecStart"
-                  type="button"
-                  onclick="startVoiceRec()"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
-                >
-                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-                  <span>Record</span>
-                </button>
-                <button
-                  id="btnRecStop"
-                  type="button"
-                  onclick="stopVoiceRec()"
-                  disabled
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-700 disabled:opacity-40 text-white text-xs font-bold transition"
-                >
-                  <i data-lucide="square" class="w-3.5 h-3.5"></i>
-                  <span>Stop</span>
-                </button>
-                <button
-                  id="btnSendAudioDrive"
-                  type="button"
-                  onclick="sendAudioToDrive()"
-                  disabled
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#002B5C] hover:bg-rose-600 disabled:opacity-40 text-white text-xs font-bold transition"
-                >
-                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                  <span id="sendAudioLabel">Send Audio to Teacher</span>
-                </button>
-              </div>
-
-              <audio id="recPlayback" controls class="hidden w-full h-9"></audio>
-              <div id="recFeedback" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
             </div>
           </div>
 
-          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="stepEl(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-            <div id="elDots" class="flex flex-wrap gap-1"></div>
-            <button type="button" onclick="stepEl(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+          <div id="elAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Voice Note Recorder Column -->
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-xl">
+          <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            alt="Recording a speaking response"
+            class="h-36 w-full object-cover"
+          />
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Optional Voice Note</span>
+              <span id="recTimer" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Ready</span>
+            </div>
+
+            <input
+              id="elStudentName"
+              type="text"
+              placeholder="Your name (e.g. Marc Soler)"
+              class="w-full px-3 py-2 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-rose-400"
+            />
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btnRecStart"
+                type="button"
+                onclick="startVoiceRec()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                <span>Record</span>
+              </button>
+              <button
+                id="btnRecStop"
+                type="button"
+                onclick="stopVoiceRec()"
+                disabled
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-700 disabled:opacity-40 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                <span>Stop</span>
+              </button>
+              <button
+                id="btnSendAudioDrive"
+                type="button"
+                onclick="sendAudioToDrive()"
+                disabled
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#002B5C] hover:bg-rose-600 disabled:opacity-40 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <span id="sendAudioLabel">Send Audio to Teacher</span>
+              </button>
+            </div>
+
+            <audio id="recPlayback" controls class="hidden w-full h-9"></audio>
+            <div id="recFeedback" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 03: 12 CIVIC & ELECTORAL VOCABULARY CARDS ==================== -->
+    <!-- ==================== 03: CIVIC & ELECTORAL VOCABULARY CARDS (1 BY 1 OR ALL CARDS) ==================== -->
     <section data-stage="2" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-rose-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 03 · Institutional Vocabulary</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">12 Key Election &amp; Voting Terms</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Key Election &amp; Voting Terms</h2>
         </div>
         <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 self-start sm:self-auto">
           <button id="btnEvSingle" type="button" onclick="setEvMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
-          <button id="btnEvGrid" type="button" onclick="setEvMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All 12 Terms</button>
+          <button id="btnEvGrid" type="button" onclick="setEvMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
         </div>
       </div>
 
@@ -262,26 +288,23 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <article class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-lg">
           <img
-            src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1050&q=80"
+            src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
             alt="Polling station preparation"
             class="h-48 w-full object-cover"
           />
-          <div id="elReadingBody" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
-            <p>
-              For most voters, casting a ballot takes less than ten minutes. Yet behind that brief visit to a local school or community center lies a carefully coordinated civic operation run largely by ordinary citizens.
-            </p>
-            <p>
-              Before polling stations open—typically at 8:00 or 9:00 a.m.—poll workers arrive early to check the sealed ballot boxes, organize the printed ballot papers, and verify the electoral roll. In several European countries, including Spain, polling station staff are selected at random from registered voters, while in others they are trained civic volunteers or municipal employees.
-            </p>
-            <p>
-              Throughout the day, voters present their ID, have their names ticked off the register, and step behind a privacy screen or into a polling booth before dropping their envelope into the box. Postal votes that arrived earlier are added only after the doors close. Once voting ends, every single ballot is unfolded and counted by hand in front of accredited observers, and the official tally is signed before being transmitted to the central database.
-            </p>
-          </div>
+          <div id="elReadingBody" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></div>
         </article>
 
-        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Comprehension Check (4 Questions)</span>
-          <div id="readingQuizBox" class="space-y-4"></div>
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            alt="Checking election facts and rules"
+            class="h-36 w-full object-cover"
+          />
+          <div class="p-6 space-y-4">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Comprehension Check (4 Questions)</span>
+            <div id="readingQuizBox" class="space-y-4"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -291,39 +314,48 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 05 · Grammar Spotlight</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Describing Official Rules &amp; Procedures (B1 / B2)</h2>
+          <h2 id="gramStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">Process Passive + Institutional Modals</span>
+        <span id="gramStageBadge" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold"></span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-5 space-y-2 shadow-sm">
-          <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">1. PROCESS PASSIVE</span>
-          <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">be + past participle</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300">Used when the step itself matters more than who performs it.</p>
-          <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
-            <div>• Ballot boxes <strong>are sealed</strong> before voting begins.</div>
-            <div>• Every paper ballot <strong>is counted</strong> by hand at night.</div>
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Ballot box process" class="h-32 w-full object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">1. PROCESS PASSIVE</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">be + past participle</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Used when the step itself matters more than who performs it.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
+              <div>• Ballot boxes <strong>are sealed</strong> before voting begins.</div>
+              <div>• Every paper ballot <strong>is counted</strong> by hand at night.</div>
+            </div>
           </div>
         </div>
 
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-5 space-y-2 shadow-sm">
-          <span class="px-2.5 py-1 rounded-lg bg-rose-700 text-white text-xs font-extrabold">2. OBLIGATION &amp; RULES</span>
-          <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">have to / must / be required to</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300">Formal and everyday ways to explain voter and staff duties.</p>
-          <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
-            <div>• Voters <strong>have to show</strong> valid photo ID.</div>
-            <div>• Poll workers <strong>are required to stay</strong> until the tally is signed.</div>
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Official rules and checklist" class="h-32 w-full object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <span class="px-2.5 py-1 rounded-lg bg-rose-700 text-white text-xs font-extrabold">2. OBLIGATION &amp; RULES</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">have to / must / be required to</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Formal and everyday ways to explain voter and staff duties.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
+              <div>• Voters <strong>have to show</strong> valid photo ID.</div>
+              <div>• Poll workers <strong>are required to stay</strong> until the tally is signed.</div>
+            </div>
           </div>
         </div>
 
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-5 space-y-2 shadow-sm">
-          <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">3. PERMISSION &amp; OPTIONS</span>
-          <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">be allowed to / can apply for</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300">Explaining alternatives like postal ballots or time off work.</p>
-          <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
-            <div>• Citizens away from home <strong>can apply for</strong> a postal vote.</div>
-            <div>• Employees <strong>are allowed to take</strong> paid time off to vote.</div>
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Postal voting options" class="h-32 w-full object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">3. PERMISSION &amp; OPTIONS</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">be allowed to / can apply for</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Explaining alternatives like postal ballots or time off work.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
+              <div>• Citizens away from home <strong>can apply for</strong> a postal vote.</div>
+              <div>• Employees <strong>are allowed to take</strong> paid time off to vote.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -352,20 +384,25 @@
         </div>
       </div>
 
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-6 sm:p-9 max-w-4xl mx-auto w-full space-y-6 shadow-xl">
-        <div class="flex items-center justify-between gap-2">
-          <span id="elRoundBadge" class="px-3.5 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">ROUND 1 / 6</span>
-          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Civic Vocabulary &amp; Protocol</span>
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 max-w-4xl mx-auto w-full shadow-xl">
+        <div id="elGamePhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+        <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="elRoundBadge" class="px-3.5 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">ROUND 1 / 6</span>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Civic Vocabulary &amp; Protocol</span>
+            </div>
 
-        <h3 id="elPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-        <div id="elOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        <div id="elFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+            <h3 id="elPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="elOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="elFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          </div>
 
-        <div class="flex justify-end">
-          <button type="button" onclick="nextElRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-rose-600 text-white text-xs sm:text-sm font-bold">
-            Next Scenario →
-          </button>
+          <div class="flex justify-end">
+            <button type="button" onclick="nextElRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-rose-600 text-white text-xs sm:text-sm font-bold">
+              Next Scenario →
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -377,22 +414,44 @@
           <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 07 · Civic Logistics Clinic</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">How Would You Organize Voting? (4 Civic Dilemmas)</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">1 Dilemma at a Time · B1 / B2</span>
+        <span id="debateBadgeTop" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold"></span>
       </div>
 
       <div id="debateSingleBox" class="max-w-4xl mx-auto w-full"></div>
 
-      <div class="max-w-4xl mx-auto w-full p-5 rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
-        <div class="space-y-1">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Balanced B1 / B2 Phrases</span>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            <strong>• On the one hand..., on the other hand...</strong> &nbsp;|&nbsp; <strong>• From a practical point of view...</strong> &nbsp;|&nbsp; <strong>• The main drawback would be...</strong>
-          </p>
+      <div class="max-w-4xl mx-auto w-full rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-4 h-36 md:h-auto bg-[#091726] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Discussion phrases for civic debate" class="w-full h-full object-cover" />
+          </div>
+          <div class="md:col-span-8 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Balanced Phrases</span>
+              <p id="balancedPhrasesText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+            </div>
+            <button type="button" onclick="goStage(1)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-600 text-white text-xs font-bold shrink-0 transition">
+              Record Final Reflection →
+            </button>
+          </div>
         </div>
-        <button type="button" onclick="goStage(1)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-600 text-white text-xs font-bold shrink-0 transition">
-          Record Final Reflection →
-        </button>
       </div>
+    </section>
+
+    <!-- ==================== 08: REVIEW & TAKEAWAY CARDS (1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-rose-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 08 · Key Takeaways &amp; Review</span>
+          <h2 id="revHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+        </div>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 self-start sm:self-auto">
+          <button id="btnRevSingle" type="button" onclick="setRevMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
+          <button id="btnRevGrid" type="button" onclick="setRevMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        </div>
+      </div>
+
+      <div id="revSingleBox" class="max-w-4xl mx-auto w-full"></div>
+      <div id="revGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
   </main>
@@ -406,7 +465,7 @@
       </button>
 
       <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
-        01 / 07
+        01 / 08
       </span>
 
       <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-700 disabled:opacity-30 text-xs font-bold text-white transition">
@@ -426,9 +485,11 @@
       "04 · READING",
       "05 · GRAMMAR SPOTLIGHT",
       "06 · LOGISTICS RUSH",
-      "07 · CIVIC CLINIC"
+      "07 · CIVIC CLINIC",
+      "08 · REVIEW CARDS"
     ];
 
+    let currentLevel = localStorage.getItem('provoElectionLevel') === 'B2' ? 'B2' : 'B1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
@@ -512,29 +573,95 @@
       window.speechSynthesis.speak(u);
     }
 
-    // ==================== 02: 10 NEUTRAL CONVERSATION CARDS + VOICE RECORDER ====================
+    // ==================== LEVEL META (SAME MATERIAL, B1 CLEAR vs B2 NUANCED) ====================
+    const LEVEL_META = {
+      B1: {
+        badge: "B1",
+        kicker: "PROVO · B1 Intermediate Civic English",
+        sub: "Polling Stations · Ballots · Turnout · Rules",
+        pillText: "B1 · CLEAR & PRACTICAL",
+        desc: "Talk about how election day works in clear English. Explore 10 discussion cards with voice notes, 12 civic terms, a reading text, passive & modal rules, Logistics Rush, civic dilemmas, and review cards.",
+        warmupPrompt: "“How is a town or city different on an election Sunday and a normal weekend?”",
+        warmupFrame: "Starter: “On an election Sunday, I notice...” or “In my town, people usually...”",
+        elHeading: "Discussion Cards: Process, Habits & Logistics",
+        elSub: "Share simple ideas about how voting works.",
+        startersBtn: "B1 Speaking Starters",
+        readingParas: [
+          "<p>For most voters, casting a ballot takes only a few minutes. Behind that short visit to a school or local hall is a busy day of work by ordinary citizens.</p>",
+          "<p>Before polling stations open—often at 8:00 or 9:00 a.m.—poll workers check sealed ballot boxes, prepare ballot papers, and check the electoral roll. In countries like Spain, people at the table are chosen at random from registered voters, while in other places volunteers or local staff help.</p>",
+          "<p>During the day, voters show their ID, get their name checked, vote in private inside a polling booth, and put their envelope in the box. Postal votes are counted after the doors close. At night, every ballot is counted by hand in front of observers, and the final result is signed and sent in.</p>"
+        ],
+        gramHeading: "Describing Official Rules & Procedures (B1)",
+        gramBadge: "Process Passive + Modals",
+        debateBadgeTop: "1 Dilemma at a Time · B1",
+        balancedPhrases: "<strong>• I think... because...</strong> &nbsp;|&nbsp; <strong>• On the other hand...</strong> &nbsp;|&nbsp; <strong>• A good point is that...</strong>",
+        revHeading: "Key Takeaways & Review Cards (B1)"
+      },
+      B2: {
+        badge: "B2",
+        kicker: "PROVO · B2 Upper-Intermediate Civic English",
+        sub: "Polling Stations · Ballots · Turnout · Process & Logistics",
+        pillText: "B2 · ANALYTICAL & NUANCED",
+        desc: "Explore how an election day actually runs from morning setup to the evening count—focusing on civic logistics, voter habits, institutional vocabulary, passive process structures, and practical dilemmas.",
+        warmupPrompt: "“How does the atmosphere in a town or city change on an election Sunday compared to a regular weekend?”",
+        warmupFrame: "Discourse frame: “What stands out to me on election Sundays is...” or “In my neighborhood, people usually...”",
+        elHeading: "Discussion Cards: Process, Habits & Logistics",
+        elSub: "Share observations about how voting works in practice.",
+        startersBtn: "B2 Discourse Frames",
+        readingParas: [
+          "<p>For most voters, casting a ballot takes less than ten minutes. Yet behind that brief visit to a local school or community center lies a carefully coordinated civic operation run largely by ordinary citizens.</p>",
+          "<p>Before polling stations open—typically at 8:00 or 9:00 a.m.—poll workers arrive early to check the sealed ballot boxes, organize the printed ballot papers, and verify the electoral roll. In several European countries, including Spain, polling station staff are selected at random from registered voters, while in others they are trained civic volunteers or municipal employees.</p>",
+          "<p>Throughout the day, voters present their ID, have their names ticked off the register, and step behind a privacy screen or into a polling booth before dropping their envelope into the box. Postal votes that arrived earlier are added only after the doors close. Once voting ends, every single ballot is unfolded and counted by hand in front of accredited observers, and the official tally is signed before being transmitted to the central database.</p>"
+        ],
+        gramHeading: "Describing Official Rules & Procedures (B2)",
+        gramBadge: "Process Passive + Institutional Modals",
+        debateBadgeTop: "1 Dilemma at a Time · B2",
+        balancedPhrases: "<strong>• On the one hand..., on the other hand...</strong> &nbsp;|&nbsp; <strong>• From a practical point of view...</strong> &nbsp;|&nbsp; <strong>• The main drawback would be...</strong>",
+        revHeading: "Key Takeaways & Review Cards (B2)"
+      }
+    };
+
+    // ==================== 02: 10 CONVERSATION CARDS (1 BY 1 DEFAULT OR ALL CARDS) ====================
     const EL_CARDS = [
-      { tag: "Sunday Atmosphere", q: "How does a typical election Sunday feel in your town or city compared to an ordinary weekend?", follow: "Are streets and cafés busier or quieter than usual?", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=950&q=80", starters: ["• Usually the morning feels quite lively around schools and cafés.", "• People often combine going to vote with a walk or coffee."] },
-      { tag: "Polling Station Duty", q: "Have you—or anyone you know—ever been called to work at a polling station for the day?", follow: "What do you think is the hardest part of spending 13 or 14 hours at a ballot table?", photo: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=950&q=80", starters: ["• A friend of mine had to be at the school by 8 a.m. and...", "• I imagine staying focused during the late-night count is exhausting."] },
-      { tag: "In-Person vs. Postal", q: "What are the practical pros and cons of voting in person versus applying for a postal vote?", follow: "Think about students away from home, shift workers, or travelers.", photo: "https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&fit=crop&w=950&q=80", starters: ["• Postal voting is super helpful if you live or study in another city.", "• On the other hand, applying ahead of time takes extra planning."] },
-      { tag: "Voter Turnout", q: "What everyday factors—such as weather, opening hours, or clear information—affect voter turnout?", follow: "Why do some people stay home even when they care about local issues?", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=950&q=80", starters: ["• Bad weather or long queues can discourage people who are in a rush.", "• Clear information about where to go makes a noticeable difference."] },
-      { tag: "First Time Voting", q: "Do you remember the first time you went to a polling station, or how you pictured the process?", follow: "Was it simpler or more formal than you expected?", photo: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=950&q=80", starters: ["• At first I wasn't sure which table to go to, so I checked the list outside.", "• Everything felt surprisingly calm and well organized."] },
-      { tag: "Election Night", q: "Do you ever watch the live count and results on Sunday evening, or do you prefer reading a summary on Monday?", follow: "Why do evening broadcasts get so much attention?", photo: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=950&q=80", starters: ["• I usually check the main headlines before going to sleep.", "• Watching live maps and percentages can feel a bit like a sports final."] },
-      { tag: "Everyday Venues", q: "What kinds of buildings—such as primary schools, libraries, or sports centers—are used as polling stations in your area?", follow: "Does it feel unusual walking into a classroom or gym on a Sunday to vote?", photo: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=950&q=80", starters: ["• In my neighborhood, local primary schools are always used as polling stations.", "• It feels a bit nostalgic walking past school corridors on a Sunday morning."] },
-      { tag: "Information Overload", q: "In the weeks leading up to an election, how do people avoid feeling overwhelmed by headlines and social media?", follow: "Where do you look for clear, factual information on practical issues?", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=950&q=80", starters: ["• Many people mute noisy social feeds and stick to a couple of reliable outlets.", "• Comparing short summaries is easier than following every daily headline."] },
-      { tag: "Compulsory vs. Voluntary", q: "In countries like Australia or Belgium, voting is compulsory by law, whereas elsewhere it is voluntary. How does that change things?", follow: "Would a mandatory system work well everywhere?", photo: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=950&q=80", starters: ["• When voting is compulsory, turnout is naturally much higher.", "• However, some people feel participation should remain a personal choice."] },
-      { tag: "Voter Cards & Queues", q: "How are voters organized by surname or street at local polling stations so people find their ballot table quickly?", follow: "Have you ever seen long queues at peak hours, or is it usually quick?", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=950&q=80", starters: ["• Usually the tables are divided alphabetically by surname, so you check the sign at the entrance.", "• Midday tends to be busier, whereas early morning or late afternoon is much faster."] }
+      { tag: "Sunday Atmosphere", qB1: "How does a town or city feel on an election Sunday?", qB2: "How does a typical election Sunday feel in your town or city compared to an ordinary weekend?", fB1: "Are streets and cafés busy or quiet?", fB2: "Are streets and cafés busier or quieter than usual?", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• The streets near schools feel...", "• People often go for coffee after voting."], sB2: ["• Usually the morning feels quite lively around schools and cafés.", "• People often combine going to vote with a walk or coffee."] },
+      { tag: "Polling Station Duty", qB1: "Do you know anyone who worked at a polling station?", qB2: "Have you—or anyone you know—ever been called to work at a polling station for the day?", fB1: "Is a long day at the table tiring?", fB2: "What do you think is the hardest part of spending 13 or 14 hours at a ballot table?", photo: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• Someone I know had to arrive early and...", "• Staying there all day and night is..."], sB2: ["• A friend of mine had to be at the school by 8 a.m. and...", "• I imagine staying focused during the late-night count is exhausting."] },
+      { tag: "In-Person vs. Postal", qB1: "Is voting in person or by post better?", qB2: "What are the practical pros and cons of voting in person versus applying for a postal vote?", fB1: "Think about travel or work.", fB2: "Think about students away from home, shift workers, or travelers.", photo: "https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• Voting by post is useful when...", "• Going in person is easy because..."], sB2: ["• Postal voting is super helpful if you live or study in another city.", "• On the other hand, applying ahead of time takes extra planning."] },
+      { tag: "Voter Turnout", qB1: "What helps more people go and vote?", qB2: "What everyday factors—such as weather, opening hours, or clear information—affect voter turnout?", fB1: "Does rain or long lines stop people?", fB2: "Why do some people stay home even when they care about local issues?", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• Bad weather or long lines can...", "• Clear information helps people..."], sB2: ["• Bad weather or long queues can discourage people who are in a rush.", "• Clear information about where to go makes a noticeable difference."] },
+      { tag: "First Time Voting", qB1: "What do you remember about your first time voting?", qB2: "Do you remember the first time you went to a polling station, or how you pictured the process?", fB1: "Was it easy or nervous?", fB2: "Was it simpler or more formal than you expected?", photo: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• At first I checked the list outside to...", "• It was simple and calm."], sB2: ["• At first I wasn't sure which table to go to, so I checked the list outside.", "• Everything felt surprisingly calm and well organized."] },
+      { tag: "Election Night", qB1: "Do you watch results on Sunday night or read them on Monday?", qB2: "Do you ever watch the live count and results on Sunday evening, or do you prefer reading a summary on Monday?", fB1: "Why do people watch the count?", fB2: "Why do evening broadcasts get so much attention?", photo: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• I usually check the results on...", "• People watch because..."], sB2: ["• I usually check the main headlines before going to sleep.", "• Watching live maps and percentages can feel a bit like a sports final."] },
+      { tag: "Everyday Venues", qB1: "Which buildings are polling stations in your area?", qB2: "What kinds of buildings—such as primary schools, libraries, or sports centers—are used as polling stations in your area?", fB1: "Schools, gyms, or civic centers?", fB2: "Does it feel unusual walking into a classroom or gym on a Sunday to vote?", photo: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• In my area, we vote in...", "• It feels funny seeing a school on Sunday."], sB2: ["• In my neighborhood, local primary schools are always used as polling stations.", "• It feels a bit nostalgic walking past school corridors on a Sunday morning."] },
+      { tag: "Information Overload", qB1: "How do people stay calm with so much news before an election?", qB2: "In the weeks leading up to an election, how do people avoid feeling overwhelmed by headlines and social media?", fB1: "Where do you read clear news?", fB2: "Where do you look for clear, factual information on practical issues?", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• Many people read short summaries.", "• I prefer calm news sources."], sB2: ["• Many people mute noisy social feeds and stick to a couple of reliable outlets.", "• Comparing short summaries is easier than following every daily headline."] },
+      { tag: "Compulsory vs. Voluntary", qB1: "Should voting be a choice or required by law?", qB2: "In countries like Australia or Belgium, voting is compulsory by law, whereas elsewhere it is voluntary. How does that change things?", fB1: "What happens when it is required?", fB2: "Would a mandatory system work well everywhere?", photo: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• When it is required, more people vote.", "• I think a choice is better because..."], sB2: ["• When voting is compulsory, turnout is naturally much higher.", "• However, some people feel participation should remain a personal choice."] },
+      { tag: "Voter Cards & Queues", qB1: "How do voters find their table quickly at a polling station?", qB2: "How are voters organized by surname or street at local polling stations so people find their ballot table quickly?", fB1: "Are lines longer at midday?", fB2: "Have you ever seen long queues at peak hours, or is it usually quick?", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• Tables are sorted by name or letter.", "• Morning or evening is faster."], sB2: ["• Usually the tables are divided alphabetically by surname, so you check the sign at the entrance.", "• Midday tends to be busier, whereas early morning or late afternoon is much faster."] }
     ];
     let elIdx = 0;
+
+    function getElQ(c) { return currentLevel === 'B1' ? c.qB1 : c.qB2; }
+    function getElFollow(c) { return currentLevel === 'B1' ? c.fB1 : c.fB2; }
+    function getElStarters(c) { return currentLevel === 'B1' ? c.sB1 : c.sB2; }
+
+    window.setElView = (mode) => {
+      document.getElementById('elSingleWrap').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('elAllGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnElSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnElAll').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderElCard();
+    };
 
     function renderElCard() {
       elIdx = (elIdx + EL_CARDS.length) % EL_CARDS.length;
       const c = EL_CARDS[elIdx];
       document.getElementById('elBadge').textContent = `CARD ${elIdx + 1} / ${EL_CARDS.length}`;
       document.getElementById('elTag').textContent = c.tag;
-      document.getElementById('elQuestion').textContent = c.q;
-      document.getElementById('elFollow').textContent = c.follow;
-      document.getElementById('elStarters').innerHTML = c.starters.map(s => `<div>${s}</div>`).join('');
+      document.getElementById('elQuestion').textContent = getElQ(c);
+      document.getElementById('elFollow').textContent = getElFollow(c);
+      document.getElementById('elStarters').innerHTML = getElStarters(c).map(s => `<div>${s}</div>`).join('');
       document.getElementById('elStarters').classList.add('hidden');
       mountPhoto(document.getElementById('elPhotoBox'), c.photo, c.tag, c.tag);
       document.getElementById('elDots').innerHTML = EL_CARDS.map((_, i) => `
@@ -542,9 +669,29 @@
           i === elIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'
         }">${i + 1}</button>
       `).join('');
+
+      document.getElementById('elAllGrid').innerHTML = EL_CARDS.map((item, i) => `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
+          <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">C${i + 1} · ${item.tag}</span>
+                <button type="button" onclick="speakText('${(getElQ(item) + ' ' + getElFollow(item)).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <h4 class="text-sm font-extrabold text-[#002B5C] dark:text-white">${getElQ(item)}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${getElFollow(item)}</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-[11px] space-y-0.5">
+              ${getElStarters(item).map(s => `<div>${s}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
     }
     window.stepEl = (d) => { elIdx += d; renderElCard(); };
-    window.speakElQ = () => speakText(`${EL_CARDS[elIdx].q} ${EL_CARDS[elIdx].follow}`);
+    window.speakElQ = () => speakText(`${getElQ(EL_CARDS[elIdx])} ${getElFollow(EL_CARDS[elIdx])}`);
 
     // Voice Recorder + Drive Upload
     const elNameInput = document.getElementById('elStudentName');
@@ -645,7 +792,7 @@
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify({
                 studentName,
-                lessonTitle: 'B1-B2-Election-Day',
+                lessonTitle: `${currentLevel}-Election-Day`,
                 questionNumber: elIdx + 1,
                 mimeType: recordedMime,
                 audioBase64: base64Data
@@ -674,21 +821,24 @@
 
     // ==================== 03: 12 CIVIC & ELECTORAL VOCABULARY CARDS ====================
     const EL_VOCAB = [
-      { word: "polling station", pos: "noun", meaning: "The building (often a school or town hall) where people go to vote.", ex: "Our local primary school turns into a polling station every election Sunday.", photo: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80" },
-      { word: "ballot box", pos: "noun", meaning: "The sealed transparent or wooden container where voters drop their votes.", ex: "Each ballot box is sealed at 8:00 a.m. and opened only when polls close.", photo: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=800&q=80" },
-      { word: "cast a ballot / vote", pos: "collocation", meaning: "To officially submit your vote in an election.", ex: "Over two million citizens cast their ballots before midday.", photo: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80" },
-      { word: "voter turnout", pos: "noun", meaning: "The percentage of eligible voters who actually participate in an election.", ex: "Voter turnout tends to be higher when the weather is mild.", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" },
-      { word: "postal vote", pos: "noun", meaning: "A ballot sent by mail before election day by someone who cannot attend in person.", ex: "She applied for a postal vote because she was working abroad that week.", photo: "https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&fit=crop&w=800&q=80" },
-      { word: "electoral roll", pos: "noun", meaning: "The official list of people registered to vote in a given area.", ex: "Poll workers check your ID against the electoral roll before you vote.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" },
-      { word: "polling booth", pos: "noun", meaning: "A small private stall with a curtain where voters choose their ballot in secret.", ex: "Privacy is guaranteed inside the polling booth.", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" },
-      { word: "poll worker", pos: "noun", meaning: "A citizen or official responsible for managing a ballot table and counting votes.", ex: "Three poll workers sit at each table throughout the day.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" },
-      { word: "blank vote / spoilt ballot", pos: "nouns", meaning: "An empty envelope (blank vote) or an invalid/damaged ballot paper (spoilt ballot).", ex: "Blank votes and spoilt ballots are recorded separately during the count.", photo: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" },
-      { word: "tally / count the ballots", pos: "noun / verb", meaning: "The official count of all votes cast at a polling station.", ex: "The final tally is signed by everyone at the table.", photo: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80" },
-      { word: "exit poll", pos: "noun", meaning: "A survey taken immediately after people leave a polling station.", ex: "Broadcasters often publish exit polls right after the doors close.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" },
-      { word: "constituency", pos: "noun", meaning: "A geographical voting district represented in an assembly or parliament.", ex: "Each constituency has a set number of polling stations.", photo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" }
+      { word: "polling station", pos: "noun", mB1: "A place like a school where people vote.", mB2: "The building (often a school or town hall) where people go to vote.", exB1: "We vote at the local school.", exB2: "Our local primary school turns into a polling station every election Sunday.", photo: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "ballot box", pos: "noun", mB1: "The closed box where voters put their votes.", mB2: "The sealed transparent or wooden container where voters drop their votes.", exB1: "The ballot box opens after voting ends.", exB2: "Each ballot box is sealed at 8:00 a.m. and opened only when polls close.", photo: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "cast a ballot / vote", pos: "collocation", mB1: "Give your vote in an election.", mB2: "To officially submit your vote in an election.", exB1: "Many people cast their vote in the morning.", exB2: "Over two million citizens cast their ballots before midday.", photo: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "voter turnout", pos: "noun", mB1: "How many registered people vote.", mB2: "The percentage of eligible voters who actually participate in an election.", exB1: "Voter turnout was high this year.", exB2: "Voter turnout tends to be higher when the weather is mild.", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "postal vote", pos: "noun", mB1: "Voting by mail before the election day.", mB2: "A ballot sent by mail before election day by someone who cannot attend in person.", exB1: "He used a postal vote on holiday.", exB2: "She applied for a postal vote because she was working abroad that week.", photo: "https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "electoral roll", pos: "noun", mB1: "The official list of people who can vote.", mB2: "The official list of people registered to vote in a given area.", exB1: "They check your name on the list.", exB2: "Poll workers check your ID against the electoral roll before you vote.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "polling booth", pos: "noun", mB1: "A small private space to choose your vote.", mB2: "A small private stall with a curtain where voters choose their ballot in secret.", exB1: "You choose your vote in private.", exB2: "Privacy is guaranteed inside the polling booth.", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "poll worker", pos: "noun", mB1: "A person who runs the table and counts votes.", mB2: "A citizen or official responsible for managing a ballot table and counting votes.", exB1: "Poll workers stay until the count finishes.", exB2: "Three poll workers sit at each table throughout the day.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "blank vote / spoilt ballot", pos: "nouns", mB1: "An empty envelope or a vote not counted by mistake.", mB2: "An empty envelope (blank vote) or an invalid/damaged ballot paper (spoilt ballot).", exB1: "An empty envelope is a blank vote.", exB2: "Blank votes and spoilt ballots are recorded separately during the count.", photo: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "tally / count the ballots", pos: "noun / verb", mB1: "Counting all the votes at the end.", mB2: "The official count of all votes cast at a polling station.", exB1: "Everyone signs the count at night.", exB2: "The final tally is signed by everyone at the table.", photo: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "exit poll", pos: "noun", mB1: "Asking voters how they voted outside.", mB2: "A survey taken immediately after people leave a polling station.", exB1: "TV shows exit polls at night.", exB2: "Broadcasters often publish exit polls right after the doors close.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "constituency", pos: "noun", mB1: "An area that elects a representative.", mB2: "A geographical voting district represented in an assembly or parliament.", exB1: "Each area has its own vote count.", exB2: "Each constituency has a set number of polling stations.", photo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
     ];
     let evIdx = 0;
     let evMode = 'single';
+
+    function getVocabMeaning(item) { return currentLevel === 'B1' ? item.mB1 : item.mB2; }
+    function getVocabEx(item) { return currentLevel === 'B1' ? item.exB1 : item.exB2; }
 
     window.setEvMode = (mode) => {
       evMode = mode;
@@ -708,7 +858,9 @@
     function renderElVocab() {
       evIdx = (evIdx + EL_VOCAB.length) % EL_VOCAB.length;
       const w = EL_VOCAB[evIdx];
-      const safeEx = w.ex.replace(/'/g, "\\'");
+      const meaning = getVocabMeaning(w);
+      const ex = getVocabEx(w);
+      const safeEx = ex.replace(/'/g, "\\'");
 
       document.getElementById('evSingleBox').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
@@ -725,9 +877,9 @@
                 </button>
               </div>
               <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${w.word}</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300">${w.meaning}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300">${meaning}</p>
               <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20">
-                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-rose-200">“${w.ex}”</p>
+                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-rose-200">“${ex}”</p>
               </div>
             </div>
 
@@ -743,37 +895,41 @@
       `;
       mountPhoto(document.getElementById('evPhotoBox'), w.photo, w.word, w.word.toUpperCase());
 
-      document.getElementById('evGridBox').innerHTML = EL_VOCAB.map(item => `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
-          <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
-          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
-                <button type="button" onclick="speakText('${item.ex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#081526] text-rose-600 dark:text-rose-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+      document.getElementById('evGridBox').innerHTML = EL_VOCAB.map(item => {
+        const mText = getVocabMeaning(item);
+        const eText = getVocabEx(item);
+        return `
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+            <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
+                  <button type="button" onclick="speakText('${eText.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#081526] text-rose-600 dark:text-rose-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                </div>
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">${item.pos}</span>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${mText}</p>
               </div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">${item.pos}</span>
-              <p class="text-xs text-slate-600 dark:text-slate-300">${item.meaning}</p>
+              <p class="text-xs italic text-[#002B5C] dark:text-rose-200 border-t border-slate-100 dark:border-sky-400/15 pt-2">“${eText}”</p>
             </div>
-            <p class="text-xs italic text-[#002B5C] dark:text-rose-200 border-t border-slate-100 dark:border-sky-400/15 pt-2">“${item.ex}”</p>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
       lucide.createIcons();
     }
 
     // ==================== 04: READING & COMPREHENSION ====================
     const READING_QS = [
-      { q: "1. What do poll workers do before polling stations open?", opts: ["Check sealed ballot boxes and verify the electoral roll", "Announce early exit poll results"], ans: 0 },
-      { q: "2. How are polling station staff chosen in countries like Spain?", opts: ["Selected at random from registered voters", "Hired from private event companies"], ans: 0 },
-      { q: "3. When are postal votes added to the ballot boxes?", opts: ["First thing at 8:00 a.m.", "Only after the doors close in the evening"], ans: 1 },
-      { q: "4. How are paper ballots counted at the end of the day?", opts: ["Unfolded and counted by hand in front of observers", "Sent unopened to another city"], ans: 0 }
+      { qB1: "1. What do staff check before opening?", qB2: "1. What do poll workers do before polling stations open?", opts: ["Check sealed ballot boxes and verify the electoral roll", "Announce early exit poll results"], ans: 0 },
+      { qB1: "2. How are staff chosen in Spain?", qB2: "2. How are polling station staff chosen in countries like Spain?", opts: ["Selected at random from registered voters", "Hired from private event companies"], ans: 0 },
+      { qB1: "3. When are postal votes added?", qB2: "3. When are postal votes added to the ballot boxes?", opts: ["First thing at 8:00 a.m.", "Only after the doors close in the evening"], ans: 1 },
+      { qB1: "4. How are ballots counted at night?", qB2: "4. How are paper ballots counted at the end of the day?", opts: ["Unfolded and counted by hand in front of observers", "Sent unopened to another city"], ans: 0 }
     ];
 
     function renderReadingQuiz() {
       document.getElementById('readingQuizBox').innerHTML = READING_QS.map((item, qi) => `
         <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 space-y-2">
-          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${currentLevel === 'B1' ? item.qB1 : item.qB2}</p>
           <div class="grid grid-cols-1 gap-1.5">
             ${item.opts.map((op, oi) => `
               <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/20 hover:border-rose-400 text-xs font-semibold transition">${op}</button>
@@ -841,12 +997,12 @@
 
     // ==================== 06: LOGISTICS RUSH GAME ====================
     const EL_ROUNDS = [
-      { prompt: "What term describes the percentage of registered citizens who actually go to vote?", opts: ["Voter turnout", "Exit poll"], ans: 0, why: "Voter turnout measures overall participation." },
-      { prompt: "Someone puts an empty envelope into the ballot box with nothing inside. That is a...", opts: ["blank vote", "constituency"], ans: 0, why: "An empty envelope counts as a blank vote." },
-      { prompt: "You will be away on a work trip on election Sunday. You apply ahead of time for a...", opts: ["postal vote", "polling booth"], ans: 0, why: "A postal vote lets registered citizens vote by mail." },
-      { prompt: "Where do voters step behind a curtain to choose their ballot privately?", opts: ["Inside a polling booth", "At the exit poll"], ans: 0, why: "A polling booth protects ballot secrecy." },
-      { prompt: "What is the official list of eligible voters assigned to a polling station called?", opts: ["The electoral roll", "A spoilt ballot"], ans: 0, why: "The electoral roll (or register) lists registered voters." },
-      { prompt: "What do TV networks often publish at 8:00 p.m. based on interviews outside polling stations?", opts: ["An exit poll", "A ballot box"], ans: 0, why: "Exit polls survey voters right after they leave." }
+      { promptB1: "What word means how many people go to vote?", promptB2: "What term describes the percentage of registered citizens who actually go to vote?", opts: ["Voter turnout", "Exit poll"], ans: 0, why: "Voter turnout measures overall participation.", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { promptB1: "An empty envelope in the ballot box is a...", promptB2: "Someone puts an empty envelope into the ballot box with nothing inside. That is a...", opts: ["blank vote", "constituency"], ans: 0, why: "An empty envelope counts as a blank vote.", photo: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { promptB1: "You are away on Sunday and vote by mail. You ask for a...", promptB2: "You will be away on a work trip on election Sunday. You apply ahead of time for a...", opts: ["postal vote", "polling booth"], ans: 0, why: "A postal vote lets registered citizens vote by mail.", photo: "https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { promptB1: "Where do you choose your vote in private?", promptB2: "Where do voters step behind a curtain to choose their ballot privately?", opts: ["Inside a polling booth", "At the exit poll"], ans: 0, why: "A polling booth protects ballot secrecy.", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { promptB1: "The official list of voters at a table is the...", promptB2: "What is the official list of eligible voters assigned to a polling station called?", opts: ["The electoral roll", "A spoilt ballot"], ans: 0, why: "The electoral roll (or register) lists registered voters.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { promptB1: "A survey outside a polling station is an...", promptB2: "What do TV networks often publish at 8:00 p.m. based on interviews outside polling stations?", opts: ["An exit poll", "A ballot box"], ans: 0, why: "Exit polls survey voters right after they leave.", photo: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
     ];
     let elRoundIdx = 0;
     let elScore = 0;
@@ -857,8 +1013,9 @@
       const r = EL_ROUNDS[idx];
       elDone = false;
       document.getElementById('elRoundBadge').textContent = `ROUND ${idx + 1} / ${EL_ROUNDS.length}`;
-      document.getElementById('elPrompt').textContent = r.prompt;
+      document.getElementById('elPrompt').textContent = currentLevel === 'B1' ? r.promptB1 : r.promptB2;
       document.getElementById('elFeedback').classList.add('hidden');
+      mountPhoto(document.getElementById('elGamePhotoBox'), r.photo, `Round ${idx + 1}`, `ROUND ${idx + 1}`);
       document.getElementById('elOptions').innerHTML = r.opts.map((op, i) => `
         <button type="button" onclick="pickElOpt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-rose-500/20 hover:border-rose-400 text-sm font-extrabold transition">${op}</button>
       `).join('');
@@ -890,49 +1047,21 @@
 
     // ==================== 07: CIVIC DESIGN DILEMMAS (ONE BY ONE) ====================
     const DEBATES = [
-      {
-        topic: "Dilemma 1 · Sunday vs. Weekday Voting",
-        question: "Which day works better for holding an election?",
-        a: "Option A: Holding elections on a Sunday gives more people free time to visit polling stations.",
-        b: "Option B: Holding elections on a weekday (with paid time off) avoids disrupting weekend plans.",
-        hint: "Which day encourages higher turnout without creating bottlenecks?",
-        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=950&q=80",
-        picked: null
-      },
-      {
-        topic: "Dilemma 2 · Paper Ballots vs. Digital Voting",
-        question: "Should elections stick to physical paper ballots or move toward digital voting?",
-        a: "Option A: Physical paper ballots counted in public are transparent and easy to audit.",
-        b: "Option B: Secure digital voting would speed up results and simplify voting from abroad.",
-        hint: "Weigh speed and convenience against public trust and simplicity.",
-        photo: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=950&q=80",
-        picked: null
-      },
-      {
-        topic: "Dilemma 3 · Polling Station Staffing",
-        question: "How should ballot tables at polling stations be staffed?",
-        a: "Option A: Random citizen selection shares civic responsibility fairly across society.",
-        b: "Option B: Paid, trained volunteers would run polling stations more smoothly and avoid last-minute excuses.",
-        hint: "Compare civic duty with operational efficiency.",
-        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=950&q=80",
-        picked: null
-      },
-      {
-        topic: "Dilemma 4 · Voluntary vs. Compulsory Voting",
-        question: "Should voting remain completely voluntary or become compulsory by law?",
-        a: "Option A: Voting should remain strictly voluntary so participation is a free choice.",
-        b: "Option B: Compulsory voting (with a blank-vote option) ensures everyone's presence is counted.",
-        hint: "How does each model affect turnout and engagement?",
-        photo: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=950&q=80",
-        picked: null
-      }
+      { topic: "Dilemma 1 · Sunday vs. Weekday Voting", qB1: "Is Sunday or a weekday better for voting?", qB2: "Which day works better for holding an election?", aB1: "Option A: Sunday gives people free time to vote.", aB2: "Option A: Holding elections on a Sunday gives more people free time to visit polling stations.", bB1: "Option B: A weekday with time off keeps weekends free.", bB2: "Option B: Holding elections on a weekday (with paid time off) avoids disrupting weekend plans.", hint: "Which day encourages higher turnout without creating bottlenecks?", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=950&amp;q=80", picked: null },
+      { topic: "Dilemma 2 · Paper Ballots vs. Digital Voting", qB1: "Should we use paper votes or digital votes?", qB2: "Should elections stick to physical paper ballots or move toward digital voting?", aB1: "Option A: Paper votes counted in public are clear and trusted.", aB2: "Option A: Physical paper ballots counted in public are transparent and easy to audit.", bB1: "Option B: Digital voting can be fast and easy.", bB2: "Option B: Secure digital voting would speed up results and simplify voting from abroad.", hint: "Weigh speed and convenience against public trust and simplicity.", photo: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&amp;fit=crop&amp;w=950&amp;q=80", picked: null },
+      { topic: "Dilemma 3 · Polling Station Staffing", qB1: "How should staff at voting tables be chosen?", qB2: "How should ballot tables at polling stations be staffed?", aB1: "Option A: Random voters share the duty fairly.", aB2: "Option A: Random citizen selection shares civic responsibility fairly across society.", bB1: "Option B: Trained or paid staff can make it smoother.", bB2: "Option B: Paid, trained volunteers would run polling stations more smoothly and avoid last-minute excuses.", hint: "Compare civic duty with operational efficiency.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=950&amp;q=80", picked: null },
+      { topic: "Dilemma 4 · Voluntary vs. Compulsory Voting", qB1: "Should voting be optional or required?", qB2: "Should voting remain completely voluntary or become compulsory by law?", aB1: "Option A: Voting is a free personal choice.", aB2: "Option A: Voting should remain strictly voluntary so participation is a free choice.", bB1: "Option B: Required voting brings more people to vote.", bB2: "Option B: Compulsory voting (with a blank-vote option) ensures everyone's presence is counted.", hint: "How does each model affect turnout and engagement?", photo: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&amp;fit=crop&amp;w=950&amp;q=80", picked: null }
     ];
     let debIdx = 0;
 
     function renderDebates() {
       debIdx = (debIdx + DEBATES.length) % DEBATES.length;
       const d = DEBATES[debIdx];
-      const safeSpeech = `${d.question} ${d.a} Or ${d.b}`.replace(/'/g, "\\'");
+      const isB1 = currentLevel === 'B1';
+      const qText = isB1 ? d.qB1 : d.qB2;
+      const aText = isB1 ? d.aB1 : d.aB2;
+      const bText = isB1 ? d.bB1 : d.bB2;
+      const safeSpeech = `${qText} ${aText} Or ${bText}`.replace(/'/g, "\\'");
 
       document.getElementById('debateSingleBox').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
@@ -950,20 +1079,20 @@
                 </button>
               </div>
 
-              <h3 class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug">${d.question}</h3>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug">${qText}</h3>
 
               <div class="space-y-2.5">
                 <button
                   type="button"
                   onclick="selectDebateSide(${debIdx}, 'A')"
                   class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'A' ? 'border-rose-500 ring-2 ring-rose-500/40' : 'border-rose-500/20 hover:border-rose-400'} text-xs sm:text-sm font-bold transition"
-                >${d.a}</button>
+                >${aText}</button>
 
                 <button
                   type="button"
                   onclick="selectDebateSide(${debIdx}, 'B')"
                   class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'B' ? 'border-rose-500 ring-2 ring-rose-500/40' : 'border-rose-500/20 hover:border-rose-400'} text-xs sm:text-sm font-bold transition"
-                >${d.b}</button>
+                >${bText}</button>
               </div>
 
               <p class="text-xs text-slate-500 dark:text-slate-400">💡 ${d.hint}</p>
@@ -988,14 +1117,126 @@
       renderDebates();
     };
 
+    // ==================== 08: REVIEW CARDS (1 BY 1 DEFAULT OR ALL CARDS) ====================
+    const REVIEW_CARDS = [
+      { title: "Before Polls Open", tag: "Morning Setup", bB1: "Staff check boxes, papers, and the voter list before doors open.", bB2: "Poll workers inspect sealed ballot boxes, organize ballot papers, and verify the electoral roll.", photo: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { title: "Voting in Secret", tag: "At the Station", bB1: "Voters show ID, go inside the booth, and put their vote in the box.", bB2: "Voters verify their ID, step into a polling booth for privacy, and cast their ballot into the box.", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { title: "Evening Count", tag: "Closing & Tally", bB1: "Postal votes join at closing, and ballots are counted by hand.", bB2: "Postal ballots are added after closing, every vote is counted by hand, and the tally is signed.", photo: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { title: "Grammar in Action", tag: "Passives & Modals", bB1: "Use 'are counted', 'are sealed', 'have to', and 'can apply for'.", bB2: "Use process passives ('is counted', 'are sealed') alongside 'are required to' and 'are allowed to'.", photo: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
+    ];
+    let revIdx = 0;
+
+    window.setRevMode = (mode) => {
+      document.getElementById('revSingleBox').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('revGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnRevSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnRevGrid').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderRevCards();
+    };
+
+    function renderRevCards() {
+      revIdx = ((revIdx % REVIEW_CARDS.length) + REVIEW_CARDS.length) % REVIEW_CARDS.length;
+      const cur = REVIEW_CARDS[revIdx];
+      const body = currentLevel === 'B1' ? cur.bB1 : cur.bB2;
+
+      document.getElementById('revSingleBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
+          <div id="revPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${revIdx + 1} / ${REVIEW_CARDS.length}</span>
+                <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">${cur.tag}</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${cur.title}</h3>
+              <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">${body}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="revIdx--; renderRevCards();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+              <button type="button" onclick="speakText('${(cur.title + '. ' + body).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">
+                <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
+              </button>
+              <button type="button" onclick="revIdx++; renderRevCards();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      mountPhoto(document.getElementById('revPhotoBox'), cur.photo, cur.title, cur.title.toUpperCase());
+
+      document.getElementById('revGridBox').innerHTML = REVIEW_CARDS.map(item => {
+        const bText = currentLevel === 'B1' ? item.bB1 : item.bB2;
+        return `
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+            <img src="${item.photo}" alt="${item.title}" class="h-32 w-full object-cover" loading="lazy" />
+            <div class="p-4 space-y-1.5 flex-1">
+              <span class="text-[11px] font-extrabold uppercase text-rose-600 dark:text-rose-400">${item.tag}</span>
+              <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">${item.title}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${bText}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== LEVEL SWITCHER ====================
+    function applyLevelUI() {
+      const meta = LEVEL_META[currentLevel];
+      const isB1 = currentLevel === 'B1';
+
+      document.getElementById('lvlBtnB1').className = isB1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+      document.getElementById('lvlBtnB2').className = !isB1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+
+      document.getElementById('headerLevelBadge').textContent = meta.badge;
+      document.getElementById('coverKicker').textContent = meta.kicker;
+      document.getElementById('coverSub').textContent = meta.sub;
+      document.getElementById('coverPillText').textContent = meta.pillText;
+      document.getElementById('coverDesc').textContent = meta.desc;
+      document.getElementById('warmupPromptText').textContent = meta.warmupPrompt;
+      document.getElementById('warmupFrameText').innerHTML = meta.warmupFrame;
+
+      document.getElementById('elStageHeading').textContent = meta.elHeading;
+      document.getElementById('elStageSub').textContent = meta.elSub;
+      document.getElementById('elStartersBtnLabel').textContent = meta.startersBtn;
+
+      document.getElementById('elReadingBody').innerHTML = meta.readingParas.join('');
+      document.getElementById('gramStageHeading').textContent = meta.gramHeading;
+      document.getElementById('gramStageBadge').textContent = meta.gramBadge;
+
+      document.getElementById('debateBadgeTop').textContent = meta.debateBadgeTop;
+      document.getElementById('balancedPhrasesText').innerHTML = meta.balancedPhrases;
+      document.getElementById('revHeading').textContent = meta.revHeading;
+
+      renderElCard();
+      renderElVocab();
+      renderReadingQuiz();
+      renderGramDrills();
+      renderElRound();
+      renderDebates();
+      renderRevCards();
+      lucide.createIcons();
+    }
+
+    window.setLessonLevel = (lvl) => {
+      if (lvl !== 'B1' && lvl !== 'B2') return;
+      currentLevel = lvl;
+      localStorage.setItem('provoElectionLevel', currentLevel);
+      applyLevelUI();
+    };
+
     // Init
     goStage(0);
-    renderElCard();
-    setEvMode('single');
-    renderReadingQuiz();
-    renderGramDrills();
-    renderElRound();
-    renderDebates();
+    applyLevelUI();
     lucide.createIcons();
   </script>
 </body>

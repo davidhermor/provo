@@ -44,7 +44,7 @@
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
         <span id="headerLevelBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/30 border border-indigo-300/45 text-indigo-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
-          B1
+          A2
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-indigo-200">
           01 · BRIEFING &amp; WARM-UP
@@ -57,11 +57,12 @@
         class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
       ></div>
 
-      <!-- Fila 1 derecha: Selector B1/B2 + Botones -->
+      <!-- Fila 1 derecha: Selector A2/B1/B2 + Botones -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
-        <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (B1 / B2)">
-          <button id="lvlBtnB1" type="button" onclick="setLessonLevel('B1')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-indigo-400 text-slate-950 transition">B1</button>
-          <button id="lvlBtnB2" type="button" onclick="setLessonLevel('B2')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B2</button>
+        <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (A2 / B1 / B2)">
+          <button id="lvlBtnA2" type="button" onclick="setLessonLevel('A2')" class="px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-indigo-400 text-slate-950 transition">A2</button>
+          <button id="lvlBtnB1" type="button" onclick="setLessonLevel('B1')" class="px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B1</button>
+          <button id="lvlBtnB2" type="button" onclick="setLessonLevel('B2')" class="px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B2</button>
         </div>
 
         <button
@@ -480,7 +481,9 @@
       "08 · CALL CHECKLIST"
     ];
 
-    let currentLevel = localStorage.getItem('provoBusinessCallsLevel') === 'B2' ? 'B2' : 'B1';
+    let currentLevel = ['A2', 'B1', 'B2'].includes(localStorage.getItem('provoBusinessCallsLevel'))
+      ? localStorage.getItem('provoBusinessCallsLevel')
+      : 'A2';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
@@ -593,25 +596,44 @@
       });
     }
 
-    // ==================== LEVEL META (SAME MATERIAL, B1 CLEAR vs B2 NUANCED) ====================
+    // ==================== LEVEL META (A2 BASIC vs B1 CLEAR vs B2 EXECUTIVE) ====================
     const LEVEL_META = {
+      A2: {
+        badge: "A2",
+        kicker: "Business English · A2 Everyday Calls",
+        sub: "Simple Greetings, Names, Times & Short Messages",
+        pillText: "A2 · SIMPLE & PRACTICAL",
+        desc: "Start with easy, everyday phone phrases for work calls and messages. Includes 18 call cards, 5 audio drills, 10 call scenarios, 10 practice items, Switchboard Rush, a voice note lab, and checklist cards.",
+        bankSub: "Each card shows an easy line, a standard line, and a formal option.",
+        dictSub: "Listen to numbers and emails and type what you hear.",
+        clarityNotes: `
+          <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Phone Basics (A2)</h3>
+          <p class="text-slate-600 dark:text-slate-300">• Say <strong>"oh"</strong> for <strong>0</strong> in phone numbers, and <strong>"double"</strong> for two equal numbers.</p>
+          <p class="text-slate-600 dark:text-slate-300">• In emails, say <strong>"at"</strong> (<code>@</code>) and <strong>"dot"</strong> (<code>.</code>).</p>
+        `,
+        simSub: "Listen to the caller, try to answer, and open the help box if you need it.",
+        voiceSub: "Record a short, simple phone message and send it to your teacher.",
+        voiceTitle: "Leave a Short Call Message",
+        voiceBody: "Say your name, why you call about a meeting or order, and your phone number.",
+        chkHeading: "Call Checklist Cards (A2)"
+      },
       B1: {
         badge: "B1",
         kicker: "Business English · B1 Workplace Calls",
         sub: "Making Calls, Answering, Transfers & Clear Messages",
         pillText: "B1 · CLEAR & DIRECT CALLS",
-        desc: "Practice clear phone English for work calls, messages, and simple questions. Includes 18 graded phrase cards, 5 audio drills, 10 call scenarios, 10 practice items, Switchboard Rush, a voice note lab, and checklist cards.",
-        bankSub: "Each card shows a simple line, a standard line, and a more formal option.",
-        dictSub: "Listen to numbers, letters, and emails and type what you hear.",
+        desc: "Practice clear phone English for work calls, messages, and practical questions. Includes 18 call cards, 5 audio drills, 10 call scenarios, 10 practice items, Switchboard Rush, a voice note lab, and checklist cards.",
+        bankSub: "Each card shows a direct line, a standard workplace line, and a formal option.",
+        dictSub: "Listen to extensions, codes, and emails and check your answer.",
         clarityNotes: `
           <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Phone Clarity Tips (B1)</h3>
           <p class="text-slate-600 dark:text-slate-300">• Say <strong>"oh"</strong> for <strong>0</strong> in phone numbers, and <strong>"double"</strong> when two numbers repeat.</p>
-          <p class="text-slate-600 dark:text-slate-300">• In emails, say <strong>"at"</strong> (<code>@</code>) and <strong>"dot"</strong> (<code>.</code>) clearly.</p>
+          <p class="text-slate-600 dark:text-slate-300">• In emails, say <strong>"at"</strong> (<code>@</code>), <strong>"dot"</strong> (<code>.</code>), and <strong>"hyphen"</strong> (<code>-</code>) clearly.</p>
         `,
         simSub: "Listen to the caller first, then try your answer before opening the help box.",
-        voiceSub: "Record a short phone answer and send it to your teacher.",
-        voiceTitle: "Leave a Short Call Message",
-        voiceBody: "Say your name, why you are calling about a meeting or delivery, and your callback number.",
+        voiceSub: "Record a 20–35 second phone answer and send it to your teacher.",
+        voiceTitle: "Answer or Return a Work Call",
+        voiceBody: "Say who you are, give a clear reason or update, and ask or confirm the next step.",
         chkHeading: "Call Checklist Cards (B1)"
       },
       B2: {
@@ -802,13 +824,13 @@
       renderPhraseBank();
     };
 
-    // ==================== 03: DICTATION DRILLS ====================
+    // ==================== 03: DICTATION DRILLS (5 ITEMS IN A2, B1 & B2) ====================
     const DICTATION_DRILLS = [
-      { id: "dict-1", cB1: "Extension number: listen and write the numbers.", cB2: "Extension & direct line: listen carefully to the digits.", spoken: "Extension four oh eight, double two.", answer: "40822", displayAnswer: "40822 (ext. 408, 22)" },
-      { id: "dict-2", cB1: "Email address: listen and write it.", cB2: "Support email address at Provo: write it in standard email format.", spoken: "info at provo dot com.", answer: "info@provo.com", displayAnswer: "info@provo.com" },
-      { id: "dict-3", cB1: "Booking code: letters and numbers.", cB2: "Booking reference code: letters and numbers.", spoken: "Reference B nine, double four, K.", answer: "B944K", displayAnswer: "B944K" },
-      { id: "dict-4", cB1: "Phone number: listen and write the digits.", cB2: "Mobile callback number: listen and type the digits.", spoken: "Six double five, oh nine, eight one, three.", answer: "65509813", displayAnswer: "65509813" },
-      { id: "dict-5", cB1: "Email address: listen carefully.", cB2: "Client email with hyphen and underscore: listen carefully.", spoken: "m underscore vega at nordik hyphen logistics dot eu.", answer: "m_vega@nordik-logistics.eu", displayAnswer: "m_vega@nordik-logistics.eu" }
+      { id: "dict-1", cA2: "Write the extension number.", cB1: "Extension number: listen and write the digits.", cB2: "Extension & direct line: listen carefully to the digits.", spoken: "Extension four oh eight, double two.", answer: "40822", displayAnswer: "40822 (ext. 408, 22)" },
+      { id: "dict-2", cA2: "Write the email address.", cB1: "Email address: listen and write it.", cB2: "Support email address at Provo: write it in standard email format.", spoken: "info at provo dot com.", answer: "info@provo.com", displayAnswer: "info@provo.com" },
+      { id: "dict-3", cA2: "Write the booking code.", cB1: "Booking code: letters and numbers.", cB2: "Booking reference code: letters and numbers.", spoken: "Reference B nine, double four, K.", answer: "B944K", displayAnswer: "B944K" },
+      { id: "dict-4", cA2: "Write the phone number.", cB1: "Phone number: listen and write the digits.", cB2: "Mobile callback number: listen and type the digits.", spoken: "Six double five, oh nine, eight one, three.", answer: "65509813", displayAnswer: "65509813" },
+      { id: "dict-5", cA2: "Write the email address.", cB1: "Email address: listen carefully.", cB2: "Client email with hyphen and underscore: listen carefully.", spoken: "m underscore vega at nordik hyphen logistics dot eu.", answer: "m_vega@nordik-logistics.eu", displayAnswer: "m_vega@nordik-logistics.eu" }
     ];
     let dictIdx = 0;
 
@@ -816,7 +838,7 @@
       dictIdx = (dictIdx + DICTATION_DRILLS.length) % DICTATION_DRILLS.length;
       const d = DICTATION_DRILLS[dictIdx];
       document.getElementById('dictationBadge').textContent = `DRILL ${dictIdx + 1} / ${DICTATION_DRILLS.length}`;
-      document.getElementById('dictationContext').textContent = currentLevel === 'B1' ? d.cB1 : d.cB2;
+      document.getElementById('dictationContext').textContent = currentLevel === 'A2' ? d.cA2 : currentLevel === 'B1' ? d.cB1 : d.cB2;
       document.getElementById('dictationInput').value = '';
       document.getElementById('dictationFeedback').classList.add('hidden');
       document.getElementById('dictationDots').innerHTML = DICTATION_DRILLS.map((_, i) => `
@@ -845,30 +867,31 @@
     };
     window.stepDictation = (delta) => { dictIdx += delta; renderDictation(); };
 
-    // ==================== 04: PURE LISTENING CALL SIMULATOR ====================
+    // ==================== 04: PURE LISTENING CALL SIMULATOR (10 SCENARIOS IN A2, B1 & B2) ====================
     const SIM_SCENARIOS = [
-      { id: "sim-01", role: "01 · INCOMING CALL", caller: "Good morning. Is Mr. Reid available? My name is Elena Ruiz from Apex Print.", bB1: "Mr. Reid is on another call until 11:30. Offer to take a message.", bB2: "Task: Listen to the caller. Mr. Reid is on another call until 11:30. Explain politely and offer to take a message.", mB1: "“Sorry, he is on another call until 11:30. Can I take a message?”", mB2: "Simple: 'Sorry, he's on another call until 11:30. Can I take a message?' | Formal: 'I'm afraid Mr. Reid is unavailable until 11:30. Would you like to leave a message or have him call you back?'", photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { id: "sim-02", role: "02 · OUTGOING CALL", caller: "Hello, Provo, David speaking. How can I help you?", bB1: "Ask to speak to Laura Chen about Friday's meeting.", bB2: "Task: You are calling Provo to speak to Laura Chen and confirm Friday's workshop.", mB1: "“Hi David, it's [Name]. Can I speak to Laura Chen about Friday?”", mB2: "Simple: 'Hi David, it's [Name]. Can I speak to Laura Chen about Friday's workshop?' | Formal: 'Good morning, David. This is [Name] calling from [Company]. Could you put me through to Laura Chen regarding Friday's workshop?'", photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { id: "sim-03", role: "03 · WRONG DEPARTMENT", caller: "Sorry, I think you have the wrong extension—this is the warehouse.", bB1: "Say sorry and ask for Customer Service.", bB2: "Task: Apologize politely and ask to be transferred to Customer Service.", mB1: "“Sorry! Can you transfer me to Customer Service, please?”", mB2: "Simple: 'Oh, sorry! Can you transfer me to Customer Service, please?' | Formal: 'I apologize for the mistake. Could you possibly put me through to Customer Service, please?'", photo: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { id: "sim-04", role: "04 · BAD CONNECTION", caller: "The shipment will arrive at gate four at... [static] ...tomorrow morning.", spokenClean: "The shipment will arrive at gate four at... tomorrow morning.", bB1: "Say the line is bad and ask for the time again.", bB2: "Task: Tell the caller the audio is breaking up and ask them to repeat the time.", mB1: "“Sorry, you are breaking up. Can you say the time again?”", mB2: "Simple: 'Sorry, I couldn't hear the time. Can you repeat that?' | Formal: 'I'm sorry, you're breaking up a bit. Could you repeat the arrival time, please?'", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { id: "sim-05", role: "05 · CONFIRMING EMAIL", caller: "Sure, my email is k underscore alvarez at brightleaf hyphen media dot co dot uk.", bB1: "Read the email back to check it.", bB2: "Task: Read the email address back to confirm every symbol and word.", mB1: "“Let me check: k underscore alvarez at brightleaf hyphen media dot co dot uk.”", mB2: "Response: 'Let me read that back: k underscore alvarez at brightleaf hyphen media dot co dot uk. Is that right?'", photo: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { id: "sim-06", role: "06 · RESCHEDULING A CALL", caller: "Hi, I'm calling about our 3:00 p.m. call today. Something urgent just came up.", bB1: "Suggest tomorrow at 10:30 instead.", bB2: "Task: React calmly and propose moving the call to tomorrow at 10:30 a.m.", mB1: "“No problem. Is tomorrow at 10:30 good for you?”", mB2: "Simple: 'No problem at all. Does tomorrow at 10:30 work for you?' | Formal: 'I completely understand. Would tomorrow morning at 10:30 be convenient instead?'", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { id: "sim-07", role: "07 · INVOICE INQUIRY", caller: "Hello, we received invoice 409, but the VAT amount looks different from our quote.", bB1: "Ask the caller to wait one moment while you check.", bB2: "Task: Put the caller on hold for a moment while you open the file.", mB1: "“One moment, please. I will check invoice 409.”", mB2: "Simple: 'One moment, please. Let me check invoice 409 for you.' | Formal: 'Would you mind holding for just a moment while I pull up invoice 409 on my screen?'", photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { id: "sim-08", role: "08 · LEAVING A VOICEMAIL", caller: "You've reached Sara Vidal at Provo. I can't take your call right now. Please leave a message after the tone.", bB1: "Leave a short message with your name and reason.", bB2: "Task: Leave a concise 15-second voicemail with your name, reason for calling, and callback number.", mB1: "“Hi Sara, it's [Name]. Please call me back about Thursday.”", mB2: "Voicemail: 'Hi Sara, this is [Name] calling about Thursday's schedule. Could you call me back on 655 09 81 30 when you have a moment? Thanks!'", photo: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { id: "sim-09", role: "09 · SPELLING A SURNAME", caller: "My surname is Szczepanski, and I'm calling to confirm my hotel booking.", bB1: "Ask the caller to spell their last name.", bB2: "Task: Politely ask the caller to spell their surname slowly.", mB1: "“Can you spell your surname for me, please?”", mB2: "Simple: 'Could you spell your surname for me, please?' | Formal: 'Could you possibly spell that out slowly so I make sure I spell it correctly?'", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { id: "sim-10", role: "10 · CLOSING THE CALL", caller: "Perfect, that's everything I needed today. Thank you very much!", bB1: "Say you will send an email and say goodbye.", bB2: "Task: Close the call warmly and mention you will send a short summary email.", mB1: "“You're welcome! I will send an email now. Bye!”", mB2: "Simple: 'You're welcome! I'll send you an email right now. Bye!' | Formal: 'My pleasure. I'll send a written confirmation shortly—have a great rest of your day.'", photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
+      { id: "sim-01", role: "01 · INCOMING CALL", caller: "Good morning. Is Mr. Reid available? My name is Elena Ruiz from Apex Print.", bA2: "Mr. Reid is busy until 11:30. Offer a message.", bB1: "Mr. Reid is on another call until 11:30. Offer to take a message.", bB2: "Task: Listen to the caller. Mr. Reid is on another call until 11:30. Explain politely and offer to take a message.", mA2: "“Sorry, he is busy until 11:30. Can I take a message?”", mB1: "“Sorry, he is on another call until 11:30. Can I take a message?”", mB2: "Simple: 'Sorry, he's on another call until 11:30. Can I take a message?' | Formal: 'I'm afraid Mr. Reid is unavailable until 11:30. Would you like to leave a message or have him call you back?'", photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { id: "sim-02", role: "02 · OUTGOING CALL", caller: "Hello, Provo, David speaking. How can I help you?", bA2: "Ask to speak to Laura Chen about Friday.", bB1: "Ask to speak to Laura Chen about Friday's meeting.", bB2: "Task: You are calling Provo to speak to Laura Chen and confirm Friday's workshop.", mA2: "“Hi David, it's [Name]. Can I speak to Laura Chen?”", mB1: "“Hi David, it's [Name]. Can I speak to Laura Chen about Friday?”", mB2: "Simple: 'Hi David, it's [Name]. Can I speak to Laura Chen about Friday's workshop?' | Formal: 'Good morning, David. This is [Name] calling from [Company]. Could you put me through to Laura Chen regarding Friday's workshop?'", photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { id: "sim-03", role: "03 · WRONG DEPARTMENT", caller: "Sorry, I think you have the wrong extension—this is the warehouse.", bA2: "Say sorry and ask for Customer Service.", bB1: "Say sorry and ask for Customer Service.", bB2: "Task: Apologize politely and ask to be transferred to Customer Service.", mA2: "“Sorry! Can I speak to Customer Service, please?”", mB1: "“Sorry! Can you transfer me to Customer Service, please?”", mB2: "Simple: 'Oh, sorry! Can you transfer me to Customer Service, please?' | Formal: 'I apologize for the mistake. Could you possibly put me through to Customer Service, please?'", photo: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { id: "sim-04", role: "04 · BAD CONNECTION", caller: "The shipment will arrive at gate four at... [static] ...tomorrow morning.", spokenClean: "The shipment will arrive at gate four at... tomorrow morning.", bA2: "Say you cannot hear and ask to repeat.", bB1: "Say the line is bad and ask for the time again.", bB2: "Task: Tell the caller the audio is breaking up and ask them to repeat the time.", mA2: "“Sorry, I can't hear you. Can you repeat, please?”", mB1: "“Sorry, you are breaking up. Can you say the time again?”", mB2: "Simple: 'Sorry, I couldn't hear the time. Can you repeat that?' | Formal: 'I'm sorry, you're breaking up a bit. Could you repeat the arrival time, please?'", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { id: "sim-05", role: "05 · CONFIRMING EMAIL", caller: "Sure, my email is k underscore alvarez at brightleaf hyphen media dot co dot uk.", bA2: "Read the email back slowly.", bB1: "Read the email back to check it.", bB2: "Task: Read the email address back to confirm every symbol and word.", mA2: "“Let me check: k underscore alvarez at brightleaf hyphen media dot co dot uk.”", mB1: "“Let me check: k underscore alvarez at brightleaf hyphen media dot co dot uk.”", mB2: "Response: 'Let me read that back: k underscore alvarez at brightleaf hyphen media dot co dot uk. Is that right?'", photo: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { id: "sim-06", role: "06 · RESCHEDULING A CALL", caller: "Hi, I'm calling about our 3:00 p.m. call today. Something urgent just came up.", bA2: "Ask about tomorrow at 10:30.", bB1: "Suggest tomorrow at 10:30 instead.", bB2: "Task: React calmly and propose moving the call to tomorrow at 10:30 a.m.", mA2: "“No problem. Is tomorrow at 10:30 good?”", mB1: "“No problem. Is tomorrow at 10:30 good for you?”", mB2: "Simple: 'No problem at all. Does tomorrow at 10:30 work for you?' | Formal: 'I completely understand. Would tomorrow morning at 10:30 be convenient instead?'", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { id: "sim-07", role: "07 · INVOICE INQUIRY", caller: "Hello, we received invoice 409, but the VAT amount looks different from our quote.", bA2: "Ask the caller to wait one moment.", bB1: "Ask the caller to wait one moment while you check.", bB2: "Task: Put the caller on hold for a moment while you open the file.", mA2: "“One moment, please. I will check.”", mB1: "“One moment, please. I will check invoice 409.”", mB2: "Simple: 'One moment, please. Let me check invoice 409 for you.' | Formal: 'Would you mind holding for just a moment while I pull up invoice 409 on my screen?'", photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { id: "sim-08", role: "08 · LEAVING A VOICEMAIL", caller: "You've reached Sara Vidal at Provo. I can't take your call right now. Please leave a message after the tone.", bA2: "Say your name and ask her to call back.", bB1: "Leave a short message with your name and reason.", bB2: "Task: Leave a concise 15-second voicemail with your name, reason for calling, and callback number.", mA2: "“Hi Sara, it's [Name]. Please call me back.”", mB1: "“Hi Sara, it's [Name]. Please call me back about Thursday.”", mB2: "Voicemail: 'Hi Sara, this is [Name] calling about Thursday's schedule. Could you call me back on 655 09 81 30 when you have a moment? Thanks!'", photo: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { id: "sim-09", role: "09 · SPELLING A SURNAME", caller: "My surname is Szczepanski, and I'm calling to confirm my hotel booking.", bA2: "Ask the caller to spell their name.", bB1: "Ask the caller to spell their last name.", bB2: "Task: Politely ask the caller to spell their surname slowly.", mA2: "“Can you spell that, please?”", mB1: "“Can you spell your surname for me, please?”", mB2: "Simple: 'Could you spell your surname for me, please?' | Formal: 'Could you possibly spell that out slowly so I make sure I spell it correctly?'", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { id: "sim-10", role: "10 · CLOSING THE CALL", caller: "Perfect, that's everything I needed today. Thank you very much!", bA2: "Say you will send an email and say goodbye.", bB1: "Say you will send an email and say goodbye.", bB2: "Task: Close the call warmly and mention you will send a short summary email.", mA2: "“You're welcome! I will send an email. Bye!”", mB1: "“You're welcome! I will send an email now. Bye!”", mB2: "Simple: 'You're welcome! I'll send you an email right now. Bye!' | Formal: 'My pleasure. I'll send a written confirmation shortly—have a great rest of your day.'", photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
     ];
     let simIdx = 0;
 
     function renderSim() {
-      const isB1 = currentLevel === 'B1';
       simIdx = (simIdx + SIM_SCENARIOS.length) % SIM_SCENARIOS.length;
       const s = SIM_SCENARIOS[simIdx];
+      const brief = currentLevel === 'A2' ? s.bA2 : currentLevel === 'B1' ? s.bB1 : s.bB2;
+      const model = currentLevel === 'A2' ? s.mA2 : currentLevel === 'B1' ? s.mB1 : s.mB2;
       document.getElementById('simBadge').textContent = `SCENARIO ${simIdx + 1} / ${SIM_SCENARIOS.length}`;
       document.getElementById('simRoleTag').textContent = s.role;
       document.getElementById('simCallerLine').textContent = `"${s.caller}"`;
-      document.getElementById('simTaskBrief').textContent = isB1 ? s.bB1 : s.bB2;
-      document.getElementById('simModelReply').textContent = isB1 ? s.mB1 : s.mB2;
+      document.getElementById('simTaskBrief').textContent = brief;
+      document.getElementById('simModelReply').textContent = model;
       document.getElementById('simPhotoBox').innerHTML = `<img src="${s.photo}" alt="${s.role}" class="w-full h-full object-cover" loading="lazy" />`;
 
       document.getElementById('simTranscriptBox').classList.add('hidden');
@@ -898,7 +921,7 @@
       document.getElementById('btnToggleSimHelpLabel').textContent = hidden ? 'Show Model Response' : 'Hide Model Response';
     };
 
-    // ==================== 05: EXPANDED PRACTICE LAB ====================
+    // ==================== 05: EXPANDED PRACTICE LAB (6 CHOICE + 4 UPGRADE IN ALL LEVELS) ====================
     window.switchStage5Tab = (tab) => {
       document.getElementById('panelExChoice').classList.toggle('hidden', tab !== 'choice');
       document.getElementById('panelExUpgrade').classList.toggle('hidden', tab !== 'upgrade');
@@ -911,32 +934,34 @@
     };
 
     const CALL_QUIZZES = [
-      { qB1: "1. Someone calls and does not say their name. What do you ask?", qB2: "1. You answer an external call and the person doesn't give their name.", opts: ["A) Who are you?", "B) May I ask who's calling, please?", "C) Tell me your name."], ans: "B", wB1: "Option B is polite on the phone.", wB2: "'May I ask who's calling, please?' is polite and standard in professional calls." },
-      { qB1: "2. How do you connect someone to Sales?", qB2: "2. You want to connect a caller to your colleague in Sales.", opts: ["A) I'll put you through to Sales.", "B) I'll put you across Sales.", "C) I'll pass you over Sales."], ans: "A", wB1: "We say 'put you through to'.", wB2: "'Put someone through (to someone/a department)' is the natural phrasal verb for transferring calls." },
-      { qB1: "3. The phone sound is bad and stops. What do you say?", qB2: "3. The caller's voice is cutting in and out on a weak mobile signal.", opts: ["A) You are breaking down.", "B) You're breaking up a bit.", "C) You are breaking out."], ans: "B", wB1: "Use 'breaking up' for a bad call signal.", wB2: "'Breaking up' is used when a phone or audio connection drops in and out." },
-      { qB1: "4. You call about a price from yesterday. What do you say?", qB2: "4. You need to call a client to follow up on a quote you sent yesterday.", opts: ["A) I'm calling for the quote.", "B) I'm calling regarding the quote I sent yesterday.", "C) I call you for quote."], ans: "B", wB1: "Option B is clear and natural.", wB2: "'I'm calling regarding...' states the topic clearly and professionally." },
-      { qB1: "5. You answer the phone at Provo. What do you say?", qB2: "5. You answer the phone at Provo and introduce yourself.", opts: ["A) Hello, Provo, I am David.", "B) Hello, Provo, David speaking.", "C) Hello, Provo, here is David."], ans: "B", wB1: "'David speaking' is natural on the phone.", wB2: "On the phone in English, use '[Name] speaking' or 'This is [Name]' rather than 'I am...'." },
-      { qB1: "6. You missed a call and phone back. What do you say?", qB2: "6. You missed a client's call earlier and phone them back.", opts: ["A) I'm returning your call from earlier today.", "B) I give you back your call.", "C) I repeat your call now."], ans: "A", wB1: "We say 'returning your call'.", wB2: "'Return someone's call' or 'call someone back' are the natural collocations." }
+      { qA2: "1. A caller does not say their name. What do you ask?", qB1: "1. Someone calls and does not say their name. What do you ask?", qB2: "1. You answer an external call and the person doesn't give their name.", opts: ["A) Who are you?", "B) May I ask who's calling, please?", "C) Tell me your name."], ans: "B", wA2: "Option B is polite.", wB1: "Option B is polite on the phone.", wB2: "'May I ask who's calling, please?' is polite and standard in professional calls." },
+      { qA2: "2. How do you connect a caller to Sales?", qB1: "2. How do you connect someone to Sales?", qB2: "2. You want to connect a caller to your colleague in Sales.", opts: ["A) I'll put you through to Sales.", "B) I'll put you across Sales.", "C) I'll pass you over Sales."], ans: "A", wA2: "We say 'put you through to'.", wB1: "We say 'put you through to'.", wB2: "'Put someone through (to someone/a department)' is the natural phrasal verb for transferring calls." },
+      { qA2: "3. The phone sound is not clear. What do you say?", qB1: "3. The phone sound is bad and stops. What do you say?", qB2: "3. The caller's voice is cutting in and out on a weak mobile signal.", opts: ["A) You are breaking down.", "B) You're breaking up a bit.", "C) You are breaking out."], ans: "B", wA2: "Use 'breaking up' for a bad signal.", wB1: "Use 'breaking up' for a bad call signal.", wB2: "'Breaking up' is used when a phone or audio connection drops in and out." },
+      { qA2: "4. You call about a price from yesterday. What do you say?", qB1: "4. You call about a price from yesterday. What do you say?", qB2: "4. You need to call a client to follow up on a quote you sent yesterday.", opts: ["A) I'm calling for the quote.", "B) I'm calling regarding the quote I sent yesterday.", "C) I call you for quote."], ans: "B", wA2: "Option B is clear.", wB1: "Option B is clear and natural.", wB2: "'I'm calling regarding...' states the topic clearly and professionally." },
+      { qA2: "5. You answer the phone at Provo. What do you say?", qB1: "5. You answer the phone at Provo. What do you say?", qB2: "5. You answer the phone at Provo and introduce yourself.", opts: ["A) Hello, Provo, I am David.", "B) Hello, Provo, David speaking.", "C) Hello, Provo, here is David."], ans: "B", wA2: "'David speaking' is natural on the phone.", wB1: "'David speaking' is natural on the phone.", wB2: "On the phone in English, use '[Name] speaking' or 'This is [Name]' rather than 'I am...'." },
+      { qA2: "6. You missed a call and call back. What do you say?", qB1: "6. You missed a call and phone back. What do you say?", qB2: "6. You missed a client's call earlier and phone them back.", opts: ["A) I'm returning your call from earlier today.", "B) I give you back your call.", "C) I repeat your call now."], ans: "A", wA2: "We say 'returning your call'.", wB1: "We say 'returning your call'.", wB2: "'Return someone's call' or 'call someone back' are the natural collocations." }
     ];
 
     function renderCallQuiz() {
-      const isB1 = currentLevel === 'B1';
-      document.getElementById('panelExChoice').innerHTML = CALL_QUIZZES.map((item, idx) => `
-        <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-indigo-500/25 dark:border-indigo-400/25 rounded-3xl p-5 space-y-3 shadow-md">
-          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${isB1 ? item.qB1 : item.qB2}</p>
-          <div class="space-y-1.5">
-            ${item.opts.map(op => {
-              const letter = op[0];
-              return `<button type="button" onclick="checkCallQuiz(${idx}, '${letter}')" class="w-full text-left px-3.5 py-2 rounded-xl bg-[#F4F5FA] dark:bg-[#071224] hover:border-indigo-400 border-[1.5px] border-indigo-500/20 dark:border-indigo-400/20 text-xs sm:text-sm font-medium transition">${op}</button>`;
-            }).join('')}
+      document.getElementById('panelExChoice').innerHTML = CALL_QUIZZES.map((item, idx) => {
+        const qStr = currentLevel === 'A2' ? item.qA2 : currentLevel === 'B1' ? item.qB1 : item.qB2;
+        return `
+          <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-indigo-500/25 dark:border-indigo-400/25 rounded-3xl p-5 space-y-3 shadow-md">
+            <p class="text-sm font-bold text-[#002B5C] dark:text-white">${qStr}</p>
+            <div class="space-y-1.5">
+              ${item.opts.map(op => {
+                const letter = op[0];
+                return `<button type="button" onclick="checkCallQuiz(${idx}, '${letter}')" class="w-full text-left px-3.5 py-2 rounded-xl bg-[#F4F5FA] dark:bg-[#071224] hover:border-indigo-400 border-[1.5px] border-indigo-500/20 dark:border-indigo-400/20 text-xs sm:text-sm font-medium transition">${op}</button>`;
+              }).join('')}
+            </div>
+            <div id="cqFb${idx}" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
           </div>
-          <div id="cqFb${idx}" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
     window.checkCallQuiz = (idx, picked) => {
       const item = CALL_QUIZZES[idx];
-      const why = currentLevel === 'B1' ? item.wB1 : item.wB2;
+      const why = currentLevel === 'A2' ? item.wA2 : currentLevel === 'B1' ? item.wB1 : item.wB2;
       const fb = document.getElementById(`cqFb${idx}`);
       fb.classList.remove('hidden');
       if (picked === item.ans) {
@@ -949,28 +974,32 @@
     };
 
     const UPGRADE_EXERCISES = [
-      { blunt: 'Too blunt: "Wait. I check."', prompt: "Upgrade this into a polite hold phrase:", model: `✓ "Just a moment, please. I'll check that for you right away."` },
-      { blunt: 'Too blunt: "She is not here. Call later."', prompt: "Upgrade this when a colleague is in a meeting:", model: `✓ "I'm afraid she's in a meeting at the moment. Can I take a message or have her call you back?"` },
-      { blunt: 'Grammar slip: "I am calling for confirm the meeting."', prompt: "Fix the preposition / verb form:", model: `✓ "I'm calling to confirm tomorrow's meeting." (Use to + infinitive for purpose, or regarding + noun).` },
-      { blunt: 'Too blunt: "Write me your email."', prompt: "Ask for an email address and read it back politely:", model: `✓ "Could I take your email address, please? Let me read that back to make sure I have it right."` }
+      { blunt: 'Too short: "Wait. I check."', pA2: "Make this polite:", pB1: "Make this a polite hold line:", pB2: "Upgrade this into a polite hold phrase:", mA2: `✓ "One moment, please. I will check."`, mB1: `✓ "Just a moment, please. I'll check that for you."`, mB2: `✓ "Just a moment, please. I'll check that for you right away."` },
+      { blunt: 'Too short: "She is busy. Call later."', pA2: "Make this polite:", pB1: "Make this polite when she is in a meeting:", pB2: "Upgrade this when a colleague is in a meeting:", mA2: `✓ "Sorry, she is in a meeting. Can I take a message?"`, mB1: `✓ "I'm afraid she's in a meeting. Can I take a message?"`, mB2: `✓ "I'm afraid she's in a meeting at the moment. Can I take a message or have her call you back?"` },
+      { blunt: 'Grammar slip: "I am calling for confirm the meeting."', pA2: "Fix the sentence:", pB1: "Fix the verb form:", pB2: "Fix the preposition / verb form:", mA2: `✓ "I'm calling to confirm the meeting."`, mB1: `✓ "I'm calling to confirm tomorrow's meeting."`, mB2: `✓ "I'm calling to confirm tomorrow's meeting." (Use to + infinitive for purpose, or regarding + noun).` },
+      { blunt: 'Too short: "Tell me your email."', pA2: "Ask politely for the email:", pB1: "Ask for the email and check it:", pB2: "Ask for an email address and read it back politely:", mA2: `✓ "What is your email address, please?"`, mB1: `✓ "Could I take your email address, please?"`, mB2: `✓ "Could I take your email address, please? Let me read that back to make sure I have it right."` }
     ];
 
     function renderUpgradeExercises() {
-      document.getElementById('panelExUpgrade').innerHTML = UPGRADE_EXERCISES.map((ex) => `
-        <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-indigo-500/25 dark:border-indigo-400/25 rounded-3xl p-5 space-y-3 shadow-md">
-          <div class="text-xs font-extrabold text-rose-600 dark:text-rose-400">${ex.blunt}</div>
-          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${ex.prompt}</p>
-          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold">
-            Reveal Upgrade
-          </button>
-          <div class="hidden p-3 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-bold">
-            ${ex.model}
+      document.getElementById('panelExUpgrade').innerHTML = UPGRADE_EXERCISES.map((ex) => {
+        const pStr = currentLevel === 'A2' ? ex.pA2 : currentLevel === 'B1' ? ex.pB1 : ex.pB2;
+        const mStr = currentLevel === 'A2' ? ex.mA2 : currentLevel === 'B1' ? ex.mB1 : ex.mB2;
+        return `
+          <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-indigo-500/25 dark:border-indigo-400/25 rounded-3xl p-5 space-y-3 shadow-md">
+            <div class="text-xs font-extrabold text-rose-600 dark:text-rose-400">${ex.blunt}</div>
+            <p class="text-sm font-bold text-[#002B5C] dark:text-white">${pStr}</p>
+            <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold">
+              Reveal Upgrade
+            </button>
+            <div class="hidden p-3 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-bold">
+              ${mStr}
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    // ==================== 06: GAMIFIED SWITCHBOARD RUSH ====================
+    // ==================== 06: GAMIFIED SWITCHBOARD RUSH (10 ROUNDS IN A2, B1 & B2) ====================
     const GAME_ROUNDS = [
       { id: "game-01", caller: "“Good morning, Provo! Can I speak to Alex in Design, please?”", opts: ["Sure, one moment please—I'll put you through to Alex right away.", "Wait here, I go to find Alex now.", "You hold the phone, Alex comes maybe."], ans: 0, explain: "'One moment please—I'll put you through...' is smooth, polite, and natural." },
       { id: "game-02", caller: "“Hi, this is Marc from Solis Tech. Is Clara available?” (Clara is in a meeting)", spokenClean: "Hi, this is Marc from Solis Tech. Is Clara available?", opts: ["No, she is busy. Bye!", "I'm afraid Clara is in a meeting at the moment. Can I take a message?", "Clara doesn't want to talk right now."], ans: 1, explain: "'I'm afraid... Can I take a message?' softens the unavailability and offers a next step." },
@@ -1180,10 +1209,10 @@
 
     // ==================== 08: CALL CHECKLIST CARDS (1 BY 1 DEFAULT OR ALL CARDS) ====================
     const CALL_CHECKLIST = [
-      { title: "Clear Opening", tag: "Step 1", bB1: "Say who you are and why you call.", bB2: "Give your name, company/role, and purpose clearly from the start.", photo: "https://images.unsplash.com/photo-1520923642038-b4259acecbd7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { title: "Check Availability", tag: "Step 2", bB1: "Ask if now is a good time to talk.", bB2: "Check whether it is a convenient moment or propose a better slot.", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { title: "Spell & Confirm", tag: "Step 3", bB1: "Ask for spelling and read back numbers.", bB2: "Spell tricky names and read back emails, codes, and times to confirm.", photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { title: "Next Step & Close", tag: "Step 4", bB1: "Say what happens next and close politely.", bB2: "Confirm follow-up actions, deadlines, and close in a natural register.", photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
+      { title: "Clear Opening", tag: "Step 1", bA2: "Say your name and why you call.", bB1: "Say who you are and why you call.", bB2: "Give your name, company/role, and purpose clearly from the start.", photo: "https://images.unsplash.com/photo-1520923642038-b4259acecbd7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { title: "Check Availability", tag: "Step 2", bA2: "Ask if now is a good time.", bB1: "Ask if now is a good time to talk.", bB2: "Check whether it is a convenient moment or propose a better slot.", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { title: "Spell & Confirm", tag: "Step 3", bA2: "Check names, numbers, and emails.", bB1: "Ask for spelling and read back numbers.", bB2: "Spell tricky names and read back emails, codes, and times to confirm.", photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { title: "Next Step & Close", tag: "Step 4", bA2: "Say what happens next and say goodbye.", bB1: "Say what happens next and close politely.", bB2: "Confirm follow-up actions, deadlines, and close in a natural register.", photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
     ];
     let chkIdx = 0;
 
@@ -1204,7 +1233,7 @@
     function renderChkCards() {
       chkIdx = ((chkIdx % CALL_CHECKLIST.length) + CALL_CHECKLIST.length) % CALL_CHECKLIST.length;
       const cur = CALL_CHECKLIST[chkIdx];
-      const body = currentLevel === 'B1' ? cur.bB1 : cur.bB2;
+      const body = currentLevel === 'A2' ? cur.bA2 : currentLevel === 'B1' ? cur.bB1 : cur.bB2;
 
       document.getElementById('chkSingleBox').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B172E] border-[1.5px] border-indigo-500/25 shadow-xl">
@@ -1231,7 +1260,7 @@
       document.getElementById('chkPhotoBox').innerHTML = `<img src="${cur.photo}" alt="${cur.title}" class="w-full h-full object-cover" loading="lazy" />`;
 
       document.getElementById('chkGridBox').innerHTML = CALL_CHECKLIST.map(item => {
-        const bText = currentLevel === 'B1' ? item.bB1 : item.bB2;
+        const bText = currentLevel === 'A2' ? item.bA2 : currentLevel === 'B1' ? item.bB1 : item.bB2;
         return `
           <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-indigo-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
             <img src="${item.photo}" alt="${item.title}" class="h-32 w-full object-cover" loading="lazy" />
@@ -1249,13 +1278,15 @@
     // ==================== LEVEL SWITCHER ====================
     function applyLevelUI() {
       const meta = LEVEL_META[currentLevel];
-      const isB1 = currentLevel === 'B1';
 
-      document.getElementById('lvlBtnB1').className = isB1
-        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-indigo-400 text-slate-950 transition'
+      document.getElementById('lvlBtnA2').className = currentLevel === 'A2'
+        ? 'px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-indigo-400 text-slate-950 transition'
+        : 'px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+      document.getElementById('lvlBtnB1').className = currentLevel === 'B1'
+        ? 'px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-indigo-400 text-slate-950 transition'
         : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
-      document.getElementById('lvlBtnB2').className = !isB1
-        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-indigo-400 text-slate-950 transition'
+      document.getElementById('lvlBtnB2').className = currentLevel === 'B2'
+        ? 'px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-indigo-400 text-slate-950 transition'
         : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
 
       document.getElementById('headerLevelBadge').textContent = meta.badge;
@@ -1283,7 +1314,7 @@
     }
 
     window.setLessonLevel = (lvl) => {
-      if (lvl !== 'B1' && lvl !== 'B2') return;
+      if (!['A2', 'B1', 'B2'].includes(lvl)) return;
       currentLevel = lvl;
       localStorage.setItem('provoBusinessCallsLevel', currentLevel);
       applyLevelUI();

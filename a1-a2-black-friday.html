@@ -38,7 +38,7 @@
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
-            class="h-7 sm:h-8 w-auto object-contain block"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[2px]"
             onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
@@ -108,7 +108,7 @@
         <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
           <span id="coverPill" class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/35 text-teal-700 dark:text-teal-300 text-xs font-bold tracking-wider">
             <i data-lucide="tag" class="w-4 h-4"></i>
-            <span>A1 · SIMPLE MODE</span>
+            <span>A1 · CLEAR &amp; SIMPLE</span>
           </span>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
@@ -137,24 +137,27 @@
       </div>
     </section>
 
-    <!-- ==================== 02: CONVERSATION CARDS + VOICE RECORDER ==================== -->
+    <!-- ==================== 02: CONVERSATION CARDS (1 BY 1 OR ALL CARDS) + VOICE RECORDER ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-teal-500/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-teal-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 02 · Speaking &amp; Voice Notes</span>
-          <h2 id="qStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Black Friday Speaking Cards (5 Cards)</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Black Friday Speaking Cards (8 Cards)</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Answer aloud or record and send your voice note to your teacher.</p>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 self-start sm:self-auto">
+          <button id="btnBfSingle" type="button" onclick="setBfView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
+          <button id="btnBfAll" type="button" onclick="setBfView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 shadow-xl max-w-4xl mx-auto w-full">
+      <div id="bfSingleWrap" class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 shadow-xl max-w-4xl mx-auto w-full">
         <div id="bfPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
 
         <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span id="bfBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 5</span>
+                <span id="bfBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
                 <span id="bfTag" class="px-3 py-1 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-bold"></span>
               </div>
               <button type="button" onclick="speakBfQ()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0089A7] hover:bg-[#00748E] text-white text-xs font-bold transition">
@@ -173,56 +176,6 @@
               </button>
               <div id="bfStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-xs space-y-1"></div>
             </div>
-
-            <!-- Voice Note Recorder -->
-            <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-300">Voice Note Answer</span>
-                <span id="recTimer" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Ready</span>
-              </div>
-
-              <input
-                id="bfStudentName"
-                type="text"
-                placeholder="Your name (e.g. Laura García)"
-                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-teal-400"
-              />
-
-              <div class="flex flex-wrap items-center gap-2">
-                <button
-                  id="btnRecStart"
-                  type="button"
-                  onclick="startVoiceRec()"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
-                >
-                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-                  <span>Record</span>
-                </button>
-                <button
-                  id="btnRecStop"
-                  type="button"
-                  onclick="stopVoiceRec()"
-                  disabled
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-700 disabled:opacity-40 text-white text-xs font-bold transition"
-                >
-                  <i data-lucide="square" class="w-3.5 h-3.5"></i>
-                  <span>Stop</span>
-                </button>
-                <button
-                  id="btnSendAudioDrive"
-                  type="button"
-                  onclick="sendAudioToDrive()"
-                  disabled
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] disabled:opacity-40 text-white text-xs font-bold transition"
-                >
-                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                  <span id="sendAudioLabel">Send Audio to Teacher</span>
-                </button>
-              </div>
-
-              <audio id="recPlayback" controls class="hidden w-full h-9"></audio>
-              <div id="recFeedback" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
-            </div>
           </div>
 
           <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
@@ -232,18 +185,72 @@
           </div>
         </div>
       </div>
+
+      <div id="bfAllGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Voice Note Recorder (Always Accessible in Stage 02) -->
+      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-5 sm:p-6 max-w-4xl mx-auto w-full shadow-md space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-300">Voice Note Answer · Drive</span>
+          <span id="recTimer" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Ready</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+          <input
+            id="bfStudentName"
+            type="text"
+            placeholder="Your name (e.g. Laura García)"
+            class="sm:col-span-5 w-full px-3 py-2 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-teal-400"
+          />
+
+          <div class="sm:col-span-7 flex flex-wrap items-center gap-2">
+            <button
+              id="btnRecStart"
+              type="button"
+              onclick="startVoiceRec()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+              <span>Record</span>
+            </button>
+            <button
+              id="btnRecStop"
+              type="button"
+              onclick="stopVoiceRec()"
+              disabled
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-700 disabled:opacity-40 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>
+              <span>Stop</span>
+            </button>
+            <button
+              id="btnSendAudioDrive"
+              type="button"
+              onclick="sendAudioToDrive()"
+              disabled
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] disabled:opacity-40 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span id="sendAudioLabel">Send Audio to Teacher</span>
+            </button>
+          </div>
+        </div>
+
+        <audio id="recPlayback" controls class="hidden w-full h-9"></audio>
+        <div id="recFeedback" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
+      </div>
     </section>
 
-    <!-- ==================== 03: SHOPPING & SALES WORDS ==================== -->
+    <!-- ==================== 03: 10 KEY SHOPPING & SALES WORDS (1 BY 1 OR ALL CARDS) ==================== -->
     <section data-stage="2" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-teal-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 03 · Core Vocabulary</span>
-          <h2 id="vwHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">6 Sales &amp; Shopping Words</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">10 Sales &amp; Shopping Words</h2>
         </div>
         <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 self-start sm:self-auto">
           <button id="btnVwSingle" type="button" onclick="setVwMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
-          <button id="btnVwGrid" type="button" onclick="setVwMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Words</button>
+          <button id="btnVwGrid" type="button" onclick="setVwMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
         </div>
       </div>
 
@@ -348,7 +355,7 @@
           <p class="text-xs text-slate-600 dark:text-slate-300">Add <strong>-er</strong> to short adjectives + <strong>than</strong>.</p>
           <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
             <div>• Online shops are often <strong>cheaper than</strong> small stores.</div>
-            <div id="rule1Extra">• Friday is <strong>busier than</strong> Tuesday. <em>(busy → busier)</em></div>
+            <div>• Friday is <strong>busier than</strong> Tuesday. <em>(busy → busier)</em></div>
           </div>
         </div>
 
@@ -358,7 +365,7 @@
           <p class="text-xs text-slate-600 dark:text-slate-300">Use <strong>more + adjective + than</strong> for longer words.</p>
           <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
             <div>• Leather boots are <strong>more expensive than</strong> trainers.</div>
-            <div id="rule2Extra">• Online shopping is <strong>more convenient than</strong> queuing.</div>
+            <div>• Online shopping is <strong>more convenient than</strong> queuing.</div>
           </div>
         </div>
 
@@ -373,11 +380,11 @@
         </div>
       </div>
 
-      <!-- Quick Grammar Practice -->
+      <!-- Quick Grammar Practice (Same 5 Drills in A1 and A2) -->
       <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-6 sm:p-8 space-y-4 shadow-lg">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Quick Check: Choose the Correct Comparative</h3>
-          <span id="gramScorePill" class="px-3 py-1 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-extrabold">0 / 3</span>
+          <span id="gramScorePill" class="px-3 py-1 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-extrabold">0 / 5</span>
         </div>
         <div id="gramDrillList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
@@ -416,7 +423,7 @@
       </div>
     </section>
 
-    <!-- ==================== 07: MINI-DEBATE (GRID OR 1-BY-1 CARD VIEW) ==================== -->
+    <!-- ==================== 07: MINI-DEBATE (1 BY 1 CARD DEFAULT OR ALL CARDS) ==================== -->
     <section data-stage="6" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-teal-500/20 pb-3">
         <div>
@@ -424,20 +431,18 @@
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Black Friday Debate: Which Side Are You On?</h2>
         </div>
         <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 self-start sm:self-auto">
-          <button id="btnDebGrid" type="button" onclick="setDebateView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">All Cards</button>
-          <button id="btnDebSingle" type="button" onclick="setDebateView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">1 by 1 Card</button>
+          <button id="btnDebSingle" type="button" onclick="setDebateView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
+          <button id="btnDebGrid" type="button" onclick="setDebateView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
         </div>
       </div>
 
-      <div id="debateCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-      <div id="debateSingleBox" class="hidden max-w-3xl mx-auto w-full"></div>
+      <div id="debateSingleBox" class="max-w-3xl mx-auto w-full"></div>
+      <div id="debateCardsGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-5"></div>
 
       <div class="p-5 rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
         <div class="space-y-1">
           <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">Useful Debate Starters</span>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            <strong>• I prefer A because...</strong> &nbsp;|&nbsp; <strong>• For me, B is better than A because...</strong> &nbsp;|&nbsp; <strong>• I agree, but sometimes...</strong>
-          </p>
+          <p id="debateStartersLine" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
         </div>
         <button type="button" onclick="goStage(1)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] text-white text-xs font-bold shrink-0 transition">
           Record Final Opinion →
@@ -445,17 +450,24 @@
       </div>
     </section>
 
-    <!-- ==================== 08: VISUAL BONUS STAGE — PRICE TAG DETECTIVE ==================== -->
+    <!-- ==================== 08: GUESS THE PRICE (1 BY 1 CARD DEFAULT OR ALL CARDS) ==================== -->
     <section data-stage="7" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-teal-500/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-teal-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 08 · Visual Bonus Game</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Price Tag Detective: Spot the Real Deal!</h2>
+          <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 08 · Guess the Price</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Higher or Lower? More Expensive or Cheaper?</h2>
         </div>
-        <span id="dealScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-teal-300 text-xs font-extrabold">DEALS SPOTTED: 0 / 4</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25">
+            <button id="btnGuessSingle" type="button" onclick="setGuessView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
+            <button id="btnGuessGrid" type="button" onclick="setGuessView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+          </div>
+          <span id="guessScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-teal-300 text-xs font-extrabold">SCORE: 0 / 6</span>
+        </div>
       </div>
 
-      <div id="dealCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <div id="guessSingleBox" class="max-w-3xl mx-auto w-full"></div>
+      <div id="guessCardsGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
   </main>
@@ -490,7 +502,7 @@
       "05 · GRAMMAR SPOTLIGHT",
       "06 · QUICK GAME",
       "07 · MINI-DEBATE",
-      "08 · PRICE TAG GAME"
+      "08 · GUESS THE PRICE"
     ];
 
     let currentLevel = localStorage.getItem('provoBfLevel') === 'A2' ? 'A2' : 'A1';
@@ -577,77 +589,182 @@
       window.speechSynthesis.speak(u);
     }
 
-    // ==================== LEVEL META (A1 SIMPLE vs A2 FULL) ====================
+    // ==================== LEVEL META (SAME MATERIAL, SIMPLER A1 vs RICHER A2) ====================
     const LEVEL_META = {
       A1: {
         badge: "A1",
         kicker: "PROVO · A1 Everyday English",
-        sub: "Speaking · Core Words · Reading · Comparatives · Games",
-        pill: "A1 · SIMPLE MODE",
-        desc: "Talk about November sales and shopping in clear, short English. Practice simple speaking cards, core shopping words, a short story, basic comparatives, mini-debates, and a visual price-tag game.",
+        sub: "Speaking · Vocabulary · Reading · Comparatives · Games",
+        pill: "A1 · CLEAR & SIMPLE",
+        desc: "Talk about November sales and shopping in clear, short sentences. Practice all 8 speaking cards, 10 shopping words, the story, simple comparatives, debates, and Guess the Price.",
         warmUpQ: "“Do you like sales or normal prices?”",
-        warmUpHint: "Try: “I like discounts on...” or “I prefer normal prices.”",
-        qHeading: "Black Friday Speaking Cards (5 Simple Cards)",
-        vwHeading: "6 Sales & Shopping Words",
-        rule1Extra: "• Shoes are cheaper than coats.",
-        rule2Extra: "• A phone is more expensive than a T-shirt."
+        warmUpHint: "Simple answer: “I like sales on...” or “I prefer normal prices.”",
+        debateStarters: "<strong>• I like A because...</strong> &nbsp;|&nbsp; <strong>• B is better than A.</strong>"
       },
       A2: {
         badge: "A2",
         kicker: "PROVO · A2 Everyday English",
-        sub: "Speaking · Vocabulary · Reading · Comparatives · Debate · Game",
+        sub: "Speaking · Vocabulary · Reading · Comparatives · Debate · Guess the Price",
         pill: "A2 · FULL MODE",
-        desc: "Talk about November sales, discounts, and shopping habits, read a real-life story, compare prices and shops with comparatives, debate shopping choices, and play the price-tag game.",
+        desc: "Talk about November sales, discounts, and shopping habits, read a real-life story, compare prices and shops with comparatives, debate shopping choices, and play Guess the Price.",
         warmUpQ: "“Do you like Black Friday sales, or do you prefer to buy things at normal prices?”",
         warmUpHint: "Try answering with: “I usually look for discounts on...” or “I don't buy much on Black Friday because...”",
-        qHeading: "Black Friday Speaking Cards (8 Cards)",
-        vwHeading: "10 Sales & Shopping Words",
-        rule1Extra: "• Friday is busier than Tuesday. (busy → busier)",
-        rule2Extra: "• Online shopping is more convenient than queuing."
+        debateStarters: "<strong>• I prefer A because...</strong> &nbsp;|&nbsp; <strong>• For me, B is better than A because...</strong> &nbsp;|&nbsp; <strong>• I agree, but sometimes...</strong>"
       }
     };
 
-    // ==================== 02: SPEAKING CARDS + VOICE RECORDER ====================
-    const BF_CARDS_A2 = [
-      { tag: "Sales Days", q: "When is Black Friday, and do shops in your town have big sales in November?", follow: "Does it last one day or a whole week?", photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=950&q=80", starters: ["• Many shops have sales for a whole week in November.", "• I see big sale signs in windows and online."] },
-      { tag: "Online vs. Shops", q: "Do you prefer shopping online or going to a shopping center on sale days?", follow: "Why is one better for you?", photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=950&q=80", starters: ["• I prefer shopping online because it's quieter and easier.", "• I like going to shops to see the size and color."] },
-      { tag: "Clothes & Shoes", q: "What clothes, shoes, or accessories do people usually look for in the sales?", follow: "Do you usually buy winter clothes or sports gear?", photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=950&q=80", starters: ["• People often look for coats, sneakers, and sweaters.", "• I usually look for comfortable shoes or hoodies."] },
-      { tag: "Tech & Gadgets", q: "Are headphones, phones, or laptops popular during Black Friday?", follow: "Have you ever waited for a sale to buy tech?", photo: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=950&q=80", starters: ["• Yes, headphones and gadgets are very popular.", "• Sometimes I wait to see if the price goes down."] },
-      { tag: "Good Deals", q: "What was the last good bargain or discount you found?", follow: "How much did it cost?", photo: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=950&q=80", starters: ["• I found a nice jacket with a 30% discount.", "• It was cheaper than usual, so I bought it."] },
-      { tag: "Impulse Buying", q: "Do you sometimes buy things you don't really need just because they are cheap?", follow: "How do you stop yourself?", photo: "https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=950&q=80", starters: ["• Sometimes I do, especially when the price is low!", "• I make a small list before I shop."] },
-      { tag: "Crowds & Queues", q: "Do you like busy shops and long queues, or do you avoid crowds?", follow: "What time of day is busiest?", photo: "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=950&q=80", starters: ["• I don't like long queues or noisy crowds.", "• Shops are usually busy in the late afternoon."] },
-      { tag: "Christmas Gifts", q: "Do people buy Christmas presents early during Black Friday?", follow: "Who do you buy presents for?", photo: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=950&q=80", starters: ["• Yes, many people start buying Christmas gifts early.", "• I like to buy small presents for family."] }
+    // ==================== 02: 8 SPEAKING CARDS (SAME 8 CARDS IN A1 & A2) ====================
+    const BF_CARDS = [
+      {
+        tag: "Sales Days",
+        qA1: "When is Black Friday? Do shops near you have sales?",
+        qA2: "When is Black Friday, and do shops in your town have big sales in November?",
+        followA1: "One day or one week?",
+        followA2: "Does it last one day or a whole week?",
+        photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=950&q=80",
+        startersA1: ["• Shops have sales in November.", "• There are big sale signs."],
+        startersA2: ["• Many shops have sales for a whole week in November.", "• I see big sale signs in windows and online."]
+      },
+      {
+        tag: "Online vs. Shops",
+        qA1: "Do you like shopping online or in shops?",
+        qA2: "Do you prefer shopping online or going to a shopping center on sale days?",
+        followA1: "Why do you like it?",
+        followA2: "Why is one better for you?",
+        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=950&q=80",
+        startersA1: ["• I like shopping online. It is easy.", "• I like shops. I can see the clothes."],
+        startersA2: ["• I prefer shopping online because it's quieter and easier.", "• I like going to shops to see the size and color."]
+      },
+      {
+        tag: "Clothes & Shoes",
+        qA1: "What clothes or shoes do people buy in the sales?",
+        qA2: "What clothes, shoes, or accessories do people usually look for in the sales?",
+        followA1: "Coats, shoes, or T-shirts?",
+        followA2: "Do you usually buy winter clothes or sports gear?",
+        photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=950&q=80",
+        startersA1: ["• People buy coats, shoes, and T-shirts.", "• I look for shoes or hoodies."],
+        startersA2: ["• People often look for coats, sneakers, and sweaters.", "• I usually look for comfortable shoes or hoodies."]
+      },
+      {
+        tag: "Tech & Gadgets",
+        qA1: "Do people buy headphones or phones on Black Friday?",
+        qA2: "Are headphones, phones, or laptops popular during Black Friday?",
+        followA1: "Do you wait for discounts on tech?",
+        followA2: "Have you ever waited for a sale to buy tech?",
+        photo: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=950&q=80",
+        startersA1: ["• Yes, headphones and phones are popular.", "• Sometimes I wait for a discount."],
+        startersA2: ["• Yes, headphones and gadgets are very popular.", "• Sometimes I wait to see if the price goes down."]
+      },
+      {
+        tag: "Good Deals",
+        qA1: "What was your last good bargain or discount?",
+        qA2: "What was the last good bargain or discount you found?",
+        followA1: "Was it cheap?",
+        followA2: "How much did it cost?",
+        photo: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=950&q=80",
+        startersA1: ["• I bought a jacket on sale.", "• It was cheap and nice."],
+        startersA2: ["• I found a nice jacket with a 30% discount.", "• It was cheaper than usual, so I bought it."]
+      },
+      {
+        tag: "Impulse Buying",
+        qA1: "Do you buy things you don't need when they are cheap?",
+        qA2: "Do you sometimes buy things you don't really need just because they are cheap?",
+        followA1: "How do you stop?",
+        followA2: "How do you stop yourself?",
+        photo: "https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=950&q=80",
+        startersA1: ["• Sometimes, yes!", "• I make a small list."],
+        startersA2: ["• Sometimes I do, especially when the price is low!", "• I make a small list before I shop."]
+      },
+      {
+        tag: "Crowds & Queues",
+        qA1: "Do you like long queues and busy shops?",
+        qA2: "Do you like busy shops and long queues, or do you avoid crowds?",
+        followA1: "When are shops busy?",
+        followA2: "What time of day is busiest?",
+        photo: "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=950&q=80",
+        startersA1: ["• No, I don't like long queues.", "• Shops are busy in the afternoon."],
+        startersA2: ["• I don't like long queues or noisy crowds.", "• Shops are usually busy in the late afternoon."]
+      },
+      {
+        tag: "Christmas Gifts",
+        qA1: "Do people buy Christmas gifts on Black Friday?",
+        qA2: "Do people buy Christmas presents early during Black Friday?",
+        followA1: "Who do you buy gifts for?",
+        followA2: "Who do you buy presents for?",
+        photo: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=950&q=80",
+        startersA1: ["• Yes, many people do.", "• I buy gifts for family."],
+        startersA2: ["• Yes, many people start buying Christmas gifts early.", "• I like to buy small presents for family."]
+      }
     ];
 
-    const BF_CARDS_A1 = BF_CARDS_A2.slice(0, 5);
+    let bfIdx = 0;
+    let bfViewMode = 'single';
 
-    function getActiveBfCards() {
-      return currentLevel === 'A1' ? BF_CARDS_A1 : BF_CARDS_A2;
+    function getCardQ(c) {
+      return currentLevel === 'A1' ? c.qA1 : c.qA2;
+    }
+    function getCardFollow(c) {
+      return currentLevel === 'A1' ? c.followA1 : c.followA2;
+    }
+    function getCardStarters(c) {
+      return currentLevel === 'A1' ? c.startersA1 : c.startersA2;
     }
 
-    let bfIdx = 0;
+    window.setBfView = (mode) => {
+      bfViewMode = mode;
+      document.getElementById('bfSingleWrap').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('bfAllGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnBfSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnBfAll').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderBfCard();
+    };
 
     function renderBfCard() {
-      const cards = getActiveBfCards();
-      bfIdx = ((bfIdx % cards.length) + cards.length) % cards.length;
-      const c = cards[bfIdx];
-      document.getElementById('bfBadge').textContent = `CARD ${bfIdx + 1} / ${cards.length}`;
+      bfIdx = ((bfIdx % BF_CARDS.length) + BF_CARDS.length) % BF_CARDS.length;
+      const c = BF_CARDS[bfIdx];
+      document.getElementById('bfBadge').textContent = `CARD ${bfIdx + 1} / ${BF_CARDS.length}`;
       document.getElementById('bfTag').textContent = c.tag;
-      document.getElementById('bfQuestion').textContent = c.q;
-      document.getElementById('bfFollow').textContent = c.follow;
-      document.getElementById('bfStarters').innerHTML = c.starters.map(s => `<div>${s}</div>`).join('');
+      document.getElementById('bfQuestion').textContent = getCardQ(c);
+      document.getElementById('bfFollow').textContent = getCardFollow(c);
+      document.getElementById('bfStarters').innerHTML = getCardStarters(c).map(s => `<div>${s}</div>`).join('');
       document.getElementById('bfStarters').classList.add('hidden');
       mountPhoto(document.getElementById('bfPhotoBox'), c.photo, c.tag, c.tag);
-      document.getElementById('bfDots').innerHTML = cards.map((_, i) => `
+      document.getElementById('bfDots').innerHTML = BF_CARDS.map((_, i) => `
         <button type="button" onclick="bfIdx=${i}; renderBfCard();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
           i === bfIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'
         }">${i + 1}</button>
       `).join('');
+
+      document.getElementById('bfAllGrid').innerHTML = BF_CARDS.map((item, i) => `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="${item.photo}" alt="${item.tag}" class="h-36 w-full object-cover" loading="lazy" />
+          <div class="p-5 space-y-2.5 flex-1 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold">CARD ${i + 1} · ${item.tag}</span>
+                <button type="button" onclick="speakText('${(getCardQ(item) + ' ' + getCardFollow(item)).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-teal-500/15 text-teal-700 dark:text-teal-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">${getCardQ(item)}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${getCardFollow(item)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs space-y-1">
+              ${getCardStarters(item).map(s => `<div>${s}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
     }
     window.stepBf = (d) => { bfIdx += d; renderBfCard(); };
     window.speakBfQ = () => {
-      const c = getActiveBfCards()[bfIdx];
-      speakText(`${c.q} ${c.follow}`);
+      const c = BF_CARDS[bfIdx];
+      speakText(`${getCardQ(c)} ${getCardFollow(c)}`);
     };
 
     // Voice Recorder + Drive Upload
@@ -776,28 +893,29 @@
       }
     };
 
-    // ==================== 03: SALES & SHOPPING WORDS ====================
-    const SALES_WORDS_A2 = [
-      { word: "a discount", pos: "noun", meaning: "A lower price than usual.", ex: "There is a 20% discount on winter coats today.", photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80" },
-      { word: "a bargain", pos: "noun", meaning: "Something bought for a very good, low price.", ex: "These trainers were a real bargain at €35.", photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" },
-      { word: "on sale", pos: "phrase", meaning: "Sold at a reduced price for a short time.", ex: "These headphones are on sale this weekend.", photo: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" },
-      { word: "price tag", pos: "noun", meaning: "The label that shows how much something costs.", ex: "Let's check the price tag before we go to the till.", photo: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=800&q=80" },
-      { word: "half price", pos: "phrase", meaning: "50% off the normal price.", ex: "The backpack is half price today.", photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" },
-      { word: "queue", pos: "noun / verb", meaning: "A line of people waiting; or to wait in line.", ex: "There was a long queue at the checkout.", photo: "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=800&q=80" },
-      { word: "checkout", pos: "noun", meaning: "The place where you pay for your items in a shop.", ex: "I'll meet you near the checkout in five minutes.", photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" },
-      { word: "shopping basket", pos: "noun", meaning: "A small basket you carry in a shop or fill online.", ex: "I put two books in my online shopping basket.", photo: "https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=800&q=80" },
-      { word: "receipt", pos: "noun", meaning: "The paper or digital proof of what you paid.", ex: "Keep your receipt in case you need to exchange it.", photo: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" },
-      { word: "refund / exchange", pos: "nouns", meaning: "Getting money back (refund) or swapping for another item/size (exchange).", ex: "If it's too small, can I get an exchange?", photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" }
+    // ==================== 03: 10 SALES & SHOPPING WORDS (SAME 10 WORDS) ====================
+    const SALES_WORDS = [
+      { word: "a discount", pos: "noun", mA1: "A lower price.", mA2: "A lower price than usual.", exA1: "There is a 20% discount today.", exA2: "There is a 20% discount on winter coats today.", photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80" },
+      { word: "a bargain", pos: "noun", mA1: "A very good, low price.", mA2: "Something bought for a very good, low price.", exA1: "These shoes were a bargain (€35).", exA2: "These trainers were a real bargain at €35.", photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" },
+      { word: "on sale", pos: "phrase", mA1: "At a lower price for now.", mA2: "Sold at a reduced price for a short time.", exA1: "Headphones are on sale now.", exA2: "These headphones are on sale this weekend.", photo: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" },
+      { word: "price tag", pos: "noun", mA1: "The label with the price.", mA2: "The label that shows how much something costs.", exA1: "Look at the price tag.", exA2: "Let's check the price tag before we go to the till.", photo: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=800&q=80" },
+      { word: "half price", pos: "phrase", mA1: "50% off the price.", mA2: "50% off the normal price.", exA1: "The bag is half price.", exA2: "The backpack is half price today.", photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" },
+      { word: "queue", pos: "noun / verb", mA1: "A line of people waiting.", mA2: "A line of people waiting; or to wait in line.", exA1: "There is a long queue.", exA2: "There was a long queue at the checkout.", photo: "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=800&q=80" },
+      { word: "checkout", pos: "noun", mA1: "Where you pay in a shop.", mA2: "The place where you pay for your items in a shop.", exA1: "I pay at the checkout.", exA2: "I'll meet you near the checkout in five minutes.", photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" },
+      { word: "shopping basket", pos: "noun", mA1: "A basket for your items.", mA2: "A small basket you carry in a shop or fill online.", exA1: "Put two books in the basket.", exA2: "I put two books in my online shopping basket.", photo: "https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=800&q=80" },
+      { word: "receipt", pos: "noun", mA1: "Paper proof of payment.", mA2: "The paper or digital proof of what you paid.", exA1: "Keep your receipt.", exA2: "Keep your receipt in case you need to exchange it.", photo: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" },
+      { word: "refund / exchange", pos: "nouns", mA1: "Money back / change size.", mA2: "Getting money back (refund) or swapping for another item/size (exchange).", exA1: "Can I exchange this size?", exA2: "If it's too small, can I get an exchange?", photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" }
     ];
-
-    const SALES_WORDS_A1 = SALES_WORDS_A2.slice(0, 6);
-
-    function getActiveSalesWords() {
-      return currentLevel === 'A1' ? SALES_WORDS_A1 : SALES_WORDS_A2;
-    }
 
     let vwIdx = 0;
     let vwMode = 'single';
+
+    function getWordMeaning(w) {
+      return currentLevel === 'A1' ? w.mA1 : w.mA2;
+    }
+    function getWordEx(w) {
+      return currentLevel === 'A1' ? w.exA1 : w.exA2;
+    }
 
     window.setVwMode = (mode) => {
       vwMode = mode;
@@ -815,10 +933,9 @@
     };
 
     function renderSalesWords() {
-      const list = getActiveSalesWords();
-      vwIdx = ((vwIdx % list.length) + list.length) % list.length;
-      const w = list[vwIdx];
-      const safeEx = w.ex.replace(/'/g, "\\'");
+      vwIdx = ((vwIdx % SALES_WORDS.length) + SALES_WORDS.length) % SALES_WORDS.length;
+      const w = SALES_WORDS[vwIdx];
+      const safeEx = getWordEx(w).replace(/'/g, "\\'");
 
       document.getElementById('vwSingleBox').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 shadow-xl">
@@ -827,7 +944,7 @@
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">WORD ${vwIdx + 1} / ${list.length}</span>
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">WORD ${vwIdx + 1} / ${SALES_WORDS.length}</span>
                   <span class="px-3 py-1 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-bold">${w.pos}</span>
                 </div>
                 <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0089A7] text-white text-xs font-bold">
@@ -835,16 +952,16 @@
                 </button>
               </div>
               <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${w.word}</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300">${w.meaning}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300">${getWordMeaning(w)}</p>
               <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20">
-                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-sky-200">“${w.ex}”</p>
+                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-sky-200">“${getWordEx(w)}”</p>
               </div>
             </div>
 
             <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
               <button type="button" onclick="vwIdx--; renderSalesWords();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
               <div class="flex flex-wrap gap-1">
-                ${list.map((_, i) => `<button type="button" onclick="vwIdx=${i}; renderSalesWords();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === vwIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
+                ${SALES_WORDS.map((_, i) => `<button type="button" onclick="vwIdx=${i}; renderSalesWords();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === vwIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
               </div>
               <button type="button" onclick="vwIdx++; renderSalesWords();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
             </div>
@@ -853,19 +970,19 @@
       `;
       mountPhoto(document.getElementById('vwPhotoBox'), w.photo, w.word, w.word.toUpperCase());
 
-      document.getElementById('vwGridBox').innerHTML = list.map(item => `
+      document.getElementById('vwGridBox').innerHTML = SALES_WORDS.map(item => `
         <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
           <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
           <div class="p-5 flex-1 flex flex-col justify-between gap-3">
             <div class="space-y-1.5">
               <div class="flex items-start justify-between gap-2">
                 <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
-                <button type="button" onclick="speakText('${item.ex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#081526] text-teal-600 dark:text-teal-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                <button type="button" onclick="speakText('${getWordEx(item).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#081526] text-teal-600 dark:text-teal-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
               </div>
               <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-teal-500/15 text-teal-700 dark:text-teal-300">${item.pos}</span>
-              <p class="text-xs text-slate-600 dark:text-slate-300">${item.meaning}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${getWordMeaning(item)}</p>
             </div>
-            <p class="text-xs italic text-[#002B5C] dark:text-sky-200 border-t border-slate-100 dark:border-sky-400/15 pt-2">“${item.ex}”</p>
+            <p class="text-xs italic text-[#002B5C] dark:text-sky-200 border-t border-slate-100 dark:border-sky-400/15 pt-2">“${getWordEx(item)}”</p>
           </div>
         </div>
       `).join('');
@@ -920,7 +1037,8 @@
         form: "cheaper than",
         b: "October",
         ex: "“The coat is cheaper than in October.”",
-        note: "Short adjective (1 syllable): add -er + than."
+        noteA1: "Short word + -er + than: cheap → cheaper than.",
+        noteA2: "Short adjective (1 syllable): add -er + than."
       },
       {
         tab: "expensive → more ... than",
@@ -929,7 +1047,8 @@
         form: "more expensive than",
         b: "trainers",
         ex: "“Boots are more expensive than trainers.”",
-        note: "Long adjective: put 'more' before the adjective + 'than'."
+        noteA1: "Long word: put 'more' before the word + 'than'.",
+        noteA2: "Long adjective: put 'more' before the adjective + 'than'."
       },
       {
         tab: "good → better than",
@@ -938,7 +1057,8 @@
         form: "better than",
         b: "10% off",
         ex: "“A 40% discount is better than a 10% discount.”",
-        note: "Irregular form: good → better (never 'gooder')."
+        noteA1: "Special form: good → better.",
+        noteA2: "Irregular form: good → better (never 'gooder')."
       }
     ];
     let compRuleIdx = 0;
@@ -956,30 +1076,22 @@
       document.getElementById('compSvgForm').textContent = r.form;
       document.getElementById('compSvgB').textContent = r.b;
       document.getElementById('compExampleLine').textContent = r.ex;
-      document.getElementById('compRuleNote').textContent = r.note;
+      document.getElementById('compRuleNote').textContent = currentLevel === 'A1' ? r.noteA1 : r.noteA2;
     }
     window.speakCompExample = () => speakText(COMP_VISUAL_RULES[compRuleIdx].ex.replace(/[“”]/g, ''));
 
-    const GRAM_DRILLS_A2 = [
+    const GRAM_DRILLS = [
       { prompt: "1. €40 is ________ €65.", opts: ["cheaper than", "more cheap than"], ans: 0 },
       { prompt: "2. A new laptop is ________ a T-shirt.", opts: ["expensiver than", "more expensive than"], ans: 1 },
       { prompt: "3. Shopping at 10 a.m. is ________ shopping at 6 p.m.", opts: ["quieter than", "more quiet than"], ans: 0 },
       { prompt: "4. A 50% discount is ________ a 15% discount.", opts: ["gooder than", "better than"], ans: 1 },
       { prompt: "5. Long queues are ________ fast online checkouts.", opts: ["worse than", "badder than"], ans: 0 }
     ];
-
-    const GRAM_DRILLS_A1 = GRAM_DRILLS_A2.slice(0, 3);
-
-    function getActiveGramDrills() {
-      return currentLevel === 'A1' ? GRAM_DRILLS_A1 : GRAM_DRILLS_A2;
-    }
-
-    const gramSolved = {};
+    const gramSolved = new Set();
 
     function renderGramDrills() {
-      const drills = getActiveGramDrills();
-      document.getElementById('gramScorePill').textContent = `${Object.keys(gramSolved).length} / ${drills.length}`;
-      document.getElementById('gramDrillList').innerHTML = drills.map((d, di) => `
+      document.getElementById('gramScorePill').textContent = `${gramSolved.size} / ${GRAM_DRILLS.length}`;
+      document.getElementById('gramDrillList').innerHTML = GRAM_DRILLS.map((d, di) => `
         <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 space-y-2.5">
           <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${d.prompt}</p>
           <div class="flex flex-wrap gap-2">
@@ -993,19 +1105,17 @@
     }
 
     window.pickGram = (di, oi) => {
-      const drills = getActiveGramDrills();
       const fb = document.getElementById(`gdFb${di}`);
       fb.classList.remove('hidden');
-      if (oi === drills[di].ans) {
-        gramSolved[`${currentLevel}-${di}`] = true;
+      if (oi === GRAM_DRILLS[di].ans) {
+        gramSolved.add(di);
         fb.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
         fb.textContent = '✓ Spot on!';
       } else {
         fb.className = 'text-xs font-extrabold text-rose-600 dark:text-rose-400';
         fb.textContent = '✗ Try the other option.';
       }
-      const solvedCount = Object.keys(gramSolved).filter(k => k.startsWith(`${currentLevel}-`)).length;
-      document.getElementById('gramScorePill').textContent = `${solvedCount} / ${drills.length}`;
+      document.getElementById('gramScorePill').textContent = `${gramSolved.size} / ${GRAM_DRILLS.length}`;
     };
 
     // ==================== 06: QUICK GAME ====================
@@ -1057,35 +1167,47 @@
       renderSaleRound();
     };
 
-    // ==================== 07: MINI-DEBATE (ALL CARDS OR 1-BY-1) ====================
+    // ==================== 07: MINI-DEBATE (1-BY-1 DEFAULT OR ALL CARDS) ====================
     const DEBATES = [
       {
         topic: "Debate 1 · Where to Shop",
-        a: "Option A: Shopping online from home is better than going to busy shops.",
-        b: "Option B: Going to real shops is better because you can try things on.",
-        hint: "Think about queues, delivery time, and sizes."
+        aA1: "A: Online shopping is easier than shops.",
+        aA2: "Option A: Shopping online from home is better than going to busy shops.",
+        bA1: "B: Shops are better because you try clothes on.",
+        bA2: "Option B: Going to real shops is better because you can try things on.",
+        hintA1: "Think about queues and sizes.",
+        hintA2: "Think about queues, delivery time, and sizes."
       },
       {
-        topic: "Debate 2 · Quality vs. Quantity",
-        a: "Option A: Buying one expensive, good-quality jacket is smarter.",
-        b: "Option B: Buying three cheaper items on sale is more fun.",
-        hint: "Which lasts longer in your wardrobe?"
+        topic: "Debate 2 · Quality vs. Price",
+        aA1: "A: One good jacket is better than three cheap ones.",
+        aA2: "Option A: Buying one expensive, good-quality jacket is smarter.",
+        bA1: "B: Three cheap items on sale are more fun.",
+        bA2: "Option B: Buying three cheaper items on sale is more fun.",
+        hintA1: "Which lasts longer?",
+        hintA2: "Which lasts longer in your wardrobe?"
       },
       {
         topic: "Debate 3 · Black Friday Sales",
-        a: "Option A: Black Friday helps people save money on gifts and tech.",
-        b: "Option B: Black Friday makes people buy things they don't need.",
-        hint: "Do you usually make a list or buy on impulse?"
+        aA1: "A: Black Friday helps people save money.",
+        aA2: "Option A: Black Friday helps people save money on gifts and tech.",
+        bA1: "B: Black Friday makes people buy too much.",
+        bA2: "Option B: Black Friday makes people buy things they don't need.",
+        hintA1: "Do you make a list?",
+        hintA2: "Do you usually make a list or buy on impulse?"
       },
       {
         topic: "Debate 4 · Big Shops vs. Local Shops",
-        a: "Option A: Big shopping centers have better discounts and more choice.",
-        b: "Option B: Small local shops are friendlier and calmer.",
-        hint: "Where do you prefer to spend a Saturday?"
+        aA1: "A: Big shops have more discounts.",
+        aA2: "Option A: Big shopping centers have better discounts and more choice.",
+        bA1: "B: Small shops are quieter and friendly.",
+        bA2: "Option B: Small local shops are friendlier and calmer.",
+        hintA1: "Where do you like to go?",
+        hintA2: "Where do you prefer to spend a Saturday?"
       }
     ];
 
-    let debateViewMode = 'grid';
+    let debateViewMode = 'single';
     let debateCardIdx = 0;
     const debateChosen = {};
 
@@ -1093,14 +1215,18 @@
       const pick = debateChosen[i];
       const clsA = pick === 'A' ? 'ring-2 ring-teal-500 border-teal-400' : 'border-teal-500/20 hover:border-teal-400';
       const clsB = pick === 'B' ? 'ring-2 ring-teal-500 border-teal-400' : 'border-teal-500/20 hover:border-teal-400';
+      const textA = currentLevel === 'A1' ? d.aA1 : d.aA2;
+      const textB = currentLevel === 'A1' ? d.bA1 : d.bA2;
+      const hint = currentLevel === 'A1' ? d.hintA1 : d.hintA2;
+
       return `
         <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-6 space-y-3 shadow-md">
           <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">${d.topic}</span>
           <div class="space-y-2 pt-1">
-            <button type="button" onclick="selectDebateSide(${i}, 'A')" class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${clsA} text-xs sm:text-sm font-bold transition">${d.a}</button>
-            <button type="button" onclick="selectDebateSide(${i}, 'B')" class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${clsB} text-xs sm:text-sm font-bold transition">${d.b}</button>
+            <button type="button" onclick="selectDebateSide(${i}, 'A')" class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${clsA} text-xs sm:text-sm font-bold transition">${textA}</button>
+            <button type="button" onclick="selectDebateSide(${i}, 'B')" class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${clsB} text-xs sm:text-sm font-bold transition">${textB}</button>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">💡 ${d.hint}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">💡 ${hint}</p>
         </div>
       `;
     }
@@ -1124,12 +1250,12 @@
 
     window.setDebateView = (mode) => {
       debateViewMode = mode;
-      document.getElementById('debateCardsGrid').classList.toggle('hidden', mode !== 'grid');
       document.getElementById('debateSingleBox').classList.toggle('hidden', mode !== 'single');
-      document.getElementById('btnDebGrid').className = mode === 'grid'
+      document.getElementById('debateCardsGrid').classList.toggle('hidden', mode !== 'grid');
+      document.getElementById('btnDebSingle').className = mode === 'single'
         ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
         : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      document.getElementById('btnDebSingle').className = mode === 'single'
+      document.getElementById('btnDebGrid').className = mode === 'grid'
         ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
         : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
       renderDebates();
@@ -1140,92 +1266,169 @@
       renderDebates();
     };
 
-    // ==================== 08: VISUAL BONUS GAME — PRICE TAG DETECTIVE ====================
-    const DEAL_ITEMS = [
+    // ==================== 08: GUESS THE PRICE (1-BY-1 DEFAULT OR ALL CARDS) ====================
+    const GUESS_CARDS = [
       {
         item: "Wireless Headphones",
-        oldPrice: "€100",
-        tagBadge: "BLACK FRIDAY · 40% OFF",
-        newPrice: "€60",
-        q: "How much do you pay on Black Friday?",
-        opts: ["€60", "€40", "€90"],
+        leftLabel: "Shop A price",
+        leftPrice: "€80",
+        rightLabel: "Shop B price",
+        rightPrice: "€55",
+        qA1: "€80 is ________ €55.",
+        qA2: "Shop A's price (€80) is ________ Shop B's price (€55).",
+        opts: ["higher than", "lower than"],
         ans: 0,
-        fb: "✓ 40% off €100 saves €40, so the sale price is €60!"
+        fb: "✓ €80 is higher than €55 (and €55 is lower than €80)."
       },
       {
-        item: "Winter Parka Coat",
-        oldPrice: "€120",
-        tagBadge: "HALF PRICE DEAL",
-        newPrice: "€60",
-        q: "How much money do you save?",
-        opts: ["€30", "€60", "€80"],
+        item: "Winter Coat",
+        leftLabel: "Normal price",
+        leftPrice: "€90",
+        rightLabel: "Black Friday",
+        rightPrice: "€120",
+        qA1: "€120 is ________ €90.",
+        qA2: "The Black Friday price (€120) is ________ the normal price (€90).",
+        opts: ["cheaper than", "more expensive than"],
         ans: 1,
-        fb: "✓ Half price means 50% off: €120 → €60 (you save €60)."
+        fb: "✓ Careful! €120 is more expensive than €90—not a real deal!"
       },
       {
         item: "Running Trainers",
-        oldPrice: "€80",
-        tagBadge: "25% DISCOUNT",
-        newPrice: "€60",
-        q: "Are they cheaper or more expensive than €80?",
-        opts: ["Cheaper than €80", "More expensive than €80"],
+        leftLabel: "October price",
+        leftPrice: "€75",
+        rightLabel: "Sale price",
+        rightPrice: "€49",
+        qA1: "€49 is ________ €75.",
+        qA2: "The sale price (€49) is ________ the October price (€75).",
+        opts: ["cheaper than", "more expensive than"],
         ans: 0,
-        fb: "✓ €60 is cheaper than €80!"
+        fb: "✓ €49 is cheaper than €75!"
       },
       {
-        item: "Weekend Backpack",
-        oldPrice: "€50",
-        tagBadge: "TODAY ONLY · €15 OFF",
-        newPrice: "€35",
-        q: "What is the final price at the checkout?",
-        opts: ["€50", "€35", "€15"],
+        item: "Smartwatch",
+        leftLabel: "Store 1",
+        leftPrice: "€65",
+        rightLabel: "Store 2",
+        rightPrice: "€95",
+        qA1: "€65 is ________ €95.",
+        qA2: "Store 1's price (€65) is ________ Store 2's price (€95).",
+        opts: ["higher than", "lower than"],
         ans: 1,
-        fb: "✓ €50 minus €15 off = €35 at the checkout."
+        fb: "✓ €65 is lower than €95."
+      },
+      {
+        item: "Travel Backpack",
+        leftLabel: "Online",
+        leftPrice: "€32",
+        rightLabel: "Airport shop",
+        rightPrice: "€58",
+        qA1: "The airport bag is ________ online.",
+        qA2: "The backpack at the airport (€58) is ________ the one online (€32).",
+        opts: ["more expensive than", "cheaper than"],
+        ans: 0,
+        fb: "✓ €58 is more expensive than €32."
+      },
+      {
+        item: "Desk Lamp",
+        leftLabel: "Last week",
+        leftPrice: "€44",
+        rightLabel: "Today's sale",
+        rightPrice: "€29",
+        qA1: "€29 is ________ €44.",
+        qA2: "Today's sale price (€29) is ________ last week's price (€44).",
+        opts: ["higher than", "lower than"],
+        ans: 1,
+        fb: "✓ €29 is lower than €44!"
       }
     ];
-    let dealScore = 0;
-    const dealSolved = new Set();
 
-    function renderDealGame() {
-      document.getElementById('dealCardsGrid').innerHTML = DEAL_ITEMS.map((d, idx) => `
+    let guessViewMode = 'single';
+    let guessCardIdx = 0;
+    let guessScore = 0;
+    const guessSolved = new Set();
+    const guessFeedbackMap = {};
+
+    function buildGuessCardHtml(g, idx) {
+      const promptText = currentLevel === 'A1' ? g.qA1 : g.qA2;
+      const fb = guessFeedbackMap[idx];
+      const fbHtml = fb
+        ? `<div class="p-3 rounded-xl text-xs font-bold ${fb.ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">${fb.msg}</div>`
+        : '';
+
+      return `
         <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-6 space-y-4 shadow-md">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${d.item}</h3>
-            <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">${d.tagBadge}</span>
+            <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">ITEM ${idx + 1} / ${GUESS_CARDS.length}</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white">${g.item}</h3>
           </div>
 
-          <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20">
-            <span class="text-base font-bold line-through text-slate-400">${d.oldPrice}</span>
-            <span class="text-2xl font-extrabold text-teal-600 dark:text-teal-400">${d.newPrice}</span>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-center">
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${g.leftLabel}</div>
+              <div class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-0.5">${g.leftPrice}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-center">
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${g.rightLabel}</div>
+              <div class="text-xl font-extrabold text-teal-600 dark:text-teal-400 mt-0.5">${g.rightPrice}</div>
+            </div>
           </div>
 
-          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${d.q}</p>
-          <div class="flex flex-wrap gap-2">
-            ${d.opts.map((op, oi) => `
-              <button type="button" onclick="pickDeal(${idx}, ${oi})" class="px-3.5 py-2 rounded-xl bg-[#F2F7FA] dark:bg-[#071628] border border-teal-500/25 hover:border-teal-400 text-xs font-extrabold transition">${op}</button>
+          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${promptText}</p>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            ${g.opts.map((op, oi) => `
+              <button type="button" onclick="pickGuess(${idx}, ${oi})" class="p-3 rounded-2xl bg-[#F2F7FA] dark:bg-[#071628] border-[1.5px] border-teal-500/25 hover:border-teal-400 text-xs sm:text-sm font-extrabold transition">${op}</button>
             `).join('')}
           </div>
-          <div id="dealFb${idx}" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+
+          ${fbHtml}
         </div>
-      `).join('');
+      `;
     }
 
-    window.pickDeal = (idx, oi) => {
-      const d = DEAL_ITEMS[idx];
-      const fb = document.getElementById(`dealFb${idx}`);
-      fb.classList.remove('hidden');
-      if (oi === d.ans) {
-        if (!dealSolved.has(idx)) {
-          dealSolved.add(idx);
-          dealScore++;
+    function renderGuessGame() {
+      document.getElementById('guessScoreBadge').textContent = `SCORE: ${guessScore} / ${GUESS_CARDS.length}`;
+      document.getElementById('guessCardsGrid').innerHTML = GUESS_CARDS.map((g, i) => buildGuessCardHtml(g, i)).join('');
+
+      guessCardIdx = ((guessCardIdx % GUESS_CARDS.length) + GUESS_CARDS.length) % GUESS_CARDS.length;
+      const cur = GUESS_CARDS[guessCardIdx];
+      document.getElementById('guessSingleBox').innerHTML = `
+        <div class="space-y-4">
+          ${buildGuessCardHtml(cur, guessCardIdx)}
+          <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-2xl px-4 py-3 shadow-sm">
+            <button type="button" onclick="guessCardIdx--; renderGuessGame();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
+            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">CARD ${guessCardIdx + 1} / ${GUESS_CARDS.length}</span>
+            <button type="button" onclick="guessCardIdx++; renderGuessGame();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.setGuessView = (mode) => {
+      guessViewMode = mode;
+      document.getElementById('guessSingleBox').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('guessCardsGrid').classList.toggle('hidden', mode !== 'grid');
+      document.getElementById('btnGuessSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnGuessGrid').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderGuessGame();
+    };
+
+    window.pickGuess = (idx, oi) => {
+      const g = GUESS_CARDS[idx];
+      if (oi === g.ans) {
+        if (!guessSolved.has(idx)) {
+          guessSolved.add(idx);
+          guessScore++;
         }
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = d.fb;
+        guessFeedbackMap[idx] = { ok: true, msg: g.fb };
       } else {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = '✗ Look closely at the price tag and try again!';
+        guessFeedbackMap[idx] = { ok: false, msg: '✗ Check the two prices and try again.' };
       }
-      document.getElementById('dealScoreBadge').textContent = `DEALS SPOTTED: ${dealScore} / ${DEAL_ITEMS.length}`;
+      renderGuessGame();
     };
 
     // ==================== LEVEL SWITCHER ====================
@@ -1247,16 +1450,13 @@
       document.getElementById('coverDesc').textContent = meta.desc;
       document.getElementById('warmUpQ').textContent = meta.warmUpQ;
       document.getElementById('warmUpHint').textContent = meta.warmUpHint;
-      document.getElementById('qStageHeading').textContent = meta.qHeading;
-      document.getElementById('vwHeading').textContent = meta.vwHeading;
-      document.getElementById('rule1Extra').textContent = meta.rule1Extra;
-      document.getElementById('rule2Extra').textContent = meta.rule2Extra;
+      document.getElementById('debateStartersLine').innerHTML = meta.debateStarters;
 
-      bfIdx = 0;
-      vwIdx = 0;
       renderBfCard();
       renderSalesWords();
-      renderGramDrills();
+      renderCompVisual();
+      renderDebates();
+      renderGuessGame();
       lucide.createIcons();
     }
 
@@ -1269,12 +1469,10 @@
 
     // Init
     goStage(0);
-    applyLevelUI();
     renderReadingQuiz();
-    renderCompVisual();
+    renderGramDrills();
     renderSaleRound();
-    renderDebates();
-    renderDealGame();
+    applyLevelUI();
     lucide.createIcons();
   </script>
 </body>

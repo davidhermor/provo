@@ -447,7 +447,7 @@
       </div>
     </section>
 
-    <!-- ==================== 09: GAMIFIED STAGE — CHECKOUT RUSH ==================== -->
+        <!-- ==================== 09: GAMIFIED STAGE — CHECKOUT RUSH ==================== -->
     <section data-stage="8" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#0089A7]/20 dark:border-cyan-400/20 pb-3">
         <div>
@@ -469,36 +469,43 @@
         </div>
       </div>
 
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto w-full space-y-6 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="shRoundBadge" class="px-3.5 py-1 rounded-full bg-[#0089A7] text-white text-xs font-bold">ROUND 1 / 10</span>
-          <div class="flex gap-2">
-            <button type="button" onclick="speakShGame()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold">
-              <i data-lucide="volume-2" class="w-4 h-4"></i>
-              <span>Listen</span>
-            </button>
-            <button type="button" onclick="restartShGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">
-              Restart
-            </button>
+      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden max-w-4xl mx-auto w-full shadow-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div id="shRoundPhotoBox" class="md:col-span-4 h-52 md:h-auto bg-[#091726] relative overflow-hidden"></div>
+
+          <div class="md:col-span-8 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="shRoundBadge" class="px-3.5 py-1 rounded-full bg-[#0089A7] text-white text-xs font-bold">ROUND 1 / 10</span>
+              <div class="flex gap-2">
+                <button type="button" onclick="speakShGame()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  <span>Listen</span>
+                </button>
+                <button type="button" onclick="restartShGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">
+                  Restart
+                </button>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 space-y-1.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0089A7]">STORE &amp; FITTING ROOM CHALLENGE</span>
+              <p id="shGamePrompt" class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white"></p>
+            </div>
+
+            <div id="shGameOptions" class="grid grid-cols-1 gap-3"></div>
+
+            <div id="shGameFeedback" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
+
+            <div class="flex justify-end">
+              <button type="button" onclick="nextShGameRound()" class="px-6 py-3 rounded-2xl bg-[#002B5C] hover:bg-[#005A8D] text-white text-xs sm:text-sm font-bold">
+                Next Round →
+              </button>
+            </div>
           </div>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 space-y-1.5">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0089A7]">STORE &amp; FITTING ROOM CHALLENGE</span>
-          <p id="shGamePrompt" class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white"></p>
-        </div>
-
-        <div id="shGameOptions" class="grid grid-cols-1 gap-3"></div>
-
-        <div id="shGameFeedback" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
-
-        <div class="flex justify-end">
-          <button type="button" onclick="nextShGameRound()" class="px-6 py-3 rounded-2xl bg-[#002B5C] hover:bg-[#005A8D] text-white text-xs sm:text-sm font-bold">
-            Next Round →
-          </button>
         </div>
       </div>
     </section>
+
 
   </main>
 
@@ -1075,18 +1082,18 @@
     };
     window.speakOutfitTalk = () => speakText(document.getElementById('soOutputBox').textContent);
 
-    // ==================== 09: CHECKOUT RUSH GAME (10 ROUNDS) ====================
+        // ==================== 09: CHECKOUT RUSH GAME (10 ROUNDS) ====================
     const SH_GAME_ROUNDS = [
-      { promptA1: "Where do you try on a jacket in a shop?", promptA2: "Customer: 'Excuse me, where can I put this jacket on to check the size?' — Where should they go?", opts: ["To the fitting room.", "To the waiting room.", "To the stockroom."], ans: 0, explain: "You try clothes on in the 'fitting room'." },
-      { promptA1: "What paper shows you paid in a shop?", promptA2: "You want to return a sweater that doesn't fit. What piece of paper do you need to show the cashier?", opts: ["The recipe.", "The receipt.", "The menu."], ans: 1, explain: "A 'receipt' is proof of purchase." },
-      { promptA1: "Jeans that are too small on your legs are...", promptA2: "These jeans feel uncomfortable because they are too small around the legs. They are too...", opts: ["loose", "tight", "plain"], ans: 1, explain: "The opposite of 'loose' is 'tight'." },
-      { promptA1: "No medium T-shirts are left. They are...", promptA2: "Shop Assistant: 'Sorry, we don't have any medium T-shirts left today.' — They are...", opts: ["in stock", "sold out", "second-hand"], ans: 1, explain: "When none are left, they are 'sold out'." },
-      { promptA1: "A €120 coat for €50 is a great...", promptA2: "A winter coat usually costs €120, but today it is €50! That price is a fantastic...", opts: ["bargain", "refund", "receipt"], ans: 0, explain: "A low price deal is a 'bargain'." },
-      { promptA1: "Where does Camille buy clothes in Lyon?", promptA2: "In Camille's story, where does she like buying clothes in Lyon?", opts: ["At an airport shop.", "In a small vintage shop.", "In a supermarket."], ans: 1, explain: "Camille shops in a small vintage shop." },
-      { promptA1: "What is 'window shopping'?", promptA2: "What does 'window shopping' mean?", opts: ["Buying windows.", "Looking at shop windows without buying.", "Shopping at night."], ans: 1, explain: "'Window shopping' is looking at shop displays without buying." },
-      { promptA1: "A shirt with one color and no patterns is...", promptA2: "A T-shirt with one single color and no stripes, flowers, or drawings is...", opts: ["patterned", "plain", "heavy"], ans: 1, explain: "One solid color is 'plain'." },
-      { promptA1: "What does Hugo save before online sales?", promptA2: "In Hugo's story, how does he prepare before the online winter sales begin?", opts: ["Items in his wishlist.", "Nothing at all.", "A phone call."], ans: 0, explain: "Hugo saves items in his wishlist." },
-      { promptA1: "You return a bag and get money back. This is a...", promptA2: "You bring back a broken pair of headphones and ask for your money back. You ask for a...", opts: ["discount", "refund", "bargain"], ans: 1, explain: "Money back is a 'refund'." }
+      { promptA1: "Where do you try on a jacket in a shop?", promptA2: "Customer: 'Excuse me, where can I put this jacket on to check the size?' — Where should they go?", opts: ["To the fitting room.", "To the waiting room.", "To the stockroom."], ans: 0, explain: "You try clothes on in the 'fitting room'.", photo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" },
+      { promptA1: "What paper shows you paid in a shop?", promptA2: "You want to return a sweater that doesn't fit. What piece of paper do you need to show the cashier?", opts: ["The recipe.", "The receipt.", "The menu."], ans: 1, explain: "A 'receipt' is proof of purchase.", photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" },
+      { promptA1: "Jeans that are too small on your legs are...", promptA2: "These jeans feel uncomfortable because they are too small around the legs. They are too...", opts: ["loose", "tight", "plain"], ans: 1, explain: "The opposite of 'loose' is 'tight'.", photo: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" },
+      { promptA1: "No medium T-shirts are left. They are...", promptA2: "Shop Assistant: 'Sorry, we don't have any medium T-shirts left today.' — They are...", opts: ["in stock", "sold out", "second-hand"], ans: 1, explain: "When none are left, they are 'sold out'.", photo: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" },
+      { promptA1: "A €120 coat for €50 is a great...", promptA2: "A winter coat usually costs €120, but today it is €50! That price is a fantastic...", opts: ["bargain", "refund", "receipt"], ans: 0, explain: "A low price deal is a 'bargain'.", photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80" },
+      { promptA1: "Where does Camille buy clothes in Lyon?", promptA2: "In Camille's story, where does she like buying clothes in Lyon?", opts: ["At an airport shop.", "In a small vintage shop.", "In a supermarket."], ans: 1, explain: "Camille shops in a small vintage shop.", photo: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=800&q=80" },
+      { promptA1: "What is 'window shopping'?", promptA2: "What does 'window shopping' mean?", opts: ["Buying windows.", "Looking at shop windows without buying.", "Shopping at night."], ans: 1, explain: "'Window shopping' is looking at shop displays without buying.", photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" },
+      { promptA1: "A shirt with one color and no patterns is...", promptA2: "A T-shirt with one single color and no stripes, flowers, or drawings is...", opts: ["patterned", "plain", "heavy"], ans: 1, explain: "One solid color is 'plain'.", photo: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" },
+      { promptA1: "What does Hugo save before online sales?", promptA2: "In Hugo's story, how does he prepare before the online winter sales begin?", opts: ["Items in his wishlist.", "Nothing at all.", "A phone call."], ans: 0, explain: "Hugo saves items in his wishlist.", photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" },
+      { promptA1: "You return a bag and get money back. This is a...", promptA2: "You bring back a broken pair of headphones and ask for your money back. You ask for a...", opts: ["discount", "refund", "bargain"], ans: 1, explain: "Money back is a 'refund'.", photo: "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=800&q=80" }
     ];
 
     let shRound = 0;
@@ -1120,6 +1127,18 @@
       document.getElementById('shRoundBadge').textContent = `ROUND ${idx + 1} / ${SH_GAME_ROUNDS.length}`;
       document.getElementById('shGamePrompt').textContent = getShPrompt(r);
       document.getElementById('shGameFeedback').classList.add('hidden');
+
+      const photoBox = document.getElementById('shRoundPhotoBox');
+      if (photoBox && r.photo) {
+        photoBox.innerHTML = `
+          <img src="${r.photo}" alt="Checkout Rush round ${idx + 1}" class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/75 via-transparent to-transparent"></div>
+          <div class="absolute bottom-3 left-4 right-4 text-white text-xs font-extrabold tracking-wider uppercase">
+            Checkout Rush · Round ${idx + 1}
+          </div>
+        `;
+      }
+
       document.getElementById('shGameOptions').innerHTML = r.opts.map((opt, i) => `
         <button type="button" onclick="pickShGameOption(${i})" class="text-left p-4 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] hover:border-[#0089A7] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 text-sm font-bold transition">
           ${String.fromCharCode(65 + i)}) ${opt}

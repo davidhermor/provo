@@ -130,9 +130,9 @@
               <div class="font-extrabold text-rose-600 dark:text-rose-400">04 · READING</div>
               <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Psychology &amp; Grammar</div>
             </button>
-            <button type="button" onclick="goStage(5)" class="p-3 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border-[1.5px] border-rose-500/20 dark:border-rose-400/20 hover:border-rose-400 text-left transition">
-              <div class="font-extrabold text-rose-600 dark:text-rose-400">06 · ARENA</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Deal Trap Rush</div>
+            <button type="button" onclick="goStage(7)" class="p-3 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border-[1.5px] border-rose-500/20 dark:border-rose-400/20 hover:border-rose-400 text-left transition">
+              <div class="font-extrabold text-rose-600 dark:text-rose-400">08 · GUESS PRICE</div>
+              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Price &amp; Deal Lab</div>
             </button>
           </div>
 
@@ -151,12 +151,12 @@
       </div>
     </section>
 
-    <!-- ==================== 02: 12 VISUAL SPEAKING PROMPTS + FULLSCREEN + RECORDER ==================== -->
+    <!-- ==================== 02: VISUAL SPEAKING PROMPTS + FULLSCREEN + RECORDER ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 02 · Discussion &amp; Critical Thinking</span>
-          <h2 id="warmupStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Black Friday Warm-Up</h2>
         </div>
         <p id="warmupStageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
       </div>
@@ -306,7 +306,6 @@
         </button>
       </div>
 
-      <!-- Article + Visual + Grammar Spotlight -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div class="lg:col-span-7 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
           <div class="h-44 bg-[#091726] overflow-hidden">
@@ -324,27 +323,31 @@
         </div>
       </div>
 
-      <!-- Reading Comprehension Check (4 Questions) -->
       <div class="space-y-3">
         <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-rose-700 dark:text-rose-300">Reading &amp; Inference Check</h3>
         <div id="readingQuizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
 
-    <!-- ==================== 05: PRACTICE LAB (USE OF ENGLISH & TRANSFORMATIONS) ==================== -->
+    <!-- ==================== 05: PRACTICE LAB (1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
         <div>
           <span id="s5Kicker" class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase"></span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Practice &amp; Sentence Transformations</h2>
         </div>
-        <div class="flex gap-2">
-          <button id="tabS5Mcq" type="button" onclick="switchS5Tab('mcq')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white">1. Multiple Choice Cloze (6)</button>
-          <button id="tabS5Transform" type="button" onclick="switchS5Tab('transform')" class="px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25">2. Key-Word Transformations (4)</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25">
+            <button id="btnS5Single" type="button" onclick="setS5View('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
+            <button id="btnS5AllCards" type="button" onclick="setS5View('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+          </div>
+          <button id="tabS5Mcq" type="button" onclick="switchS5Tab('mcq')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white">1. Multiple Choice Cloze (6)</button>
+          <button id="tabS5Transform" type="button" onclick="switchS5Tab('transform')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25">2. Key-Word Transformations (4)</button>
         </div>
       </div>
 
-      <div id="panelS5Mcq" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="s5SingleBox" class="max-w-3xl mx-auto w-full"></div>
+      <div id="panelS5Mcq" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       <div id="panelS5Transform" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
@@ -474,21 +477,58 @@
       </div>
     </section>
 
-    <!-- ==================== 08: TAKEAWAY CARDS & SELF-CHECK (1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
+    <!-- ==================== 08: GUESS THE PRICE & DEAL REALITY LAB ==================== -->
     <section data-stage="7" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 08 · Key Takeaways &amp; Wrap-Up</span>
-          <h2 id="wrapHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 08 · Guess the Price</span>
+          <h2 id="gpHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
         </div>
-        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 self-start sm:self-auto">
-          <button id="btnWrapSingle" type="button" onclick="setWrapView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
-          <button id="btnWrapGrid" type="button" onclick="setWrapView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        <div class="flex items-center gap-2">
+          <span id="gpScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold">SCORE: 0 / 5</span>
+          <span id="gpStreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 text-xs font-extrabold">STREAK: 0 🔥</span>
         </div>
       </div>
 
-      <div id="wrapSingleBox" class="max-w-4xl mx-auto w-full"></div>
-      <div id="wrapGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 shadow-xl max-w-5xl mx-auto w-full">
+        <div id="gpPhotoBox" class="lg:col-span-5 h-60 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="gpRoundBadge" class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">ITEM 1 / 5</span>
+              <button type="button" onclick="speakGuessPrice()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span>Listen</span>
+              </button>
+            </div>
+
+            <h3 id="gpItemTitle" class="text-2xl font-extrabold text-[#002B5C] dark:text-white"></h3>
+            <p id="gpItemDesc" class="text-sm text-slate-600 dark:text-slate-300"></p>
+
+            <div class="p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Pick the Realistic Sale Price</div>
+              <div id="gpChoicesBox" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <div id="gpFeedbackBox" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+            <div>
+              <button type="button" onclick="toggleGpClue()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] border border-slate-200 dark:border-rose-400/25 text-xs font-bold">
+                <i data-lucide="eye" class="w-3.5 h-3.5 text-rose-500"></i>
+                <span id="gpClueBtnLabel">Show Price Clue</span>
+              </button>
+              <div id="gpClueBox" class="hidden mt-2 p-3.5 rounded-xl bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/30 text-xs font-semibold"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-rose-400/15">
+            <button type="button" onclick="stepGuessPrice(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold">← Prev</button>
+            <button type="button" onclick="resetGuessPrice()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold">Reset</button>
+            <button type="button" onclick="stepGuessPrice(1)" class="px-5 py-2.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -523,7 +563,7 @@
       "05 · USE OF ENGLISH",
       "06 · DEAL TRAP RUSH",
       "07 · DEBATE CLINIC",
-      "08 · WRAP-UP CARDS"
+      "08 · GUESS THE PRICE"
     ];
 
     let currentLevel = localStorage.getItem('provoBlackFridayLevel') === 'B2' ? 'B2' : 'B1';
@@ -634,9 +674,8 @@
         kicker: "PROVO · B1 Intermediate Conversation",
         sub: "Sales, Shopping Habits & Smart Buying Choices",
         pillText: "B1 · CLEAR & PRACTICAL",
-        desc: "Talk about Black Friday and sales in clear, connected English. Explore 12 speaking cards, 12 shopping expressions, a short reading text, grammar tips, practice drills, Deal Trap Rush, debate points, and wrap-up cards.",
+        desc: "Talk about Black Friday and sales in clear, connected English. Explore speaking prompts, 12 shopping expressions, a short reading text, grammar tips, practice drills, Deal Trap Rush, debate points, and Guess the Price.",
         metaNote: "8 interactive stages · Voice recorder · Solo & class challenge",
-        warmupHeading: "Black Friday Warm-Up (12 Cards · B1)",
         warmupSub: "Give clear answers with reasons and a personal example.",
         startersBtn: "B1 Speaking Starters",
         recHelper: "Record a 30–45 second B1 answer and send it to your teacher.",
@@ -666,7 +705,7 @@
         debateKicker: "Stage 07 · Speaking & Debate (B1)",
         debateSub: "Choose a topic, use clear connectors, and share your opinion.",
         sampleHtml: "<strong>B1 Model:</strong> \"Big sale signs look exciting, so I check prices before November. If something is not on my list, I wait one day. That helps me get a good deal without spending too much.\"",
-        wrapHeading: "Key Takeaways & Check-Out Cards (B1)"
+        gpHeading: "Guess the Sale Price & Spot the Deal (B1)"
       },
       B2: {
         badge: "B2",
@@ -675,7 +714,6 @@
         pillText: "B2 · ANALYTICAL & NUANCED",
         desc: "Explore how mega-sales engineer urgency, debate whether Black Friday genuinely saves money or fuels overconsumption, master retail idioms and persuasive language, and test your instincts in a deal-decoder game.",
         metaNote: "8 interactive stages · Voice recorder · Solo & class challenge",
-        warmupHeading: "Black Friday Warm-Up (12 Cards · B2)",
         warmupSub: "Develop extended B2 answers with reasons, examples, and contrasting views.",
         startersBtn: "B2 Discourse Frames",
         recHelper: "Record a 45–60 second B2 response and send it straight to your teacher's folder.",
@@ -705,7 +743,7 @@
         debateKicker: "Stage 07 · Structured Speaking Finale (B2)",
         debateSub: "Pick a motion, build your argument using B2 connectors, or analyze a buyer's regret case.",
         sampleHtml: "<strong>B2 Model:</strong> \"Although Black Friday banners can be tempting, I always track prices weeks in advance so I know whether a deal is a genuine steal or a rip-off. If something isn't on my list, I force myself to sleep on it for 24 hours—that way I avoid buyer's remorse without breaking the bank.\"",
-        wrapHeading: "Key Takeaways & Check-Out Cards (B2)"
+        gpHeading: "Guess the Price & Evaluate the Deal (B2)"
       }
     };
 
@@ -1033,16 +1071,34 @@
       }
     };
 
-    // ==================== 05: USE OF ENGLISH & TRANSFORMATIONS ====================
+    // ==================== 05: USE OF ENGLISH & TRANSFORMATIONS (1 BY 1 DEFAULT OR ALL CARDS) ====================
+    let s5Tab = 'mcq';
+    let s5View = 'single';
+    let s5CardIdx = 0;
+    const s5McqFb = {};
+
+    window.setS5View = (mode) => {
+      s5View = mode;
+      s5CardIdx = 0;
+      document.getElementById('btnS5Single').className = mode === 'single'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnS5AllCards').className = mode === 'grid'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderS5All();
+    };
+
     window.switchS5Tab = (tab) => {
-      document.getElementById('panelS5Mcq').classList.toggle('hidden', tab !== 'mcq');
-      document.getElementById('panelS5Transform').classList.toggle('hidden', tab !== 'transform');
+      s5Tab = tab;
+      s5CardIdx = 0;
       document.getElementById('tabS5Mcq').className = tab === 'mcq'
-        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white'
-        : 'px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25';
+        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white'
+        : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25';
       document.getElementById('tabS5Transform').className = tab === 'transform'
-        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white'
-        : 'px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25';
+        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white'
+        : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25';
+      renderS5All();
     };
 
     const S5_MCQS = [
@@ -1054,9 +1110,20 @@
       { qB1: "6. I like to ___ on a big purchase before paying.", qB2: "6. I never buy expensive tech on impulse; I always prefer to ___ on it first.", opts: ["A) dream", "B) sleep", "C) rest"], ans: "B", whyB1: "'Sleep on it' means wait until the next day.", whyB2: "'Sleep on it' means wait overnight before deciding." }
     ];
 
-    function renderS5Mcq() {
+    const S5_TRANSFORMS = [
+      { origB1: "1. The laptop had a discount, but it was still too expensive.", origB2: "1. Although the laptop was discounted, it still cost too much for our budget.", cue: "Key word: BANK → Rewrite using 'break the bank':", ansB1: "✓ Even with the discount, it would break the bank.", ansB2: "✓ Even with the discount, the laptop would still break the bank." },
+      { origB1: "2. I didn't check other shops first, so I bought the wrong shoes.", origB2: "2. I regret buying those trainers without comparing prices first.", cue: "Key word: SHOPPED → Rewrite using Third Conditional:", ansB1: "✓ If I had shopped around first, I wouldn't have bought them.", ansB2: "✓ If I had shopped around first, I wouldn't have bought those trainers." },
+      { origB1: "3. There was a timer, but she did not hurry.", origB2: "3. Even though there was a countdown timer, Maya didn't rush her decision.", cue: "Key word: DESPITE → Rewrite starting with 'Despite':", ansB1: "✓ Despite the timer, she did not hurry.", ansB2: "✓ Despite the countdown timer (or Despite having a countdown timer), Maya didn't rush her decision." },
+      { origB1: "4. That coffee machine was very cheap for its quality.", origB2: "4. That espresso machine was so cheap that it was an incredible deal.", cue: "Key word: STEAL → Rewrite using 'a steal':", ansB1: "✓ That coffee machine was a real steal.", ansB2: "✓ At that price, that espresso machine was an absolute steal." }
+    ];
+
+    function buildMcqCard(item, idx) {
       const isB1 = currentLevel === 'B1';
-      document.getElementById('panelS5Mcq').innerHTML = S5_MCQS.map((item, idx) => `
+      const fb = s5McqFb[idx];
+      const fbHtml = fb
+        ? `<div class="p-3 rounded-xl text-xs font-semibold ${fb.ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">${fb.msg}</div>`
+        : '';
+      return `
         <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl p-5 space-y-3 shadow-md">
           <p class="text-sm font-bold text-[#002B5C] dark:text-white">${isB1 ? item.qB1 : item.qB2}</p>
           <div class="space-y-1.5">
@@ -1065,34 +1132,14 @@
               return `<button type="button" onclick="checkS5Mcq(${idx}, '${letter}')" class="w-full text-left px-3.5 py-2 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] hover:border-rose-400 border-[1.5px] border-rose-500/20 dark:border-rose-400/20 text-xs sm:text-sm font-medium transition">${op}</button>`;
             }).join('')}
           </div>
-          <div id="s5Fb${idx}" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+          ${fbHtml}
         </div>
-      `).join('');
+      `;
     }
-    window.checkS5Mcq = (idx, picked) => {
-      const item = S5_MCQS[idx];
-      const why = currentLevel === 'B1' ? item.whyB1 : item.whyB2;
-      const fb = document.getElementById(`s5Fb${idx}`);
-      fb.classList.remove('hidden');
-      if (picked === item.ans) {
-        fb.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = `✓ Correct (${item.ans}). ${why}`;
-      } else {
-        fb.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = `✗ Try again. ${why}`;
-      }
-    };
 
-    const S5_TRANSFORMS = [
-      { origB1: "1. The laptop had a discount, but it was still too expensive.", origB2: "1. Although the laptop was discounted, it still cost too much for our budget.", cue: "Key word: BANK → Rewrite using 'break the bank':", ansB1: "✓ Even with the discount, it would break the bank.", ansB2: "✓ Even with the discount, the laptop would still break the bank." },
-      { origB1: "2. I didn't check other shops first, so I bought the wrong shoes.", origB2: "2. I regret buying those trainers without comparing prices first.", cue: "Key word: SHOPPED → Rewrite using Third Conditional:", ansB1: "✓ If I had shopped around first, I wouldn't have bought them.", ansB2: "✓ If I had shopped around first, I wouldn't have bought those trainers." },
-      { origB1: "3. There was a timer, but she did not hurry.", origB2: "3. Even though there was a countdown timer, Maya didn't rush her decision.", cue: "Key word: DESPITE → Rewrite starting with 'Despite':", ansB1: "✓ Despite the timer, she did not hurry.", ansB2: "✓ Despite the countdown timer (or Despite having a countdown timer), Maya didn't rush her decision." },
-      { origB1: "4. That coffee machine was very cheap for its quality.", origB2: "4. That espresso machine was so cheap that it was an incredible deal.", cue: "Key word: STEAL → Rewrite using 'a steal':", ansB1: "✓ That coffee machine was a real steal.", ansB2: "✓ At that price, that espresso machine was an absolute steal." }
-    ];
-
-    function renderS5Transforms() {
+    function buildTransformCard(t) {
       const isB1 = currentLevel === 'B1';
-      document.getElementById('panelS5Transform').innerHTML = S5_TRANSFORMS.map(t => `
+      return `
         <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl p-5 space-y-3 shadow-md">
           <p class="text-sm font-bold text-[#002B5C] dark:text-white">${isB1 ? t.origB1 : t.origB2}</p>
           <p class="text-xs font-extrabold text-rose-600 dark:text-rose-400">${t.cue}</p>
@@ -1104,8 +1151,43 @@
             ${isB1 ? t.ansB1 : t.ansB2}
           </div>
         </div>
-      `).join('');
+      `;
     }
+
+    function renderS5All() {
+      const list = s5Tab === 'mcq' ? S5_MCQS : S5_TRANSFORMS;
+      s5CardIdx = ((s5CardIdx % list.length) + list.length) % list.length;
+
+      document.getElementById('panelS5Mcq').classList.toggle('hidden', !(s5View === 'grid' && s5Tab === 'mcq'));
+      document.getElementById('panelS5Transform').classList.toggle('hidden', !(s5View === 'grid' && s5Tab === 'transform'));
+      document.getElementById('s5SingleBox').classList.toggle('hidden', s5View !== 'single');
+
+      document.getElementById('panelS5Mcq').innerHTML = S5_MCQS.map((item, idx) => buildMcqCard(item, idx)).join('');
+      document.getElementById('panelS5Transform').innerHTML = S5_TRANSFORMS.map(t => buildTransformCard(t)).join('');
+
+      const cardHtml = s5Tab === 'mcq' ? buildMcqCard(list[s5CardIdx], s5CardIdx) : buildTransformCard(list[s5CardIdx]);
+      document.getElementById('s5SingleBox').innerHTML = `
+        <div class="space-y-4">
+          ${cardHtml}
+          <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-2xl px-4 py-3 shadow-sm">
+            <button type="button" onclick="s5CardIdx--; renderS5All();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold">← Prev Card</button>
+            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">CARD ${s5CardIdx + 1} / ${list.length}</span>
+            <button type="button" onclick="s5CardIdx++; renderS5All();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.checkS5Mcq = (idx, picked) => {
+      const item = S5_MCQS[idx];
+      const why = currentLevel === 'B1' ? item.whyB1 : item.whyB2;
+      if (picked === item.ans) {
+        s5McqFb[idx] = { ok: true, msg: `✓ Correct (${item.ans}). ${why}` };
+      } else {
+        s5McqFb[idx] = { ok: false, msg: `✗ Try again. ${why}` };
+      }
+      renderS5All();
+    };
 
     // ==================== 06: SOLO & CLASS CHALLENGE — DEAL TRAP RUSH ====================
     const BF_GAME_DECKS = {
@@ -1221,75 +1303,142 @@
     }
     window.nextDebateMotion = () => { debateIdx++; renderDebate(); };
 
-    // ==================== 08: WRAP-UP CARDS ====================
-    const WRAP_CARDS = [
-      { title: "Check Price History", tag: "Smart Shopping", bodyB1: "Look at the normal price before the sale starts so you know if the discount is real.", bodyB2: "Track baseline prices ahead of November so you can distinguish genuine markdowns from inflated anchor tags.", photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { title: "Watch Out for Timers", tag: "Psychology", bodyB1: "Countdowns and 'few left' signs push you to buy fast without thinking.", bodyB2: "Countdown clocks and scarcity alerts trigger FOMO and push shoppers toward hasty impulse decisions.", photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { title: "Use a Shopping List", tag: "Budget Control", bodyB1: "Write down what you need first and stick to your money limit.", bodyB2: "Anchor your shopping to a pre-planned list and budget cap to avoid post-sale buyer's remorse.", photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { title: "Key Retail Phrases", tag: "Vocabulary", bodyB1: "Snap up a bargain, a steal, a rip-off, break the bank, and sleep on it.", bodyB2: "Snap up a bargain, a steal, slash prices, break the bank, a rip-off, shop around, and sleep on it.", photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
+    // ==================== 08: GUESS THE PRICE (ADAPTED B1 vs B2) ====================
+    const GUESS_PRICE_ITEMS = [
+      {
+        title: "Wireless Noise-Cancelling Headphones",
+        descB1: "Black Friday ad says: 'Was €199 — Now €119!' Is this a good price?",
+        descB2: "A major electronics retailer lists mid-range wireless headphones at '€119 (down from €199)' during November sales.",
+        choices: ["€85", "€119", "€175"],
+        ans: 1,
+        clueB1: "Look at the sale tag shown in the offer.",
+        clueB2: "Check the actual sale price advertised against standard mid-range market pricing.",
+        whyB1: "€119 is the sale price on the tag, and it is a fair price if you need headphones.",
+        whyB2: "€119 is the advertised sale price; it's a solid deal only if you compared rival models first.",
+        photo: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+      },
+      {
+        title: "Designer Leather Crossbody Bag",
+        descB1: "A bag says 'Was €260 — Now €245 (5% off)'. Good deal or small discount?",
+        descB2: "A luxury brand advertises a leather crossbody bag at '5% OFF — Now €245' instead of its usual €258 retail price.",
+        choices: ["€120", "€245", "€95"],
+        ans: 1,
+        clueB1: "A 5% discount on a €258 bag changes the price only a little.",
+        clueB2: "A 5% markdown on a ~€260 bag still leaves the price near the top of the range.",
+        whyB1: "€245 is only a tiny discount—not a big bargain.",
+        whyB2: "€245 reflects a minimal 5% reduction—hardly 'a steal' despite bold sale banners.",
+        photo: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+      },
+      {
+        title: "Running Trainers",
+        descB1: "Normal price is €110. In the sale they cost €69. Which price is the sale price?",
+        descB2: "Everyday running trainers normally retail for €110, but a clearance promotion drops them to a bargain price.",
+        choices: ["€69", "€110", "€145"],
+        ans: 0,
+        clueB1: "The sale price is lower than €110.",
+        clueB2: "Look for the discounted price below the €110 baseline.",
+        whyB1: "€69 is lower than the normal €110 price.",
+        whyB2: "€69 represents a genuine discount below the standard €110 price tag.",
+        photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+      },
+      {
+        title: "Smart Watch",
+        descB1: "The shop raised the price to €220 before November and now says '€165'. What is the sale tag?",
+        descB2: "A retailer inflated a smartwatch price to €220 in October before advertising a 'sale price' of €165 in November.",
+        choices: ["€90", "€165", "€250"],
+        ans: 1,
+        clueB1: "Find the number written as the November price.",
+        clueB2: "Identify the November offer price while keeping anchor-pricing skepticism in mind.",
+        whyB1: "€165 is the November price, even after the October price change.",
+        whyB2: "€165 is the sale tag—always check whether €220 was an artificial October anchor.",
+        photo: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+      },
+      {
+        title: "Espresso Coffee Machine",
+        descB1: "Normal price is €180. In the sale it is €125. Which is the sale price?",
+        descB2: "A home espresso machine usually sells for €180, and a November promotion brings it down to €125.",
+        choices: ["€125", "€180", "€210"],
+        ans: 0,
+        clueB1: "Pick the price below €180.",
+        clueB2: "Select the discounted figure below the usual €180 price.",
+        whyB1: "€125 is lower than €180.",
+        whyB2: "€125 is the promotional price—worthwhile if you already wanted an espresso machine.",
+        photo: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+      }
     ];
-    let wrapCardIdx = 0;
 
-    window.setWrapView = (mode) => {
-      document.getElementById('wrapSingleBox').classList.toggle('hidden', mode !== 'single');
-      const g = document.getElementById('wrapGridBox');
-      g.classList.toggle('hidden', mode !== 'grid');
-      g.classList.toggle('grid', mode === 'grid');
-      document.getElementById('btnWrapSingle').className = mode === 'single'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      document.getElementById('btnWrapGrid').className = mode === 'grid'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      renderWrapCards();
-    };
+    let gpIdx = 0;
+    let gpScore = 0;
+    let gpStreak = 0;
+    const gpAnswered = new Set();
 
-    function renderWrapCards() {
+    function renderGuessPrice() {
+      gpIdx = (gpIdx + GUESS_PRICE_ITEMS.length) % GUESS_PRICE_ITEMS.length;
+      const item = GUESS_PRICE_ITEMS[gpIdx];
       const isB1 = currentLevel === 'B1';
-      wrapCardIdx = ((wrapCardIdx % WRAP_CARDS.length) + WRAP_CARDS.length) % WRAP_CARDS.length;
-      const cur = WRAP_CARDS[wrapCardIdx];
-      const curText = isB1 ? cur.bodyB1 : cur.bodyB2;
+      const desc = isB1 ? item.descB1 : item.descB2;
+      const clue = isB1 ? item.clueB1 : item.clueB2;
+      const why = isB1 ? item.whyB1 : item.whyB2;
 
-      document.getElementById('wrapSingleBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 shadow-xl">
-          <div class="lg:col-span-5 h-52 lg:h-auto bg-[#091726] overflow-hidden">
-            <img src="${cur.photo}" alt="${cur.title}" class="w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${wrapCardIdx + 1} / ${WRAP_CARDS.length}</span>
-                <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">${cur.tag}</span>
-              </div>
-              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${cur.title}</h3>
-              <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">${curText}</p>
-            </div>
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-rose-400/15">
-              <button type="button" onclick="wrapCardIdx--; renderWrapCards();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold">← Prev</button>
-              <button type="button" onclick="speakText('${(cur.title + '. ' + curText).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">
-                <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
-              </button>
-              <button type="button" onclick="wrapCardIdx++; renderWrapCards();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
-            </div>
-          </div>
-        </div>
-      `;
+      document.getElementById('gpRoundBadge').textContent = `ITEM ${gpIdx + 1} / ${GUESS_PRICE_ITEMS.length}`;
+      document.getElementById('gpItemTitle').textContent = item.title;
+      document.getElementById('gpItemDesc').textContent = desc;
+      mountPhoto(document.getElementById('gpPhotoBox'), item.photo, item.title, item.title);
+      document.getElementById('gpClueBox').textContent = clue;
+      document.getElementById('gpClueBox').classList.add('hidden');
+      document.getElementById('gpClueBtnLabel').textContent = 'Show Price Clue';
+      document.getElementById('gpFeedbackBox').classList.add('hidden');
 
-      document.getElementById('wrapGridBox').innerHTML = WRAP_CARDS.map(w => {
-        const wText = isB1 ? w.bodyB1 : w.bodyB2;
-        return `
-          <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
-            <img src="${w.photo}" alt="${w.title}" class="h-32 w-full object-cover" loading="lazy" />
-            <div class="p-4 space-y-1.5 flex-1">
-              <span class="text-[11px] font-extrabold uppercase text-rose-600 dark:text-rose-400">${w.tag}</span>
-              <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">${w.title}</h4>
-              <p class="text-xs text-slate-600 dark:text-slate-300">${wText}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('gpChoicesBox').innerHTML = item.choices.map((ch, i) => `
+        <button type="button" onclick="pickGuessPrice(${i})" class="px-4 py-3 rounded-xl bg-white dark:bg-[#0B172E] hover:border-rose-400 border-[1.5px] border-rose-500/25 dark:border-rose-400/25 text-sm font-extrabold text-[#002B5C] dark:text-white transition">${ch}</button>
+      `).join('');
+
+      document.getElementById('gpScoreBadge').textContent = `SCORE: ${gpScore} / ${GUESS_PRICE_ITEMS.length}`;
+      document.getElementById('gpStreakBadge').textContent = `STREAK: ${gpStreak} 🔥`;
       lucide.createIcons();
     }
+
+    window.pickGuessPrice = (picked) => {
+      const item = GUESS_PRICE_ITEMS[gpIdx];
+      const isB1 = currentLevel === 'B1';
+      const why = isB1 ? item.whyB1 : item.whyB2;
+      const fb = document.getElementById('gpFeedbackBox');
+      fb.classList.remove('hidden');
+
+      if (picked === item.ans) {
+        if (!gpAnswered.has(gpIdx)) {
+          gpAnswered.add(gpIdx);
+          gpScore++;
+        }
+        gpStreak++;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.textContent = `✓ Spot on (${item.choices[item.ans]})! ${why}`;
+      } else {
+        gpStreak = 0;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.textContent = `✗ Target price: ${item.choices[item.ans]}. ${why}`;
+      }
+      document.getElementById('gpScoreBadge').textContent = `SCORE: ${gpScore} / ${GUESS_PRICE_ITEMS.length}`;
+      document.getElementById('gpStreakBadge').textContent = `STREAK: ${gpStreak} 🔥`;
+    };
+
+    window.stepGuessPrice = (d) => { gpIdx += d; renderGuessPrice(); };
+    window.toggleGpClue = () => {
+      const box = document.getElementById('gpClueBox');
+      const hidden = box.classList.toggle('hidden');
+      document.getElementById('gpClueBtnLabel').textContent = hidden ? 'Show Price Clue' : 'Hide Price Clue';
+    };
+    window.speakGuessPrice = () => {
+      const item = GUESS_PRICE_ITEMS[gpIdx];
+      speakText(`${item.title}. ${currentLevel === 'B1' ? item.descB1 : item.descB2}`);
+    };
+    window.resetGuessPrice = () => {
+      gpIdx = 0;
+      gpScore = 0;
+      gpStreak = 0;
+      gpAnswered.clear();
+      renderGuessPrice();
+    };
 
     // ==================== VOICE NOTE RECORDER ====================
     const studentNameInput = document.getElementById('studentNameInput');
@@ -1444,7 +1593,6 @@
       document.getElementById('coverDesc').textContent = meta.desc;
       document.getElementById('coverMetaNote').textContent = meta.metaNote;
 
-      document.getElementById('warmupStageHeading').textContent = meta.warmupHeading;
       document.getElementById('warmupStageSub').textContent = meta.warmupSub;
       document.getElementById('startersBtnLabel').textContent = meta.startersBtn;
       document.getElementById('recHelperText').textContent = meta.recHelper;
@@ -1464,17 +1612,16 @@
       document.getElementById('debateKicker').textContent = meta.debateKicker;
       document.getElementById('debateSub').textContent = meta.debateSub;
       document.getElementById('survivalSample').innerHTML = meta.sampleHtml;
-      document.getElementById('wrapHeading').textContent = meta.wrapHeading;
+      document.getElementById('gpHeading').textContent = meta.gpHeading;
 
       renderWarmupCard(qIdx);
       renderVocabSection();
       renderVocabMatch();
       renderReadingQuiz();
-      renderS5Mcq();
-      renderS5Transforms();
+      renderS5All();
       renderBfGame();
       renderDebate();
-      renderWrapCards();
+      renderGuessPrice();
       lucide.createIcons();
     }
 

@@ -29,30 +29,41 @@
 </head>
 <body class="bg-[#F4F6FA] text-slate-900 dark:bg-[#060E1E] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Sticky Top Bar (B1/B2 Tier: Crimson / Rose-Coral Accent distinct from A1-A2 Teal, Teens Emerald & Business Indigo) -->
+  <!-- Sticky Top Bar -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-rose-400/35 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Fila 1 izquierda: Logo + Etiqueta corta de nivel -->
+      <div class="flex items-center gap-2.5 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="PROVO">
           <img
-            src="https://i.postimg.cc/vBt4qH44/download.png"
-            alt="PROVO"
-            class="h-8 w-auto object-contain block"
+            src="./provo-lab.svg"
+            alt="PROVO Lab"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
             onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-rose-500/30 border border-rose-300/45 text-rose-100 text-[11px] font-bold tracking-wider">
-          B1 / B2 · UPPER-INTERMEDIATE
+        <span id="headerLevelBadge" class="px-2.5 py-0.5 rounded-full bg-rose-500/30 border border-rose-300/45 text-rose-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
+          B1
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-rose-200">
           01 · COVER &amp; BRIEFING
         </span>
       </div>
 
-      <div id="stagePills" class="flex items-center gap-1 overflow-x-auto py-1"></div>
+      <!-- Fila 2 en móvil/tablet / Centro en escritorio: Números de los stages -->
+      <div
+        id="stagePills"
+        class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
+      ></div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Fila 1 derecha: Selector B1/B2 + Botones -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
+        <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (B1 / B2)">
+          <button id="lvlBtnB1" type="button" onclick="setLessonLevel('B1')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-400 text-slate-950 transition">B1</button>
+          <button id="lvlBtnB2" type="button" onclick="setLessonLevel('B2')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B2</button>
+        </div>
+
         <button
           id="themeBtn"
           type="button"
@@ -63,7 +74,7 @@
         </button>
         <a
           href="index.html"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
         >
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">PORTAL</span>
@@ -71,7 +82,7 @@
       </div>
     </div>
     <div class="w-full h-1.5 bg-black/25">
-      <div id="stageProgress" class="h-full bg-rose-400 transition-all duration-300" style="width: 14.28%"></div>
+      <div id="stageProgress" class="h-full bg-rose-400 transition-all duration-300" style="width: 12.5%"></div>
     </div>
   </header>
 
@@ -83,35 +94,33 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 shadow-xl">
         <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1050&q=80"
+            src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
             alt="Shopping bags and Black Friday retail tags"
             class="w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#060E1E]/90 via-[#060E1E]/25 to-transparent"></div>
           <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span class="text-xs font-bold tracking-widest text-rose-300 uppercase">PROVO · B1/B2 Tier Launch</span>
-            <p class="text-sm font-semibold text-slate-200">Impulse Buying, Dark Patterns &amp; Consumer Psychology</p>
+            <span id="coverKicker" class="text-xs font-bold tracking-widest text-rose-300 uppercase"></span>
+            <p id="coverSub" class="text-sm font-semibold text-slate-200"></p>
           </div>
         </div>
 
         <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
           <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-700 dark:text-rose-300 text-xs font-bold tracking-wider">
             <i data-lucide="tag" class="w-4 h-4"></i>
-            <span>PROVO STAGE LAB · B1 / B2 EDITION</span>
+            <span id="coverPillText"></span>
           </span>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
             Black Friday &amp; <span class="text-rose-600 dark:text-rose-400">Consumer Traps</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Explore how mega-sales engineer urgency, debate whether Black Friday genuinely saves money or fuels overconsumption, master B1/B2 retail idioms and persuasive language, and test your instincts in a solo &amp; class deal-decoder game.
-          </p>
+          <p id="coverDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
             <button type="button" onclick="goStage(1)" class="p-3 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border-[1.5px] border-rose-500/20 dark:border-rose-400/20 hover:border-rose-400 text-left transition">
               <div class="font-extrabold text-rose-600 dark:text-rose-400">02 · SPEAKING</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">12 B1/B2 Prompts</div>
+              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">12 Prompts</div>
             </button>
             <button type="button" onclick="goStage(2)" class="p-3 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border-[1.5px] border-rose-500/20 dark:border-rose-400/20 hover:border-rose-400 text-left transition">
               <div class="font-extrabold text-rose-600 dark:text-rose-400">03 · LEXICON</div>
@@ -136,7 +145,7 @@
               <span>Start Lesson</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">7 interactive stages · Voice recorder · Solo &amp; class challenge</span>
+            <span id="coverMetaNote" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
           </div>
         </div>
       </div>
@@ -147,9 +156,9 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 02 · Discussion &amp; Critical Thinking</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Black Friday Warm-Up (12 Cards)</h2>
+          <h2 id="warmupStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Develop extended B1/B2 answers with reasons, examples, and contrasting views.</p>
+        <p id="warmupStageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
       </div>
 
       <div id="warmupLayout" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -191,7 +200,7 @@
               <div class="pt-3 border-t border-slate-100 dark:border-rose-400/15">
                 <button id="toggleStarters" type="button" class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300 hover:underline">
                   <i data-lucide="lightbulb" class="w-4 h-4"></i>
-                  <span>B1/B2 Discourse Frames</span>
+                  <span id="startersBtnLabel"></span>
                 </button>
                 <div id="startersBox" class="hidden mt-3 bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/25 rounded-2xl p-4 text-xs sm:text-sm">
                   <ul id="startersList" class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-200"></ul>
@@ -208,7 +217,7 @@
             <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-rose-600 dark:text-rose-400">Voice Note · Drive</span>
             <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Record a 45–60 second B1/B2 response and send it straight to your teacher's folder.</p>
+          <p id="recHelperText" class="text-xs text-slate-500 dark:text-slate-400"></p>
           <input
             id="studentNameInput"
             type="text"
@@ -244,16 +253,16 @@
       </div>
     </section>
 
-    <!-- ==================== 03: B1/B2 CONSUMER & RETAIL VOCABULARY LAB ==================== -->
+    <!-- ==================== 03: CONSUMER & RETAIL VOCABULARY LAB ==================== -->
     <section data-stage="2" class="stage hidden stage-anim space-y-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 03 · High-Frequency B1/B2 Lexicon</span>
+          <span id="vocabKicker" class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase"></span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Retail Idioms, Collocations &amp; Tactics</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25">
-            <button id="btnVocabSingle" type="button" onclick="setVocabView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Focus</button>
+            <button id="btnVocabSingle" type="button" onclick="setVocabView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
             <button id="btnVocabGrid" type="button" onclick="setVocabView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
           </div>
           <button id="tabVocabDeals" type="button" onclick="switchVocabDeck('deals')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white">1. Deals &amp; Pricing (6)</button>
@@ -284,11 +293,11 @@
       </div>
     </section>
 
-    <!-- ==================== 04: B1/B2 READING & GRAMMAR IN CONTEXT ==================== -->
+    <!-- ==================== 04: READING & GRAMMAR IN CONTEXT ==================== -->
     <section data-stage="3" class="stage hidden stage-anim space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 04 · Reading &amp; B1/B2 Structures</span>
+          <span id="readingKicker" class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase"></span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Behind the "70% Off" Banner</h2>
         </div>
         <button type="button" onclick="speakArticle()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold self-start sm:self-auto transition">
@@ -297,41 +306,21 @@
         </button>
       </div>
 
-      <!-- Authentic B1/B2 Article -->
+      <!-- Article + Visual + Grammar Spotlight -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-7 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl p-6 sm:p-8 space-y-4 shadow-md text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
-          <div class="flex items-center justify-between text-xs font-extrabold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
-            <span>Consumer Insights · 180 Words</span>
-            <span>B1/B2 Reading</span>
+        <div class="lg:col-span-7 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <div class="h-44 bg-[#091726] overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+              alt="Online checkout and price tags"
+              class="w-full h-full object-cover"
+            />
           </div>
-          <p>
-            Every November, millions of shoppers stay up past midnight hoping to <strong>snap up a bargain</strong> before stock runs out. Yet consumer watchdogs warn that not every red price tag is the <strong>steal</strong> it appears to be. In many cases, retailers quietly raise prices in October so that a Black Friday discount looks far more generous than it actually is.
-          </p>
-          <p>
-            Psychologists also point to <strong>scarcity tactics</strong> and countdown timers—often called <em>dark patterns</em>—that trigger fear of missing out. If shoppers had taken ten minutes to compare price histories, they <strong>would have realized</strong> that several "doorbuster" deals were cheaper three months earlier. Still, when planned carefully with a strict budget, seasonal sales can be a smart way to replace essentials without <strong>breaking the bank</strong>.
-          </p>
+          <div id="articleBodyBox" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 flex-1"></div>
         </div>
 
         <div class="lg:col-span-5 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl p-6 space-y-4 shadow-md flex flex-col justify-between">
-          <div class="space-y-3">
-            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold uppercase">B1/B2 Grammar Spotlight</span>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Regret, Contrast &amp; Persuasion</h3>
-
-            <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1 text-xs">
-              <div class="font-extrabold text-rose-600 dark:text-rose-400">1. Third Conditional (Past Regret / Hindsight)</div>
-              <p><em>"If shoppers <strong>had checked</strong> the price history, they <strong>wouldn't have bought</strong> it."</em></p>
-            </div>
-
-            <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1 text-xs">
-              <div class="font-extrabold text-rose-600 dark:text-rose-400">2. Contrast Linkers (Despite / Whereas / Yet)</div>
-              <p><em>"<strong>Despite</strong> the huge banners, the real discount was only 5%."</em> (<em>Despite / In spite of</em> + noun / <em>-ing</em>).</p>
-            </div>
-
-            <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1 text-xs">
-              <div class="font-extrabold text-rose-600 dark:text-rose-400">3. Modals of Deduction &amp; Advice</div>
-              <p><em>"You <strong>should have compared</strong> models before paying." / "That price <strong>can't be</strong> right!"</em></p>
-            </div>
-          </div>
+          <div id="grammarSpotlightBox" class="space-y-3"></div>
         </div>
       </div>
 
@@ -342,11 +331,11 @@
       </div>
     </section>
 
-    <!-- ==================== 05: B1/B2 PRACTICE LAB (USE OF ENGLISH & TRANSFORMATIONS) ==================== -->
+    <!-- ==================== 05: PRACTICE LAB (USE OF ENGLISH & TRANSFORMATIONS) ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 05 · Use of English &amp; Precision</span>
+          <span id="s5Kicker" class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase"></span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Practice &amp; Sentence Transformations</h2>
         </div>
         <div class="flex gap-2">
@@ -374,7 +363,7 @@
 
       <div class="flex flex-wrap gap-2">
         <button type="button" id="bfTabTraps" onclick="switchBfGameMode('traps')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#002B5C] text-white transition">1. Spot the Marketing Trick (4)</button>
-        <button type="button" id="bfTabIdioms" onclick="switchBfGameMode('idioms')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 transition">2. B1/B2 Idiom &amp; Nuance Clashes (4)</button>
+        <button type="button" id="bfTabIdioms" onclick="switchBfGameMode('idioms')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 transition">2. Idiom &amp; Nuance Clashes (4)</button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 shadow-xl">
@@ -398,7 +387,6 @@
 
             <div id="bfGameFeedbackBox" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
 
-            <!-- Hidden clue by default -->
             <div class="space-y-2 pt-1">
               <button type="button" onclick="toggleBfGameClue()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] hover:bg-slate-200/70 dark:hover:bg-[#132C4A] border border-slate-200 dark:border-rose-400/25 text-xs font-bold transition">
                 <i data-lucide="eye" class="w-3.5 h-3.5 text-rose-500"></i>
@@ -424,39 +412,48 @@
       </div>
     </section>
 
-    <!-- ==================== 07: B1/B2 DEBATE & CONSUMER PITCH LAB ==================== -->
+    <!-- ==================== 07: DEBATE & CONSUMER PITCH LAB ==================== -->
     <section data-stage="6" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 07 · Structured Speaking Finale</span>
+          <span id="debateKicker" class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase"></span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Debate &amp; Buyer's Regret Clinic</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pick a motion, build your argument using B1/B2 connectors, or analyze a buyer's regret case.</p>
+        <p id="debateSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-lg">
-          <div class="flex items-center justify-between gap-2">
-            <span id="debateBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-bold">MOTION 1 / 4</span>
-            <button type="button" onclick="nextDebateMotion()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Next Motion →</button>
+        <div class="lg:col-span-7 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl overflow-hidden shadow-lg">
+          <div class="h-44 bg-[#091726] overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+              alt="Debate and group discussion"
+              class="w-full h-full object-cover"
+            />
           </div>
-
-          <h3 id="debateTitle" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1.5">
-              <div class="font-extrabold text-emerald-700 dark:text-emerald-300 uppercase">Arguments For</div>
-              <p id="debateFor" class="text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+          <div class="p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="debateBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-bold">MOTION 1 / 4</span>
+              <button type="button" onclick="nextDebateMotion()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Next Motion →</button>
             </div>
-            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 space-y-1.5">
-              <div class="font-extrabold text-rose-700 dark:text-rose-300 uppercase">Arguments Against</div>
-              <p id="debateAgainst" class="text-slate-700 dark:text-slate-200 leading-relaxed"></p>
-            </div>
-          </div>
 
-          <div class="p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1.5">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Target B1/B2 Connectors to Include</span>
-            <p id="debateConnectors" class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white"></p>
+            <h3 id="debateTitle" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1.5">
+                <div class="font-extrabold text-emerald-700 dark:text-emerald-300 uppercase">Arguments For</div>
+                <p id="debateFor" class="text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+              </div>
+              <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 space-y-1.5">
+                <div class="font-extrabold text-rose-700 dark:text-rose-300 uppercase">Arguments Against</div>
+                <p id="debateAgainst" class="text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Target Connectors to Include</span>
+              <p id="debateConnectors" class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white"></p>
+            </div>
           </div>
         </div>
 
@@ -470,13 +467,28 @@
             class="w-full p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-slate-200 dark:border-rose-400/25 text-xs sm:text-sm focus:outline-none focus:border-rose-500"
           ></textarea>
           <button type="button" onclick="document.getElementById('survivalSample').classList.toggle('hidden')" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold text-rose-700 dark:text-rose-300">
-            Show / Hide B2 Model Paragraph
+            Show / Hide Model Paragraph
           </button>
-          <div id="survivalSample" class="hidden p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
-            <strong>B2 Model:</strong> "Although Black Friday banners can be tempting, I always track prices weeks in advance so I know whether a deal is a genuine steal or a rip-off. If something isn't on my list, I force myself to sleep on it for 24 hours—that way I avoid buyer's remorse without breaking the bank."
-          </div>
+          <div id="survivalSample" class="hidden p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"></div>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== 08: TAKEAWAY CARDS & SELF-CHECK (1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-rose-500/20 dark:border-rose-400/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 08 · Key Takeaways &amp; Wrap-Up</span>
+          <h2 id="wrapHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+        </div>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 self-start sm:self-auto">
+          <button id="btnWrapSingle" type="button" onclick="setWrapView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
+          <button id="btnWrapGrid" type="button" onclick="setWrapView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        </div>
+      </div>
+
+      <div id="wrapSingleBox" class="max-w-4xl mx-auto w-full"></div>
+      <div id="wrapGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
   </main>
@@ -490,7 +502,7 @@
       </button>
 
       <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
-        01 / 07
+        01 / 08
       </span>
 
       <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-700 disabled:opacity-30 text-xs font-bold text-white transition">
@@ -510,9 +522,11 @@
       "04 · READING & GRAMMAR",
       "05 · USE OF ENGLISH",
       "06 · DEAL TRAP RUSH",
-      "07 · DEBATE CLINIC"
+      "07 · DEBATE CLINIC",
+      "08 · WRAP-UP CARDS"
     ];
 
+    let currentLevel = localStorage.getItem('provoBlackFridayLevel') === 'B2' ? 'B2' : 'B1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
@@ -613,20 +627,234 @@
       }
     }
 
-    // ==================== 02: 12 B1/B2 VISUAL PROMPTS ====================
+    // ==================== LEVEL META (SAME MATERIAL, B1 CLEAR vs B2 NUANCED) ====================
+    const LEVEL_META = {
+      B1: {
+        badge: "B1",
+        kicker: "PROVO · B1 Intermediate Conversation",
+        sub: "Sales, Shopping Habits & Smart Buying Choices",
+        pillText: "B1 · CLEAR & PRACTICAL",
+        desc: "Talk about Black Friday and sales in clear, connected English. Explore 12 speaking cards, 12 shopping expressions, a short reading text, grammar tips, practice drills, Deal Trap Rush, debate points, and wrap-up cards.",
+        metaNote: "8 interactive stages · Voice recorder · Solo & class challenge",
+        warmupHeading: "Black Friday Warm-Up (12 Cards · B1)",
+        warmupSub: "Give clear answers with reasons and a personal example.",
+        startersBtn: "B1 Speaking Starters",
+        recHelper: "Record a 30–45 second B1 answer and send it to your teacher.",
+        vocabKicker: "Stage 03 · High-Frequency B1 Lexicon",
+        readingKicker: "Stage 04 · Reading & B1 Structures",
+        articleParas: [
+          "<p>Every November, many shoppers stay up late hoping to <strong>snap up a bargain</strong> before items sell out. However, consumer groups say that not every red label is a real <strong>steal</strong>. Sometimes shops raise prices in October so the November discount looks bigger than it really is.</p>",
+          "<p>Online stores also use timers and low-stock messages to create pressure. If shoppers <strong>had checked</strong> the price earlier, they <strong>would have seen</strong> that some deals were not cheaper at all. Still, with a good plan and a clear limit, sales can help you buy what you need without <strong>breaking the bank</strong>.</p>"
+        ],
+        spotlightHtml: `
+          <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold uppercase">B1 Grammar Spotlight</span>
+          <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Past Regret &amp; Contrast</h3>
+          <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1 text-xs">
+            <div class="font-extrabold text-rose-600 dark:text-rose-400">1. Third Conditional (Past Regret)</div>
+            <p><em>"If I <strong>had checked</strong> the price, I <strong>wouldn't have bought</strong> it."</em></p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1 text-xs">
+            <div class="font-extrabold text-rose-600 dark:text-rose-400">2. Despite / Although</div>
+            <p><em>"<strong>Despite</strong> the big sale, the price was normal."</em> (<em>Despite</em> + noun / <em>-ing</em>).</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1 text-xs">
+            <div class="font-extrabold text-rose-600 dark:text-rose-400">3. Should Have (Advice for the Past)</div>
+            <p><em>"You <strong>should have compared</strong> prices first."</em></p>
+          </div>
+        `,
+        s5Kicker: "Stage 05 · Use of English (B1)",
+        debateKicker: "Stage 07 · Speaking & Debate (B1)",
+        debateSub: "Choose a topic, use clear connectors, and share your opinion.",
+        sampleHtml: "<strong>B1 Model:</strong> \"Big sale signs look exciting, so I check prices before November. If something is not on my list, I wait one day. That helps me get a good deal without spending too much.\"",
+        wrapHeading: "Key Takeaways & Check-Out Cards (B1)"
+      },
+      B2: {
+        badge: "B2",
+        kicker: "PROVO · B2 Upper-Intermediate Conversation",
+        sub: "Impulse Buying, Dark Patterns & Consumer Psychology",
+        pillText: "B2 · ANALYTICAL & NUANCED",
+        desc: "Explore how mega-sales engineer urgency, debate whether Black Friday genuinely saves money or fuels overconsumption, master retail idioms and persuasive language, and test your instincts in a deal-decoder game.",
+        metaNote: "8 interactive stages · Voice recorder · Solo & class challenge",
+        warmupHeading: "Black Friday Warm-Up (12 Cards · B2)",
+        warmupSub: "Develop extended B2 answers with reasons, examples, and contrasting views.",
+        startersBtn: "B2 Discourse Frames",
+        recHelper: "Record a 45–60 second B2 response and send it straight to your teacher's folder.",
+        vocabKicker: "Stage 03 · High-Frequency B2 Lexicon",
+        readingKicker: "Stage 04 · Reading & B2 Structures",
+        articleParas: [
+          "<p>Every November, millions of shoppers stay up past midnight hoping to <strong>snap up a bargain</strong> before stock runs out. Yet consumer watchdogs warn that not every red price tag is the <strong>steal</strong> it appears to be. In many cases, retailers quietly raise prices in October so that a Black Friday discount looks far more generous than it actually is.</p>",
+          "<p>Psychologists also point to <strong>scarcity tactics</strong> and countdown timers—often called <em>dark patterns</em>—that trigger fear of missing out. If shoppers had taken ten minutes to compare price histories, they <strong>would have realized</strong> that several \"doorbuster\" deals were cheaper three months earlier. Still, when planned carefully with a strict budget, seasonal sales can be a smart way to replace essentials without <strong>breaking the bank</strong>.</p>"
+        ],
+        spotlightHtml: `
+          <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold uppercase">B2 Grammar Spotlight</span>
+          <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Regret, Contrast &amp; Persuasion</h3>
+          <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1 text-xs">
+            <div class="font-extrabold text-rose-600 dark:text-rose-400">1. Third Conditional (Past Regret / Hindsight)</div>
+            <p><em>"If shoppers <strong>had checked</strong> the price history, they <strong>wouldn't have bought</strong> it."</em></p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1 text-xs">
+            <div class="font-extrabold text-rose-600 dark:text-rose-400">2. Contrast Linkers (Despite / Whereas / Yet)</div>
+            <p><em>"<strong>Despite</strong> the huge banners, the real discount was only 5%."</em> (<em>Despite / In spite of</em> + noun / <em>-ing</em>).</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/20 space-y-1 text-xs">
+            <div class="font-extrabold text-rose-600 dark:text-rose-400">3. Modals of Deduction &amp; Advice</div>
+            <p><em>"You <strong>should have compared</strong> models before paying." / \"That price <strong>can't be</strong> right!\"</em></p>
+          </div>
+        `,
+        s5Kicker: "Stage 05 · Use of English & Precision (B2)",
+        debateKicker: "Stage 07 · Structured Speaking Finale (B2)",
+        debateSub: "Pick a motion, build your argument using B2 connectors, or analyze a buyer's regret case.",
+        sampleHtml: "<strong>B2 Model:</strong> \"Although Black Friday banners can be tempting, I always track prices weeks in advance so I know whether a deal is a genuine steal or a rip-off. If something isn't on my list, I force myself to sleep on it for 24 hours—that way I avoid buyer's remorse without breaking the bank.\"",
+        wrapHeading: "Key Takeaways & Check-Out Cards (B2)"
+      }
+    };
+
+    // ==================== 02: 12 SPEAKING PROMPTS (ADAPTED B1 vs B2) ====================
     const WARMUP_CARDS = [
-      { tag: "Personal Experience", angle: "Best vs. Worst Purchase", q: "Have you ever snapped up a genuine bargain on Black Friday, or ended up regretting an impulse buy?", follow: "Explain what you bought, how much you saved, and whether it was worth it.", photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=950&q=80", starters: ["Looking back, the best bargain I ever found was...", "On the other hand, I once regretted buying... because..."] },
-      { tag: "Marketing Psychology", angle: "Urgency & Scarcity", q: "Why do countdown timers, 'Only 2 left in stock!' banners, and red price tags push people to buy faster?", follow: "Discuss how emotion overrides rational comparison.", photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=950&q=80", starters: ["When shoppers see a ticking clock, they tend to...", "Retailers deliberately create a sense of urgency so that..."] },
-      { tag: "Online vs. In-Store", angle: "Shopping Channels", q: "Do you prefer browsing online from home or queuing outside physical stores during major sales? Why?", follow: "Compare convenience, crowds, and return policies.", photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=950&q=80", starters: ["Personally, I'd much rather shop online because...", "Whereas physical stores let you inspect items, online platforms..."] },
-      { tag: "Fake Discounts", angle: "Consumer Skepticism", q: "How can a careful shopper tell whether a '50% off' promotion is a real discount or a inflated original price?", follow: "Mention price-tracking tools, wishlists, or research habits.", photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=950&q=80", starters: ["One effective way to spot fake discounts is to...", "Unless you check the price beforehand, it's easy to..."] },
-      { tag: "Tech & Gadgets", angle: "Planned Upgrades", q: "Which product categories—tech, clothing, travel, or home appliances—offer the most worthwhile Black Friday deals?", follow: "Give concrete examples and explain why.", photo: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=950&q=80", starters: ["In my experience, electronics and appliances...", "By contrast, fast-fashion discounts often..."] },
-      { tag: "Sustainability", angle: "Environmental Impact", q: "Some brands now run 'Green Friday' campaigns or close their shops in protest against overconsumption. What is your take on this?", follow: "Balance environmental concerns with household budgets.", photo: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=950&q=80", starters: ["While I understand why families wait for sales, overconsumption...", "Campaigns like Green Friday raise awareness by..."] },
-      { tag: "Small Businesses", angle: "Local vs. Giants", q: "How does Black Friday affect small local shops compared to multinational e-commerce giants?", follow: "Consider profit margins, delivery expectations, and customer loyalty.", photo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=950&q=80", starters: ["Small independent shops often struggle to compete because...", "That's why initiatives like Small Business Saturday..."] },
-      { tag: "Cyber Monday & Singles' Day", angle: "Sale Creep", q: "Black Friday used to last a single day, yet now deals stretch across all of November. Has 'Black Month' made sales less exciting?", follow: "Discuss 'sale fatigue' and constant promotional emails.", photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=950&q=80", starters: ["Now that promotions last for weeks, consumers...", "Constant discount emails can actually backfire when..."] },
-      { tag: "Returns & Waste", angle: "Hidden Costs", q: "Many people order three sizes online during sales and return two. Should retailers charge for returns to reduce waste?", follow: "Argue for or against free return policies.", photo: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=950&q=80", starters: ["On the one hand, free returns give buyers confidence; on the other...", "Charging a small return fee might discourage..."] },
-      { tag: "Gift Planning", angle: "Early Holiday Shopping", q: "Is Black Friday a smart opportunity to buy Christmas or birthday gifts early, or does it encourage unnecessary spending?", follow: "Explain how you approach gift shopping.", photo: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=950&q=80", starters: ["If you stick strictly to a gift list, buying in November...", "However, without a clear budget, people often..."] },
-      { tag: "Influencer Ads", angle: "Social Media Hype", q: "How much influence do haul videos, promo codes, and content creators have on what people buy during sales?", follow: "Discuss trust, sponsored posts, and impulse clicks.", photo: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=950&q=80", starters: ["Seeing a creator test a product in real time makes...", "At the same time, viewers need to remember that..."] },
-      { tag: "Hindsight & Advice", angle: "Third Conditional Practice", q: "Think of a purchase you or someone you know made in a rush: how would things have turned out differently if they had waited?", follow: "Use 'If I/they had..., I/they would have...'.", photo: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=950&q=80", starters: ["If I had waited just two more weeks, I would have...", "Had they read the reviews first, they wouldn't have..."] }
+      {
+        tag: "Personal Experience",
+        angleB1: "Good Deal vs. Mistake",
+        angleB2: "Best vs. Worst Purchase",
+        qB1: "Have you ever got a good deal on Black Friday, or bought something you didn't need?",
+        qB2: "Have you ever snapped up a genuine bargain on Black Friday, or ended up regretting an impulse buy?",
+        followB1: "Say what you bought, the price, and if you still use it.",
+        followB2: "Explain what you bought, how much you saved, and whether it was worth it.",
+        photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["A good deal I got was...", "Sometimes I buy things and later think..."],
+        sB2: ["Looking back, the best bargain I ever found was...", "On the other hand, I once regretted buying... because..."]
+      },
+      {
+        tag: "Marketing Psychology",
+        angleB1: "Sale Timers & Pressure",
+        angleB2: "Urgency & Scarcity",
+        qB1: "Why do 'Last chance!' or 'Only 2 left!' messages make people buy fast?",
+        qB2: "Why do countdown timers, 'Only 2 left in stock!' banners, and red price tags push people to buy faster?",
+        followB1: "Do you feel hurry or stress when you see them?",
+        followB2: "Discuss how emotion overrides rational comparison.",
+        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["When I see a timer, I feel...", "Shops want people to buy before..."],
+        sB2: ["When shoppers see a ticking clock, they tend to...", "Retailers deliberately create a sense of urgency so that..."]
+      },
+      {
+        tag: "Online vs. In-Store",
+        angleB1: "Shops vs. Websites",
+        angleB2: "Shopping Channels",
+        qB1: "Do you prefer shopping online or in real shops during sales? Why?",
+        qB2: "Do you prefer browsing online from home or queuing outside physical stores during major sales? Why?",
+        followB1: "Think about crowds, delivery, and returning items.",
+        followB2: "Compare convenience, crowds, and return policies.",
+        photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["I prefer shopping online because...", "In real shops, you can..."],
+        sB2: ["Personally, I'd much rather shop online because...", "Whereas physical stores let you inspect items, online platforms..."]
+      },
+      {
+        tag: "Fake Discounts",
+        angleB1: "Checking Prices",
+        angleB2: "Consumer Skepticism",
+        qB1: "How can you check if a '50% off' price is really a good discount?",
+        qB2: "How can a careful shopper tell whether a '50% off' promotion is a real discount or an inflated original price?",
+        followB1: "Do you check prices before November?",
+        followB2: "Mention price-tracking tools, wishlists, or research habits.",
+        photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["You can check the price before...", "Some shops put a high price first and then..."],
+        sB2: ["One effective way to spot fake discounts is to...", "Unless you check the price beforehand, it's easy to..."]
+      },
+      {
+        tag: "Tech & Gadgets",
+        angleB1: "What to Buy in Sales",
+        angleB2: "Planned Upgrades",
+        qB1: "Which things—phones, clothes, trips, or home items—are best to buy in sales?",
+        qB2: "Which product categories—tech, clothing, travel, or home appliances—offer the most worthwhile Black Friday deals?",
+        followB1: "Give one or two examples from your life.",
+        followB2: "Give concrete examples and explain why.",
+        photo: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["For tech or home items, sales are good when...", "For clothes, I usually..."],
+        sB2: ["In my experience, electronics and appliances...", "By contrast, fast-fashion discounts often..."]
+      },
+      {
+        tag: "Sustainability",
+        angleB1: "Buying Too Much",
+        angleB2: "Environmental Impact",
+        qB1: "What do you think about 'Green Friday' ideas that say 'buy less'?",
+        qB2: "Some brands now run 'Green Friday' campaigns or close their shops in protest against overconsumption. What is your take on this?",
+        followB1: "Is buying less good for the planet and your wallet?",
+        followB2: "Balance environmental concerns with household budgets.",
+        photo: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["I think buying less is good because...", "Some people need discounts to..."],
+        sB2: ["While I understand why families wait for sales, overconsumption...", "Campaigns like Green Friday raise awareness by..."]
+      },
+      {
+        tag: "Small Businesses",
+        angleB1: "Small Shops vs. Big Sites",
+        angleB2: "Local vs. Giants",
+        qB1: "Is Black Friday easy or hard for small local shops?",
+        qB2: "How does Black Friday affect small local shops compared to multinational e-commerce giants?",
+        followB1: "Can small shops offer big discounts?",
+        followB2: "Consider profit margins, delivery expectations, and customer loyalty.",
+        photo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["It can be hard for small shops because...", "I like small shops when..."],
+        sB2: ["Small independent shops often struggle to compete because...", "That's why initiatives like Small Business Saturday..."]
+      },
+      {
+        tag: "Cyber Monday & Singles' Day",
+        angleB1: "All-Month Sales",
+        angleB2: "Sale Creep",
+        qB1: "Sales now last all month instead of one day. Is that better or boring?",
+        qB2: "Black Friday used to last a single day, yet now deals stretch across all of November. Has 'Black Month' made sales less exciting?",
+        followB1: "Do you get many sale emails or ads?",
+        followB2: "Discuss 'sale fatigue' and constant promotional emails.",
+        photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["When sales last all month, it feels...", "Too many sale messages can be..."],
+        sB2: ["Now that promotions last for weeks, consumers...", "Constant discount emails can actually backfire when..."]
+      },
+      {
+        tag: "Returns & Waste",
+        angleB1: "Returning Items",
+        angleB2: "Hidden Costs",
+        qB1: "Many people order two or three sizes and send most back. Should returns cost money?",
+        qB2: "Many people order three sizes online during sales and return two. Should retailers charge for returns to reduce waste?",
+        followB1: "What happens when you order the wrong size?",
+        followB2: "Argue for or against free return policies.",
+        photo: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["Free returns help when you buy clothes, but...", "If returns cost money, people might..."],
+        sB2: ["On the one hand, free returns give buyers confidence; on the other...", "Charging a small return fee might discourage..."]
+      },
+      {
+        tag: "Gift Planning",
+        angleB1: "Early Presents",
+        angleB2: "Early Holiday Shopping",
+        qB1: "Is November a good time to buy birthday or holiday presents?",
+        qB2: "Is Black Friday a smart opportunity to buy Christmas or birthday gifts early, or does it encourage unnecessary spending?",
+        followB1: "Do you make a list before shopping?",
+        followB2: "Explain how you approach gift shopping.",
+        photo: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["It is a good idea if you have a list, because...", "Without a list, I often..."],
+        sB2: ["If you stick strictly to a gift list, buying in November...", "However, without a clear budget, people often..."]
+      },
+      {
+        tag: "Influencer Ads",
+        angleB1: "Social Media Ads",
+        angleB2: "Social Media Hype",
+        qB1: "Do videos and discount codes on social media make you want to buy?",
+        qB2: "How much influence do haul videos, promo codes, and content creators have on what people buy during sales?",
+        followB1: "Do you trust ads from influencers?",
+        followB2: "Discuss trust, sponsored posts, and impulse clicks.",
+        photo: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["Discount codes can be useful, though...", "Sometimes ads look better than..."],
+        sB2: ["Seeing a creator test a product in real time makes...", "At the same time, viewers need to remember that..."]
+      },
+      {
+        tag: "Hindsight & Advice",
+        angleB1: "Waiting Before Buying",
+        angleB2: "Third Conditional Practice",
+        qB1: "Think of a fast purchase: what would be different if you had waited?",
+        qB2: "Think of a purchase you or someone you know made in a rush: how would things have turned out differently if they had waited?",
+        followB1: "Would you save money or choose another item?",
+        followB2: "Use 'If I/they had..., I/they would have...'.",
+        photo: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
+        sB1: ["If I had waited, I would have...", "Before a big buy, it is good to..."],
+        sB2: ["If I had waited just two more weeks, I would have...", "Had they read the reviews first, they wouldn't have..."]
+      }
     ];
 
     let qIdx = 0;
@@ -635,12 +863,14 @@
     function renderWarmupCard(idx) {
       qIdx = (idx + WARMUP_CARDS.length) % WARMUP_CARDS.length;
       const card = WARMUP_CARDS[qIdx];
+      const isB1 = currentLevel === 'B1';
       document.getElementById('qBadge').textContent = `Q${qIdx + 1} / ${WARMUP_CARDS.length}`;
       document.getElementById('qTag').textContent = card.tag;
-      document.getElementById('qAngleBadge').textContent = card.angle;
-      document.getElementById('questionText').textContent = card.q;
-      document.getElementById('questionFollow').textContent = card.follow;
-      document.getElementById('startersList').innerHTML = card.starters.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('qAngleBadge').textContent = isB1 ? card.angleB1 : card.angleB2;
+      document.getElementById('questionText').textContent = isB1 ? card.qB1 : card.qB2;
+      document.getElementById('questionFollow').textContent = isB1 ? card.followB1 : card.followB2;
+      const frames = isB1 ? card.sB1 : card.sB2;
+      document.getElementById('startersList').innerHTML = frames.map(s => `<li>${s}</li>`).join('');
       document.getElementById('startersBox').classList.add('hidden');
       mountPhoto(document.getElementById('questionPhotoBox'), card.photo, card.tag, card.tag);
 
@@ -687,34 +917,34 @@
       document.getElementById('startersBox').classList.toggle('hidden');
     });
 
-    // ==================== 03: B1/B2 VOCABULARY DECKS ====================
+    // ==================== 03: VOCABULARY DECKS (1 BY 1 DEFAULT OR ALL CARDS) ====================
     const VOCAB_DECKS = {
       deals: [
-        { id: 1, phrase: "snap up a bargain", tag: "Phrasal Verb · B1/B2", def: "Quickly buy something at a much lower price than usual before others get it.", ex: "She managed to snap up a bargain on a refurbished laptop at midnight.", note: "Commonly used with 'bargain', 'deal', or 'tickets'." },
-        { id: 2, phrase: "a steal", tag: "Idiom · B2", def: "Something sold at such a low price that it feels almost free.", ex: "At €45 instead of €140, that winter coat was an absolute steal.", note: "Informal and very natural in spoken English." },
-        { id: 3, phrase: "slash prices", tag: "Collocation · B1/B2", def: "Reduce prices dramatically and suddenly.", ex: "Major retailers slashed prices by up to 60% on home electronics.", note: "Stronger and more journalistic than 'cut prices'." },
-        { id: 4, phrase: "break the bank", tag: "Idiom · B1/B2", def: "Cost too much money or exhaust your budget.", ex: "You can upgrade your headphones during the sale without breaking the bank.", note: "Usually used in negative sentences ('without breaking the bank')." },
-        { id: 5, phrase: "a rip-off", tag: "Noun / Idiom · B1/B2", def: "Something that is way too expensive for its real value.", ex: "Raising the price in October just to discount it in November is a total rip-off.", note: "Opposite of 'a steal' or 'good value for money'." },
-        { id: 6, phrase: "shop around", tag: "Phrasal Verb · B1", def: "Compare prices and quality across several shops before buying.", ex: "It always pays to shop around rather than clicking 'buy' on the first site.", note: "Essential B1/B2 consumer advice verb." }
+        { id: 1, phrase: "snap up a bargain", tagB1: "Phrasal Verb · B1", tagB2: "Phrasal Verb · B1/B2", defB1: "Buy something quickly at a low price before it finishes.", defB2: "Quickly buy something at a much lower price than usual before others get it.", exB1: "We snapped up a bargain on headphones in the sale.", exB2: "She managed to snap up a bargain on a refurbished laptop at midnight.", noteB1: "Used when a good deal goes fast.", noteB2: "Commonly used with 'bargain', 'deal', or 'tickets'." },
+        { id: 2, phrase: "a steal", tagB1: "Expression · B1", tagB2: "Idiom · B2", defB1: "Something very cheap for what it is.", defB2: "Something sold at such a low price that it feels almost free.", exB1: "That jacket for €30 was a steal.", exB2: "At €45 instead of €140, that winter coat was an absolute steal.", noteB1: "Means a really cheap price.", noteB2: "Informal and very natural in spoken English." },
+        { id: 3, phrase: "slash prices", tagB1: "Collocation · B1", tagB2: "Collocation · B1/B2", defB1: "Cut prices by a large amount.", defB2: "Reduce prices dramatically and suddenly.", exB1: "The shop slashed prices on TVs this week.", exB2: "Major retailers slashed prices by up to 60% on home electronics.", noteB1: "Stronger than 'lower prices'.", noteB2: "Stronger and more journalistic than 'cut prices'." },
+        { id: 4, phrase: "break the bank", tagB1: "Idiom · B1", tagB2: "Idiom · B1/B2", defB1: "Cost too much money.", defB2: "Cost too much money or exhaust your budget.", exB1: "This bag is nice and doesn't break the bank.", exB2: "You can upgrade your headphones during the sale without breaking the bank.", noteB1: "Often used with 'not' or 'without'.", noteB2: "Usually used in negative sentences ('without breaking the bank')." },
+        { id: 5, phrase: "a rip-off", tagB1: "Expression · B1", tagB2: "Noun / Idiom · B1/B2", defB1: "Something too expensive for its quality.", defB2: "Something that is way too expensive for its real value.", exB1: "€25 for a small plastic cup is a rip-off.", exB2: "Raising the price in October just to discount it in November is a total rip-off.", noteB1: "The opposite of a good deal.", noteB2: "Opposite of 'a steal' or 'good value for money'." },
+        { id: 6, phrase: "shop around", tagB1: "Phrasal Verb · B1", tagB2: "Phrasal Verb · B1", defB1: "Check different shops to compare prices.", defB2: "Compare prices and quality across several shops before buying.", exB1: "Shop around before you buy new shoes.", exB2: "It always pays to shop around rather than clicking 'buy' on the first site.", noteB1: "Good habit before buying.", noteB2: "Essential B1/B2 consumer advice verb." }
       ],
       psych: [
-        { id: 7, phrase: "impulse buy", tag: "Compound Noun · B1/B2", def: "Something you purchase suddenly without planning to.", ex: "Putting cheap accessories near the checkout encourages impulse buys.", note: "Also used as 'buy on impulse'." },
-        { id: 8, phrase: "buyer's remorse", tag: "Noun Phrase · B2", def: "The feeling of regret after making an expensive or unnecessary purchase.", ex: "Many shoppers experience buyer's remorse the morning after Black Friday.", note: "Great B2 collocation for essays and speaking." },
-        { id: 9, phrase: "fear of missing out (FOMO)", tag: "Noun Phrase · B1/B2", def: "Anxiety that an exciting opportunity or deal will disappear if you don't act now.", ex: "Flash sales rely heavily on FOMO to speed up checkout decisions.", note: "Often paired with countdown timers." },
-        { id: 10, phrase: "scarcity tactic", tag: "Marketing Term · B2", def: "A strategy that makes a product seem rare or nearly sold out to boost demand.", ex: "'Only 1 room left at this price' is a classic online scarcity tactic.", note: "Useful for analyzing advertising critically." },
-        { id: 11, phrase: "sleep on it", tag: "Idiom · B1/B2", def: "Wait until the next day before making an important decision.", ex: "If you're unsure about a big purchase, sleep on it before entering your card details.", note: "Natural advice idiom." },
-        { id: 12, phrase: "run out of stock", tag: "Collocation · B1", def: "Have no more items left available to sell.", ex: "Popular sizes tend to run out of stock within the first hour.", note: "Contrast with 'in stock' and 'out of stock'." }
+        { id: 7, phrase: "impulse buy", tagB1: "Noun · B1", tagB2: "Compound Noun · B1/B2", defB1: "Something you buy fast without planning.", defB2: "Something you purchase suddenly without planning to.", exB1: "Candy near the till is an impulse buy.", exB2: "Putting cheap accessories near the checkout encourages impulse buys.", noteB1: "A quick, unplanned purchase.", noteB2: "Also used as 'buy on impulse'." },
+        { id: 8, phrase: "buyer's remorse", tagB1: "Expression · B1", tagB2: "Noun Phrase · B2", defB1: "Feeling bad after buying something.", defB2: "The feeling of regret after making an expensive or unnecessary purchase.", exB1: "I had buyer's remorse after buying two coats.", exB2: "Many shoppers experience buyer's remorse the morning after Black Friday.", noteB1: "When you regret a purchase.", noteB2: "Great B2 collocation for essays and speaking." },
+        { id: 9, phrase: "fear of missing out (FOMO)", tagB1: "Phrase · B1", tagB2: "Noun Phrase · B1/B2", defB1: "Worry that you will miss a good deal or event.", defB2: "Anxiety that an exciting opportunity or deal will disappear if you don't act now.", exB1: "Timers give people FOMO.", exB2: "Flash sales rely heavily on FOMO to speed up checkout decisions.", noteB1: "Common in online shopping.", noteB2: "Often paired with countdown timers." },
+        { id: 10, phrase: "scarcity tactic", tagB1: "Marketing · B1", tagB2: "Marketing Term · B2", defB1: "Showing 'only 1 left' so people buy fast.", defB2: "A strategy that makes a product seem rare or nearly sold out to boost demand.", exB1: "'Only 2 left' is a scarcity tactic.", exB2: "'Only 1 room left at this price' is a classic online scarcity tactic.", noteB1: "A trick used by sellers.", noteB2: "Useful for analyzing advertising critically." },
+        { id: 11, phrase: "sleep on it", tagB1: "Idiom · B1", tagB2: "Idiom · B1/B2", defB1: "Wait until tomorrow to decide.", defB2: "Wait until the next day before making an important decision.", exB1: "Don't buy today—sleep on it.", exB2: "If you're unsure about a big purchase, sleep on it before entering your card details.", note:B1: "Good advice before spending money.", noteB2: "Natural advice idiom." },
+        { id: 12, phrase: "run out of stock", tagB1: "Phrase · B1", tagB2: "Collocation · B1", defB1: "Have no items left in the shop.", defB2: "Have no more items left available to sell.", exB1: "Small sizes ran out of stock fast.", exB2: "Popular sizes tend to run out of stock within the first hour.", noteB1: "No more left to sell.", noteB2: "Contrast with 'in stock' and 'out of stock'." }
       ]
     };
 
     let vocabDeckKey = 'deals';
     let vocabCardIdx = 0;
-    let vocabView = 'single';
 
     window.setVocabView = (mode) => {
-      vocabView = mode;
       document.getElementById('vocabSingleBox').classList.toggle('hidden', mode !== 'single');
-      document.getElementById('vocabGridBox').classList.toggle('hidden', mode !== 'grid');
+      const g = document.getElementById('vocabGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
       document.getElementById('btnVocabSingle').className = mode === 'single'
         ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
         : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
@@ -743,17 +973,22 @@
     };
 
     function renderVocabSection() {
+      const isB1 = currentLevel === 'B1';
       const list = VOCAB_DECKS[vocabDeckKey];
       const item = list[vocabCardIdx % list.length];
+      const tag = isB1 ? item.tagB1 : item.tagB2;
+      const def = isB1 ? item.defB1 : item.defB2;
+      const ex = isB1 ? item.exB1 : item.exB2;
+      const note = isB1 ? item.noteB1 : item.noteB2;
       const safePhrase = item.phrase.replace(/'/g, "\\'");
-      const safeEx = item.ex.replace(/'/g, "\\'");
+      const safeEx = ex.replace(/'/g, "\\'");
 
       document.getElementById('vocabSingleBox').innerHTML = `
         <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl p-6 sm:p-9 space-y-5 shadow-xl">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="px-3.5 py-1 rounded-full bg-[#002B5C] text-white text-xs font-bold">TERM ${(vocabCardIdx % list.length) + 1} / ${list.length}</span>
-              <span class="px-3.5 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">${item.tag}</span>
+              <span class="px-3.5 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">${tag}</span>
             </div>
             <button type="button" onclick="speakText('${safePhrase}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">
               <i data-lucide="volume-2" class="w-4 h-4"></i> Pronounce
@@ -761,17 +996,17 @@
           </div>
 
           <h3 class="text-2xl sm:text-4xl font-extrabold text-[#002B5C] dark:text-white">${item.phrase}</h3>
-          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200">${item.def}</p>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200">${def}</p>
 
           <div class="p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/25 flex items-center justify-between gap-3">
-            <p class="text-sm italic font-semibold text-[#002B5C] dark:text-rose-200">“${item.ex}”</p>
+            <p class="text-sm italic font-semibold text-[#002B5C] dark:text-rose-200">“${ex}”</p>
             <button type="button" onclick="speakText('${safeEx}')" class="p-2.5 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300 shrink-0" title="Listen to example">
               <i data-lucide="volume-2" class="w-5 h-5"></i>
             </button>
           </div>
 
           <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            <strong>Usage Note:</strong> ${item.note}
+            <strong>Usage Note:</strong> ${note}
           </div>
 
           <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-rose-400/15">
@@ -786,6 +1021,9 @@
 
       document.getElementById('vocabGridBox').innerHTML = list.map(v => {
         const sPhrase = v.phrase.replace(/'/g, "\\'");
+        const vTag = isB1 ? v.tagB1 : v.tagB2;
+        const vDef = isB1 ? v.defB1 : v.defB2;
+        const vEx = isB1 ? v.exB1 : v.exB2;
         return `
           <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl p-5 flex flex-col justify-between gap-3 shadow-md">
             <div class="space-y-2">
@@ -795,10 +1033,10 @@
                   <i data-lucide="volume-2" class="w-4 h-4"></i>
                 </button>
               </div>
-              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">${v.tag}</span>
-              <p class="text-xs text-slate-600 dark:text-slate-300">${v.def}</p>
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">${vTag}</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${vDef}</p>
             </div>
-            <p class="text-xs italic text-[#002B5C] dark:text-rose-200 border-t border-slate-100 dark:border-rose-400/15 pt-2.5">“${v.ex}”</p>
+            <p class="text-xs italic text-[#002B5C] dark:text-rose-200 border-t border-slate-100 dark:border-rose-400/15 pt-2.5">“${vEx}”</p>
           </div>
         `;
       }).join('');
@@ -807,30 +1045,32 @@
 
     // Definition Match (6 core items across both decks)
     const MATCH_ITEMS = [
-      { id: 1, phrase: "snap up a bargain", def: "Buy something quickly at a great discount before it sells out.", ex: "We snapped up a bargain on flights during the weekend sale." },
-      { id: 2, phrase: "a rip-off", def: "An item that is outrageously overpriced for what you get.", ex: "Paying €30 for a basic phone cable is a complete rip-off." },
-      { id: 3, phrase: "buyer's remorse", def: "Regret felt shortly after making an impulsive or costly purchase.", ex: "Sleep on big purchases to avoid buyer's remorse the next day." },
-      { id: 4, phrase: "break the bank", def: "Spend more money than you can afford.", ex: "You can refresh your wardrobe without breaking the bank." },
-      { id: 5, phrase: "scarcity tactic", def: "Marketing trick that makes stock look almost gone to rush buyers.", ex: "Fake low-stock warnings are a common online scarcity tactic." },
-      { id: 6, phrase: "sleep on it", def: "Delay a buying decision overnight so you can think clearly.", ex: "I'm tempted by the laptop, but I'm going to sleep on it first." }
+      { id: 1, phrase: "snap up a bargain", defB1: "Buy something quickly at a low price before it ends.", defB2: "Buy something quickly at a great discount before it sells out.", exB1: "We snapped up a bargain in the sale.", exB2: "We snapped up a bargain on flights during the weekend sale." },
+      { id: 2, phrase: "a rip-off", defB1: "Something too expensive for what you get.", defB2: "An item that is outrageously overpriced for what you get.", exB1: "€30 for a phone cable is a rip-off.", exB2: "Paying €30 for a basic phone cable is a complete rip-off." },
+      { id: 3, phrase: "buyer's remorse", defB1: "Feeling regret after buying something.", defB2: "Regret felt shortly after making an impulsive or costly purchase.", exB1: "Sleep on it to avoid buyer's remorse.", exB2: "Sleep on big purchases to avoid buyer's remorse the next day." },
+      { id: 4, phrase: "break the bank", defB1: "Cost too much money.", defB2: "Spend more money than you can afford.", exB1: "This item doesn't break the bank.", exB2: "You can refresh your wardrobe without breaking the bank." },
+      { id: 5, phrase: "scarcity tactic", defB1: "A trick making stock look low so you hurry.", defB2: "Marketing trick that makes stock look almost gone to rush buyers.", exB1: "'Only 1 left' is a scarcity tactic.", exB2: "Fake low-stock warnings are a common online scarcity tactic." },
+      { id: 6, phrase: "sleep on it", defB1: "Wait until tomorrow before deciding.", defB2: "Delay a buying decision overnight so you can think clearly.", exB1: "I will sleep on it before buying.", exB2: "I'm tempted by the laptop, but I'm going to sleep on it first." }
     ];
     let activeDefId = null;
     const matchedIds = new Set();
 
     function renderVocabMatch() {
+      const isB1 = currentLevel === 'B1';
       const defsCol = document.getElementById('vocabDefsCol');
       const wordsCol = document.getElementById('vocabWordsCol');
 
       defsCol.innerHTML = MATCH_ITEMS.map(m => {
         const done = matchedIds.has(m.id);
         const sel = activeDefId === m.id;
+        const defText = isB1 ? m.defB1 : m.defB2;
         return `
           <button type="button" onclick="pickMatchDef(${m.id})" ${done ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-[1.5px] transition flex items-center justify-between gap-3 ${
             done ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-700 dark:text-emerald-300'
               : sel ? 'bg-rose-500/15 border-rose-500 text-[#002B5C] dark:text-white'
               : 'bg-white dark:bg-[#0B172E] border-rose-500/20 dark:border-rose-400/20 hover:border-rose-400'
           }">
-            <span class="text-xs sm:text-sm"><strong class="text-rose-600 dark:text-rose-400 mr-2">${m.id}.</strong>${m.def}</span>
+            <span class="text-xs sm:text-sm"><strong class="text-rose-600 dark:text-rose-400 mr-2">${m.id}.</strong>${defText}</span>
             ${done ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 shrink-0">${m.phrase}</span>` : ''}
           </button>
         `;
@@ -867,10 +1107,11 @@
       if (activeDefId === id) {
         matchedIds.add(id);
         const item = MATCH_ITEMS.find(x => x.id === id);
+        const exText = currentLevel === 'B1' ? item.exB1 : item.exB2;
         activeDefId = null;
         status.textContent = `Matched (${matchedIds.size} / ${MATCH_ITEMS.length})`;
         exBox.classList.remove('hidden');
-        exBox.innerHTML = `<span class="font-bold text-rose-600 dark:text-rose-300">Example:</span> “${item.ex}”`;
+        exBox.innerHTML = `<span class="font-bold text-rose-600 dark:text-rose-300">Example:</span> “${exText}”`;
         renderVocabMatch();
       } else {
         status.textContent = "Not a match — try another expression.";
@@ -886,40 +1127,50 @@
 
     // ==================== 04: READING & COMPREHENSION ====================
     window.speakArticle = () => {
-      speakText("Every November, millions of shoppers stay up past midnight hoping to snap up a bargain before stock runs out. Yet consumer watchdogs warn that not every red price tag is the steal it appears to be. In many cases, retailers quietly raise prices in October so that a Black Friday discount looks far more generous than it actually is. Psychologists also point to scarcity tactics and countdown timers—often called dark patterns—that trigger fear of missing out. If shoppers had taken ten minutes to compare price histories, they would have realized that several doorbuster deals were cheaper three months earlier. Still, when planned carefully with a strict budget, seasonal sales can be a smart way to replace essentials without breaking the bank.");
+      const text = document.getElementById('articleBodyBox').innerText;
+      speakText(text);
     };
 
     const READING_QS = [
       {
-        q: "1. According to the text, how do some stores make Black Friday discounts look bigger?",
+        qB1: "1. How do some shops make discounts look bigger?",
+        qB2: "1. According to the text, how do some stores make Black Friday discounts look bigger?",
         opts: ["A) By offering free express shipping on all orders.", "B) By increasing prices quietly the month before.", "C) By selling only last year's models."],
         ans: "B",
-        why: "The article notes that retailers sometimes raise prices in October to exaggerate November discounts."
+        whyB1: "Shops sometimes raise prices before November so the discount looks bigger.",
+        whyB2: "The article notes that retailers sometimes raise prices in October to exaggerate November discounts."
       },
       {
-        q: "2. What are 'dark patterns' in online shopping?",
+        qB1: "2. What are 'dark patterns' online?",
+        qB2: "2. What are 'dark patterns' in online shopping?",
         opts: ["A) Dark-mode website themes that save battery.", "B) Design tricks like countdown timers that pressure users into acting fast.", "C) Secret VIP discount codes shared by email."],
         ans: "B",
-        why: "Countdown timers and scarcity cues are cited as psychological dark patterns that trigger FOMO."
+        whyB1: "Timers and stock alerts push buyers to decide quickly.",
+        whyB2: "Countdown timers and scarcity cues are cited as psychological dark patterns that trigger FOMO."
       },
       {
-        q: "3. Which grammar structure is used in 'If shoppers had taken ten minutes..., they would have realized...'?",
+        qB1: "3. Which form shows a past situation that did not happen?",
+        qB2: "3. Which grammar structure is used in 'If shoppers had taken ten minutes..., they would have realized...'?",
         opts: ["A) Second conditional (unlikely future)", "B) Third conditional (unreal past / hindsight)", "C) Zero conditional (general truth)"],
         ans: "B",
-        why: "'If + past perfect, would have + past participle' expresses hypothetical past hindsight."
+        whyB1: "'If + had + past participle, would have + past participle' talks about the past.",
+        whyB2: "'If + past perfect, would have + past participle' expresses hypothetical past hindsight."
       },
       {
-        q: "4. What is the author's overall conclusion about Black Friday?",
+        qB1: "4. What is the main advice at the end?",
+        qB2: "4. What is the author's overall conclusion about Black Friday?",
         opts: ["A) Shoppers should boycott all November sales completely.", "B) It can be worthwhile if you stick to a budget and buy planned essentials.", "C) Online timers are always illegal."],
         ans: "B",
-        why: "The final sentence states that with a strict budget, seasonal sales can help replace essentials."
+        whyB1: "A clear budget helps you buy planned items without overspending.",
+        whyB2: "The final sentence states that with a strict budget, seasonal sales can help replace essentials."
       }
     ];
 
     function renderReadingQuiz() {
+      const isB1 = currentLevel === 'B1';
       document.getElementById('readingQuizGrid').innerHTML = READING_QS.map((item, idx) => `
         <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl p-5 space-y-3 shadow-md">
-          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${isB1 ? item.qB1 : item.qB2}</p>
           <div class="space-y-1.5">
             ${item.opts.map(op => {
               const letter = op[0];
@@ -932,14 +1183,15 @@
     }
     window.checkReadingQ = (idx, picked) => {
       const item = READING_QS[idx];
+      const why = currentLevel === 'B1' ? item.whyB1 : item.whyB2;
       const fb = document.getElementById(`rqFb${idx}`);
       fb.classList.remove('hidden');
       if (picked === item.ans) {
         fb.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = `✓ Correct (${item.ans}). ${item.why}`;
+        fb.textContent = `✓ Correct (${item.ans}). ${why}`;
       } else {
         fb.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = `✗ Not quite. ${item.why}`;
+        fb.textContent = `✗ Not quite. ${why}`;
       }
     };
 
@@ -957,47 +1209,60 @@
 
     const S5_MCQS = [
       {
-        q: "1. ___ the huge '70% OFF' signs, most items were only reduced by 10%.",
+        qB1: "1. ___ the big '70% OFF' sign, the discount was small.",
+        qB2: "1. ___ the huge '70% OFF' signs, most items were only reduced by 10%.",
         opts: ["A) Although", "B) Despite", "C) However"],
         ans: "B",
-        why: "'Despite' is followed directly by a noun phrase ('the huge signs'), whereas 'Although' needs a clause."
+        whyB1: "Use 'Despite' before a noun phrase like 'the big sign'.",
+        whyB2: "'Despite' is followed directly by a noun phrase ('the huge signs'), whereas 'Although' needs a clause."
       },
       {
-        q: "2. If I ___ that the price would drop again on Monday, I wouldn't have ordered on Friday.",
+        qB1: "2. If I ___ the price would drop on Monday, I wouldn't have bought it on Friday.",
+        qB2: "2. If I ___ that the price would drop again on Monday, I wouldn't have ordered on Friday.",
         opts: ["A) knew", "B) had known", "C) would know"],
         ans: "B",
-        why: "Third conditional requires past perfect ('had known') in the 'if' clause."
+        whyB1: "Use 'had known' in the past condition.",
+        whyB2: "Third conditional requires past perfect ('had known') in the 'if' clause."
       },
       {
-        q: "3. That tablet is €100 more expensive than last month—what a complete ___!",
+        qB1: "3. €100 for a simple cable is a ___!",
+        qB2: "3. That tablet is €100 more expensive than last month—what a complete ___!",
         opts: ["A) steal", "B) bargain", "C) rip-off"],
         ans: "C",
-        why: "A 'rip-off' is something overpriced."
+        whyB1: "A 'rip-off' is too expensive for what you get.",
+        whyB2: "A 'rip-off' is something overpriced."
       },
       {
-        q: "4. You ___ checked the return policy before buying a non-refundable bundle.",
+        qB1: "4. You ___ checked the return rules before buying.",
+        qB2: "4. You ___ checked the return policy before buying a non-refundable bundle.",
         opts: ["A) should have", "B) mustn't have", "C) can't"],
         ans: "A",
-        why: "'Should have + past participle' criticizes or regrets a past action."
+        whyB1: "'Should have' gives advice about a past action.",
+        whyB2: "'Should have + past participle' criticizes or regrets a past action."
       },
       {
-        q: "5. Popular sizes usually ___ of stock within minutes of a flash sale starting.",
+        qB1: "5. Popular sizes often ___ of stock quickly.",
+        qB2: "5. Popular sizes usually ___ of stock within minutes of a flash sale starting.",
         opts: ["A) run", "B) fall", "C) go"],
         ans: "A",
-        why: "The fixed collocation is 'run out of stock'."
+        whyB1: "We say 'run out of stock'.",
+        whyB2: "The fixed collocation is 'run out of stock'."
       },
       {
-        q: "6. I never buy expensive tech on impulse; I always prefer to ___ on it first.",
+        qB1: "6. I like to ___ on a big purchase before paying.",
+        qB2: "6. I never buy expensive tech on impulse; I always prefer to ___ on it first.",
         opts: ["A) dream", "B) sleep", "C) rest"],
         ans: "B",
-        why: "'Sleep on it' means wait overnight before deciding."
+        whyB1: "'Sleep on it' means wait until the next day.",
+        whyB2: "'Sleep on it' means wait overnight before deciding."
       }
     ];
 
     function renderS5Mcq() {
+      const isB1 = currentLevel === 'B1';
       document.getElementById('panelS5Mcq').innerHTML = S5_MCQS.map((item, idx) => `
         <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl p-5 space-y-3 shadow-md">
-          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${isB1 ? item.qB1 : item.qB2}</p>
           <div class="space-y-1.5">
             ${item.opts.map(op => {
               const letter = op[0];
@@ -1010,51 +1275,61 @@
     }
     window.checkS5Mcq = (idx, picked) => {
       const item = S5_MCQS[idx];
+      const why = currentLevel === 'B1' ? item.whyB1 : item.whyB2;
       const fb = document.getElementById(`s5Fb${idx}`);
       fb.classList.remove('hidden');
       if (picked === item.ans) {
         fb.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = `✓ Correct (${item.ans}). ${item.why}`;
+        fb.textContent = `✓ Correct (${item.ans}). ${why}`;
       } else {
         fb.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = `✗ Try again. ${item.why}`;
+        fb.textContent = `✗ Try again. ${why}`;
       }
     };
 
     const S5_TRANSFORMS = [
       {
-        orig: "1. Although the laptop was discounted, it still cost too much for our budget.",
+        origB1: "1. The laptop had a discount, but it was still too expensive.",
+        origB2: "1. Although the laptop was discounted, it still cost too much for our budget.",
         cue: "Key word: BANK → Rewrite using 'break the bank':",
-        ans: "✓ Even with the discount, the laptop would still break the bank."
+        ansB1: "✓ Even with the discount, it would break the bank.",
+        ansB2: "✓ Even with the discount, the laptop would still break the bank."
       },
       {
-        orig: "2. I regret buying those trainers without comparing prices first.",
+        origB1: "2. I didn't check other shops first, so I bought the wrong shoes.",
+        origB2: "2. I regret buying those trainers without comparing prices first.",
         cue: "Key word: SHOPPED → Rewrite using Third Conditional:",
-        ans: "✓ If I had shopped around first, I wouldn't have bought those trainers."
+        ansB1: "✓ If I had shopped around first, I wouldn't have bought them.",
+        ansB2: "✓ If I had shopped around first, I wouldn't have bought those trainers."
       },
       {
-        orig: "3. Even though there was a countdown timer, Maya didn't rush her decision.",
+        origB1: "3. There was a timer, but she did not hurry.",
+        origB2: "3. Even though there was a countdown timer, Maya didn't rush her decision.",
         cue: "Key word: DESPITE → Rewrite starting with 'Despite':",
-        ans: "✓ Despite the countdown timer (or Despite having a countdown timer), Maya didn't rush her decision."
+        ansB1: "✓ Despite the timer, she did not hurry.",
+        ansB2: "✓ Despite the countdown timer (or Despite having a countdown timer), Maya didn't rush her decision."
       },
       {
-        orig: "4. That espresso machine was so cheap that it was an incredible deal.",
+        origB1: "4. That coffee machine was very cheap for its quality.",
+        origB2: "4. That espresso machine was so cheap that it was an incredible deal.",
         cue: "Key word: STEAL → Rewrite using 'a steal':",
-        ans: "✓ At that price, that espresso machine was an absolute steal."
+        ansB1: "✓ That coffee machine was a real steal.",
+        ansB2: "✓ At that price, that espresso machine was an absolute steal."
       }
     ];
 
     function renderS5Transforms() {
+      const isB1 = currentLevel === 'B1';
       document.getElementById('panelS5Transform').innerHTML = S5_TRANSFORMS.map(t => `
         <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl p-5 space-y-3 shadow-md">
-          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${t.orig}</p>
+          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${isB1 ? t.origB1 : t.origB2}</p>
           <p class="text-xs font-extrabold text-rose-600 dark:text-rose-400">${t.cue}</p>
-          <input type="text" placeholder="Type your B1/B2 rewrite..." class="w-full px-3.5 py-2 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] border border-slate-200 dark:border-rose-400/25 text-xs focus:outline-none focus:border-rose-500" />
+          <input type="text" placeholder="Type your rewrite..." class="w-full px-3.5 py-2 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] border border-slate-200 dark:border-rose-400/25 text-xs focus:outline-none focus:border-rose-500" />
           <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold">
             Reveal Model Answer
           </button>
           <div class="hidden p-3 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-bold">
-            ${t.ans}
+            ${isB1 ? t.ansB1 : t.ansB2}
           </div>
         </div>
       `).join('');
@@ -1064,110 +1339,118 @@
     const BF_GAME_DECKS = {
       traps: [
         {
-          badge: "ANCHOR PRICING",
-          prompt: "A jacket was €89 all summer. In October it rises to €140, and on Black Friday it is advertised as '35% OFF — Now €91!'. What is happening?",
+          badge: "PRICE TRICK",
+          promptB1: "A jacket was €89 in summer, went up to €140 in October, and is '35% OFF — €91' in November. What is happening?",
+          promptB2: "A jacket was €89 all summer. In October it rises to €140, and on Black Friday it is advertised as '35% OFF — Now €91!'. What is happening?",
           opts: [
             "A) Artificial anchor pricing—it is actually €2 more expensive than in summer.",
             "B) A genuine 35% seasonal clearance.",
             "C) A loyalty reward for early buyers."
           ],
           ans: 0,
-          clue: "Compare the 'sale' price (€91) with the normal summer price (€89), not the inflated October tag.",
-          why: "Inflating the reference price beforehand is one of the most common Black Friday pricing tricks.",
-          photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=80"
+          clue: "Compare €91 with the normal summer price (€89), not the higher October price.",
+          why: "Raising the price before a sale makes the discount look bigger than it is.",
+          photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
         },
         {
-          badge: "COUNTDOWN PRESSURE",
-          prompt: "A website flashes 'OFFER EXPIRES IN 04:59!'—yet when you refresh the page in an incognito tab, the timer resets to 05:00.",
+          badge: "TIMER TRICK",
+          promptB1: "A site shows 'Offer ends in 04:59!', and when you refresh, it starts at 05:00 again. Why?",
+          promptB2: "A website flashes 'OFFER EXPIRES IN 04:59!'—yet when you refresh the page in an incognito tab, the timer resets to 05:00.",
           opts: [
             "A) A server glitch caused by high traffic.",
             "B) A fake urgency dark pattern designed to trigger FOMO and impulse buys.",
             "C) A personalized VIP extension."
           ],
           ans: 1,
-          clue: "Real flash sales end at a fixed time for everyone; resetting timers manufacture artificial panic.",
-          why: "Resetting countdown timers are classic dark patterns meant to stop you from shopping around.",
-          photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80"
+          clue: "A timer that resets on refresh is not a real deadline.",
+          why: "Fake timers create hurry so shoppers buy without thinking.",
+          photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
         },
         {
-          badge: "DRIP PRICING",
-          prompt: "A monitor is listed at €179, but at the final checkout step a mandatory €35 'express handling & packaging fee' appears.",
+          badge: "EXTRA FEE",
+          promptB1: "A monitor says €179, but at the last step a €35 extra fee appears. What is this?",
+          promptB2: "A monitor is listed at €179, but at the final checkout step a mandatory €35 'express handling & packaging fee' appears.",
           opts: [
             "A) Drip pricing—hiding extra charges until the buyer is emotionally committed.",
             "B) Standard value-added tax calculation.",
             "C) An optional warranty upgrade."
           ],
           ans: 0,
-          clue: "Notice when the mandatory fee appears: right at the final payment screen.",
-          why: "Drip pricing lures shoppers in with a low headline figure and adds unavoidable fees at checkout.",
-          photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
+          clue: "Look at when the extra €35 appears: right at the final payment screen.",
+          why: "Adding extra costs at the end is called drip pricing.",
+          photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
         },
         {
           badge: "SMART BUYING",
-          prompt: "You tracked an espresso machine for 4 months at €320. On Black Friday an authorized store drops it to €215 with free returns.",
+          promptB1: "You saw a coffee machine at €320 for months, and now it is €215 in a real shop with free returns. Is this good?",
+          promptB2: "You tracked an espresso machine for 4 months at €320. On Black Friday an authorized store drops it to €215 with free returns.",
           opts: [
             "A) An obvious rip-off.",
             "B) A verified bargain—verified price history + genuine 33% drop.",
             "C) An impulse buy trap."
           ],
           ans: 1,
-          clue: "You already knew the baseline price (€320) and planned the purchase in advance.",
-          why: "When you verify historical prices beforehand, a 33% drop is a genuine steal.",
-          photo: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80"
+          clue: "You already knew the normal price (€320) and planned to buy it.",
+          why: "A real price drop on something you already planned is a good deal.",
+          photo: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
         }
       ],
       idioms: [
         {
-          badge: "IDIOM NUANCE",
-          prompt: "Which sentence uses 'break the bank' naturally in B1/B2 English?",
+          badge: "IDIOM USE",
+          promptB1: "Which sentence uses 'break the bank' correctly?",
+          promptB2: "Which sentence uses 'break the bank' naturally in B1/B2 English?",
           opts: [
             "A) We found a great coffee grinder that didn't break the bank.",
             "B) The thief broke the bank to buy shoes on Friday.",
             "C) My bank broke because the website crashed."
           ],
           ans: 0,
-          clue: "'Break the bank' is an idiom about affordability, not a literal bank building.",
-          why: "'Didn't break the bank' means it was affordable and stayed within budget.",
-          photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80"
+          clue: "'Break the bank' is about money and budget, not a building.",
+          why: "'Didn't break the bank' means it was not too expensive.",
+          photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
         },
         {
-          badge: "CONTRAST LINKERS",
-          prompt: "Choose the grammatically accurate B2 sentence:",
+          badge: "CONTRAST",
+          promptB1: "Choose the correct sentence:",
+          promptB2: "Choose the grammatically accurate B2 sentence:",
           opts: [
             "A) Despite the queues were long, shoppers stayed calm.",
             "B) Despite the long queues, shoppers stayed calm.",
             "C) Although the long queues, shoppers stayed calm."
           ],
           ans: 1,
-          clue: "'Despite' + noun phrase; 'Although' + full clause (subject + verb).",
-          why: "'Despite the long queues' pairs 'despite' with a noun phrase cleanly.",
-          photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+          clue: "'Despite' goes with a noun phrase like 'the long queues'.",
+          why: "'Despite the long queues' is the right grammar pattern.",
+          photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
         },
         {
-          badge: "THIRD CONDITIONAL",
-          prompt: "Express regret about buying an overpriced gadget in a rush:",
+          badge: "PAST REGRET",
+          promptB1: "Choose the correct sentence about waiting before buying:",
+          promptB2: "Express regret about buying an overpriced gadget in a rush:",
           opts: [
             "A) If I had slept on it, I wouldn't have bought it.",
             "B) If I slept on it, I wouldn't have bought it.",
             "C) If I would have slept on it, I hadn't bought it."
           ],
           ans: 0,
-          clue: "Unreal past condition = If + had + past participle, would(n't) have + past participle.",
-          why: "'If I had slept on it, I wouldn't have bought it' is textbook B1/B2 hindsight.",
-          photo: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80"
+          clue: "Use 'If I had + past participle, I wouldn't have + past participle'.",
+          why: "Option A expresses past regret accurately.",
+          photo: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
         },
         {
-          badge: "STEAL VS. RIP-OFF",
-          prompt: "Complete: 'Paying €90 for a flimsy plastic backpack is a ___, whereas €25 for a leather one is a ___.'",
+          badge: "WORDS IN CONTEXT",
+          promptB1: "Complete: '€90 for a weak bag is a ___, and €25 for a strong leather bag is a ___.'",
+          promptB2: "Complete: 'Paying €90 for a flimsy plastic backpack is a ___, whereas €25 for a leather one is a ___.'",
           opts: [
             "A) steal / rip-off",
             "B) rip-off / steal",
             "C) remorse / bargain"
           ],
           ans: 1,
-          clue: "Overpriced = rip-off; amazingly cheap for high quality = steal.",
-          why: "'Rip-off' = bad value; 'steal' = extraordinary bargain.",
-          photo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
+          clue: "Bad value = rip-off; great low price = steal.",
+          why: "A bad deal is a rip-off and a great deal is a steal.",
+          photo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
         }
       ]
     };
@@ -1177,6 +1460,10 @@
     let bfScore = 0;
     let bfStreak = 0;
     const bfAnswered = new Set();
+
+    function getBfPromptText(item) {
+      return currentLevel === 'B1' ? item.promptB1 : item.promptB2;
+    }
 
     function renderBfGame() {
       const deck = BF_GAME_DECKS[bfMode];
@@ -1192,7 +1479,7 @@
 
       document.getElementById('bfGameBadge').textContent = item.badge;
       document.getElementById('bfGameCounter').textContent = `Round ${bfIdx + 1} / ${deck.length}`;
-      document.getElementById('bfGamePrompt').textContent = item.prompt;
+      document.getElementById('bfGamePrompt').textContent = getBfPromptText(item);
       mountPhoto(document.getElementById('bfGamePhotoBox'), item.photo, item.badge, item.badge);
       document.getElementById('bfGameClueBox').textContent = item.clue;
       document.getElementById('bfGameClueBox').classList.add('hidden');
@@ -1215,7 +1502,7 @@
       const hidden = box.classList.toggle('hidden');
       document.getElementById('bfGameClueLabel').textContent = hidden ? 'Show Analytical Clue' : 'Hide Analytical Clue';
     };
-    window.speakBfGamePrompt = () => speakText(BF_GAME_DECKS[bfMode][bfIdx].prompt);
+    window.speakBfGamePrompt = () => speakText(getBfPromptText(BF_GAME_DECKS[bfMode][bfIdx]));
 
     window.pickBfGameOption = (picked) => {
       const item = BF_GAME_DECKS[bfMode][bfIdx];
@@ -1251,41 +1538,152 @@
     // ==================== 07: DEBATE MOTIONS ====================
     const DEBATE_MOTIONS = [
       {
-        title: "“Black Friday benefits consumers more than it manipulates them.”",
-        forText: "Households can plan ahead and snap up genuine bargains on expensive essentials like laptops or appliances without breaking the bank.",
-        againstText: "Artificial price hikes, FOMO timers, and impulse buys push people to spend money they wouldn't have spent otherwise.",
-        connectors: "On the one hand... / On the other hand... / Despite the fact that... / Consequently..."
+        titleB1: "“Black Friday is good for shoppers more than bad.”",
+        titleB2: "“Black Friday benefits consumers more than it manipulates them.”",
+        forB1: "People can buy things they already need at a lower price and save money.",
+        forB2: "Households can plan ahead and snap up genuine bargains on expensive essentials like laptops or appliances without breaking the bank.",
+        againstB1: "Timers and big signs make people buy things they do not need.",
+        againstB2: "Artificial price hikes, FOMO timers, and impulse buys push people to spend money they wouldn't have spent otherwise.",
+        connB1: "I think... / Also... / However... / Because...",
+        connB2: "On the one hand... / On the other hand... / Despite the fact that... / Consequently..."
       },
       {
-        title: "“Online retailers should be legally required to display the lowest 30-day price.”",
-        forText: "Transparency stops fake discounts and builds genuine trust between brands and buyers.",
-        againstText: "Dynamic pricing fluctuates daily due to supply and shipping costs, making rigid rules hard to enforce.",
-        connectors: "There is no doubt that... / Whereas... / In the long run... / Unless..."
+        titleB1: "“Online shops should always show the lowest price from the last month.”",
+        titleB2: "“Online retailers should be legally required to display the lowest 30-day price.”",
+        forB1: "Shoppers see if a discount is real or fake.",
+        forB2: "Transparency stops fake discounts and builds genuine trust between brands and buyers.",
+        againstB1: "Prices change for many reasons, like transport or stock.",
+        againstB2: "Dynamic pricing fluctuates daily due to supply and shipping costs, making rigid rules hard to enforce.",
+        connB1: "In my opinion... / For example... / On the other hand...",
+        connB2: "There is no doubt that... / Whereas... / In the long run... / Unless..."
       },
       {
-        title: "“Free return shipping during major sales encourages irresponsible waste.”",
-        forText: "Millions of returned items end up in landfills or cost small businesses huge logistics fees.",
-        againstText: "Without free returns, online shoppers cannot check sizing or quality and would stop buying from smaller brands.",
-        connectors: "While it is true that... / Nevertheless... / Having said that... / As a result..."
+        titleB1: "“Free returns make people order too much and waste things.”",
+        titleB2: "“Free return shipping during major sales encourages irresponsible waste.”",
+        forB1: "Sending back lots of boxes creates transport and waste.",
+        forB2: "Millions of returned items end up in landfills or cost small businesses huge logistics fees.",
+        againstB1: "People need to try clothes and check sizes before keeping them.",
+        againstB2: "Without free returns, online shoppers cannot check sizing or quality and would stop buying from smaller brands.",
+        connB1: "First... / Also... / But...",
+        connB2: "While it is true that... / Nevertheless... / Having said that... / As a result..."
       },
       {
-        title: "“Buying experiences (trips, concerts, courses) brings more lasting value than buying discounted goods.”",
-        forText: "Memories and skills appreciate over time, whereas gadget excitement fades quickly into buyer's remorse.",
-        againstText: "Practical physical items—like a good coat or reliable laptop—improve everyday life for years.",
-        connectors: "Personally, I would argue that... / By contrast... / In terms of value..."
+        titleB1: "“Trips and experiences are better than cheap sale items.”",
+        titleB2: "“Buying experiences (trips, concerts, courses) brings more lasting value than buying discounted goods.”",
+        forB1: "You remember a trip or class for a long time.",
+        forB2: "Memories and skills appreciate over time, whereas gadget excitement fades quickly into buyer's remorse.",
+        againstB1: "Good clothes or work tools are useful every day.",
+        againstB2: "Practical physical items—like a good coat or reliable laptop—improve everyday life for years.",
+        connB1: "I prefer... / Because... / However...",
+        connB2: "Personally, I would argue that... / By contrast... / In terms of value..."
       }
     ];
     let debateIdx = 0;
 
     function renderDebate() {
+      const isB1 = currentLevel === 'B1';
       const m = DEBATE_MOTIONS[debateIdx % DEBATE_MOTIONS.length];
       document.getElementById('debateBadge').textContent = `MOTION ${(debateIdx % DEBATE_MOTIONS.length) + 1} / ${DEBATE_MOTIONS.length}`;
-      document.getElementById('debateTitle').textContent = m.title;
-      document.getElementById('debateFor').textContent = m.forText;
-      document.getElementById('debateAgainst').textContent = m.againstText;
-      document.getElementById('debateConnectors').textContent = m.connectors;
+      document.getElementById('debateTitle').textContent = isB1 ? m.titleB1 : m.titleB2;
+      document.getElementById('debateFor').textContent = isB1 ? m.forB1 : m.forB2;
+      document.getElementById('debateAgainst').textContent = isB1 ? m.againstB1 : m.againstB2;
+      document.getElementById('debateConnectors').textContent = isB1 ? m.connB1 : m.connB2;
     }
     window.nextDebateMotion = () => { debateIdx++; renderDebate(); };
+
+    // ==================== 08: WRAP-UP CARDS (1 BY 1 DEFAULT OR ALL CARDS) ====================
+    const WRAP_CARDS = [
+      {
+        title: "Check Price History",
+        tag: "Smart Shopping",
+        bodyB1: "Look at the normal price before the sale starts so you know if the discount is real.",
+        bodyB2: "Track baseline prices ahead of November so you can distinguish genuine markdowns from inflated anchor tags.",
+        photo: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        title: "Watch Out for Timers",
+        tag: "Psychology",
+        bodyB1: "Countdowns and 'few left' signs push you to buy fast without thinking.",
+        bodyB2: "Countdown clocks and scarcity alerts trigger FOMO and push shoppers toward hasty impulse decisions.",
+        photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        title: "Use a Shopping List",
+        tag: "Budget Control",
+        bodyB1: "Write down what you need first and stick to your money limit.",
+        bodyB2: "Anchor your shopping to a pre-planned list and budget cap to avoid post-sale buyer's remorse.",
+        photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        title: "Key Retail Phrases",
+        tag: "Vocabulary",
+        bodyB1: "Snap up a bargain, a steal, a rip-off, break the bank, and sleep on it.",
+        bodyB2: "Snap up a bargain, a steal, slash prices, break the bank, a rip-off, shop around, and sleep on it.",
+        photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      }
+    ];
+    let wrapCardIdx = 0;
+
+    window.setWrapView = (mode) => {
+      document.getElementById('wrapSingleBox').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('wrapGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnWrapSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnWrapGrid').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderWrapCards();
+    };
+
+    function renderWrapCards() {
+      const isB1 = currentLevel === 'B1';
+      wrapCardIdx = ((wrapCardIdx % WRAP_CARDS.length) + WRAP_CARDS.length) % WRAP_CARDS.length;
+      const cur = WRAP_CARDS[wrapCardIdx];
+      const curText = isB1 ? cur.bodyB1 : cur.bodyB2;
+
+      document.getElementById('wrapSingleBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 shadow-xl">
+          <div class="lg:col-span-5 h-52 lg:h-auto bg-[#091726] overflow-hidden">
+            <img src="${cur.photo}" alt="${cur.title}" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${wrapCardIdx + 1} / ${WRAP_CARDS.length}</span>
+                <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">${cur.tag}</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${cur.title}</h3>
+              <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">${curText}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-rose-400/15">
+              <button type="button" onclick="wrapCardIdx--; renderWrapCards();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold">← Prev</button>
+              <button type="button" onclick="speakText('${(cur.title + '. ' + curText).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">
+                <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
+              </button>
+              <button type="button" onclick="wrapCardIdx++; renderWrapCards();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('wrapGridBox').innerHTML = WRAP_CARDS.map(w => {
+        const wText = isB1 ? w.bodyB1 : w.bodyB2;
+        return `
+          <div class="bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 dark:border-rose-400/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+            <img src="${w.photo}" alt="${w.title}" class="h-32 w-full object-cover" loading="lazy" />
+            <div class="p-4 space-y-1.5 flex-1">
+              <span class="text-[11px] font-extrabold uppercase text-rose-600 dark:text-rose-400">${w.tag}</span>
+              <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">${w.title}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${wText}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
 
     // ==================== VOICE NOTE RECORDER ====================
     const studentNameInput = document.getElementById('studentNameInput');
@@ -1378,7 +1776,7 @@
       const name = (studentNameInput.value.trim() || 'Student').replace(/\s+/g, '_');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(audioBlob);
-      a.download = `PROVO-B1B2-Black-Friday-Q${qIdx + 1}-${name}.webm`;
+      a.download = `PROVO-${currentLevel}-Black-Friday-Q${qIdx + 1}-${name}.webm`;
       a.click();
     });
 
@@ -1402,7 +1800,7 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               studentName,
-              lessonTitle: 'B1B2-Black-Friday',
+              lessonTitle: `${currentLevel}-Black-Friday`,
               questionNumber: qIdx + 1,
               mimeType: audioBlob.type || 'audio/webm',
               audioBase64: base64Audio
@@ -1421,16 +1819,69 @@
       reader.readAsDataURL(audioBlob);
     });
 
+    // ==================== LEVEL SWITCHER ====================
+    function applyLevelUI() {
+      const meta = LEVEL_META[currentLevel];
+      const isB1 = currentLevel === 'B1';
+
+      document.getElementById('lvlBtnB1').className = isB1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+      document.getElementById('lvlBtnB2').className = !isB1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+
+      document.getElementById('headerLevelBadge').textContent = meta.badge;
+      document.getElementById('coverKicker').textContent = meta.kicker;
+      document.getElementById('coverSub').textContent = meta.sub;
+      document.getElementById('coverPillText').textContent = meta.pillText;
+      document.getElementById('coverDesc').textContent = meta.desc;
+      document.getElementById('coverMetaNote').textContent = meta.metaNote;
+
+      document.getElementById('warmupStageHeading').textContent = meta.warmupHeading;
+      document.getElementById('warmupStageSub').textContent = meta.warmupSub;
+      document.getElementById('startersBtnLabel').textContent = meta.startersBtn;
+      document.getElementById('recHelperText').textContent = meta.recHelper;
+
+      document.getElementById('vocabKicker').textContent = meta.vocabKicker;
+      document.getElementById('readingKicker').textContent = meta.readingKicker;
+      document.getElementById('articleBodyBox').innerHTML = `
+        <div class="flex items-center justify-between text-xs font-extrabold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
+          <span>Consumer Insights</span>
+          <span>${meta.badge} Reading</span>
+        </div>
+        ${meta.articleParas.join('')}
+      `;
+      document.getElementById('grammarSpotlightBox').innerHTML = meta.spotlightHtml;
+
+      document.getElementById('s5Kicker').textContent = meta.s5Kicker;
+      document.getElementById('debateKicker').textContent = meta.debateKicker;
+      document.getElementById('debateSub').textContent = meta.debateSub;
+      document.getElementById('survivalSample').innerHTML = meta.sampleHtml;
+      document.getElementById('wrapHeading').textContent = meta.wrapHeading;
+
+      renderWarmupCard(qIdx);
+      renderVocabSection();
+      renderVocabMatch();
+      renderReadingQuiz();
+      renderS5Mcq();
+      renderS5Transforms();
+      renderBfGame();
+      renderDebate();
+      renderWrapCards();
+      lucide.createIcons();
+    }
+
+    window.setLessonLevel = (lvl) => {
+      if (lvl !== 'B1' && lvl !== 'B2') return;
+      currentLevel = lvl;
+      localStorage.setItem('provoBlackFridayLevel', currentLevel);
+      applyLevelUI();
+    };
+
     // Init
     goStage(0);
-    renderWarmupCard(0);
-    renderVocabSection();
-    renderVocabMatch();
-    renderReadingQuiz();
-    renderS5Mcq();
-    renderS5Transforms();
-    renderBfGame();
-    renderDebate();
+    applyLevelUI();
     lucide.createIcons();
   </script>
 </body>

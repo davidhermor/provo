@@ -376,7 +376,7 @@
       <div id="moodsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-   <!-- ==================== 06: PRACTICE LAB (1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
+    <!-- ==================== 06: PRACTICE LAB (1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
     <section data-stage="5" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-cyan-500/20 pb-3">
         <div>
@@ -408,7 +408,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-[#005A8D] dark:text-cyan-300 text-[11px] font-extrabold">6 Drills</span>
-            <span class="px-2.5 py-1 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold">Instant Feedback</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold">Visual Cards</span>
           </div>
         </div>
       </div>
@@ -672,7 +672,6 @@
         qSub: "Short answers + one reason.",
         waysHeading: "Basic Ways to Say How You Feel",
         waysBadge: "Core A1 Patterns",
-        waysSub: "Use 'I'm feeling...' or 'I'm not feeling...' in short sentences.",
         advHeading: "Basic Adverbs & Questions",
         advPillList: "very · really · so",
         advSubnote: "very · really · so",
@@ -707,7 +706,6 @@
         qSub: "Share a real example and why your mood changed.",
         waysHeading: "Ways to Express Your Feelings",
         waysBadge: "6 Natural Ways to Say It",
-        waysSub: "Shift from 'I'm fine' to natural A2 expressions and gradual changes.",
         advHeading: "More Adverbs & Ways to Ask",
         advPillList: "pretty · quite · very · really · so",
         advSubnote: "pretty · quite · very · really · so",
@@ -805,6 +803,148 @@
     }
     window.stepQ = (d) => renderQ(qIdx + d);
     window.speakQ = () => speakText(`${getQPrompt(Q_CARDS[qIdx])} ${getQFollow(Q_CARDS[qIdx])}`);
+
+    // Voice Recorder + Drive Upload (Stage 02)
+    const nameInputEl = document.getElementById('studentNameInput');
+    nameInputEl.value = localStorage.getItem('provoStudentName') || '';
+    nameInputEl.addEventListener('input', () => localStorage.setItem('provoStudentName', nameInputEl.value.trim()));
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioBlob = null;
+    let audioMime = 'audio/webm';
+    let recTimerId = null;
+    let recSeconds = 0;
+
+    function fmtRecTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function showUploadFb(msg, ok = true) {
+      const fb = document.getElementById('uploadFeedback');
+      fb.classList.remove('hidden');
+      fb.className = ok
+        ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+        : 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300';
+      fb.textContent = msg;
+    }
+
+    document.getElementById('btnRecord').addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return showUploadFb('Microphone recording is not supported in this browser.', false);
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        audioBlob = null;
+        mediaRecorder = new MediaRecorder(stream);
+        audioMime = mediaRecorder.mimeType || 'audio/webm';
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          audioBlob = new Blob(audioChunks, { type: audioMime });
+          const preview = document.getElementById('audioPreview');
+          preview.src = URL.createObjectURL(audioBlob);
+          preview.classList.remove('hidden');
+          document.getElementById('btnSendDrive').disabled = false;
+          document.getElementById('btnDownloadAudio').disabled = false;
+          document.getElementById('btnClearAudio').disabled = false;
+          showUploadFb('✓ Recording ready! Listen to check or send to your teacher.', true);
+        };
+
+        mediaRecorder.start();
+        recSeconds = 0;
+        document.getElementById('recTimer').textContent = '00:00';
+        document.getElementById('btnRecord').disabled = true;
+        document.getElementById('btnStop').disabled = false;
+        document.getElementById('btnSendDrive').disabled = true;
+        document.getElementById('uploadFeedback').classList.add('hidden');
+
+        recTimerId = setInterval(() => {
+          recSeconds++;
+          document.getElementById('recTimer').textContent = fmtRecTime(recSeconds);
+        }, 1000);
+      } catch (err) {
+        showUploadFb('Please allow microphone access to record.', false);
+      }
+    });
+
+    document.getElementById('btnStop').addEventListener('click', () => {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      clearInterval(recTimerId);
+      document.getElementById('btnRecord').disabled = false;
+      document.getElementById('btnStop').disabled = true;
+    });
+
+    document.getElementById('btnClearAudio').addEventListener('click', () => {
+      audioBlob = null;
+      audioChunks = [];
+      const preview = document.getElementById('audioPreview');
+      preview.src = '';
+      preview.classList.add('hidden');
+      document.getElementById('recTimer').textContent = '00:00';
+      document.getElementById('btnSendDrive').disabled = true;
+      document.getElementById('btnDownloadAudio').disabled = true;
+      document.getElementById('btnClearAudio').disabled = true;
+      document.getElementById('uploadFeedback').classList.add('hidden');
+    });
+
+    document.getElementById('btnDownloadAudio').addEventListener('click', () => {
+      if (!audioBlob) return;
+      const name = (nameInputEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(audioBlob);
+      a.download = `PROVO-${currentLevel}-Feelings-${name}-Q${qIdx + 1}.webm`;
+      a.click();
+    });
+
+    document.getElementById('btnSendDrive').addEventListener('click', async () => {
+      const studentName = nameInputEl.value.trim();
+      if (!studentName) {
+        showUploadFb('Enter your name first before sending.', false);
+        nameInputEl.focus();
+        return;
+      }
+      if (!audioBlob) return showUploadFb('Record your answer first.', false);
+
+      const btn = document.getElementById('btnSendDrive');
+      const lbl = document.getElementById('sendLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Sending...';
+
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const b64 = (reader.result || '').toString().split(',')[1] || '';
+        try {
+          const res = await fetch(DRIVE_UPLOAD_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              studentName,
+              lessonTitle: `${currentLevel}-Feelings-Moods`,
+              questionNumber: qIdx + 1,
+              mimeType: audioMime,
+              audioBase64: b64
+            })
+          });
+          const data = await res.json();
+          if (data.status === 'ok') showUploadFb(`✓ Sent to teacher (${data.fileName})!`, true);
+          else throw new Error(data.message || 'Upload error');
+        } catch (e) {
+          showUploadFb('Could not reach Drive automatically. Use Save to download your audio.', false);
+        } finally {
+          btn.disabled = false;
+          lbl.textContent = 'Send to Teacher';
+        }
+      };
+      reader.readAsDataURL(audioBlob);
+    });
 
     // ==================== 03: WAYS TO SAY HOW YOU'RE FEELING (ADAPTED A1 vs A2) ====================
     const FEELING_PRESETS = [
@@ -1059,18 +1199,78 @@
 
     // ==================== 06: 6 PRACTICE DRILLS (1 BY 1 DEFAULT OR ALL CARDS) ====================
     const PRACTICE_ITEMS = [
-      { qA1: "1. I am ___ happy today.", qA2: "1. “How are you feeling today?” — “I'm ___ excited about our trip!”", opts: ["A) much", "B) really"], ans: 1, whyA1: "Use 'really' or 'very' before an adjective.", whyA2: "Use 'really', 'very', or 'so' before adjectives like 'excited'." },
-      { qA1: "2. You need sleep. You feel...", qA2: "2. You didn't sleep well last night and your eyes feel heavy. You are...", opts: ["A) proud", "B) tired", "C) cheerful"], ans: 1, whyA1: "'Tired' means needing rest or sleep.", whyA2: "'Tired' means needing rest or sleep." },
-      { qA1: "3. You pass a hard exam. You feel...", qA2: "3. You pass a tough test after studying hard. How do you feel?", opts: ["A) lonely", "B) confused", "C) proud"], ans: 2, whyA1: "'Proud' fits a good result.", whyA2: "'Proud' fits a personal achievement or milestone." },
-      { qA1: "4. You do not understand. You feel...", qA2: "4. Two people tell you different instructions and you aren't sure what to do. You feel...", opts: ["A) confused", "B) relaxed"], ans: 0, whyA1: "'Confused' means not sure.", whyA2: "'Confused' means unsure or mixed up about what to do." },
-      { qA1: "5. “___ are you feeling?”", qA2: "5. Complete the natural question: “___ are you feeling?”", opts: ["A) Who", "B) How"], ans: 1, whyA1: "Use 'How' to ask about feelings.", whyA2: "Use 'How' to ask about someone's feelings or state." },
-      { qA1: "6. A friend helps you. You feel...", qA2: "6. Someone helps you out when you are in a hurry. You feel...", opts: ["A) furious", "B) bored", "C) grateful"], ans: 2, whyA1: "'Grateful' says thank you.", whyA2: "'Grateful' expresses thanks for help or kindness." }
+      {
+        qA1: "1. I am ___ happy today.",
+        qA2: "1. “How are you feeling today?” — “I'm ___ excited about our trip!”",
+        opts: ["A) much", "B) really"],
+        ans: 1,
+        whyA1: "Use 'really' or 'very' before an adjective.",
+        whyA2: "Use 'really', 'very', or 'so' before adjectives like 'excited'.",
+        cue: "Degree Word",
+        icon: "sparkles",
+        photo: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        qA1: "2. You need sleep. You feel...",
+        qA2: "2. You didn't sleep well last night and your eyes feel heavy. You are...",
+        opts: ["A) proud", "B) tired", "C) cheerful"],
+        ans: 1,
+        whyA1: "'Tired' means needing rest or sleep.",
+        whyA2: "'Tired' means needing rest or sleep.",
+        cue: "Energy & Rest",
+        icon: "moon",
+        photo: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        qA1: "3. You pass a hard exam. You feel...",
+        qA2: "3. You pass a tough test after studying hard. How do you feel?",
+        opts: ["A) lonely", "B) confused", "C) proud"],
+        ans: 2,
+        whyA1: "'Proud' fits a good result.",
+        whyA2: "'Proud' fits a personal achievement or milestone.",
+        cue: "Achievement",
+        icon: "award",
+        photo: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        qA1: "4. You do not understand. You feel...",
+        qA2: "4. Two people tell you different instructions and you aren't sure what to do. You feel...",
+        opts: ["A) confused", "B) relaxed"],
+        ans: 0,
+        whyA1: "'Confused' means not sure.",
+        whyA2: "'Confused' means unsure or mixed up about what to do.",
+        cue: "Mixed Signals",
+        icon: "help-circle",
+        photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        qA1: "5. “___ are you feeling?”",
+        qA2: "5. Complete the natural question: “___ are you feeling?”",
+        opts: ["A) Who", "B) How"],
+        ans: 1,
+        whyA1: "Use 'How' to ask about feelings.",
+        whyA2: "Use 'How' to ask about someone's feelings or state.",
+        cue: "Question Word",
+        icon: "message-circle",
+        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        qA1: "6. A friend helps you. You feel...",
+        qA2: "6. Someone helps you out when you are in a hurry. You feel...",
+        opts: ["A) furious", "B) bored", "C) grateful"],
+        ans: 2,
+        whyA1: "'Grateful' says thank you.",
+        whyA2: "'Grateful' expresses thanks for help or kindness.",
+        cue: "Kindness",
+        icon: "heart",
+        photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      }
     ];
 
     let prCardIdx = 0;
     const prFeedbackMap = {};
 
-    function buildPracticeCardHtml(item, idx) {
+    function buildPracticeCardHtml(item, idx, isSingle = false) {
       const prompt = currentLevel === 'A1' ? item.qA1 : item.qA2;
       const fb = prFeedbackMap[idx];
       const fbHtml = fb
@@ -1078,29 +1278,40 @@
         : '';
 
       return `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl p-5 sm:p-6 space-y-3.5 shadow-md">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold">DRILL ${idx + 1} / ${PRACTICE_ITEMS.length}</span>
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <div class="relative ${isSingle ? 'h-48 sm:h-52' : 'h-32'} w-full bg-[#091726] overflow-hidden">
+            <img src="${item.photo}" alt="${item.cue}" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/75 via-transparent to-transparent"></div>
+            <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-white">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#002B5C]/90 text-[11px] font-extrabold">DRILL ${idx + 1} / ${PRACTICE_ITEMS.length}</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0089A7]/90 text-[11px] font-bold">
+                <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
+                <span>${item.cue}</span>
+              </span>
+            </div>
           </div>
-          <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">${prompt}</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
-            ${item.opts.map((op, i) => `
-              <button type="button" onclick="checkPractice(${idx}, ${i})" class="p-3 rounded-xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20 hover:border-cyan-400 text-left transition">${op}</button>
-            `).join('')}
+
+          <div class="p-5 sm:p-6 space-y-3.5 flex-1 flex flex-col justify-between">
+            <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">${prompt}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
+              ${item.opts.map((op, i) => `
+                <button type="button" onclick="checkPractice(${idx}, ${i})" class="p-3 rounded-xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20 hover:border-cyan-400 text-left transition">${op}</button>
+              `).join('')}
+            </div>
+            ${fbHtml}
           </div>
-          ${fbHtml}
         </div>
       `;
     }
 
     function renderPractice() {
-      document.getElementById('practiceGrid').innerHTML = PRACTICE_ITEMS.map((item, idx) => buildPracticeCardHtml(item, idx)).join('');
+      document.getElementById('practiceGrid').innerHTML = PRACTICE_ITEMS.map((item, idx) => buildPracticeCardHtml(item, idx, false)).join('');
 
       prCardIdx = ((prCardIdx % PRACTICE_ITEMS.length) + PRACTICE_ITEMS.length) % PRACTICE_ITEMS.length;
       const cur = PRACTICE_ITEMS[prCardIdx];
       document.getElementById('practiceSingleBox').innerHTML = `
         <div class="space-y-4">
-          ${buildPracticeCardHtml(cur, prCardIdx)}
+          ${buildPracticeCardHtml(cur, prCardIdx, true)}
           <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-2xl px-4 py-3 shadow-sm">
             <button type="button" onclick="prCardIdx--; renderPractice();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Prev Card</button>
             <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">CARD ${prCardIdx + 1} / ${PRACTICE_ITEMS.length}</span>
@@ -1108,11 +1319,14 @@
           </div>
         </div>
       `;
+      lucide.createIcons();
     }
 
     window.setPracticeView = (mode) => {
       document.getElementById('practiceSingleBox').classList.toggle('hidden', mode !== 'single');
-      document.getElementById('practiceGrid').classList.toggle('hidden', mode !== 'grid');
+      const g = document.getElementById('practiceGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
       document.getElementById('btnPrSingle').className = mode === 'single'
         ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
         : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';

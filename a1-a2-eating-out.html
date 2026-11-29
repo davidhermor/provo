@@ -29,30 +29,41 @@
 </head>
 <body class="bg-[#F2F6FA] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Sticky Top Bar (A1-A2 Ocean / Teal PROVO Stage Lab Palette) -->
+  <!-- Sticky Top Bar -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-cyan-300/20 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Fila 1 izquierda: Logo + Etiqueta corta de nivel -->
+      <div class="flex items-center gap-2.5 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="PROVO">
           <img
-            src="https://i.postimg.cc/vBt4qH44/download.png"
-            alt="PROVO"
-            class="h-8 w-auto object-contain block"
+            src="./provo-lab.svg"
+            alt="PROVO Lab"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
             onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-[#0089A7]/30 border border-cyan-300/35 text-cyan-100 text-[11px] font-bold tracking-wider">
-          A1–A2 · EATING OUT
+        <span id="headerLevelBadge" class="px-2.5 py-0.5 rounded-full bg-[#0089A7]/30 border border-cyan-300/35 text-cyan-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
+          A1
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-cyan-200">
           01 · COVER &amp; ROADMAP
         </span>
       </div>
 
-      <div id="stagePills" class="flex items-center gap-1 overflow-x-auto py-1"></div>
+      <!-- Fila 2 en móvil/tablet / Centro en escritorio: Números de los stages -->
+      <div
+        id="stagePills"
+        class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
+      ></div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Fila 1 derecha: Selector A1/A2 + Botones -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
+        <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (A1 / A2)">
+          <button id="lvlBtnA1" type="button" onclick="setLessonLevel('A1')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-cyan-400 text-slate-950 transition">A1</button>
+          <button id="lvlBtnA2" type="button" onclick="setLessonLevel('A2')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">A2</button>
+        </div>
+
         <button
           id="themeBtn"
           type="button"
@@ -63,7 +74,7 @@
         </button>
         <a
           href="index.html"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
         >
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">PORTAL</span>
@@ -83,30 +94,28 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 shadow-xl">
         <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1050&q=80"
+            src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
             alt="Friends eating out together at a table"
             class="w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/25 to-transparent"></div>
           <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span class="text-xs font-bold tracking-widest text-cyan-300 uppercase">A1–A2 Vocabulary &amp; Speaking</span>
-            <p class="text-sm font-semibold text-slate-200">Restaurants, Taste Opposites &amp; Dishes Around the World</p>
+            <span id="coverKicker" class="text-xs font-bold tracking-widest text-cyan-300 uppercase">A1 Vocabulary &amp; Speaking</span>
+            <p id="coverSub" class="text-sm font-semibold text-slate-200">Restaurants, Taste Opposites &amp; Dishes Around the World</p>
           </div>
         </div>
 
         <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
-          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#0089A7]/15 border border-[#0089A7]/30 text-[#005A8D] dark:text-cyan-300 text-xs font-bold tracking-wider">
+          <span id="coverPill" class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#0089A7]/15 border border-[#0089A7]/30 text-[#005A8D] dark:text-cyan-300 text-xs font-bold tracking-wider">
             <i data-lucide="utensils" class="w-4 h-4"></i>
-            <span>PROVO STAGE LAB · A1–A2</span>
+            <span>PROVO STAGE LAB · A1 MODE</span>
           </span>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
             Eating <span class="text-[#0089A7]">Out</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Talk about your favorite restaurants, test your restaurant vocabulary in the <strong>Food Quiz</strong>, match <strong>8 pairs of taste &amp; texture opposites</strong>, guess famous dishes from around the world, read four short food stories, and present a famous dish from your country.
-          </p>
+          <p id="coverDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
             <button type="button" onclick="goStage(1)" class="p-3 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 hover:border-[#0089A7] text-left transition">
@@ -141,23 +150,26 @@
       </div>
     </section>
 
-    <!-- ==================== 02: LEAD-IN CONVERSATION CARDS (HIDDEN STARTERS) ==================== -->
+    <!-- ==================== 02: LEAD-IN CONVERSATION CARDS (1 BY 1 OR ALL CARDS) ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#0089A7]/20 dark:border-cyan-400/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#0089A7]/20 dark:border-cyan-400/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-[#0089A7] uppercase">Stage 02 · Lead-In</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Warm-Up Speaking Questions</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Warm-Up Speaking Questions (12 Cards)</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Discuss each question freely first; reveal the help starter only if you need a boost.</p>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 self-start sm:self-auto">
+          <button id="btnLeadSingle" type="button" onclick="setLeadView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
+          <button id="btnLeadAll" type="button" onclick="setLeadView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        </div>
       </div>
 
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden max-w-5xl mx-auto w-full shadow-xl">
+      <div id="leadSingleWrap" class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden max-w-5xl mx-auto w-full shadow-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12">
           <div id="leadPhotoBox" class="lg:col-span-5 h-60 sm:h-72 lg:h-auto bg-[#091726] overflow-hidden"></div>
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
             <div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span id="leadBadge" class="px-3.5 py-1 rounded-full bg-[#002B5C] text-white text-xs font-bold">QUESTION 1 / 6</span>
+                <span id="leadBadge" class="px-3.5 py-1 rounded-full bg-[#002B5C] text-white text-xs font-bold">QUESTION 1 / 12</span>
                 <button type="button" onclick="speakLeadQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0089A7] text-white text-xs font-bold">
                   <i data-lucide="volume-2" class="w-4 h-4"></i>
                   <span>Listen</span>
@@ -180,12 +192,14 @@
 
             <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-cyan-400/15">
               <button type="button" onclick="stepLead(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Previous</button>
-              <div id="leadDots" class="flex gap-1.5"></div>
+              <div id="leadDots" class="flex flex-wrap gap-1.5"></div>
               <button type="button" onclick="stepLead(1)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
             </div>
           </div>
         </div>
       </div>
+
+      <div id="leadAllGrid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ==================== 03: FOOD QUIZ (1 BY 1 INTERACTIVE WITH PHOTOS) ==================== -->
@@ -247,7 +261,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-4 bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden shadow-lg">
           <div class="h-40 bg-[#091726] overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80" alt="Noodles and food textures" class="w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Noodles and food textures" class="w-full h-full object-cover" />
           </div>
           <div class="p-5 space-y-2.5">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0089A7]">Word Inspector</span>
@@ -290,7 +304,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 shadow-xl max-w-5xl mx-auto w-full">
         <div class="lg:col-span-5 h-60 sm:h-auto bg-[#091726] overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80" alt="Two friends eating noodle boxes with chopsticks" class="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Two friends eating noodle boxes with chopsticks" class="w-full h-full object-cover" />
         </div>
 
         <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
@@ -301,33 +315,10 @@
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Listen
               </button>
             </div>
-            <p class="text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-white">
-              <strong>Foodie</strong> — is a person who really enjoys food, likes to taste new dishes, and often talks about their favorite meals and places to eat.
-            </p>
+            <p id="foodieDefText" class="text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-white"></p>
           </div>
 
-          <div class="space-y-3">
-            <div class="p-4 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
-              <span class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">1. Are you a foodie?</span>
-              <button type="button" onclick="speakText('Are you a foodie?')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-            </div>
-            <div class="p-4 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
-              <span class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">2. What is your all-time favorite food?</span>
-              <button type="button" onclick="speakText('What is your all-time favorite food?')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-            </div>
-            <div class="p-4 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
-              <span class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">3. Have you ever had an excellent or terrible restaurant experience? Describe it.</span>
-              <button type="button" onclick="speakText('Have you ever had an excellent or terrible restaurant experience? Describe it.')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-            </div>
-            <div class="p-4 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
-              <span class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">4. Do you like spicy food, or do you prefer mild flavors?</span>
-              <button type="button" onclick="speakText('Do you like spicy food, or do you prefer mild flavors?')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-            </div>
-            <div class="p-4 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
-              <span class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">5. What makes a restaurant great for you: the food, the price, or the service?</span>
-              <button type="button" onclick="speakText('What makes a restaurant great for you: the food, the price, or the service?')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-            </div>
-          </div>
+          <div id="foodieQuestionsBox" class="space-y-3"></div>
         </div>
       </div>
     </section>
@@ -397,10 +388,10 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- 6 Guiding Prompts from Slide 20 -->
+        <!-- 6 Guiding Prompts -->
         <div class="lg:col-span-6 bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden shadow-lg">
           <div class="h-44 bg-[#091726] overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80" alt="Famous dessert on a fork" class="w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Famous dessert on a fork" class="w-full h-full object-cover" />
           </div>
           <div class="p-6 space-y-3">
             <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Use These 6 Points to Help You:</h3>
@@ -463,7 +454,6 @@
         </div>
       </div>
     </section>
-
 
     <!-- ==================== 09: GAMIFIED STAGE — RESTAURANT RUSH ==================== -->
     <section data-stage="8" class="stage hidden stage-anim space-y-6">
@@ -529,7 +519,7 @@
       </button>
 
       <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
-        01 / 08
+        01 / 09
       </span>
 
       <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#005A8D] disabled:opacity-30 text-xs font-bold text-white transition">
@@ -552,6 +542,7 @@
       "09 · RESTAURANT RUSH"
     ];
 
+    let currentLevel = localStorage.getItem('provoEatingOutLevel') === 'A2' ? 'A2' : 'A1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
@@ -601,77 +592,159 @@
       window.speechSynthesis.speak(u);
     }
 
-    // ==================== 02: LEAD-IN QUESTIONS (SLIDE 2) ====================
+    // ==================== LEVEL META (SAME MATERIAL, SIMPLER A1 vs RICHER A2) ====================
+    const LEVEL_META = {
+      A1: {
+        badge: "A1",
+        kicker: "A1 Vocabulary & Speaking",
+        sub: "Restaurants, Taste Words & Dishes Around the World",
+        pill: "PROVO STAGE LAB · A1 SIMPLE MODE",
+        desc: "Talk about eating out in clear, short sentences. Practice all 12 speaking cards, 5 quiz questions, 8 opposite pairs, food stories, a dish talk, and Restaurant Rush.",
+        foodieDef: "<strong>Foodie</strong> — a person who likes food and trying new dishes.",
+        foodieQs: [
+          "1. Are you a foodie?",
+          "2. What is your favorite food?",
+          "3. Do you like good or bad restaurants? Tell a story.",
+          "4. Do you like spicy or mild food?",
+          "5. What is important in a restaurant: food, price, or service?"
+        ]
+      },
+      A2: {
+        badge: "A2",
+        kicker: "A2 Vocabulary & Speaking",
+        sub: "Restaurants, Taste Opposites & Dishes Around the World",
+        pill: "PROVO STAGE LAB · A2 MODE",
+        desc: "Talk about your favorite restaurants, test your restaurant vocabulary in the Food Quiz, match 8 pairs of taste & texture opposites, guess famous dishes from around the world, read four short food stories, and present a famous dish from your country.",
+        foodieDef: "<strong>Foodie</strong> — is a person who really enjoys food, likes to taste new dishes, and often talks about their favorite meals and places to eat.",
+        foodieQs: [
+          "1. Are you a foodie?",
+          "2. What is your all-time favorite food?",
+          "3. Have you ever had an excellent or terrible restaurant experience? Describe it.",
+          "4. Do you like spicy food, or do you prefer mild flavors?",
+          "5. What makes a restaurant great for you: the food, the price, or the service?"
+        ]
+      }
+    };
+
+    // ==================== 02: 12 LEAD-IN QUESTIONS (1 BY 1 OR ALL CARDS) ====================
     const LEAD_QUESTIONS = [
       {
-        q: "1. Do you prefer eating alone or with friends?",
-        starter: "I usually prefer eating with friends because we can talk and share different dishes...",
-        photo: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80"
+        qA1: "1. Do you like eating alone or with friends?",
+        qA2: "1. Do you prefer eating alone or with friends?",
+        sA1: "I like eating with friends.",
+        sA2: "I usually prefer eating with friends because we can talk and share different dishes...",
+        photo: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "2. What's your favorite restaurant in your city?",
-        starter: "My favorite restaurant in my city is... because the food is fresh and the atmosphere is great.",
-        photo: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
+        qA1: "2. What is your favorite restaurant?",
+        qA2: "2. What's your favorite restaurant in your city?",
+        sA1: "My favorite restaurant is... The food is good.",
+        sA2: "My favorite restaurant in my city is... because the food is fresh and the atmosphere is great.",
+        photo: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "3. Do you like trying new foods, or do you prefer eating the same things?",
-        starter: "I love trying new dishes when I eat out, especially... / I prefer ordering my favorite dishes because...",
-        photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+        qA1: "3. Do you like new food or the same food?",
+        qA2: "3. Do you like trying new foods, or do you prefer eating the same things?",
+        sA1: "I like trying new food. / I like my favorite food.",
+        sA2: "I love trying new dishes when I eat out, especially... / I prefer ordering my favorite dishes because...",
+        photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "4. Have you ever tried food from another country? Which one?",
-        starter: "Yes, I've tried Japanese / Mexican / Italian food. My favorite dish was...",
-        photo: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=80"
+        qA1: "4. Have you tried food from another country?",
+        qA2: "4. Have you ever tried food from another country? Which one?",
+        sA1: "Yes, I like Italian / Japanese food.",
+        sA2: "Yes, I've tried Japanese / Mexican / Italian food. My favorite dish was...",
+        photo: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "5. What do you usually drink with your meals?",
-        starter: "With lunch or dinner, I usually drink water or sparkling water with lemon...",
-        photo: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80"
+        qA1: "5. What do you drink with meals?",
+        qA2: "5. What do you usually drink with your meals?",
+        sA1: "I usually drink water.",
+        sA2: "With lunch or dinner, I usually drink water or sparkling water with lemon...",
+        photo: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "6. Do you take photos of your food? Why or why not?",
-        starter: "Sometimes I take a quick photo if the plate looks colorful, or I just start eating right away!",
-        photo: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=900&q=80"
+        qA1: "6. Do you take photos of your food?",
+        qA2: "6. Do you take photos of your food? Why or why not?",
+        sA1: "Sometimes, yes. / No, I eat fast.",
+        sA2: "Sometimes I take a quick photo if the plate looks colorful, or I just start eating right away!",
+        photo: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "7. How often do you eat out or order take-away food?",
-        starter: "I usually eat out once or twice a month on weekends, and I occasionally order take-away on Friday nights...",
-        photo: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=80"
+        qA1: "7. How often do you eat out or get take away?",
+        qA2: "7. How often do you eat out or order take-away food?",
+        sA1: "I eat out at the weekend.",
+        sA2: "I usually eat out once or twice a month on weekends, and I occasionally order take-away on Friday nights...",
+        photo: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "8. What is the best breakfast or brunch you have ever had in a café?",
-        starter: "The best breakfast I ever had was in a small café where I ordered pancakes with fresh fruit and...",
-        photo: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=80"
+        qA1: "8. What is a good breakfast or café meal you like?",
+        qA2: "8. What is the best breakfast or brunch you have ever had in a café?",
+        sA1: "I like toast, coffee, or fruit in a café.",
+        sA2: "The best breakfast I ever had was in a small café where I ordered pancakes with fresh fruit and...",
+        photo: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "9. Do you prefer sweet food or savory/salty food? Give examples!",
-        starter: "I definitely prefer savory food like pasta and pizza, although I also love sweet desserts such as...",
-        photo: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80"
+        qA1: "9. Do you like sweet food or salty food?",
+        qA2: "9. Do you prefer sweet food or savory/salty food? Give examples!",
+        sA1: "I like sweet food like cake / salty food like chips.",
+        sA2: "I definitely prefer savory food like pasta and pizza, although I also love sweet desserts such as...",
+        photo: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "10. Is there any food or ingredient that you really dislike?",
-        starter: "I really don't like... because it is too bitter / too spicy / too strong for me.",
-        photo: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80"
+        qA1: "10. Is there a food you do not like?",
+        qA2: "10. Is there any food or ingredient that you really dislike?",
+        sA1: "I do not like... It is too spicy / bitter.",
+        sA2: "I really don't like... because it is too bitter / too spicy / too strong for me.",
+        photo: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "11. When you go to a restaurant, do you always order a starter, a main course, and a dessert?",
-        starter: "Usually I just order a main course and a drink, because a starter and dessert is too much food for me!",
-        photo: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80"
+        qA1: "11. Do you order a starter, main, and dessert?",
+        qA2: "11. When you go to a restaurant, do you always order a starter, a main course, and a dessert?",
+        sA1: "I usually order a main course and a drink.",
+        sA2: "Usually I just order a main course and a drink, because a starter and dessert is too much food for me!",
+        photo: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
-        q: "12. If you could open your own restaurant, what kind of food would you serve?",
-        starter: "If I opened a restaurant, I would serve homemade Mediterranean / street food in a cozy place with...",
-        photo: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80"
+        qA1: "12. What food is in your dream restaurant?",
+        qA2: "12. If you could open your own restaurant, what kind of food would you serve?",
+        sA1: "I would serve pizza / pasta / tapas.",
+        sA2: "If I opened a restaurant, I would serve homemade Mediterranean / street food in a cozy place with...",
+        photo: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       }
     ];
+
     let leadIdx = 0;
+    let leadViewMode = 'single';
+
+    function getLeadQ(item) {
+      return currentLevel === 'A1' ? item.qA1 : item.qA2;
+    }
+    function getLeadStarter(item) {
+      return currentLevel === 'A1' ? item.sA1 : item.sA2;
+    }
+
+    window.setLeadView = (mode) => {
+      leadViewMode = mode;
+      document.getElementById('leadSingleWrap').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('leadAllGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnLeadSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnLeadAll').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderLead();
+    };
 
     function renderLead() {
-      leadIdx = (leadIdx + LEAD_QUESTIONS.length) % LEAD_QUESTIONS.length;
+      leadIdx = ((leadIdx % LEAD_QUESTIONS.length) + LEAD_QUESTIONS.length) % LEAD_QUESTIONS.length;
       const item = LEAD_QUESTIONS[leadIdx];
       document.getElementById('leadBadge').textContent = `QUESTION ${leadIdx + 1} / ${LEAD_QUESTIONS.length}`;
-      document.getElementById('leadQuestionText').textContent = item.q;
-      document.getElementById('leadStarterText').textContent = item.starter;
+      document.getElementById('leadQuestionText').textContent = getLeadQ(item);
+      document.getElementById('leadStarterText').textContent = getLeadStarter(item);
       document.getElementById('leadPhotoBox').innerHTML = `<img src="${item.photo}" alt="Eating out question" class="w-full h-full object-cover" loading="lazy" />`;
       document.getElementById('leadHelpBox').classList.add('hidden');
       document.getElementById('btnToggleLeadHelpLabel').textContent = 'Show Help Starter';
@@ -680,51 +753,68 @@
           i === leadIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071627]'
         }">${i + 1}</button>
       `).join('');
+
+      document.getElementById('leadAllGrid').innerHTML = LEAD_QUESTIONS.map((qItem, i) => `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-[#0089A7]/25 dark:border-cyan-400/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="${qItem.photo}" alt="Question ${i + 1}" class="h-36 w-full object-cover" loading="lazy" />
+          <div class="p-5 space-y-2.5 flex-1 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold">Q${i + 1}</span>
+                <button type="button" onclick="speakText('${getLeadQ(qItem).replace(/^\d+\.\s*/, '').replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#0089A7]/15 text-[#0089A7] dark:text-cyan-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <h4 class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">${getLeadQ(qItem)}</h4>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 p-2.5 rounded-xl bg-[#F0F6FA] dark:bg-[#071627]">${getLeadStarter(qItem)}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
     }
     window.stepLead = (d) => { leadIdx += d; renderLead(); };
-    window.speakLeadQ = () => speakText(LEAD_QUESTIONS[leadIdx].q);
+    window.speakLeadQ = () => speakText(getLeadQ(LEAD_QUESTIONS[leadIdx]).replace(/^\d+\.\s*/, ''));
     window.toggleLeadHelp = () => {
       const box = document.getElementById('leadHelpBox');
       const hidden = box.classList.toggle('hidden');
       document.getElementById('btnToggleLeadHelpLabel').textContent = hidden ? 'Show Help Starter' : 'Hide Help Starter';
     };
 
-    // ==================== 03: FOOD QUIZ (SLIDES 3-8) ====================
+    // ==================== 03: FOOD QUIZ ====================
     const FOOD_QUIZ_ITEMS = [
       {
         q: "1. What do we call food that you can buy and eat outside the restaurant?",
         opts: ["A. take off", "B. take away", "C. away food"],
         ans: "B",
         why: "'Take away' (or 'takeout' in US English) is food you buy at a restaurant to eat somewhere else.",
-        photo: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
+        photo: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
         q: "2. Vegetarian people do not eat...",
         opts: ["A. meat", "B. vegetables", "C. cereal"],
         ans: "A",
         why: "Vegetarians do not eat meat or fish; they eat vegetables, grains, fruit, and plant foods.",
-        photo: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80"
+        photo: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
         q: "3. What is it called when a restaurant saves you a table?",
         opts: ["A. registration", "B. reservation", "C. celebration"],
         ans: "B",
         why: "When you book a table in advance, you make a 'reservation'.",
-        photo: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80"
+        photo: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
         q: "4. What do you call a person who cooks the food in the kitchen?",
         opts: ["A. chef", "B. chief", "C. cooker"],
         ans: "A",
         why: "A 'chef' is a professional cook; a 'cooker' is the kitchen machine/stove!",
-        photo: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80"
+        photo: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
         q: "5. What is the sweet food usually served at the end of a meal?",
         opts: ["A. snack", "B. sweet treat", "C. dessert"],
         ans: "C",
         why: "'Dessert' is the sweet course at the end of a meal (careful with spelling: double 's'!).",
-        photo: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80"
+        photo: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       }
     ];
     let fqIdx = 0;
@@ -766,7 +856,7 @@
       }
     };
 
-    // ==================== 04: VOCABULARY OPPOSITES (SLIDE 9) ====================
+    // ==================== 04: VOCABULARY OPPOSITES ====================
     const OPPOSITE_PAIRS = [
       { a: "sweet", b: "sour", exA: "This fruit cake is very sweet.", exB: "Fresh lemons taste sour." },
       { a: "hard", b: "soft", exA: "Old bread becomes hard.", exB: "Fresh bread is warm and soft." },
@@ -847,28 +937,44 @@
       renderOppositesColumns();
     };
 
-    // ==================== 06: 3 WORLD DISHES PICTURES (SLIDE 13) ====================
+    // ==================== 05: DISCUSSION & FOODIE TALK ====================
+    function renderFoodieDiscussion() {
+      const meta = LEVEL_META[currentLevel];
+      document.getElementById('foodieDefText').innerHTML = meta.foodieDef;
+      document.getElementById('foodieQuestionsBox').innerHTML = meta.foodieQs.map(qStr => {
+        const cleanQ = qStr.replace(/^\d+\.\s*/, '');
+        return `
+          <div class="p-4 rounded-2xl bg-[#F0F6FA] dark:bg-[#071627] border-[1.5px] border-[#0089A7]/20 dark:border-cyan-400/20 flex items-center justify-between gap-2">
+            <span class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">${qStr}</span>
+            <button type="button" onclick="speakText('${cleanQ.replace(/'/g, "\\'")}')" class="text-[#0089A7] shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== 06: 3 WORLD DISHES PICTURES ====================
     const WORLD_DISH_PICS = [
       {
         num: "PICTURE 1",
         name: "Tacos (Mexico)",
         desc: "Soft corn or wheat tortillas filled with seasoned meat, pineapple, onions, cilantro, and lime.",
         taste: "Savory, fresh, and tangy or spicy.",
-        photo: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80"
+        photo: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
         num: "PICTURE 2",
         name: "Dumplings (China)",
         desc: "Small dough parcels filled with minced meat and vegetables, steamed, boiled, or pan-fried.",
         taste: "Soft, savory, and aromatic.",
-        photo: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=80"
+        photo: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       },
       {
         num: "PICTURE 3",
         name: "Ramen (Japan)",
         desc: "Wheat noodles served in a hot, rich broth with boiled egg, sliced meat, mushrooms, and vegetables.",
         taste: "Warm, rich, and savory.",
-        photo: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80"
+        photo: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
       }
     ];
 
@@ -900,35 +1006,35 @@
       `).join('');
     }
 
-    // ==================== 07: 4 FOOD STORIES + 5 COMPREHENSION QUESTIONS (SLIDES 14-19) ====================
+    // ==================== 07: 4 FOOD STORIES + 5 COMPREHENSION QUESTIONS ====================
     const FOOD_STORIES = [
       {
         title: "BURGER",
         author: "Jake, 27, USA",
         text: "Americans love burgers! A traditional burger has beef, cheese, lettuce, tomato, and pickles in a bun. But now you can find burgers with anything: bacon, eggs, avocado, or even peanut butter! Last summer, I traveled across America eating burgers everywhere. In Texas, I had a huge burger with BBQ sauce. In California, they put avocado on top. My hometown has an old restaurant that makes simple cheeseburgers. They've used the same recipe for 50 years. Sometimes simple food is the best food!",
         followUp: "Do you prefer simple or creative food with unusual ingredients?",
-        photo: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+        photo: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
         title: "RAMEN",
         author: "Yuki, 24, Japan",
         text: "I grew up eating ramen, and it's my favorite food. A bowl of ramen has noodles in hot soup with eggs, meat, and vegetables. In Japan, every city makes ramen differently. Some have thick, creamy soup and others have thin, clear soup. My favorite is miso ramen—it's warm and delicious on cold days. When I was a student, I ate ramen every day because it was cheap. Now I visit different ramen restaurants all the time. Each place has its own special taste. If you visit Japan, you must try real ramen!",
         followUp: "What's your comfort food that you eat when you feel sad or cold?",
-        photo: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80"
+        photo: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
         title: "DUMPLINGS",
         author: "Li Wei, 30, China",
         text: "Dumplings are special in my family. Every Chinese New Year, we make dumplings together. We fill them with meat and vegetables. My grandmother says dumplings bring good luck because they look like old Chinese money! You can cook dumplings in water, steam them, or fry them. Making dumplings takes a long time, but it's fun. We talk and laugh while we work. This is how we connect as a family. When you eat dumplings, you're eating love and tradition!",
         followUp: "Does your family have a special food tradition?",
-        photo: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=900&q=80"
+        photo: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       },
       {
         title: "TACOS",
         author: "Carlos, 28, Mexico",
         text: "Tacos are everywhere in Mexico! We eat them all day long. A taco is a soft tortilla with meat, vegetables, and sauce. My favorite is tacos al pastor with pork and pineapple. My friends like fish tacos with lime. You can choose what you want inside your taco. Some people add hot sauce and cheese. Others keep it simple. Every street has small taco stands. Each one tastes different. When you visit Mexico, try tacos from a street vendor—they're the best!",
         followUp: "What toppings would you put in your perfect taco?",
-        photo: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=80"
+        photo: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
       }
     ];
     let currentStoryIdx = 0;
@@ -989,7 +1095,7 @@
       `;
     }
 
-    // ==================== 08: FAMOUS DISH SPEECH BUILDER (SLIDE 20) ====================
+    // ==================== 08: FAMOUS DISH SPEECH BUILDER ====================
     window.buildFamousDishTalk = () => {
       const name = document.getElementById('fdName').value.trim() || "paella";
       const ing = document.getElementById('fdIng').value.trim() || "rice, saffron, olive oil, and fresh vegetables";
@@ -998,11 +1104,11 @@
       const taste = document.getElementById('fdTaste').value.trim() || "savory, rich, and aromatic";
       const why = document.getElementById('fdWhy').value.trim() || "it brings family and friends together around one table";
 
-      document.getElementById('fdOutputBox').textContent =
-        `A very popular dish from my country is ${name}. The main ingredients are ${ing}, and it is ${cook}. People usually eat it ${when}. It tastes ${taste}, and I really recommend it because ${why}.`;
+      document.getElementById('fdOutputBox').textContent = currentLevel === 'A1'
+        ? `My favorite dish is ${name}. It has ${ing}. People cook it ${cook} and eat it ${when}. It tastes ${taste}. I like it because ${why}.`
+        : `A very popular dish from my country is ${name}. The main ingredients are ${ing}, and it is ${cook}. People usually eat it ${when}. It tastes ${taste}, and I really recommend it because ${why}.`;
     };
     window.speakFamousDishTalk = () => speakText(document.getElementById('fdOutputBox').textContent);
-
 
     // ==================== 09: RESTAURANT RUSH GAME ====================
     const EO_GAME_ROUNDS = [
@@ -1138,15 +1244,45 @@
       renderEoGame();
     };
 
+    // ==================== LEVEL SWITCHER ====================
+    function applyLevelUI() {
+      const meta = LEVEL_META[currentLevel];
+      const isA1 = currentLevel === 'A1';
+
+      document.getElementById('lvlBtnA1').className = isA1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-cyan-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+      document.getElementById('lvlBtnA2').className = !isA1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-cyan-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+
+      document.getElementById('headerLevelBadge').textContent = meta.badge;
+      document.getElementById('coverKicker').textContent = meta.kicker;
+      document.getElementById('coverSub').textContent = meta.sub;
+      document.getElementById('coverPill').innerHTML = `<i data-lucide="utensils" class="w-4 h-4"></i><span>${meta.pill}</span>`;
+      document.getElementById('coverDesc').textContent = meta.desc;
+
+      renderLead();
+      renderFoodieDiscussion();
+      lucide.createIcons();
+    }
+
+    window.setLessonLevel = (lvl) => {
+      if (lvl !== 'A1' && lvl !== 'A2') return;
+      currentLevel = lvl;
+      localStorage.setItem('provoEatingOutLevel', currentLevel);
+      applyLevelUI();
+    };
+
     // Init all stages
     renderEoGame();
     goStage(0);
-    renderLead();
     renderFoodQuiz();
     initOppositesGame();
     renderWorldDishPics();
     selectFoodStory(0);
     renderCompQuestions();
+    applyLevelUI();
     lucide.createIcons();
   </script>
 </body>

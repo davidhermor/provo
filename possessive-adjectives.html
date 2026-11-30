@@ -268,7 +268,7 @@
             <rect x="550" y="24" width="250" height="96" rx="18" fill="#0369A1" stroke="#7DD3FC" stroke-width="2" />
             <text x="675" y="48" fill="#BAE6FD" font-size="11" font-weight="800" text-anchor="middle">NOUN (SINGULAR / PLURAL)</text>
             <text id="svgNounBlock" x="675" y="82" fill="#FFFFFF" font-size="22" font-weight="800" text-anchor="middle">backpack.</text>
-            <text x="675" y="106" fill="#E0F2FE" font-size="11" font-weight="600" text-anchor="middle">placed right before the noun</text>
+            <text id="svgNounNote" x="675" y="106" fill="#E0F2FE" font-size="11" font-weight="600" text-anchor="middle">placed right before the noun</text>
           </svg>
         </div>
 
@@ -309,14 +309,14 @@
       <div id="vocabGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== 05: TRAP DETECTOR (SPOT & FIX THE MIX-UP) ==================== -->
+    <!-- ==================== 05: TRAP DETECTOR (PICK THE NATURAL SENTENCE) ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 05 · Trap Detector</span>
-          <h2 id="spotHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Spot &amp; Fix the Mix-Up</h2>
+          <h2 id="spotHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Pick the Correct Sentence</h2>
         </div>
-        <span id="spotScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-cyan-300 text-xs font-extrabold">FIXED: 0 / 6</span>
+        <span id="spotScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-cyan-300 text-xs font-extrabold">SOLVED: 0 / 6</span>
       </div>
 
       <div id="spotCardBox" class="max-w-4xl mx-auto w-full"></div>
@@ -593,7 +593,7 @@
         gramHeading: "Possessive Adjectives",
         gramBadge: "Owner + Possessive + Noun",
         vocabHeading: "Verbs + Possessive Adjectives",
-        spotHeading: "Spot & Fix the Mix-Up",
+        spotHeading: "Pick the Correct Sentence",
         builderHeading: "Put the Words in Order",
         writeHeading: "Short Note About Your Things",
         writeTopBadge: "Target: 30–60 words",
@@ -615,7 +615,7 @@
         gramHeading: "Possessive Adjectives & Common Traps",
         gramBadge: "Agreement + Contraction Traps",
         vocabHeading: "Verbs + Possessive Adjectives",
-        spotHeading: "Spot & Fix the Mix-Up",
+        spotHeading: "Pick the Correct Sentence",
         builderHeading: "Build Natural Sentences",
         writeHeading: "Short Routine & Belongings Note",
         writeTopBadge: "Target: 50–90 words",
@@ -641,7 +641,7 @@
       { tag: "Its Features", qA1: "What is good about your town, park, or phone?", qA2: "What is one thing you like about your town, neighbourhood, or phone?", followA1: "Use 'its' + noun.", followA2: "Use 'its' + noun.", photo: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Its parks are nice.", "• Its screen is big."], startersA2: ["• Its best part is...", "• I like its... because it is..."] },
       { tag: "Borrow & Lend", qA1: "Do you lend your pen or charger to friends?", qA2: "Do you lend your things to friends, like a charger, book, or umbrella?", followA1: "Use 'my' and 'your'.", followA2: "Use 'my' and 'your'.", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Yes, I lend my pen.", "• I keep my charger."], startersA2: ["• Yes, I lend my... when a friend needs it.", "• I borrow my... sometimes."] },
       { tag: "Weekend Walk", qA1: "What do you wear on a walk or trip?", qA2: "What do you wear or bring when you go for a walk at the weekend?", followA1: "Use 'my' + clothes/shoes.", followA2: "Use 'my' + noun.", photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• I wear my shoes.", "• I take my jacket."], startersA2: ["• I wear my... and bring my...", "• I always take my... for a walk."] },
-      { tag: "Lost Keys", qA1: "Do you sometimes lose your keys or phone?", qA2: "Do you ever forget your keys, phone, or charger at home or in another room?", followA1: "Answer simply.", followA2: "Say where you usually find them.", photo: "https://images.unsplash.com/photo-1582139329536-e7284fe1d650?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Sometimes I lose my keys.", "• I check my pockets."], startersA2: ["• Sometimes I forget my... on the table.", "• I check my... before going out."] }
+      { tag: "Lost Keys", qA1: "Do you sometimes lose your keys or phone?", qA2: "Do you ever forget your keys, phone, or charger at home or in another room?", followA1: "Answer simply.", followA2: "Say where you usually find them.", photo: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Sometimes I lose my keys.", "• I check my pockets."], startersA2: ["• Sometimes I forget my... on the table.", "• I check my... before going out."] }
     ];
 
     let qIdx = 0;
@@ -913,7 +913,7 @@
       speakText(currentLevel === 'A1' ? p.exA1 : p.exA2);
     };
 
-    // ==================== 04: VOCABULARY — VERBS USED WITH POSSESSIVE ADJECTIVES (WITH DEFINITION + VALID PHOTOS) ====================
+    // ==================== 04: VOCABULARY — VERBS USED WITH POSSESSIVE ADJECTIVES ====================
     const VOCAB_VERBS = [
       { verb: "carry", group: "daily", photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Hold or take something with you.", defA2: "Hold or take something from place to place.", exA1: "I carry my bag every day.", exA2: "I usually carry my charger in my side pocket.", qA1: "What do you carry in your bag?", qA2: "What do you carry with you every day?" },
       { verb: "keep", group: "daily", photo: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Put something in a place and leave it there.", defA2: "Store something in a regular spot or save it.", exA1: "She keeps her keys in her bag.", exA2: "He keeps his important files in his folder.", qA1: "Where do you keep your keys?", qA2: "Where do you keep your keys or charger?" },
@@ -1030,13 +1030,15 @@
       lucide.createIcons();
     }
 
-    // ==================== 05: TRAP DETECTOR (SPOT & FIX THE MIX-UP) ====================
+    // ==================== 05: TRAP DETECTOR (PICK THE CORRECT SENTENCE · VARIED ORDER) ====================
     const TRAP_ITEMS = [
       {
         photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
         alt: "Coffee shop table",
-        trapSentence: "The café is famous for it's hot chocolate.",
-        options: ["A) ...for its hot chocolate.", "B) ...for it's hot chocolate."],
+        options: [
+          "A) The café is famous for its hot chocolate.",
+          "B) The café is famous for it's hot chocolate."
+        ],
         ans: 0,
         fixedFull: "The café is famous for its hot chocolate.",
         why: "Possessive ‘its’ has no apostrophe; ‘it's’ means ‘it is’."
@@ -1044,8 +1046,10 @@
       {
         photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
         alt: "Friends with backpacks",
-        trapSentence: "They always leave theirs bags near the door.",
-        options: ["A) ...theirs bags near...", "B) ...their bags near..."],
+        options: [
+          "A) They always leave theirs bags near the door.",
+          "B) They always leave their bags near the door."
+        ],
         ans: 1,
         fixedFull: "They always leave their bags near the door.",
         why: "Use possessive adjective ‘their’ before a noun, never ‘theirs’."
@@ -1053,8 +1057,10 @@
       {
         photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
         alt: "Phone screen check",
-        trapSentence: "You're charger is on the small table.",
-        options: ["A) Your charger is on...", "B) You're charger is on..."],
+        options: [
+          "A) Your charger is on the small table.",
+          "B) You're charger is on the small table."
+        ],
         ans: 0,
         fixedFull: "Your charger is on the small table.",
         why: "‘Your’ goes before a noun (‘charger’); ‘you're’ means ‘you are’."
@@ -1062,27 +1068,33 @@
       {
         photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
         alt: "Notebook on desk",
-        trapSentence: "Clara brings his notebook to every lesson.",
-        options: ["A) Clara brings her notebook...", "B) Clara brings his notebook..."],
-        ans: 0,
+        options: [
+          "A) Clara brings his notebook to every lesson.",
+          "B) Clara brings her notebook to every lesson."
+        ],
+        ans: 1,
         fixedFull: "Clara brings her notebook to every lesson.",
         why: "Clara is female, so match the owner with ‘her’."
       },
       {
         photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
         alt: "Students sharing notes",
-        trapSentence: "Their coming to class now and bringing their books.",
-        options: ["A) They're coming to class now...", "B) Their coming to class now..."],
-        ans: 0,
+        options: [
+          "A) Their coming to class now and bringing their books.",
+          "B) They're coming to class now and bringing their books."
+        ],
+        ans: 1,
         fixedFull: "They're coming to class now and bringing their books.",
         why: "‘They're’ = ‘They are’ (action), followed by ‘their books’ (owner)."
       },
       {
         photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
         alt: "Backpack on chair",
-        trapSentence: "That bag is my, not yours.",
-        options: ["A) That bag is my...", "B) That is my bag..."],
-        ans: 1,
+        options: [
+          "A) That is my bag, not yours.",
+          "B) That bag is my, not yours."
+        ],
+        ans: 0,
         fixedFull: "That is my bag, not yours.",
         why: "Put ‘my’ before a noun (‘my bag’), or use ‘mine’ alone."
       }
@@ -1094,7 +1106,7 @@
 
     function renderSpotStage() {
       document.getElementById('spotHeading').textContent = LEVEL_META[currentLevel].spotHeading;
-      document.getElementById('spotScoreBadge').textContent = `FIXED: ${spotSolvedSet.size} / ${TRAP_ITEMS.length}`;
+      document.getElementById('spotScoreBadge').textContent = `SOLVED: ${spotSolvedSet.size} / ${TRAP_ITEMS.length}`;
 
       spotIdx = ((spotIdx % TRAP_ITEMS.length) + TRAP_ITEMS.length) % TRAP_ITEMS.length;
       const item = TRAP_ITEMS[spotIdx];
@@ -1108,20 +1120,13 @@
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
             <div class="space-y-4">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">TRAP ${spotIdx + 1} / ${TRAP_ITEMS.length}</span>
-                <button type="button" onclick="speakText('${item.fixedFull.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0089A7] text-white text-xs font-bold">
-                  <i data-lucide="volume-2" class="w-4 h-4"></i> Listen Fix
-                </button>
+                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">ROUND ${spotIdx + 1} / ${TRAP_ITEMS.length}</span>
+                <span class="text-xs font-bold text-slate-400">Choose the natural sentence</span>
               </div>
 
-              <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/25">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-300 block mb-1">Spot the Mix-Up</span>
-                <p class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white line-through decoration-rose-500/70">${item.trapSentence}</p>
-              </div>
-
-              <div class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm font-bold">
+              <div class="grid grid-cols-1 gap-3 text-sm sm:text-base font-bold">
                 ${item.options.map((op, i) => `
-                  <button type="button" onclick="pickSpot(${i})" class="p-3.5 rounded-2xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20 hover:border-cyan-400 text-left transition">${op}</button>
+                  <button type="button" onclick="pickSpot(${i})" class="p-4 rounded-2xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20 hover:border-cyan-400 text-left transition">${op}</button>
                 `).join('')}
               </div>
 
@@ -1129,14 +1134,14 @@
             </div>
 
             <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-cyan-400/15">
-              <button type="button" onclick="spotLastFb=null; spotIdx--; renderSpotStage();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Prev Trap</button>
+              <button type="button" onclick="spotLastFb=null; spotIdx--; renderSpotStage();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Prev</button>
               <span class="text-xs font-bold text-slate-400">${spotIdx + 1} of ${TRAP_ITEMS.length}</span>
-              <button type="button" onclick="spotLastFb=null; spotIdx++; renderSpotStage();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Trap →</button>
+              <button type="button" onclick="spotLastFb=null; spotIdx++; renderSpotStage();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
             </div>
           </div>
         </div>
       `;
-      mountPhoto(document.getElementById('spotPhotoBox'), item.photo, item.alt, `TRAP ${spotIdx + 1}`);
+      mountPhoto(document.getElementById('spotPhotoBox'), item.photo, item.alt, `ROUND ${spotIdx + 1}`);
       lucide.createIcons();
     }
 
@@ -1144,7 +1149,7 @@
       const item = TRAP_ITEMS[spotIdx];
       if (picked === item.ans) {
         spotSolvedSet.add(spotIdx);
-        spotLastFb = { ok: true, msg: `✓ Fixed! “${item.fixedFull}” — ${item.why}` };
+        spotLastFb = { ok: true, msg: `✓ Correct! “${item.fixedFull}” — ${item.why}` };
         speakText(item.fixedFull);
       } else {
         spotLastFb = { ok: false, msg: `✗ Not quite. ${item.why}` };

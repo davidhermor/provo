@@ -42,7 +42,7 @@
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2 py-0.5 rounded-md bg-cyan-400/15 border border-cyan-400/35 text-cyan-300 text-[11px] font-extrabold uppercase tracking-wider">
+        <span class="px-2 py-0.5 rounded-md bg-cyan-400/15 border border-cyan-400/35 text-cyan-300 text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap shrink-0 leading-none">
           A1–A2
         </span>
         <span class="hidden md:inline-block h-4 w-px bg-white/20"></span>
@@ -52,7 +52,7 @@
       </div>
 
       <!-- Stage Switcher Pills (8 Stages: below on narrow screens, centered on desktop) -->
-      <div id="stagePills" class="order-3 w-full lg:order-2 lg:w-auto flex items-center justify-start lg:justify-center gap-1 overflow-x-auto py-1"></div>
+      <div id="stagePills" class="order-3 w-full lg:order-2 lg:w-auto flex items-center justify-between lg:justify-center gap-1 overflow-x-auto py-1"></div>
 
       <!-- Right Controls -->
       <div class="flex items-center gap-2 shrink-0 order-2 lg:order-3">
@@ -199,43 +199,46 @@
           <div id="questionNumberPills" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <div id="warmupRecorderCol" class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/20 rounded-3xl p-6 space-y-4 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0089A7]">Voice Note · Drive</span>
-            <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
+        <div id="warmupRecorderCol" class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/20 rounded-3xl overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Microphone and audio recording" class="h-32 w-full object-cover" />
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0089A7]">Voice Note · Drive</span>
+              <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Record your answer out loud and send it straight to your teacher's folder.</p>
+            <input
+              id="studentNameInput"
+              type="text"
+              placeholder="Your name (e.g. Sofía Gómez)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#0089A7]"
+            />
+            <div class="flex items-center gap-2">
+              <button id="btnRecord" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+                <span>Record</span>
+              </button>
+              <button id="btnStop" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:opacity-40 text-white text-xs font-bold transition">
+                <i data-lucide="square" class="w-4 h-4"></i>
+                <span>Stop</span>
+              </button>
+              <button id="btnClearAudio" type="button" disabled class="p-2.5 rounded-xl border border-slate-200 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-40 transition" title="Discard">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <audio id="audioPreview" controls class="w-full hidden rounded-xl"></audio>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button id="btnSendDrive" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] disabled:opacity-40 text-white text-xs font-bold transition">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <span id="sendLabel">Send to Teacher</span>
+              </button>
+              <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-40 text-xs font-semibold transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Backup</span>
+              </button>
+            </div>
+            <div id="uploadFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Record your answer out loud and send it straight to your teacher's folder.</p>
-          <input
-            id="studentNameInput"
-            type="text"
-            placeholder="Your name (e.g. Sofía Gómez)"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#0089A7]"
-          />
-          <div class="flex items-center gap-2">
-            <button id="btnRecord" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
-              <i data-lucide="mic" class="w-4 h-4"></i>
-              <span>Record</span>
-            </button>
-            <button id="btnStop" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:opacity-40 text-white text-xs font-bold transition">
-              <i data-lucide="square" class="w-4 h-4"></i>
-              <span>Stop</span>
-            </button>
-            <button id="btnClearAudio" type="button" disabled class="p-2.5 rounded-xl border border-slate-200 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-40 transition" title="Discard">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
-          </div>
-          <audio id="audioPreview" controls class="w-full hidden rounded-xl"></audio>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <button id="btnSendDrive" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] disabled:opacity-40 text-white text-xs font-bold transition">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i>
-              <span id="sendLabel">Send to Teacher</span>
-            </button>
-            <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-40 text-xs font-semibold transition">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Backup</span>
-            </button>
-          </div>
-          <div id="uploadFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
         </div>
       </div>
     </section>
@@ -264,7 +267,7 @@
           <div id="vocabSinglePhoto" class="h-56 sm:h-64 bg-[#091726] relative overflow-hidden"></div>
           <div class="p-6 sm:p-8 space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span id="vocabSingleCounter" class="text-xs font-extrabold uppercase tracking-widest text-[#0089A7]">Expression 1 / 6</span>
+              <span id="vocabSingleCounter" class="text-xs font-extrabold uppercase tracking-widest text-[#0089A7]">Card 1 / 6</span>
               <span id="vocabSingleTag" class="px-2.5 py-1 rounded-lg bg-[#0089A7]/15 text-[#005A8D] dark:text-cyan-300 text-xs font-bold"></span>
             </div>
             <div class="flex items-center justify-between gap-3">
@@ -358,7 +361,7 @@
             <span class="px-2.5 py-0.5 rounded bg-[#002B5C] text-white">POSSESSIVE + NOUN</span>
             <span class="text-[#0089A7] dark:text-cyan-300">Always followed by a noun</span>
           </div>
-          <svg viewBox="0 0 500 84" class="w-full h-22 rounded-xl bg-slate-50 dark:bg-[#071627] border border-slate-200/70 dark:border-cyan-400/10">
+          <svg viewBox="0 0 500 84" class="w-full h-24 rounded-xl bg-slate-50 dark:bg-[#071627] border border-slate-200/70 dark:border-cyan-400/10">
             <rect x="24" y="18" width="142" height="36" rx="10" fill="#002B5C" />
             <text x="95" y="41" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">POSSESSOR (he/she)</text>
             <line x1="172" y1="36" x2="210" y2="36" stroke="#0089A7" stroke-width="2.5" />
@@ -686,23 +689,26 @@
       </div>
 
       <!-- Game 1: Possessor Duel -->
-      <div id="arcadePanelRounds" class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/20 rounded-3xl p-6 sm:p-8 space-y-6 shadow-lg max-w-3xl mx-auto w-full">
-        <div class="flex items-center justify-between gap-2">
-          <span id="arcadeRoundLabel" class="text-xs font-extrabold uppercase tracking-widest text-[#0089A7]">Round 1 / 8</span>
-          <button type="button" onclick="resetArcade()" class="text-xs font-bold px-3 py-1 rounded-lg border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A]">
-            Reset Score
-          </button>
-        </div>
+      <div id="arcadePanelRounds" class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/20 rounded-3xl overflow-hidden shadow-lg max-w-3xl mx-auto w-full">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Team arcade round" class="h-32 w-full object-cover" />
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between gap-2">
+            <span id="arcadeRoundLabel" class="text-xs font-extrabold uppercase tracking-widest text-[#0089A7]">Round 1 / 8</span>
+            <button type="button" onclick="resetArcade()" class="text-xs font-bold px-3 py-1 rounded-lg border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A]">
+              Reset Score
+            </button>
+          </div>
 
-        <h3 id="arcadeSentence" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="arcadeOptions"></div>
-        <div id="arcadeFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-semibold"></div>
+          <h3 id="arcadeSentence" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="arcadeOptions"></div>
+          <div id="arcadeFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-semibold"></div>
 
-        <div class="flex justify-end pt-2">
-          <button type="button" onclick="nextArcadeRound()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0089A7] hover:bg-[#005A8D] text-white text-xs font-bold transition">
-            <span>Next Round</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
+          <div class="flex justify-end pt-2">
+            <button type="button" onclick="nextArcadeRound()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0089A7] hover:bg-[#005A8D] text-white text-xs font-bold transition">
+              <span>Next Round</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -811,6 +817,7 @@
 
     function goStage(idx) {
       if (idx < 0 || idx >= stageSections.length) return;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       currentStage = idx;
       stageSections.forEach((sec, i) => sec.classList.toggle('hidden', i !== currentStage));
       headerStageLabel.textContent = STAGES[currentStage].label;
@@ -874,24 +881,14 @@
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return null;
 
-      const preferredNames = [
-        "Google UK English Male",
-        "Google UK English Female",
-        "Google US English",
-        "Microsoft Ryan Online (Natural)",
-        "Microsoft Sonia Online (Natural)",
-        "Microsoft Guy Online (Natural)",
-        "Microsoft Jenny Online (Natural)",
-        "Daniel",
-        "Samantha"
-      ];
-
-      for (const name of preferredNames) {
-        const match = voices.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
-        if (match) return match;
-      }
-
-      return voices.find(v => /en[-_](GB|US)/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
+      return (
+        voices.find(v => /sonia/i.test(v.name)) ||
+        voices.find(v => /en[-_]GB/i.test(v.lang) && /natural|online|google|neural/i.test(v.name)) ||
+        voices.find(v => /en[-_]GB/i.test(v.lang)) ||
+        voices.find(v => /en[-_]US/i.test(v.lang)) ||
+        voices.find(v => /^en/i.test(v.lang)) ||
+        null
+      );
     }
 
     if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
@@ -907,7 +904,7 @@
         u.voice = voice;
         u.lang = voice.lang;
       } else {
-        u.lang = 'en-US';
+        u.lang = 'en-GB';
       }
       u.rate = 0.94;
       u.pitch = 1.0;
@@ -924,7 +921,7 @@
       { tag: "Kitchen & Recipes", angle: "Cooking Together", q: "What is your favorite dish to cook, and what are your family's favorite meals?", follow: "Combine 'my' and 'our / their'.", photo: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=950&q=80", starters: ["My favorite thing to cook is...", "Our family loves... on weekends."] },
       { tag: "Outdoors & Gear", angle: "Trails & Walks", q: "When you go for a walk or hike, what is essential in your backpack or shoes?", follow: "Use possessive adjectives with gear and clothing.", photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=950&q=80", starters: ["I always bring my... and wear my...", "Good shoes protect your..."] },
       { tag: "Phone & Apps", angle: "Digital Habits", q: "Which two apps do you use most on your phone, and why do you like their design or features?", follow: "Use 'your' and 'their'.", photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=950&q=80", starters: ["On my phone, I use... because its...", "People check their phones when..."] },
-      { tag: "Music & Taste", angle: "Playlists & Artists", q: "Who is a musician or band you enjoy, and what do you like about their music?", follow: "Use 'their' or 'his/her'.", photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=950&q=80", starters: ["I really like... because their songs...", "My favorite track / their album is..."] },
+      { tag: "Music & Taste", angle: "Playlists & Artists", q: "Who is a musician or band you enjoy, and what do you like about their music?", follow: "Use 'their' or 'his/her'.", photo: "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=950&q=80", starters: ["I really like... because their songs...", "My favorite track / their album is..."] },
       { tag: "Reading & Stories", angle: "Books & Notes", q: "What book or story do you recommend, and what is its main message or mood?", follow: "Practice 'its' and 'my'.", photo: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=950&q=80", starters: ["Its main idea is...", "In my opinion, its mood is..."] },
       { tag: "Weekend Plans", angle: "Our & Their Plans", q: "What are your plans for the weekend, and what do your friends or family usually do on theirs?", follow: "Contrast 'my / our' with 'their'.", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=950&q=80", starters: ["On my weekends, I...", "My friends usually spend their weekends..."] },
       { tag: "Evening Unwind", angle: "Rest & Relaxation", q: "How do you relax at the end of the day in your home?", follow: "Use 'my' and 'our'.", photo: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=950&q=80", starters: ["At home, my favorite way to unwind is...", "Our evenings are usually..."] }
@@ -998,11 +995,9 @@
       { id: 6, phrase: "get mixed up", tag: "Confuse · Phrasal Verb", def: "Confuse two similar things by mistake.", ex: "Learners sometimes get 'its' and 'it's' mixed up.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=75" }
     ];
 
-    let vocabViewMode = 'single';
     let singleVocabIdx = 0;
 
     function setVocabView(mode) {
-      vocabViewMode = mode;
       const gridBtn = document.getElementById('vocabModeGridBtn');
       const singleBtn = document.getElementById('vocabModeSingleBtn');
       const gridView = document.getElementById('vocabGridView');

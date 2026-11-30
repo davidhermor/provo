@@ -32,7 +32,6 @@
   <!-- Sticky Top Bar -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-cyan-400/35 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Left: Logo + Rounded Level Pill + Stage Title -->
       <div class="flex items-center gap-2.5 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="PROVO">
           <img
@@ -51,13 +50,11 @@
         </span>
       </div>
 
-      <!-- Stage Switcher Pills -->
       <div
         id="stagePills"
         class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
       ></div>
 
-      <!-- Right Controls: A1/A2 Switcher + Theme + Portal -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
         <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (A1 / A2)">
           <button id="lvlBtnA1" type="button" onclick="setLessonLevel('A1')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-cyan-400 text-slate-950 transition">A1</button>
@@ -114,11 +111,11 @@
             </button>
             <button type="button" onclick="goStage(2)" class="p-3 rounded-2xl bg-[#F0F7FA] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 hover:border-cyan-400 text-left transition">
               <div class="font-extrabold text-[#0089A7] dark:text-cyan-400">03 · GRAMMAR</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Visual Rules</div>
+              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Owner + Noun</div>
             </button>
-            <button type="button" onclick="goStage(3)" class="p-3 rounded-2xl bg-[#F0F7FA] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 hover:border-cyan-400 text-left transition">
-              <div class="font-extrabold text-[#0089A7] dark:text-cyan-400">04 · VOCAB</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">12 Action Verbs</div>
+            <button type="button" onclick="goStage(4)" class="p-3 rounded-2xl bg-[#F0F7FA] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 hover:border-cyan-400 text-left transition">
+              <div class="font-extrabold text-[#0089A7] dark:text-cyan-400">05 · VOCAB</div>
+              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">12 Verbs</div>
             </button>
             <button type="button" onclick="goStage(7)" class="p-3 rounded-2xl bg-[#F0F7FA] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 hover:border-cyan-400 text-left transition">
               <div class="font-extrabold text-[#0089A7] dark:text-cyan-400">08 · WRITING</div>
@@ -240,7 +237,7 @@
       </div>
     </section>
 
-    <!-- ==================== 03: GRAMMAR EXPLANATION (VISUAL DIAGRAM + CARDS + CHECK) ==================== -->
+    <!-- ==================== 03: GRAMMAR EXPLANATION (VISUAL FORMULA + CARDS) ==================== -->
     <section data-stage="2" class="stage hidden stage-anim space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
         <div>
@@ -250,17 +247,16 @@
         <span id="gramBadge" class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-extrabold"></span>
       </div>
 
-      <!-- Interactive Visual Block Builder -->
       <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400">VISUAL FORMULA · TAP ANY OWNER</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400">VISUAL BLOCKS · TAP ANY OWNER</span>
           <div class="flex flex-wrap gap-1.5" id="ownerBuilderPresets"></div>
         </div>
 
         <div class="rounded-2xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20 p-4 sm:p-6 overflow-x-auto">
           <svg viewBox="0 0 820 155" class="w-full min-w-[620px] h-auto" role="img" aria-label="Owner plus possessive adjective plus noun">
             <rect x="20" y="24" width="235" height="96" rx="18" fill="#002B5C" stroke="#38BDF8" stroke-width="2" />
-            <text x="137" y="48" fill="#7DD3FC" font-size="11" font-weight="800" text-anchor="middle">OWNER / CONTEXT</text>
+            <text x="137" y="48" fill="#7DD3FC" font-size="11" font-weight="800" text-anchor="middle">OWNER / SUBJECT</text>
             <text id="svgOwnerBlock" x="137" y="82" fill="#FFFFFF" font-size="22" font-weight="800" text-anchor="middle">I</text>
             <text id="svgOwnerSub" x="137" y="106" fill="#CBD5E1" font-size="11" font-weight="600" text-anchor="middle"></text>
 
@@ -288,16 +284,7 @@
         </div>
       </div>
 
-      <!-- 3 Illustrated Grammar Rule Cards -->
       <div id="grammarVisualCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-      <!-- Quick Grammar Check -->
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl p-6 space-y-3 shadow-md">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400">Grammar Check</span>
-        <p id="gramMiniQuestion" class="text-sm font-bold text-[#002B5C] dark:text-white"></p>
-        <div id="gramMiniOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-semibold"></div>
-        <div id="gramMiniFb" class="hidden p-3 rounded-xl text-xs font-bold"></div>
-      </div>
     </section>
 
     <!-- ==================== 04: VOCABULARY — VERBS USED WITH POSSESSIVE ADJECTIVES (1 BY 1 OR ALL CARDS) ==================== -->
@@ -322,11 +309,11 @@
       <div id="vocabGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== 05: EVERYDAY PHRASES IN CONTEXT ==================== -->
+    <!-- ==================== 05: EVERYDAY SENTENCES IN CONTEXT ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 05 · Context &amp; Contrast</span>
+          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 05 · Context &amp; Traps</span>
           <h2 id="ctxHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Everyday Sentences in Context</h2>
         </div>
         <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 text-xs font-extrabold">Tap Listen on Any Card</span>
@@ -335,7 +322,7 @@
       <div id="contextCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- ==================== 06: PRACTICE LAB (VISUAL CARDS · 1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
+    <!-- ==================== 06: PRACTICE DRILLS (VISUAL CARDS · 1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
     <section data-stage="5" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-cyan-500/20 pb-3">
         <div>
@@ -347,7 +334,7 @@
             <button id="btnPrSingle" type="button" onclick="setPracticeView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
             <button id="btnPrAll" type="button" onclick="setPracticeView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Every drill includes a scene photo and context cue.</p>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Read carefully—the right answer isn't always option A!</p>
         </div>
       </div>
 
@@ -522,7 +509,6 @@
       `).join('');
     }
 
-    // Light mode by default; dark mode only if user switches or saved 'dark'
     const themeBtn = document.getElementById('themeBtn');
     const themeIcon = document.getElementById('themeIcon');
     if (localStorage.getItem('provoPossTheme') === 'dark') {
@@ -597,7 +583,6 @@
       }
     }
 
-    // ==================== LEVEL METADATA (REAL A1 vs A2 ADAPTATION) ====================
     const LEVEL_META = {
       A1: {
         badge: "A1",
@@ -607,14 +592,6 @@
         qSub: "Short answers + one simple detail.",
         gramHeading: "Possessive Adjectives (A1 Rules)",
         gramBadge: "Owner + Possessive + Noun",
-        gramMiniQ: "Which sentence is correct in A1?",
-        gramMiniOpts: [
-          { key: "A", label: "A) She has her notebook." },
-          { key: "B", label: "B) She has hers notebook." }
-        ],
-        gramMiniOk: "A",
-        gramMiniWhyOk: "✓ Correct! Use ‘her’ before a noun: ‘her notebook’.",
-        gramMiniWhyBad: "✗ Not quite—use ‘her’ before a noun (‘her notebook’).",
         vocabHeading: "Verbs + Possessive Adjectives (A1)",
         ctxHeading: "Everyday Sentences (A1)",
         prHeading: "Practice Drills (6 Cards · A1)",
@@ -637,14 +614,6 @@
         qSub: "Explain routines, habits, and mix-ups.",
         gramHeading: "Possessive Adjectives & Traps (A2)",
         gramBadge: "Agreement + Contraction Traps",
-        gramMiniQ: "Choose the sentence with no trap:",
-        gramMiniOpts: [
-          { key: "A", label: "A) The café is famous for it's coffee." },
-          { key: "B", label: "B) The café is famous for its coffee." }
-        ],
-        gramMiniOk: "B",
-        gramMiniWhyOk: "✓ Spot on! Possessive ‘its’ has no apostrophe before ‘coffee’.",
-        gramMiniWhyBad: "✗ Watch the trap—‘it's’ means ‘it is’, whereas ‘its’ shows possession.",
         vocabHeading: "Verbs + Possessive Adjectives (A2)",
         ctxHeading: "Context & Contraction Traps (A2)",
         prHeading: "Practice Drills (6 Cards · A2)",
@@ -661,7 +630,7 @@
       }
     };
 
-    // ==================== 02: 10 CONVERSATION QUESTIONS (1 BY 1 DEFAULT OR ALL CARDS) ====================
+    // ==================== 02: 10 CONVERSATION QUESTIONS ====================
     const Q_CARDS = [
       { tag: "My Bag", qA1: "What is in your bag today?", qA2: "What do you usually pack in your bag for a normal day out, and why?", followA1: "Name two or three things.", followA2: "Think about study, work, or walking gear.", photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• I have my notebook and my pen.", "• I carry my phone and my water bottle."], startersA2: ["• I usually pack my... because...", "• My bag always has my... and my..."] },
       { tag: "Your Workspace", qA1: "What is on your table or desk now?", qA2: "How do you keep your desk or workspace organized when you're busy?", followA1: "Use 'my' + noun.", followA2: "Mention what stays within reach.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• My laptop is on my desk.", "• My coffee mug is next to me."], startersA2: ["• I keep my... on my desk so...", "• My workspace works best when my..."] },
@@ -936,12 +905,6 @@
           </div>
         </div>
       `).join('');
-
-      document.getElementById('gramMiniQuestion').textContent = meta.gramMiniQ;
-      document.getElementById('gramMiniOpts').innerHTML = meta.gramMiniOpts.map(o => `
-        <button type="button" onclick="checkGramMini('${o.key}')" class="p-3.5 rounded-xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20 hover:border-cyan-400 text-left">${o.label}</button>
-      `).join('');
-      document.getElementById('gramMiniFb').classList.add('hidden');
       lucide.createIcons();
     }
 
@@ -950,20 +913,7 @@
       speakText(currentLevel === 'A1' ? p.exA1 : p.exA2);
     };
 
-    window.checkGramMini = (picked) => {
-      const meta = LEVEL_META[currentLevel];
-      const fb = document.getElementById('gramMiniFb');
-      fb.classList.remove('hidden');
-      if (picked === meta.gramMiniOk) {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = meta.gramMiniWhyOk;
-      } else {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = meta.gramMiniWhyBad;
-      }
-    };
-
-    // ==================== 04: VOCABULARY — VERBS USED WITH POSSESSIVE ADJECTIVES (1 BY 1 OR ALL CARDS) ====================
+    // ==================== 04: VOCABULARY — VERBS USED WITH POSSESSIVE ADJECTIVES ====================
     const VOCAB_VERBS = [
       { verb: "carry", group: "daily", photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "I carry my bag every day.", exA2: "I usually carry my charger in my side pocket.", qA1: "What do you carry in your bag?", qA2: "What do you carry with you every day and why?" },
       { verb: "keep", group: "daily", photo: "https://images.unsplash.com/photo-1582139329536-e7284fe1d650?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "She keeps her keys in her pocket.", exA2: "He keeps his important files on his drive.", qA1: "Where do you keep your keys?", qA2: "Where do you keep your things so you don't lose them?" },
@@ -1447,7 +1397,6 @@
       }
     };
 
-    // ==================== LEVEL SWITCHER ====================
     function applyLevelUI() {
       const meta = LEVEL_META[currentLevel];
       const isA1 = currentLevel === 'A1';
@@ -1489,7 +1438,6 @@
       applyLevelUI();
     };
 
-    // Init
     goStage(0);
     applyLevelUI();
     lucide.createIcons();

@@ -309,37 +309,37 @@
       <div id="vocabGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== 05: EVERYDAY SENTENCES IN CONTEXT ==================== -->
+    <!-- ==================== 05: TRAP DETECTOR (SPOT & FIX THE MIX-UP) ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 05 · Context &amp; Traps</span>
-          <h2 id="ctxHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Everyday Sentences in Context</h2>
+          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 05 · Trap Detector</span>
+          <h2 id="spotHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Spot &amp; Fix the Mix-Up</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 text-xs font-extrabold">Tap Listen on Any Card</span>
+        <span id="spotScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-cyan-300 text-xs font-extrabold">FIXED: 0 / 6</span>
       </div>
 
-      <div id="contextCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <div id="spotCardBox" class="max-w-4xl mx-auto w-full"></div>
     </section>
 
-    <!-- ==================== 06: PRACTICE DRILLS (VISUAL CARDS · 1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
+    <!-- ==================== 06: SENTENCE BUILDER (WORD ORDER · 1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
     <section data-stage="5" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-cyan-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 06 · Interactive Practice</span>
-          <h2 id="prHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Choose the Right Possessive &amp; Verb</h2>
+          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 06 · Sentence Builder</span>
+          <h2 id="builderHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Put the Words in Order</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25">
-            <button id="btnPrSingle" type="button" onclick="setPracticeView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
-            <button id="btnPrAll" type="button" onclick="setPracticeView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+            <button id="btnSbSingle" type="button" onclick="setSbView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
+            <button id="btnSbAll" type="button" onclick="setSbView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
           </div>
-          <span id="prStreakBadge" class="px-3 py-1 rounded-xl bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-extrabold">STREAK: 0 🔥</span>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Tap the word tiles to build each sentence.</p>
         </div>
       </div>
 
-      <div id="practiceSingleBox" class="max-w-3xl mx-auto w-full"></div>
-      <div id="practiceGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="sbSingleBox" class="max-w-3xl mx-auto w-full"></div>
+      <div id="sbGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- ==================== 07: GAMIFIED CHALLENGE — "POSSESSIVE RUSH" ==================== -->
@@ -476,8 +476,8 @@
       "02 · SPEAKING",
       "03 · GRAMMAR",
       "04 · VOCABULARY",
-      "05 · IN CONTEXT",
-      "06 · PRACTICE",
+      "05 · TRAP DETECTOR",
+      "06 · SENTENCE BUILDER",
       "07 · RUSH GAME",
       "08 · WRITING"
     ];
@@ -593,8 +593,8 @@
         gramHeading: "Possessive Adjectives",
         gramBadge: "Owner + Possessive + Noun",
         vocabHeading: "Verbs + Possessive Adjectives",
-        ctxHeading: "Everyday Sentences in Context",
-        prHeading: "Choose the Right Form",
+        spotHeading: "Spot & Fix the Mix-Up",
+        builderHeading: "Put the Words in Order",
         writeHeading: "Short Note About Your Things",
         writeTopBadge: "Target: 30–60 words",
         writePromptLead: "Write a short note (30–60 words) about what you carry, keep, or share.",
@@ -608,40 +608,40 @@
       },
       A2: {
         badge: "A2",
-        desc: "Use my, your, his, her, its, our, and their accurately in everyday situations and avoid mix-ups like its / it's, your / you're, and their / they're.",
+        desc: "Use my, your, his, her, its, our, and their naturally in everyday situations and avoid mix-ups like its / it's, your / you're, and their / they're.",
         tileWriting: "50–90 words",
         qHeading: "Conversation Questions",
-        qSub: "Talk about daily routines and quick mix-ups.",
+        qSub: "Everyday routines, habits, and quick stories.",
         gramHeading: "Possessive Adjectives & Common Traps",
         gramBadge: "Agreement + Contraction Traps",
         vocabHeading: "Verbs + Possessive Adjectives",
-        ctxHeading: "Context & Contraction Traps",
-        prHeading: "Spot the Right Form",
+        spotHeading: "Spot & Fix the Mix-Up",
+        builderHeading: "Build Natural Sentences",
         writeHeading: "Short Routine & Belongings Note",
         writeTopBadge: "Target: 50–90 words",
-        writePromptLead: "Write a short note (50–90 words) about how you manage your things, share with others, and avoid mix-ups.",
+        writePromptLead: "Write a short note (50–90 words) about your daily habits with your things, your friends or family, and any quick mix-ups.",
         writeChecklist: [
           "• Use at least 4 different possessive adjectives.",
           "• Include verbs like pack, keep, check, share, or forget.",
           "• Check its vs. it's and their vs. they're.",
-          "• Add a quick reason or example."
+          "• Add a simple reason or example."
         ],
-        writePlaceholder: "Before leaving home I pack my laptop and check my charger. Leo always forgets his keys, while Clara keeps her notes in her bag. Together we share our files."
+        writePlaceholder: "Before leaving home I pack my laptop and check my charger. Leo sometimes forgets his keys, while Clara keeps her notes in her bag. Together we share our files."
       }
     };
 
     // ==================== 02: 10 CONVERSATION QUESTIONS ====================
     const Q_CARDS = [
-      { tag: "My Bag", qA1: "What is in your bag today?", qA2: "What is always inside your bag on a normal day out?", followA1: "Name two or three things.", followA2: "Mention two or three things and why you take them.", photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• I have my notebook and my pen.", "• I carry my phone and my water bottle."], startersA2: ["• I always have my... and my... in my bag.", "• I take my... because..."] },
-      { tag: "Your Desk", qA1: "What is on your table or desk now?", qA2: "What is on your desk or table when you study or work?", followA1: "Use 'my' + noun.", followA2: "Tell us what you keep close to you.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• My laptop is on my desk.", "• My coffee mug is next to me."], startersA2: ["• I keep my... on my desk.", "• My... is always next to me when I work."] },
-      { tag: "His Things", qA1: "What does a male friend or brother have?", qA2: "What is something a male friend or family member always uses or carries?", followA1: "Use 'his' + noun.", followA2: "Use 'his' + noun and say when he uses it.", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• He has his bike.", "• He checks his phone."], startersA2: ["• My brother/friend always takes his... when...", "• He keeps his... in his..."] },
-      { tag: "Her Things", qA1: "What does a female friend or sister use?", qA2: "What is something a female friend or family member uses every day?", followA1: "Use 'her' + noun.", followA2: "Use 'her' + noun and add a detail.", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• She brings her bag.", "• She reads her book."], startersA2: ["• My sister/friend uses her... every day.", "• She keeps her... in her bag."] },
-      { tag: "Our Space", qA1: "What do you share with your family or class?", qA2: "What do you and your family or classmates share at home or in class?", followA1: "Use 'our' + noun.", followA2: "Use 'our' + noun.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• We share our notes.", "• We clean our room."], startersA2: ["• We share our... with each other.", "• Our favourite space to meet is..."] },
-      { tag: "Their Habits", qA1: "What do your friends or classmates bring?", qA2: "What do your friends or classmates usually bring with them?", followA1: "Use 'their' + noun.", followA2: "Use 'their' + noun.", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• They bring their books.", "• They have their phones."], startersA2: ["• My friends usually bring their... with them.", "• They keep their... in their bags."] },
-      { tag: "Its Features", qA1: "What is good about your town, park, or phone?", qA2: "What is one nice thing about your town, neighbourhood, or phone?", followA1: "Use 'its' + noun.", followA2: "Use 'its' + noun.", photo: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Its parks are nice.", "• Its screen is big."], startersA2: ["• Its best part is...", "• I like its... because..."] },
-      { tag: "Borrow & Lend", qA1: "Do you lend your pen or charger to friends?", qA2: "Do you lend your things to friends, or do you prefer to keep them?", followA1: "Use 'my' and 'your'.", followA2: "Use 'my' and 'your'.", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Yes, I lend my pen.", "• I keep my charger."], startersA2: ["• I usually lend my..., but I keep my...", "• I borrow my... when I need it."] },
-      { tag: "Weekend Walk", qA1: "What do you wear on a walk or trip?", qA2: "What do you wear or take when you go for a walk at the weekend?", followA1: "Use 'my' + clothes/shoes.", followA2: "Use 'my' + noun.", photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• I wear my shoes.", "• I take my jacket."], startersA2: ["• I wear my... and take my...", "• I always bring my... for a walk."] },
-      { tag: "Lost Keys", qA1: "Do you sometimes lose your keys or phone?", qA2: "Do you ever forget or lose your keys, phone, or charger?", followA1: "Answer simply.", followA2: "Say where you usually find them.", photo: "https://images.unsplash.com/photo-1582139329536-e7284fe1d650?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Sometimes I lose my keys.", "• I check my pockets."], startersA2: ["• Sometimes I forget my..., usually in...", "• I always check my... before going out."] }
+      { tag: "My Bag", qA1: "What is in your bag today?", qA2: "What do you usually have in your bag when you go out?", followA1: "Name two or three things.", followA2: "Name two or three things and say what they are for.", photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• I have my notebook and my pen.", "• I carry my phone and my water bottle."], startersA2: ["• I usually have my... and my... in my bag.", "• I take my... for work or class."] },
+      { tag: "Your Desk", qA1: "What is on your table or desk now?", qA2: "What is on your desk or table when you study or work at home?", followA1: "Use 'my' + noun.", followA2: "Tell us what you keep close to you.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• My laptop is on my desk.", "• My coffee mug is next to me."], startersA2: ["• I keep my... on my desk.", "• My... is always next to me when I study."] },
+      { tag: "His Things", qA1: "What does a male friend or brother have?", qA2: "What is something a male friend or family member uses a lot?", followA1: "Use 'his' + noun.", followA2: "Use 'his' + noun and say when he uses it.", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• He has his bike.", "• He checks his phone."], startersA2: ["• My brother/friend uses his... every day.", "• He keeps his... in his..."] },
+      { tag: "Her Things", qA1: "What does a female friend or sister use?", qA2: "What is something a female friend or family member always takes with her?", followA1: "Use 'her' + noun.", followA2: "Use 'her' + noun and say where she keeps it.", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• She brings her bag.", "• She reads her book."], startersA2: ["• My sister/friend always takes her...", "• She keeps her... in her bag."] },
+      { tag: "Our Space", qA1: "What do you share with your family or class?", qA2: "What do you share with your family, friends, or classmates?", followA1: "Use 'our' + noun.", followA2: "Use 'our' + noun.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• We share our notes.", "• We clean our room."], startersA2: ["• We share our... at home or in class.", "• Our favourite place to relax is..."] },
+      { tag: "Their Habits", qA1: "What do your friends or classmates bring?", qA2: "What do your friends or classmates usually bring with them to class or meetups?", followA1: "Use 'their' + noun.", followA2: "Use 'their' + noun.", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• They bring their books.", "• They have their phones."], startersA2: ["• My friends usually bring their... with them.", "• They keep their... in their bags."] },
+      { tag: "Its Features", qA1: "What is good about your town, park, or phone?", qA2: "What is one thing you like about your town, neighbourhood, or phone?", followA1: "Use 'its' + noun.", followA2: "Use 'its' + noun.", photo: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Its parks are nice.", "• Its screen is big."], startersA2: ["• Its best part is...", "• I like its... because it is..."] },
+      { tag: "Borrow & Lend", qA1: "Do you lend your pen or charger to friends?", qA2: "Do you lend your things to friends, like a charger, book, or umbrella?", followA1: "Use 'my' and 'your'.", followA2: "Use 'my' and 'your'.", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Yes, I lend my pen.", "• I keep my charger."], startersA2: ["• Yes, I lend my... when a friend needs it.", "• I borrow my... sometimes."] },
+      { tag: "Weekend Walk", qA1: "What do you wear on a walk or trip?", qA2: "What do you wear or bring when you go for a walk at the weekend?", followA1: "Use 'my' + clothes/shoes.", followA2: "Use 'my' + noun.", photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• I wear my shoes.", "• I take my jacket."], startersA2: ["• I wear my... and bring my...", "• I always take my... for a walk."] },
+      { tag: "Lost Keys", qA1: "Do you sometimes lose your keys or phone?", qA2: "Do you ever forget your keys, phone, or charger at home or in another room?", followA1: "Answer simply.", followA2: "Say where you usually find them.", photo: "https://images.unsplash.com/photo-1582139329536-e7284fe1d650?auto=format&amp;fit=crop&amp;w=950&amp;q=80", startersA1: ["• Sometimes I lose my keys.", "• I check my pockets."], startersA2: ["• Sometimes I forget my... on the table.", "• I check my... before going out."] }
     ];
 
     let qIdx = 0;
@@ -913,25 +913,26 @@
       speakText(currentLevel === 'A1' ? p.exA1 : p.exA2);
     };
 
-    // ==================== 04: VOCABULARY — VERBS USED WITH POSSESSIVE ADJECTIVES ====================
+    // ==================== 04: VOCABULARY — VERBS USED WITH POSSESSIVE ADJECTIVES (WITH DEFINITION + VALID PHOTOS) ====================
     const VOCAB_VERBS = [
-      { verb: "carry", group: "daily", photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "I carry my bag every day.", exA2: "I usually carry my charger in my side pocket.", qA1: "What do you carry in your bag?", qA2: "What do you carry with you every day?" },
-      { verb: "keep", group: "daily", photo: "https://images.unsplash.com/photo-1582139329536-e7284fe1d650?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "She keeps her keys in her pocket.", exA2: "He keeps his important files on his drive.", qA1: "Where do you keep your keys?", qA2: "Where do you keep your keys or charger?" },
-      { verb: "pack", group: "daily", photo: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "We pack our bags for the trip.", exA2: "They pack their gear early on Friday evening.", qA1: "When do you pack your bag?", qA2: "When do you pack your bag before a trip?" },
-      { verb: "bring", group: "daily", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "He brings his notebook to class.", exA2: "Elena always brings her own notes to class.", qA1: "What do you bring to class?", qA2: "What do you bring to class or work?" },
-      { verb: "check", group: "daily", photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "I check my phone in the morning.", exA2: "She checks her messages before leaving home.", qA1: "What do you check every morning?", qA2: "What do you check before leaving home?" },
-      { verb: "wear", group: "daily", photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "They wear their warm coats.", exA2: "He wears his walking shoes for long trails.", qA1: "What do you wear on a walk?", qA2: "What do you wear when it is cold?" },
-      { verb: "share", group: "social", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "We share our snacks and ideas.", exA2: "We share our notes after every study session.", qA1: "What do you share with friends?", qA2: "What do you share with friends or classmates?" },
-      { verb: "forget", group: "social", photo: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "Sometimes I forget my umbrella.", exA2: "He occasionally forgets his glasses at home.", qA1: "Do you ever forget your umbrella?", qA2: "Do you sometimes forget your keys or umbrella?" },
-      { verb: "leave", group: "social", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "They leave their coats on the chair.", exA2: "She leaves her laptop on her desk at night.", qA1: "Where do you leave your bag?", qA2: "Where do you leave your bag at home?" },
-      { verb: "look for", group: "social", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "I am looking for my pen.", exA2: "He is looking for his car keys right now.", qA1: "What do you look for in your bag?", qA2: "What do you look for when you are in a hurry?" },
-      { verb: "borrow", group: "social", photo: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "Can I borrow your book?", exA2: "She borrowed her sister's charger for the afternoon.", qA1: "Do you borrow books or pens?", qA2: "Do you borrow things from friends sometimes?" },
-      { verb: "lend", group: "social", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=750&amp;q=80", exA1: "I lend my notes to my friend.", exA2: "They lend their extra cables to guests.", qA1: "Do you lend your things?", qA2: "What do you like to lend to friends?" }
+      { verb: "carry", group: "daily", photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Hold or take something with you.", defA2: "Hold or take something from place to place.", exA1: "I carry my bag every day.", exA2: "I usually carry my charger in my side pocket.", qA1: "What do you carry in your bag?", qA2: "What do you carry with you every day?" },
+      { verb: "keep", group: "daily", photo: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Put something in a place and leave it there.", defA2: "Store something in a regular spot or save it.", exA1: "She keeps her keys in her bag.", exA2: "He keeps his important files in his folder.", qA1: "Where do you keep your keys?", qA2: "Where do you keep your keys or charger?" },
+      { verb: "pack", group: "daily", photo: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Put things in a bag for a trip.", defA2: "Put clothes or gear into a bag before travelling.", exA1: "We pack our bags for the trip.", exA2: "They pack their bags early on Friday evening.", qA1: "When do you pack your bag?", qA2: "When do you pack your bag before a trip?" },
+      { verb: "bring", group: "daily", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Take something with you to a place.", defA2: "Bring an item with you to class, work, or a visit.", exA1: "He brings his notebook to class.", exA2: "Elena always brings her own notes to class.", qA1: "What do you bring to class?", qA2: "What do you bring to class or work?" },
+      { verb: "check", group: "daily", photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Look at something to be sure.", defA2: "Inspect or verify something before you act.", exA1: "I check my phone in the morning.", exA2: "She checks her messages before leaving home.", qA1: "What do you check every morning?", qA2: "What do you check before leaving home?" },
+      { verb: "wear", group: "daily", photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Have clothes or shoes on your body.", defA2: "Put on clothes, shoes, or glasses on your body.", exA1: "They wear their warm coats.", exA2: "He wears his walking shoes for long trails.", qA1: "What do you wear on a walk?", qA2: "What do you wear when it is cold?" },
+      { verb: "share", group: "social", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Use or have something with another person.", defA2: "Split or use something together with others.", exA1: "We share our snacks and ideas.", exA2: "We share our notes after every study session.", qA1: "What do you share with friends?", qA2: "What do you share with friends or classmates?" },
+      { verb: "forget", group: "social", photo: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Not remember to take or do something.", defA2: "Fail to remember or bring something with you.", exA1: "Sometimes I forget my umbrella.", exA2: "He occasionally forgets his glasses at home.", qA1: "Do you ever forget your umbrella?", qA2: "Do you sometimes forget your keys or umbrella?" },
+      { verb: "leave", group: "social", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Let something stay in a place.", defA2: "Leave an item behind or put it somewhere when going out.", exA1: "They leave their coats on the chair.", exA2: "She leaves her laptop on her desk at night.", qA1: "Where do you leave your bag?", qA2: "Where do you leave your bag at home?" },
+      { verb: "look for", group: "social", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Try to find something.", defA2: "Search for something you cannot see right away.", exA1: "I am looking for my pen.", exA2: "He is looking for his car keys right now.", qA1: "What do you look for in your bag?", qA2: "What do you look for when you are in a hurry?" },
+      { verb: "borrow", group: "social", photo: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Take something from someone and give it back.", defA2: "Use someone else's item for a short time and return it.", exA1: "Can I borrow your book?", exA2: "She borrowed her sister's charger for the afternoon.", qA1: "Do you borrow books or pens?", qA2: "Do you borrow things from friends sometimes?" },
+      { verb: "lend", group: "social", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=750&amp;q=80", defA1: "Give something to someone for a short time.", defA2: "Let someone use your item temporarily.", exA1: "I lend my notes to my friend.", exA2: "They lend their extra cables to guests.", qA1: "Do you lend your things?", qA2: "What do you like to lend to friends?" }
     ];
 
     let vocabFilterMode = 'all';
     let vocabCardIdx = 0;
 
+    function getVerbDef(v) { return currentLevel === 'A1' ? v.defA1 : v.defA2; }
     function getVerbEx(v) { return currentLevel === 'A1' ? v.exA1 : v.exA2; }
     function getVerbQ(v) { return currentLevel === 'A1' ? v.qA1 : v.qA2; }
     function getFilteredVocab() {
@@ -971,6 +972,7 @@
       const list = getFilteredVocab();
       vocabCardIdx = ((vocabCardIdx % list.length) + list.length) % list.length;
       const cur = list[vocabCardIdx];
+      const curDef = getVerbDef(cur);
       const curEx = getVerbEx(cur);
       const curQ = getVerbQ(cur);
 
@@ -981,11 +983,12 @@
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">VERB ${vocabCardIdx + 1} / ${list.length}</span>
-                <button type="button" onclick="speakText('${curEx.replace(/'/g, "\\'")} ${curQ.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0089A7] text-white text-xs font-bold">
+                <button type="button" onclick="speakText('${cur.verb}. ${curEx.replace(/'/g, "\\'")} ${curQ.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0089A7] text-white text-xs font-bold">
                   <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
                 </button>
               </div>
               <h3 class="text-3xl font-extrabold text-[#002B5C] dark:text-white">${cur.verb}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300"><strong class="text-[#002B5C] dark:text-white">Meaning:</strong> ${curDef}</p>
               <p class="text-sm font-bold text-[#0089A7] dark:text-cyan-400">“${curEx}”</p>
               <div class="p-4 rounded-2xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400 block mb-1">Speaking Question</span>
@@ -1004,6 +1007,7 @@
       mountPhoto(document.getElementById('vocabSinglePhoto'), cur.photo, cur.verb, cur.verb.toUpperCase());
 
       document.getElementById('vocabGrid').innerHTML = list.map(v => {
+        const vdef = getVerbDef(v);
         const vex = getVerbEx(v);
         const vq = getVerbQ(v);
         return `
@@ -1013,10 +1017,11 @@
               <div class="p-4 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${v.verb}</h4>
-                  <button type="button" onclick="speakText('${vex.replace(/'/g, "\\'")} ${vq.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-cyan-500/15 text-[#0089A7] dark:text-cyan-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                  <button type="button" onclick="speakText('${v.verb}. ${vex.replace(/'/g, "\\'")} ${vq.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-cyan-500/15 text-[#0089A7] dark:text-cyan-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
                 </div>
-                <p class="text-xs font-bold text-[#0089A7] dark:text-cyan-400">${vex}</p>
-                <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">${vq}</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${vdef}</p>
+                <p class="text-xs font-bold text-[#0089A7] dark:text-cyan-400">“${vex}”</p>
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">${vq}</p>
               </div>
             </div>
           </div>
@@ -1025,142 +1030,250 @@
       lucide.createIcons();
     }
 
-    // ==================== 05: EVERYDAY SENTENCES IN CONTEXT ====================
-    const CONTEXT_CARDS = [
-      { photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=800&amp;q=80", alt: "Morning coffee cup", tagA1: "Morning Routine", tagA2: "Natural Contrast", lineA1: "I drink my coffee and check my bag.", lineA2: "I drink my coffee first, while she checks her schedule.", noteA1: "My + noun + verb.", noteA2: "Contrasting two owners in one sentence." },
-      { photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80", alt: "Calendar and planning", tagA1: "Shared Plans", tagA2: "Group Agreement", lineA1: "We plan our weekend together.", lineA2: "They confirm their bookings and pack their bags.", noteA1: "We → our.", noteA2: "They → their (no apostrophe)." },
-      { photo: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&amp;fit=crop&amp;w=800&amp;q=80", alt: "Evening gathering", tagA1: "Friends & Things", tagA2: "Avoid Traps", lineA1: "He has his ticket and she has her ticket.", lineA2: "It's a busy night, and everyone keeps their phone safe.", noteA1: "His / her.", noteA2: "It's (= It is) + their + singular noun." },
-      { photo: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=800&amp;q=80", alt: "Study desk and notes", tagA1: "Study Time", tagA2: "Precision Check", lineA1: "This is my book and that is your book.", lineA2: "Don't confuse your notes with their notes on the table.", noteA1: "My vs. your.", noteA2: "Clear owner + noun pairing." }
-    ];
-
-    function renderContextStage() {
-      const isA1 = currentLevel === 'A1';
-      document.getElementById('ctxHeading').textContent = LEVEL_META[currentLevel].ctxHeading;
-      document.getElementById('contextCardsGrid').innerHTML = CONTEXT_CARDS.map(c => {
-        const tag = isA1 ? c.tagA1 : c.tagA2;
-        const line = isA1 ? c.lineA1 : c.lineA2;
-        const note = isA1 ? c.noteA1 : c.noteA2;
-        return `
-          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col justify-between">
-            <img src="${c.photo}" alt="${c.alt}" class="h-40 w-full object-cover" loading="lazy" />
-            <div class="p-5 space-y-2.5 flex-1 flex flex-col justify-between">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-[11px] font-extrabold">${tag}</span>
-                  <button type="button" onclick="speakText('${line.replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-[#0089A7] text-white"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-                </div>
-                <p class="text-base font-extrabold text-[#002B5C] dark:text-white">“${line}”</p>
-              </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-cyan-400/15">${note}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    // ==================== 06: PRACTICE DRILLS (VISUAL CARDS · 1 BY 1 DEFAULT OR ALL CARDS) ====================
-    const PRACTICE_ITEMS = [
+    // ==================== 05: TRAP DETECTOR (SPOT & FIX THE MIX-UP) ====================
+    const TRAP_ITEMS = [
       {
-        qA1: "1. I ___ my bag before school.",
-        qA2: "1. Before leaving home, I always ___ my charger in my bag.",
-        opts: ["A) pack", "B) packs"],
+        photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Coffee shop table",
+        trapSentence: "The café is famous for it's hot chocolate.",
+        options: ["A) ...for its hot chocolate.", "B) ...for it's hot chocolate."],
         ans: 0,
-        whyA1: "With 'I', use 'pack' + 'my bag'.",
-        whyA2: "With 'I', use 'pack' + 'my charger'.",
-        cue: "Action Verb + My",
-        icon: "briefcase",
-        photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+        fixedFull: "The café is famous for its hot chocolate.",
+        why: "Possessive ‘its’ has no apostrophe; ‘it's’ means ‘it is’."
       },
       {
-        qA1: "2. Mateo looks for ___ glasses.",
-        qA2: "2. Mateo is looking for ___ glasses before the meeting.",
-        opts: ["A) her", "B) his", "C) their"],
+        photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Friends with backpacks",
+        trapSentence: "They always leave theirs bags near the door.",
+        options: ["A) ...theirs bags near...", "B) ...their bags near..."],
         ans: 1,
-        whyA1: "Mateo is a boy/man, so use 'his'.",
-        whyA2: "Male owner Mateo -> 'his glasses'.",
-        cue: "Male Owner",
-        icon: "user",
-        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+        fixedFull: "They always leave their bags near the door.",
+        why: "Use possessive adjective ‘their’ before a noun, never ‘theirs’."
       },
       {
-        qA1: "3. Clara brings ___ notebook.",
-        qA2: "3. Clara always brings ___ notebook and writes ___ notes.",
-        opts: ["A) his / his", "B) her / her", "C) its / its"],
-        ans: 1,
-        whyA1: "Clara is a girl/woman, so use 'her'.",
-        whyA2: "Female owner Clara -> 'her notebook' and 'her notes'.",
-        cue: "Female Owner",
-        icon: "notebook-pen",
-        photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-      },
-      {
-        qA1: "4. We share ___ snacks.",
-        qA2: "4. After class, we share ___ notes with the group.",
-        opts: ["A) our", "B) us", "C) theirs"],
+        photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Phone screen check",
+        trapSentence: "You're charger is on the small table.",
+        options: ["A) Your charger is on...", "B) You're charger is on..."],
         ans: 0,
-        whyA1: "Subject is 'we' -> possessive adjective 'our'.",
-        whyA2: "Group including the speaker ('we') -> 'our notes'.",
-        cue: "We -> Our",
-        icon: "users",
-        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+        fixedFull: "Your charger is on the small table.",
+        why: "‘Your’ goes before a noun (‘charger’); ‘you're’ means ‘you are’."
       },
       {
-        qA1: "5. Look! ___ raining, and the dog has ___ ball.",
-        qA2: "5. ___ raining outside, and the café is proud of ___ coffee.",
-        opts: ["A) Its / it's", "B) It's / its"],
-        ans: 1,
-        whyA1: "'It's raining' (= It is) and 'its ball' (= possessive).",
-        whyA2: "'It's raining' (= It is) + 'its coffee' (= possessive, no apostrophe).",
-        cue: "It's vs. Its",
-        icon: "cloud-rain",
-        photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+        photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Notebook on desk",
+        trapSentence: "Clara brings his notebook to every lesson.",
+        options: ["A) Clara brings her notebook...", "B) Clara brings his notebook..."],
+        ans: 0,
+        fixedFull: "Clara brings her notebook to every lesson.",
+        why: "Clara is female, so match the owner with ‘her’."
       },
       {
-        qA1: "6. They forget ___ keys.",
-        qA2: "6. ___ in the hall, and they forgot ___ keys inside.",
-        opts: ["A) Their / they're", "B) They're / their"],
+        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Students sharing notes",
+        trapSentence: "Their coming to class now and bringing their books.",
+        options: ["A) They're coming to class now...", "B) Their coming to class now..."],
+        ans: 0,
+        fixedFull: "They're coming to class now and bringing their books.",
+        why: "‘They're’ = ‘They are’ (action), followed by ‘their books’ (owner)."
+      },
+      {
+        photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Backpack on chair",
+        trapSentence: "That bag is my, not yours.",
+        options: ["A) That bag is my...", "B) That is my bag..."],
         ans: 1,
-        whyA1: "Use possessive 'their' before 'keys'.",
-        whyA2: "'They're' (= They are) + 'their keys' (= possessive before noun).",
-        cue: "They're vs. Their",
-        icon: "key-round",
-        photo: "https://images.unsplash.com/photo-1582139329536-e7284fe1d650?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+        fixedFull: "That is my bag, not yours.",
+        why: "Put ‘my’ before a noun (‘my bag’), or use ‘mine’ alone."
       }
     ];
 
-    let prCardIdx = 0;
-    let prStreak = 0;
-    const prFeedbackMap = {};
-    const prSolvedSet = new Set();
+    let spotIdx = 0;
+    const spotSolvedSet = new Set();
+    let spotLastFb = null;
 
-    function buildPracticeCardHtml(item, idx, isSingle = false) {
-      const prompt = currentLevel === 'A1' ? item.qA1 : item.qA2;
-      const fb = prFeedbackMap[idx];
-      const fbHtml = fb
-        ? `<div class="p-3 rounded-xl text-xs font-bold ${fb.ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">${fb.msg}</div>`
+    function renderSpotStage() {
+      document.getElementById('spotHeading').textContent = LEVEL_META[currentLevel].spotHeading;
+      document.getElementById('spotScoreBadge').textContent = `FIXED: ${spotSolvedSet.size} / ${TRAP_ITEMS.length}`;
+
+      spotIdx = ((spotIdx % TRAP_ITEMS.length) + TRAP_ITEMS.length) % TRAP_ITEMS.length;
+      const item = TRAP_ITEMS[spotIdx];
+      const fbHtml = spotLastFb
+        ? `<div class="p-3.5 rounded-2xl text-xs sm:text-sm font-bold ${spotLastFb.ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">${spotLastFb.msg}</div>`
         : '';
+
+      document.getElementById('spotCardBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 shadow-xl">
+          <div id="spotPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">TRAP ${spotIdx + 1} / ${TRAP_ITEMS.length}</span>
+                <button type="button" onclick="speakText('${item.fixedFull.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0089A7] text-white text-xs font-bold">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> Listen Fix
+                </button>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/25">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-300 block mb-1">Spot the Mix-Up</span>
+                <p class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white line-through decoration-rose-500/70">${item.trapSentence}</p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm font-bold">
+                ${item.options.map((op, i) => `
+                  <button type="button" onclick="pickSpot(${i})" class="p-3.5 rounded-2xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20 hover:border-cyan-400 text-left transition">${op}</button>
+                `).join('')}
+              </div>
+
+              ${fbHtml}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-cyan-400/15">
+              <button type="button" onclick="spotLastFb=null; spotIdx--; renderSpotStage();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Prev Trap</button>
+              <span class="text-xs font-bold text-slate-400">${spotIdx + 1} of ${TRAP_ITEMS.length}</span>
+              <button type="button" onclick="spotLastFb=null; spotIdx++; renderSpotStage();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Trap →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      mountPhoto(document.getElementById('spotPhotoBox'), item.photo, item.alt, `TRAP ${spotIdx + 1}`);
+      lucide.createIcons();
+    }
+
+    window.pickSpot = (picked) => {
+      const item = TRAP_ITEMS[spotIdx];
+      if (picked === item.ans) {
+        spotSolvedSet.add(spotIdx);
+        spotLastFb = { ok: true, msg: `✓ Fixed! “${item.fixedFull}” — ${item.why}` };
+        speakText(item.fixedFull);
+      } else {
+        spotLastFb = { ok: false, msg: `✗ Not quite. ${item.why}` };
+      }
+      renderSpotStage();
+    };
+
+    // ==================== 06: SENTENCE BUILDER (WORD ORDER · 1 BY 1 DEFAULT OR ALL CARDS) ====================
+    const BUILDER_ITEMS = [
+      {
+        photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Backpack ready for class",
+        cue: "My + Bag",
+        tilesA1: ["my", "I", "pack", "bag."],
+        targetA1: "i pack my bag.",
+        tilesA2: ["always", "my", "I", "charger.", "pack"],
+        targetA2: "i always pack my charger."
+      },
+      {
+        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Man checking phone",
+        cue: "His + Phone",
+        tilesA1: ["his", "He", "checks", "phone."],
+        targetA1: "he checks his phone.",
+        tilesA2: ["his", "in", "keeps", "He", "keys", "pocket."],
+        targetA2: "he keeps his keys in pocket."
+      },
+      {
+        photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Woman with notebook",
+        cue: "Her + Notes",
+        tilesA1: ["her", "She", "brings", "notebook."],
+        targetA1: "she brings her notebook.",
+        tilesA2: ["her", "writes", "She", "every", "notes", "day."],
+        targetA2: "she writes her notes every day."
+      },
+      {
+        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Group sharing notes",
+        cue: "Our + Notes",
+        tilesA1: ["our", "We", "share", "notes."],
+        targetA1: "we share our notes.",
+        tilesA2: ["our", "after", "We", "share", "class.", "notes"],
+        targetA2: "we share our notes after class."
+      },
+      {
+        photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Friends walking with coats",
+        cue: "Their + Coats",
+        tilesA1: ["their", "They", "wear", "coats."],
+        targetA1: "they wear their coats.",
+        tilesA2: ["their", "by", "leave", "They", "door.", "bags"],
+        targetA2: "they leave their bags by door."
+      },
+      {
+        photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        alt: "Pen and notebook",
+        cue: "Your + Pen",
+        tilesA1: ["your", "Is", "this", "pen?"],
+        targetA1: "is this your pen?",
+        tilesA2: ["your", "Can", "I", "borrow", "charger?"],
+        targetA2: "can i borrow your charger?"
+      }
+    ];
+
+    let sbCardIdx = 0;
+    const sbPickedMap = {};
+
+    function getSbTiles(item) { return currentLevel === 'A1' ? item.tilesA1 : item.tilesA2; }
+    function getSbTarget(item) { return currentLevel === 'A1' ? item.targetA1 : item.targetA2; }
+
+    function buildBuilderCardHtml(item, idx, isSingle = false) {
+      const tiles = getSbTiles(item);
+      const target = getSbTarget(item);
+      const picked = sbPickedMap[idx] || [];
+
+      const trayHtml = picked.length
+        ? picked.map((w, pos) => `
+            <button type="button" onclick="removeSbWord(${idx}, ${pos})" class="px-3 py-1.5 rounded-xl bg-[#0089A7] text-white text-xs font-bold hover:bg-rose-600 transition">
+              ${w} ✕
+            </button>
+          `).join('')
+        : `<span class="text-xs text-slate-400">Tap word tiles below to build the sentence...</span>`;
+
+      const bankHtml = tiles.map((w, tIdx) => {
+        const used = picked.some(p => p.tIdx === tIdx);
+        return `
+          <button type="button" ${used ? 'disabled' : ''} onclick="addSbWord(${idx}, ${tIdx})" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
+            used
+              ? 'opacity-30 border-slate-200 dark:border-cyan-400/10'
+              : 'bg-[#F0F7FA] dark:bg-[#071628] border-cyan-500/20 hover:border-cyan-400'
+          }">${w}</button>
+        `;
+      }).join('');
+
+      let fbHtml = '';
+      if (picked.length === tiles.length) {
+        const built = picked.map(p => p.word).join(' ').toLowerCase();
+        const ok = built === target;
+        fbHtml = `
+          <div class="p-3 rounded-xl text-xs font-bold ${ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}">
+            ${ok ? `✓ Great order! “${picked.map(p => p.word).join(' ')}”` : `Try another order — target: “${target}”.`}
+          </div>
+        `;
+      }
 
       return `
         <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
-          <div class="relative ${isSingle ? 'h-48 sm:h-52' : 'h-32'} w-full bg-[#091726] overflow-hidden">
-            <img src="${item.photo}" alt="${item.cue}" class="w-full h-full object-cover" loading="lazy" />
+          <div class="relative ${isSingle ? 'h-44 sm:h-48' : 'h-32'} w-full bg-[#091726] overflow-hidden">
+            <img src="${item.photo}" alt="${item.alt}" class="w-full h-full object-cover" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/75 via-transparent to-transparent"></div>
             <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-white">
-              <span class="px-2.5 py-0.5 rounded-full bg-[#002B5C]/90 text-[11px] font-extrabold">DRILL ${idx + 1} / ${PRACTICE_ITEMS.length}</span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0089A7]/90 text-[11px] font-bold">
-                <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
-                <span>${item.cue}</span>
-              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#002B5C]/90 text-[11px] font-extrabold">SENTENCE ${idx + 1} / ${BUILDER_ITEMS.length}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#0089A7]/90 text-[11px] font-bold">${item.cue}</span>
             </div>
           </div>
 
           <div class="p-5 sm:p-6 space-y-3.5 flex-1 flex flex-col justify-between">
-            <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">${prompt}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
-              ${item.opts.map((op, i) => `
-                <button type="button" onclick="checkPractice(${idx}, ${i})" class="p-3 rounded-xl bg-[#F0F7FA] dark:bg-[#071628] border border-cyan-500/20 hover:border-cyan-400 text-left transition">${op}</button>
-              `).join('')}
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400">Your Sentence</span>
+                <button type="button" onclick="clearSbWord(${idx})" class="text-xs font-bold text-slate-500 hover:text-rose-500">Clear</button>
+              </div>
+              <div class="min-h-[48px] p-3 rounded-2xl bg-[#F0F7FA] dark:bg-[#071628] border border-dashed border-cyan-500/35 flex flex-wrap gap-2 items-center">
+                ${trayHtml}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${bankHtml}
+              </div>
             </div>
             ${fbHtml}
           </div>
@@ -1168,54 +1281,62 @@
       `;
     }
 
-    function renderPractice() {
-      document.getElementById('prHeading').textContent = LEVEL_META[currentLevel].prHeading;
-      document.getElementById('prStreakBadge').textContent = `STREAK: ${prStreak} 🔥`;
-      document.getElementById('practiceGrid').innerHTML = PRACTICE_ITEMS.map((item, idx) => buildPracticeCardHtml(item, idx, false)).join('');
+    function renderBuilderStage() {
+      document.getElementById('builderHeading').textContent = LEVEL_META[currentLevel].builderHeading;
+      document.getElementById('sbGrid').innerHTML = BUILDER_ITEMS.map((item, idx) => buildBuilderCardHtml(item, idx, false)).join('');
 
-      prCardIdx = ((prCardIdx % PRACTICE_ITEMS.length) + PRACTICE_ITEMS.length) % PRACTICE_ITEMS.length;
-      const cur = PRACTICE_ITEMS[prCardIdx];
-      document.getElementById('practiceSingleBox').innerHTML = `
+      sbCardIdx = ((sbCardIdx % BUILDER_ITEMS.length) + BUILDER_ITEMS.length) % BUILDER_ITEMS.length;
+      const cur = BUILDER_ITEMS[sbCardIdx];
+      document.getElementById('sbSingleBox').innerHTML = `
         <div class="space-y-4">
-          ${buildPracticeCardHtml(cur, prCardIdx, true)}
+          ${buildBuilderCardHtml(cur, sbCardIdx, true)}
           <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-2xl px-4 py-3 shadow-sm">
-            <button type="button" onclick="prCardIdx--; renderPractice();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Prev Card</button>
-            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">CARD ${prCardIdx + 1} / ${PRACTICE_ITEMS.length}</span>
-            <button type="button" onclick="prCardIdx++; renderPractice();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+            <button type="button" onclick="sbCardIdx--; renderBuilderStage();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Prev Card</button>
+            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">CARD ${sbCardIdx + 1} / ${BUILDER_ITEMS.length}</span>
+            <button type="button" onclick="sbCardIdx++; renderBuilderStage();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
           </div>
         </div>
       `;
       lucide.createIcons();
     }
 
-    window.setPracticeView = (mode) => {
-      document.getElementById('practiceSingleBox').classList.toggle('hidden', mode !== 'single');
-      const g = document.getElementById('practiceGrid');
+    window.setSbView = (mode) => {
+      document.getElementById('sbSingleBox').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('sbGrid');
       g.classList.toggle('hidden', mode !== 'grid');
       g.classList.toggle('grid', mode === 'grid');
-      document.getElementById('btnPrSingle').className = mode === 'single'
+      document.getElementById('btnSbSingle').className = mode === 'single'
         ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
         : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      document.getElementById('btnPrAll').className = mode === 'grid'
+      document.getElementById('btnSbAll').className = mode === 'grid'
         ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
         : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      renderPractice();
+      renderBuilderStage();
     };
 
-    window.checkPractice = (idx, picked) => {
-      const item = PRACTICE_ITEMS[idx];
-      const why = currentLevel === 'A1' ? item.whyA1 : item.whyA2;
-      if (picked === item.ans) {
-        if (!prSolvedSet.has(idx)) {
-          prSolvedSet.add(idx);
-          prStreak++;
+    window.addSbWord = (idx, tIdx) => {
+      const tiles = getSbTiles(BUILDER_ITEMS[idx]);
+      if (!sbPickedMap[idx]) sbPickedMap[idx] = [];
+      if (sbPickedMap[idx].some(p => p.tIdx === tIdx)) return;
+      sbPickedMap[idx].push({ tIdx, word: tiles[tIdx] });
+      renderBuilderStage();
+      if (sbPickedMap[idx].length === tiles.length) {
+        const built = sbPickedMap[idx].map(p => p.word).join(' ').toLowerCase();
+        if (built === getSbTarget(BUILDER_ITEMS[idx])) {
+          speakText(sbPickedMap[idx].map(p => p.word).join(' '));
         }
-        prFeedbackMap[idx] = { ok: true, msg: `✓ Correct! ${why}` };
-      } else {
-        prStreak = 0;
-        prFeedbackMap[idx] = { ok: false, msg: `✗ Try again. ${why}` };
       }
-      renderPractice();
+    };
+
+    window.removeSbWord = (idx, pos) => {
+      if (!sbPickedMap[idx]) return;
+      sbPickedMap[idx].splice(pos, 1);
+      renderBuilderStage();
+    };
+
+    window.clearSbWord = (idx) => {
+      sbPickedMap[idx] = [];
+      renderBuilderStage();
     };
 
     // ==================== 07: POSSESSIVE RUSH GAME ====================
@@ -1434,8 +1555,8 @@
       renderQ(qIdx);
       renderGrammarStage();
       renderVocabStage();
-      renderContextStage();
-      renderPractice();
+      renderSpotStage();
+      renderBuilderStage();
       renderRush();
       updateShortCount();
       lucide.createIcons();

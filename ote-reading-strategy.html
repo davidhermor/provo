@@ -256,7 +256,7 @@
       </div>
     </section>
 
-    <!-- ==================== 06: EXTRA PRACTICE & TRAP RADAR ==================== -->
+   <!-- ==================== 06: EXTRA PRACTICE & TRAP RADAR ==================== -->
     <section data-stage="5" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-sky-500/20 dark:border-sky-400/20 pb-3">
         <div>
@@ -315,13 +315,13 @@
         </div>
       </div>
 
-      <!-- Tab 2: 4 Connector Drills -->
+      <!-- Tab 2: 4 Connector Drills (Paraphrased / Synonym Logic) -->
       <div id="panelS6Connectors" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
       <!-- Tab 3: 6 Quick Tips -->
       <div id="panelS6Tips" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
-
+    
     <!-- ==================== 07: TIMED PASSAGE DRILL ==================== -->
     <section data-stage="6" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-sky-500/20 dark:border-sky-400/20 pb-3">
@@ -1010,44 +1010,47 @@
       document.getElementById('btnToggleTrapWhyLabel').textContent = hidden ? 'Show Why' : 'Hide Why';
     };
 
-    const CONNECTOR_DRILLS = [
+  const CONNECTOR_DRILLS = [
       {
-        q: "1. '_____ the traffic was heavy, we arrived early.'",
-        opts: ["A) Although", "B) Because", "C) Unless"],
+        q: "1. '_____ the highway was packed, we got to the station ahead of time.'",
+        opts: ["A) Even though", "B) Since", "C) Unless"],
         ans: "A",
-        why: "‘Although’ shows contrast."
+        why: "‘Even though’ signals a contrast between heavy traffic and arriving ahead of time."
       },
       {
-        q: "2. 'She walked _____ taking the bus.'",
-        opts: ["A) instead of", "B) however", "C) rarely"],
+        q: "2. 'She went on foot _____ taking the crowded bus.'",
+        opts: ["A) rather than", "B) therefore", "C) hardly"],
         ans: "A",
-        why: "‘Instead of + -ing’ means choosing one thing over another."
+        why: "‘Rather than’ expresses choosing one option over another, just like ‘instead of’."
       },
       {
-        q: "3. 'The class moved online; _____, the schedule stayed the same.'",
-        opts: ["A) however", "B) although", "C) despite"],
+        q: "3. 'The session was moved online; _____, the start time stayed unchanged.'",
+        opts: ["A) yet", "B) so", "C) while"],
         ans: "A",
-        why: "‘However’ introduces a contrast after a break."
+        why: "‘Yet’ introduces a contrast after a semicolon, similar to ‘however’."
       },
       {
-        q: "4. '_____ the cold weather, they went for a walk.'",
-        opts: ["A) Despite", "B) Yet", "C) Mainly"],
+        q: "4. '_____ the chilly wind, the group walked along the coast.'",
+        opts: ["A) In spite of", "B) Because of", "C) Mainly"],
         ans: "A",
-        why: "‘Despite + noun phrase’ works before the main clause."
+        why: "‘In spite of’ is a natural synonym of ‘despite’ before a noun phrase."
       }
     ];
 
     function renderConnectorDrills() {
       document.getElementById('panelS6Connectors').innerHTML = CONNECTOR_DRILLS.map((item, idx) => `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 dark:border-sky-400/25 rounded-3xl p-5 space-y-3 shadow-md">
-          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
-          <div class="space-y-1.5">
-            ${item.opts.map(op => {
-              const letter = op[0];
-              return `<button type="button" onclick="checkConnDrill(${idx}, '${letter}')" class="w-full text-left px-3.5 py-2 rounded-xl bg-[#F0F6FA] dark:bg-[#071627] hover:border-sky-400 border-[1.5px] border-sky-500/20 dark:border-sky-400/20 text-xs sm:text-sm font-medium transition">${op}</button>`;
-            }).join('')}
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 dark:border-sky-400/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Connector practice notes" class="h-28 w-full object-cover" loading="lazy" />
+          <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+            <p class="text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+            <div class="space-y-1.5">
+              ${item.opts.map(op => {
+                const letter = op[0];
+                return `<button type="button" onclick="checkConnDrill(${idx}, '${letter}')" class="w-full text-left px-3.5 py-2 rounded-xl bg-[#F0F6FA] dark:bg-[#071627] hover:border-sky-400 border-[1.5px] border-sky-500/20 dark:border-sky-400/20 text-xs sm:text-sm font-medium transition">${op}</button>`;
+              }).join('')}
+            </div>
+            <div id="cdFb${idx}" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
           </div>
-          <div id="cdFb${idx}" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
         </div>
       `).join('');
     }

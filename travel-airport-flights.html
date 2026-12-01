@@ -29,7 +29,7 @@
 </head>
 <body class="bg-[#FFF7ED] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-    <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-orange-400/35 shadow-md">
+  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-orange-400/35 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
       <!-- Fila 1 izquierda: Logo + Píldora del tema -->
       <div class="flex items-center gap-2 min-w-0 order-1">
@@ -37,12 +37,12 @@
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
-            class="h-7 sm:h-8 w-auto object-contain block"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
             onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2 sm:px-2.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-300/45 text-orange-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap truncate max-w-[105px] sm:max-w-none">
+        <span class="px-2 sm:px-2.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-300/45 text-orange-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap truncate max-w-[105px] sm:max-w-none leading-none">
           TRAVEL
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-orange-200">
@@ -58,7 +58,6 @@
 
       <!-- Fila 1 derecha: Selector de nivel A1-A2/B1-B2 + Botones -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
-        <!-- Global Multilevel Switch -->
         <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Lesson Level">
           <button id="lvlBtnA" type="button" onclick="setTravelLevel('A')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-orange-500 text-slate-950 transition">A1–A2</button>
           <button id="lvlBtnB" type="button" onclick="setTravelLevel('B')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B1–B2</button>
@@ -164,7 +163,7 @@
       </div>
     </section>
 
-    <!-- ==================== 02: CONVERSATION QUESTIONS + VOICE RECORDER ==================== -->
+    <!-- ==================== 02: CONVERSATION QUESTIONS + INSTANT AI SPEAKING CHECK ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-500/20 pb-3">
         <div>
@@ -177,89 +176,116 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 shadow-xl max-w-4xl mx-auto w-full">
-        <div id="cqPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl overflow-hidden shadow-xl flex flex-col">
+          <div id="cqPhotoBox" class="h-56 bg-[#091726] relative overflow-hidden"></div>
 
-        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span id="cqBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">QUESTION 1 / 8</span>
-                <span id="cqTag" class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-bold"></span>
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="cqBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">QUESTION 1 / 8</span>
+                  <span id="cqTag" class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-bold"></span>
+                </div>
+                <button type="button" onclick="speakCq()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>Listen</span>
+                </button>
               </div>
-              <button type="button" onclick="speakCq()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                <span>Listen</span>
-              </button>
+
+              <h3 id="cqQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+              <p id="cqFollow" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+
+              <div>
+                <button type="button" onclick="document.getElementById('cqStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-300 hover:underline">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Helpful Starters</span>
+                </button>
+                <div id="cqStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/20 text-xs space-y-1"></div>
+              </div>
             </div>
 
-            <h3 id="cqQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-            <p id="cqFollow" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
-
-            <div>
-              <button type="button" onclick="document.getElementById('cqStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-300 hover:underline">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span>Helpful Starters</span>
-              </button>
-              <div id="cqStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/20 text-xs space-y-1"></div>
-            </div>
-
-            <!-- Voice Note Recorder -->
-            <div class="p-4 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/20 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-300">Voice Note Answer</span>
-                <span id="recTimer" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Ready</span>
-              </div>
-
-              <input
-                id="apStudentName"
-                type="text"
-                placeholder="Your name (e.g. Elena Ruiz)"
-                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-orange-400"
-              />
-
-              <div class="flex flex-wrap items-center gap-2">
-                <button
-                  id="btnRecStart"
-                  type="button"
-                  onclick="startVoiceRec()"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
-                >
-                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-                  <span>Record</span>
-                </button>
-                <button
-                  id="btnRecStop"
-                  type="button"
-                  onclick="stopVoiceRec()"
-                  disabled
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-700 disabled:opacity-40 text-white text-xs font-bold transition"
-                >
-                  <i data-lucide="square" class="w-3.5 h-3.5"></i>
-                  <span>Stop</span>
-                </button>
-                <button
-                  id="btnSendAudioDrive"
-                  type="button"
-                  onclick="sendAudioToDrive()"
-                  disabled
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#002B5C] hover:bg-orange-600 disabled:opacity-40 text-white text-xs font-bold transition"
-                >
-                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                  <span id="sendAudioLabel">Send Audio to Teacher</span>
-                </button>
-              </div>
-
-              <audio id="recPlayback" controls class="hidden w-full h-9"></audio>
-              <div id="recFeedback" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="stepCq(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+              <div id="cqDots" class="flex flex-wrap gap-1"></div>
+              <button type="button" onclick="stepCq(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
             </div>
           </div>
+        </div>
 
-          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="stepCq(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-            <div id="cqDots" class="flex flex-wrap gap-1"></div>
-            <button type="button" onclick="stepCq(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+        <!-- Instant AI Speaking Check & Local Download -->
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-6 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">Speaking Check · Instant AI</span>
+            <span id="recTimer" class="font-mono text-xs font-extrabold text-slate-500 dark:text-slate-400">00:00</span>
           </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Record your answer, get structured feedback right away, or save the audio locally.</p>
+
+          <input
+            id="apStudentName"
+            type="text"
+            placeholder="Your name (optional, for file name)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF7ED] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-orange-400"
+          />
+
+          <div class="flex items-center gap-2">
+            <button
+              id="btnRecStart"
+              type="button"
+              onclick="startVoiceRec()"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+              <span>Record</span>
+            </button>
+            <button
+              id="btnRecStop"
+              type="button"
+              onclick="stopVoiceRec()"
+              disabled
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-700 disabled:opacity-40 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>
+              <span>Stop</span>
+            </button>
+            <button
+              id="btnClearAudio"
+              type="button"
+              onclick="clearVoiceRec()"
+              disabled
+              class="p-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40"
+              title="Discard"
+            >
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <audio id="recPlayback" controls class="hidden w-full h-9 rounded-xl"></audio>
+
+          <div class="flex gap-2">
+            <button
+              id="btnCheckAudioAi"
+              type="button"
+              onclick="checkAudioWithAi()"
+              disabled
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-orange-600 disabled:opacity-40 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="checkAudioLabel">Check Speaking</span>
+            </button>
+            <button
+              id="btnDownloadAudio"
+              type="button"
+              onclick="downloadVoiceRec()"
+              disabled
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold transition"
+            >
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Save</span>
+            </button>
+          </div>
+
+          <div id="recFeedback" class="hidden space-y-2.5"></div>
         </div>
       </div>
     </section>
@@ -322,7 +348,7 @@
       </div>
     </section>
 
-    <!-- ==================== 05: MULTILEVEL REQUESTS & GRAMMAR MATRIX ==================== -->
+    <!-- ==================== 05: MULTILEVEL REQUESTS & GRAMMAR MATRIX (VISUAL + CARD BY CARD) ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-500/20 pb-3">
         <div>
@@ -334,16 +360,17 @@
 
       <div id="phraseTipsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
 
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-6 sm:p-8 space-y-4 shadow-lg">
+      <!-- Card-by-Card Grammar Drill -->
+      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto w-full space-y-5 shadow-lg">
         <div class="flex items-center justify-between gap-2">
           <h3 id="gramPracticeTitle" class="text-lg font-extrabold text-[#002B5C] dark:text-white"></h3>
           <span id="gramScorePill" class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-extrabold">0 / 6</span>
         </div>
-        <div id="gramDrillList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div id="gramDrillCardBox"></div>
       </div>
     </section>
 
-    <!-- ==================== 06: INTERACTIVE AIRPORT SIMULATOR ==================== -->
+    <!-- ==================== 06: INTERACTIVE AIRPORT SIMULATOR (WITH VISUAL CUES) ==================== -->
     <section data-stage="5" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-500/20 pb-3">
         <div>
@@ -358,25 +385,32 @@
         </div>
       </div>
 
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-6 sm:p-9 max-w-4xl mx-auto w-full space-y-6 shadow-xl">
-        <div class="flex items-center justify-between gap-2">
-          <span id="simRoundBadge" class="px-3.5 py-1 rounded-full bg-orange-600 text-white text-xs font-extrabold">STEP 1 / 6</span>
-          <span id="simLevelTag" class="text-xs font-bold text-slate-500 dark:text-slate-400"></span>
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 shadow-xl max-w-4xl mx-auto w-full">
+        <div id="simPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
 
-        <h3 id="simPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-        <div id="simOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        <div id="simFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="simRoundBadge" class="px-3.5 py-1 rounded-full bg-orange-600 text-white text-xs font-extrabold">STEP 1 / 6</span>
+              <span id="simLevelTag" class="text-xs font-bold text-slate-500 dark:text-slate-400"></span>
+            </div>
 
-        <div class="flex justify-end">
-          <button type="button" onclick="nextSimRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-orange-600 text-white text-xs sm:text-sm font-bold">
-            Next Step →
-          </button>
+            <h3 id="simPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="simOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="simFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+            <button type="button" onclick="stepSim(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+            <button type="button" onclick="nextSimRound()" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-[#002B5C] to-orange-600 text-white text-xs sm:text-sm font-bold">
+              Next Step →
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 07: 8 REAL AIRPORT ROLE-PLAYS ==================== -->
+    <!-- ==================== 07: 8 REAL AIRPORT ROLE-PLAYS (HIDDEN MODEL + AI CHECK) ==================== -->
     <section data-stage="6" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-500/20 pb-3">
         <div>
@@ -389,61 +423,194 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 shadow-xl max-w-4xl mx-auto w-full">
-        <div id="apPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl overflow-hidden shadow-xl flex flex-col">
+          <div id="apPhotoBox" class="h-52 bg-[#091726] relative overflow-hidden"></div>
 
-        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span id="apBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">SITUATION 1 / 8</span>
-                <span id="apTag" class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-bold"></span>
-              </div>
-              <button type="button" onclick="speakApPrompt()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                <span>Listen</span>
-              </button>
-            </div>
-
-            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">Staff / Situation Prompt</div>
-              <p id="apStaffLine" class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white mt-0.5"></p>
-            </div>
-
-            <h3 id="apTask" class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-
-            <div class="p-4 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/25 space-y-2">
-              <div class="flex items-center justify-between">
-                <span id="apModelLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-300"></span>
-                <button type="button" onclick="speakApModel()" class="text-xs font-bold text-orange-700 dark:text-orange-300 hover:underline inline-flex items-center gap-1">
-                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Hear Answer
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="apBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">SITUATION 1 / 8</span>
+                  <span id="apTag" class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-bold"></span>
+                </div>
+                <button type="button" onclick="speakApPrompt()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>Listen</span>
                 </button>
               </div>
-              <p id="apModelAnswer" class="text-sm font-semibold text-slate-800 dark:text-slate-100"></p>
-              <p id="apAltTip" class="text-xs text-slate-500 dark:text-slate-400"></p>
+
+              <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">Staff / Situation Prompt</div>
+                <p id="apStaffLine" class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white mt-0.5"></p>
+              </div>
+
+              <h3 id="apTask" class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+
+              <!-- Hidden Example Answer Box -->
+              <div class="p-4 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/25 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="apModelLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-300"></span>
+                  <button
+                    id="btnToggleApModel"
+                    type="button"
+                    onclick="toggleApModelAnswer()"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-orange-500/30 text-xs font-bold text-orange-700 dark:text-orange-300 hover:bg-orange-500/10 transition"
+                  >
+                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                    <span id="toggleApModelLabel">Show Example Answer</span>
+                  </button>
+                </div>
+
+                <div id="apModelReveal" class="hidden space-y-2 pt-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <p id="apModelAnswer" class="text-sm font-semibold text-slate-800 dark:text-slate-100"></p>
+                    <button type="button" onclick="speakApModel()" class="text-xs font-bold text-orange-700 dark:text-orange-300 hover:underline inline-flex items-center gap-1 shrink-0">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Hear
+                    </button>
+                  </div>
+                  <p id="apAltTip" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="stepAp(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+              <div id="apDots" class="flex flex-wrap gap-1"></div>
+              <button type="button" onclick="stepAp(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
             </div>
           </div>
+        </div>
 
-          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="stepAp(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-            <div id="apDots" class="flex flex-wrap gap-1"></div>
-            <button type="button" onclick="stepAp(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+        <!-- Stage 07 Instant AI Speaking Check -->
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-6 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">Role-Play Check · Instant AI</span>
+            <span id="rpTimer" class="font-mono text-xs font-extrabold text-slate-500 dark:text-slate-400">00:00</span>
           </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Try speaking your response before revealing the example, then check it with AI.</p>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="btnRpStart"
+              type="button"
+              onclick="startRpRec()"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+              <span>Record</span>
+            </button>
+            <button
+              id="btnRpStop"
+              type="button"
+              onclick="stopRpRec()"
+              disabled
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-700 disabled:opacity-40 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>
+              <span>Stop</span>
+            </button>
+            <button
+              id="btnRpClear"
+              type="button"
+              onclick="clearRpRec()"
+              disabled
+              class="p-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40"
+              title="Discard"
+            >
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <audio id="rpPlayback" controls class="hidden w-full h-9 rounded-xl"></audio>
+
+          <div class="flex gap-2">
+            <button
+              id="btnCheckRpAi"
+              type="button"
+              onclick="checkRpWithAi()"
+              disabled
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-orange-600 disabled:opacity-40 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="checkRpLabel">Check Speaking</span>
+            </button>
+            <button
+              id="btnRpDownload"
+              type="button"
+              onclick="downloadRpRec()"
+              disabled
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold transition"
+            >
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Save</span>
+            </button>
+          </div>
+
+          <div id="rpFeedback" class="hidden space-y-2.5"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 08: TRAVEL DILEMMAS (ONE BY ONE) ==================== -->
+    <!-- ==================== 08: TRAVEL DILEMMAS + OPINION WRITING & AI CHECK ==================== -->
     <section data-stage="7" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-500/20 pb-3">
         <div>
-          <span id="s8SubBadge" class="text-xs font-bold tracking-widest text-orange-600 dark:text-orange-400 uppercase">Stage 08 · Travel Dilemmas (A1–A2)</span>
+          <span id="s8SubBadge" class="text-xs font-bold tracking-widest text-orange-600 dark:text-orange-400 uppercase">Stage 08 · Travel Dilemmas &amp; Opinion (A1–A2)</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">What Kind of Traveler Are You? (4 Dilemmas)</h2>
         </div>
         <span class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-extrabold">1 Dilemma at a Time</span>
       </div>
 
       <div id="debateSingleBox" class="max-w-4xl mx-auto w-full"></div>
+
+      <!-- Opinion Writing & Instant AI Check -->
+      <div class="max-w-4xl mx-auto w-full bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">Your Opinion Note · Instant AI</span>
+            <h3 id="opinionPromptTitle" class="text-lg font-extrabold text-[#002B5C] dark:text-white mt-0.5"></h3>
+          </div>
+          <span id="opinionWordBadge" class="px-3 py-1 rounded-full bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/20 text-xs font-extrabold">0 WORDS</span>
+        </div>
+
+        <textarea
+          id="opinionTextarea"
+          rows="4"
+          placeholder="Write your opinion and explain why..."
+          class="w-full p-4 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border-[1.5px] border-orange-500/20 text-sm leading-relaxed outline-none focus:border-orange-400 resize-y"
+        ></textarea>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnCheckOpinionAi"
+            type="button"
+            onclick="checkOpinionWithAi()"
+            class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-orange-600 text-white text-xs font-bold transition"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span id="checkOpinionLabel">Check Opinion</span>
+          </button>
+          <button
+            type="button"
+            onclick="downloadOpinionTxt()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+          >
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download .TXT</span>
+          </button>
+          <button
+            type="button"
+            onclick="copyOpinionText()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+          >
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copy</span>
+          </button>
+        </div>
+
+        <div id="opinionFeedbackBox" class="hidden space-y-2.5"></div>
+      </div>
 
       <div class="max-w-4xl mx-auto w-full p-5 rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
         <div class="space-y-1">
@@ -478,7 +645,7 @@
   </footer>
 
   <script>
-    const DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwBcX7Z4aABKplkUkpYvM2wEnsBHhWCZzi7dFGDkeUarkXwv-RRI0JXAPDakjkrCrBc/exec";
+    const AI_COACH_URL = "https://script.google.com/macros/s/AKfycbxWQbXuStByDOvFa7iZz37bM7ILQ-KxysRZy8HKCpLZRNfW3juOI7FzlALYfRqCKIc/exec";
 
     const STAGES = [
       "01 · TRIP BRIEFING",
@@ -488,15 +655,57 @@
       "05 · PHRASE UPGRADE",
       "06 · SIMULATOR",
       "07 · ROLE-PLAYS",
-      "08 · TRAVEL DILEMMAS"
+      "08 · DILEMMAS & OPINION"
     ];
 
     let currentStage = 0;
     let travelLevel = 'A'; // 'A' = A1-A2 Survival, 'B' = B1-B2 Confident
     const stageSections = document.querySelectorAll('.stage');
 
+    function getLevelLabel() {
+      return travelLevel === 'A' ? 'A1–A2' : 'B1–B2';
+    }
+
+    function splitFeedbackBullets(text) {
+      if (!text) return [];
+      const parts = text
+        .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ])/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      return parts.length > 1 ? parts : [text.trim()];
+    }
+
+    function buildStructuredFeedbackCard({ title, level, transcript, feedback, improved, upgrade }) {
+      const points = splitFeedbackBullets(feedback);
+      const bestLine = improved || upgrade || '';
+      const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
+
+      return `
+        <div class="p-4 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/25 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-orange-500/15">
+            <span class="font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 font-extrabold">${level}</span>
+          </div>
+          ${transcript ? `
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
+              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            </div>
+          ` : ''}
+          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-orange-600 dark:text-orange-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          </ul>
+          ${bestLine ? `
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+              <span>${bestLine}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
     function syncLevelBadges() {
-      const tag = travelLevel === 'A' ? 'A1–A2' : 'B1–B2';
+      const tag = getLevelLabel();
       const heroBadge = document.getElementById('heroModeBadge');
       if (heroBadge) {
         heroBadge.innerHTML = `<i data-lucide="plane" class="w-4 h-4"></i><span>${
@@ -522,7 +731,7 @@
       const s7 = document.getElementById('s7SubBadge');
       if (s7) s7.textContent = `Stage 07 · Real Airport Role-Plays (${tag})`;
       const s8 = document.getElementById('s8SubBadge');
-      if (s8) s8.textContent = `Stage 08 · Travel Dilemmas (${tag})`;
+      if (s8) s8.textContent = `Stage 08 · Travel Dilemmas & Opinion (${tag})`;
     }
 
     function refreshAllStagesForLevel() {
@@ -648,7 +857,22 @@
       window.speechSynthesis.speak(u);
     }
 
-    // ==================== 02: CONVERSATION QUESTIONS ====================
+    function fmtClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve((reader.result || '').toString().split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    // ==================== 02: CONVERSATION QUESTIONS + AI SPEAKING CHECK ====================
     const CQ_CARDS = [
       {
         tag: "Flight Experience",
@@ -759,7 +983,6 @@
       speakText(`${travelLevel === 'A' ? c.qA : c.qB} ${travelLevel === 'A' ? c.followA : c.followB}`);
     };
 
-    // Voice Recorder + Drive Upload
     const apNameInput = document.getElementById('apStudentName');
     apNameInput.value = localStorage.getItem('provoStudentName') || '';
     apNameInput.addEventListener('input', () => localStorage.setItem('provoStudentName', apNameInput.value.trim()));
@@ -771,18 +994,19 @@
     let recInterval = null;
     let recSecs = 0;
 
-    function showRecFb(msg, ok = true) {
+    function showRecCard(html) {
       const box = document.getElementById('recFeedback');
       box.classList.remove('hidden');
-      box.className = ok
-        ? 'text-xs font-bold p-2.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-        : 'text-xs font-bold p-2.5 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300';
-      box.textContent = msg;
+      box.innerHTML = html;
     }
 
     window.startVoiceRec = async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return showRecFb('Microphone recording is not supported in this browser.', false);
+        return showRecCard(buildStructuredFeedbackCard({
+          title: 'Speaking Check',
+          level: getLevelLabel(),
+          feedback: 'Microphone recording is not supported in this browser.'
+        }));
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -801,24 +1025,34 @@
           const audioEl = document.getElementById('recPlayback');
           audioEl.src = URL.createObjectURL(recordedBlob);
           audioEl.classList.remove('hidden');
-          document.getElementById('btnSendAudioDrive').disabled = false;
-          showRecFb('✓ Recording ready! Listen to check or send it to your teacher.', true);
+          document.getElementById('btnCheckAudioAi').disabled = false;
+          document.getElementById('btnDownloadAudio').disabled = false;
+          document.getElementById('btnClearAudio').disabled = false;
+          showRecCard(buildStructuredFeedbackCard({
+            title: 'Speaking Check',
+            level: getLevelLabel(),
+            feedback: 'Audio recorded. Click Check Speaking for AI feedback or Save to download it.'
+          }));
         };
 
         mediaRec.start();
         recSecs = 0;
-        document.getElementById('recTimer').textContent = 'Recording: 0s';
+        document.getElementById('recTimer').textContent = '00:00';
         document.getElementById('btnRecStart').disabled = true;
         document.getElementById('btnRecStop').disabled = false;
-        document.getElementById('btnSendAudioDrive').disabled = true;
+        document.getElementById('btnCheckAudioAi').disabled = true;
         document.getElementById('recFeedback').classList.add('hidden');
 
         recInterval = setInterval(() => {
           recSecs++;
-          document.getElementById('recTimer').textContent = `Recording: ${recSecs}s`;
+          document.getElementById('recTimer').textContent = fmtClock(recSecs);
         }, 1000);
       } catch (err) {
-        showRecFb('Please allow microphone access to record your answer.', false);
+        showRecCard(buildStructuredFeedbackCard({
+          title: 'Speaking Check',
+          level: getLevelLabel(),
+          feedback: 'Please allow microphone access to record your answer.'
+        }));
       }
     };
 
@@ -827,62 +1061,86 @@
         mediaRec.stop();
       }
       clearInterval(recInterval);
-      document.getElementById('recTimer').textContent = `Recorded (${recSecs}s)`;
       document.getElementById('btnRecStart').disabled = false;
       document.getElementById('btnRecStop').disabled = true;
     };
 
-    window.sendAudioToDrive = async () => {
-      const studentName = apNameInput.value.trim();
-      if (!studentName) {
-        showRecFb('Enter your name first before sending.', false);
-        apNameInput.focus();
-        return;
-      }
-      if (!recordedBlob) {
-        return showRecFb('Record your voice answer first.', false);
-      }
+    window.clearVoiceRec = () => {
+      recordedBlob = null;
+      audioChunks = [];
+      const audioEl = document.getElementById('recPlayback');
+      audioEl.src = '';
+      audioEl.classList.add('hidden');
+      document.getElementById('recTimer').textContent = '00:00';
+      document.getElementById('btnCheckAudioAi').disabled = true;
+      document.getElementById('btnDownloadAudio').disabled = true;
+      document.getElementById('btnClearAudio').disabled = true;
+      document.getElementById('recFeedback').classList.add('hidden');
+    };
 
-      const sendBtn = document.getElementById('btnSendAudioDrive');
-      const sendLabel = document.getElementById('sendAudioLabel');
-      sendBtn.disabled = true;
-      sendLabel.textContent = 'Sending...';
+    window.downloadVoiceRec = () => {
+      if (!recordedBlob) return;
+      const student = (apNameInput.value.trim() || 'Student').replace(/\s+/g, '_');
+      const ext = recordedMime.includes('mp4') ? 'm4a' : recordedMime.includes('ogg') ? 'ogg' : 'webm';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(recordedBlob);
+      a.download = `PROVO-Travel-${getLevelLabel()}-${student}-Q${cqIdx + 1}.${ext}`;
+      a.click();
+    };
 
-      try {
-        const reader = new FileReader();
-        reader.onloadend = async () => {
-          const base64Data = (reader.result || '').toString().split(',')[1] || '';
-          try {
-            const res = await fetch(DRIVE_UPLOAD_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                studentName,
-                lessonTitle: `Travel-Airport-Lvl${travelLevel}`,
-                questionNumber: cqIdx + 1,
-                mimeType: recordedMime,
-                audioBase64: base64Data
-              })
-            });
-            const data = await res.json();
-            if (data.status === 'ok') {
-              showRecFb(`✓ Voice note sent to teacher (${data.fileName})!`, true);
-            } else {
-              throw new Error(data.message || 'Upload error');
-            }
-          } catch (e) {
-            showRecFb('Could not send automatically. Check your internet connection and try again.', false);
-          } finally {
-            sendBtn.disabled = false;
-            sendLabel.textContent = 'Send Audio to Teacher';
+    window.checkAudioWithAi = async () => {
+      if (!recordedBlob) return;
+      const btn = document.getElementById('btnCheckAudioAi');
+      const lbl = document.getElementById('checkAudioLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const c = CQ_CARDS[cqIdx];
+      const promptText = travelLevel === 'A' ? c.qA : c.qB;
+      const b64 = await blobToBase64(recordedBlob);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'audio_check',
+              lesson: 'Travel: Airport & Flights',
+              level: getLevelLabel(),
+              prompt: `${c.tag}: ${promptText}`,
+              durationSeconds: recSecs,
+              mimeType: recordedMime,
+              audioBase64: b64
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showRecCard(buildStructuredFeedbackCard({
+              title: 'Speaking Check',
+              level: data.levelEstimate || getLevelLabel(),
+              transcript: data.transcript || '',
+              feedback: data.feedback,
+              upgrade: data.upgrade || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check Speaking';
+            return;
           }
-        };
-        reader.readAsDataURL(recordedBlob);
-      } catch (e) {
-        sendBtn.disabled = false;
-        sendLabel.textContent = 'Send Audio to Teacher';
-        showRecFb('Error preparing audio file.', false);
+        } catch (e) {
+          // Fall through to local guidance
+        }
       }
+
+      const starter = (travelLevel === 'A' ? c.startersA[0] : c.startersB[0]).replace(/^•\s*/, '');
+      showRecCard(buildStructuredFeedbackCard({
+        title: 'Speaking Check',
+        level: `${getLevelLabel()} · Local`,
+        feedback: `Captured ${fmtClock(recSecs)} for ${c.tag}. Answer the prompt directly and include clear travel vocabulary.`,
+        upgrade: starter
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check Speaking';
     };
 
     // ==================== 03: 12 AIRPORT VOCABULARY CARDS ====================
@@ -901,10 +1159,8 @@
       { word: "customs", pos: "noun", meaningA: "Where officers check things you bring into a country.", exA: "Walk through green customs.", meaningB: "The border control point where officials inspect goods brought into a country.", exB: "If you have nothing to declare, take the green customs channel.", photo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
     ];
     let avIdx = 0;
-    let avMode = 'single';
 
     window.setAvMode = (mode) => {
-      avMode = mode;
       document.getElementById('avSingleBox').classList.toggle('hidden', mode !== 'single');
       const g = document.getElementById('avGridBox');
       g.classList.toggle('hidden', mode !== 'grid');
@@ -1072,46 +1328,48 @@
 
     window.speakReadingText = () => speakText(document.getElementById('apReadingBody').innerText);
 
-    // ==================== 05: MULTILEVEL PHRASE & GRAMMAR LAB ====================
+    // ==================== 05: MULTILEVEL PHRASE & CARD-BY-CARD GRAMMAR LAB ====================
     const PHRASE_LAB = {
       A: {
         heading: "Simple & Clear Airport Sentences (A1–A2)",
         pill: "A1–A2 · Everyday Basics",
-        practiceTitle: "Quick Check: Choose the Clear Phrase",
+        practiceTitle: "Card-by-Card Check: Choose the Clear Phrase",
         cards: [
-          { badge: "1. SEATS & BAGS", color: "bg-[#002B5C]", line1: "“Can I have a window seat, please?”", line2: "“I have one bag to check in.”" },
-          { badge: "2. QUESTIONS", color: "bg-orange-700", line1: "“Where is Gate B24?”", line2: "“Is the flight on time?”" },
-          { badge: "3. HELP", color: "bg-orange-600", line1: "“My bag is not here.”", line2: "“Can you help me, please?”" }
+          { badge: "1. SEATS & BAGS", color: "bg-[#002B5C]", icon: "briefcase", line1: "“Can I have a window seat, please?”", line2: "“I have one bag to check in.”" },
+          { badge: "2. QUESTIONS", color: "bg-orange-700", icon: "compass", line1: "“Where is Gate B24?”", line2: "“Is the flight on time?”" },
+          { badge: "3. HELP", color: "bg-orange-600", icon: "life-buoy", line1: "“My bag is not here.”", line2: "“Can you help me, please?”" }
         ],
         drills: [
-          { prompt: "1. Ask for a seat: “________ a window seat, please?”", opts: ["Can I have", "I have"], ans: 0 },
-          { prompt: "2. Ask about a gate: “________ Gate B24?”", opts: ["Where is", "Where are"], ans: 0 },
-          { prompt: "3. Say your bag is late: “My suitcase ________ here.”", opts: ["is not", "are not"], ans: 0 },
-          { prompt: "4. Ask about time: “________ my flight on time?”", opts: ["Is", "Are"], ans: 0 },
-          { prompt: "5. Ask for help: “________ help me, please?”", opts: ["Can you", "You can"], ans: 0 },
-          { prompt: "6. Say where you go: “I am ________ to London.”", opts: ["flying", "fly"], ans: 0 }
+          { prompt: "1. Ask for a seat: “________ a window seat, please?”", opts: ["Can I have", "I have"], ans: 0, why: "Use 'Can I have...' to ask politely for something." },
+          { prompt: "2. Ask about a gate: “________ Gate B24?”", opts: ["Where is", "Where are"], ans: 0, why: "A single gate takes singular 'Where is'." },
+          { prompt: "3. Say your bag is late: “My suitcase ________ here.”", opts: ["is not", "are not"], ans: 0, why: "'My suitcase' is singular, so use 'is not'." },
+          { prompt: "4. Ask about time: “________ my flight on time?”", opts: ["Is", "Are"], ans: 0, why: "'My flight' is singular, so start with 'Is'." },
+          { prompt: "5. Ask for help: “________ help me, please?”", opts: ["Can you", "You can"], ans: 0, why: "Invert 'Can you' to ask for help." },
+          { prompt: "6. Say where you go: “I am ________ to London.”", opts: ["flying", "fly"], ans: 0, why: "After 'I am', use '-ing' ('flying') for a plan/action now." }
         ]
       },
       B: {
         heading: "Natural & Polite Travel Expressions (B1–B2)",
         pill: "B1–B2 · Polite & Nuanced",
-        practiceTitle: "Quick Check: Choose the Natural B1–B2 Phrase",
+        practiceTitle: "Card-by-Card Check: Choose the Natural B1–B2 Phrase",
         cards: [
-          { badge: "1. POLITE REQUESTS", color: "bg-[#002B5C]", line1: "“Would it be possible to switch to an aisle seat?”", line2: "“Do you mind if I put my bag here?”" },
-          { badge: "2. EXPLAINING ISSUES", color: "bg-orange-700", line1: "“My suitcase hasn't appeared on the carousel yet.”", line2: "“I'm worried I might miss my connection.”" },
-          { badge: "3. INDIRECT QUESTIONS", color: "bg-orange-600", line1: "“Could you tell me the quickest way to Gate B42?”", line2: "“Do you know if there's a delay?”" }
+          { badge: "1. POLITE REQUESTS", color: "bg-[#002B5C]", icon: "sparkles", line1: "“Would it be possible to switch to an aisle seat?”", line2: "“Do you mind if I put my bag here?”" },
+          { badge: "2. EXPLAINING ISSUES", color: "bg-orange-700", icon: "alert-circle", line1: "“My suitcase hasn't appeared on the carousel yet.”", line2: "“I'm worried I might miss my connection.”" },
+          { badge: "3. INDIRECT QUESTIONS", color: "bg-orange-600", icon: "help-circle", line1: "“Could you tell me the quickest way to Gate B42?”", line2: "“Do you know if there's a delay?”" }
         ],
         drills: [
-          { prompt: "1. Polite request: “________ to switch to an aisle seat?”", opts: ["Would it be possible", "I want switch"], ans: 0 },
-          { prompt: "2. Unfinished luggage arrival: “My suitcase ________ on the carousel yet.”", opts: ["hasn't appeared", "didn't appeared"], ans: 0 },
-          { prompt: "3. Indirect question: “Could you tell me ________ Gate B24 is?”", opts: ["where", "where is"], ans: 0 },
-          { prompt: "4. Security obligation: “You ________ take liquids out of your carry-on.”", opts: ["have to", "must to"], ans: 0 },
-          { prompt: "5. Passive delay: “Our flight ________ by 45 minutes due to fog.”", opts: ["has been delayed", "has delayed"], ans: 0 },
-          { prompt: "6. Asking permission: “Do you mind ________ I put my backpack here?”", opts: ["if", "that"], ans: 0 }
+          { prompt: "1. Polite request: “________ to switch to an aisle seat?”", opts: ["Would it be possible", "I want switch"], ans: 0, why: "'Would it be possible to + verb' is natural and polite." },
+          { prompt: "2. Unfinished luggage arrival: “My suitcase ________ on the carousel yet.”", opts: ["hasn't appeared", "didn't appeared"], ans: 0, why: "Use Present Perfect negative ('hasn't appeared') with 'yet'." },
+          { prompt: "3. Indirect question: “Could you tell me ________ Gate B24 is?”", opts: ["where", "where is"], ans: 0, why: "In indirect questions, keep statement word order ('where Gate B24 is')." },
+          { prompt: "4. Security obligation: “You ________ take liquids out of your carry-on.”", opts: ["have to", "must to"], ans: 0, why: "Use 'have to' (never 'must to')." },
+          { prompt: "5. Passive delay: “Our flight ________ by 45 minutes due to fog.”", opts: ["has been delayed", "has delayed"], ans: 0, why: "The flight receives the delay, so use passive 'has been delayed'." },
+          { prompt: "6. Asking permission: “Do you mind ________ I put my backpack here?”", opts: ["if", "that"], ans: 0, why: "Use 'Do you mind if...' to ask permission politely." }
         ]
       }
     };
+    let gramCardIdx = 0;
     const gramSolved = {};
+    const gramLastFb = {};
 
     function renderPhraseLab() {
       const p = PHRASE_LAB[travelLevel];
@@ -1120,47 +1378,88 @@
       document.getElementById('gramPracticeTitle').textContent = p.practiceTitle;
 
       document.getElementById('phraseTipsGrid').innerHTML = p.cards.map(c => `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-5 space-y-2 shadow-sm">
-          <span class="px-2.5 py-1 rounded-lg ${c.color} text-white text-xs font-extrabold">${c.badge}</span>
-          <div class="p-3 rounded-xl bg-[#FFF7ED] dark:bg-[#081526] text-xs font-semibold space-y-1">
-            <div>• ${c.line1}</div>
-            <div>• ${c.line2}</div>
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg ${c.color} text-white text-xs font-extrabold">${c.badge}</span>
+            <span class="w-8 h-8 rounded-xl bg-orange-500/15 text-orange-600 dark:text-orange-300 inline-flex items-center justify-center">
+              <i data-lucide="${c.icon}" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FFF7ED] dark:bg-[#081526] text-xs font-semibold space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span>• ${c.line1}</span>
+              <button type="button" onclick="speakText('${c.line1.replace(/[“”']/g, "\\'")}')" class="text-orange-600 dark:text-orange-300 shrink-0" title="Listen"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span>• ${c.line2}</span>
+              <button type="button" onclick="speakText('${c.line2.replace(/[“”']/g, "\\'")}')" class="text-orange-600 dark:text-orange-300 shrink-0" title="Listen"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+            </div>
           </div>
         </div>
       `).join('');
 
-      document.getElementById('gramDrillList').innerHTML = p.drills.map((d, di) => `
-        <div class="p-4 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/20 space-y-2.5">
-          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${d.prompt}</p>
-          <div class="flex flex-wrap gap-2">
+      gramCardIdx = ((gramCardIdx % p.drills.length) + p.drills.length) % p.drills.length;
+      const d = p.drills[gramCardIdx];
+      const key = `${travelLevel}-${gramCardIdx}`;
+      const fbState = gramLastFb[key];
+
+      document.getElementById('gramDrillCardBox').innerHTML = `
+        <div class="p-5 sm:p-6 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/20 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${gramCardIdx + 1} / ${p.drills.length}</span>
+            <div class="flex gap-1">
+              ${p.drills.map((_, i) => `
+                <button type="button" onclick="gramCardIdx=${i}; renderPhraseLab();" class="w-7 h-7 rounded-lg text-xs font-bold ${
+                  i === gramCardIdx ? 'bg-orange-600 text-white' : 'bg-white dark:bg-[#0C1E33] border border-orange-500/20'
+                }">${i + 1}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">${d.prompt}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${d.opts.map((op, oi) => `
-              <button type="button" onclick="pickGram(${di}, ${oi})" class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/25 hover:border-orange-400 text-xs font-bold transition">${op}</button>
+              <button type="button" onclick="pickGram(${gramCardIdx}, ${oi})" class="px-4 py-3 rounded-xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-slate-200 dark:border-sky-400/25 hover:border-orange-400 text-xs sm:text-sm font-bold text-left transition">${op}</button>
             `).join('')}
           </div>
-          <div id="gdFb${di}" class="hidden text-xs font-extrabold"></div>
+
+          ${fbState ? `
+            <div class="p-3 rounded-xl text-xs font-bold ${fbState.ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">
+              ${fbState.msg}
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-orange-500/15">
+            <button type="button" onclick="gramCardIdx--; renderPhraseLab();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
+            <button type="button" onclick="gramCardIdx++; renderPhraseLab();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+          </div>
         </div>
-      `).join('');
+      `;
+
+      const totalForLvl = Object.keys(gramSolved).filter(k => k.startsWith(`${travelLevel}-`)).length;
+      document.getElementById('gramScorePill').textContent = `${totalForLvl} / ${p.drills.length}`;
+      lucide.createIcons();
     }
 
     window.pickGram = (di, oi) => {
       const p = PHRASE_LAB[travelLevel];
-      const fb = document.getElementById(`gdFb${di}`);
-      fb.classList.remove('hidden');
-      if (oi === p.drills[di].ans) {
-        gramSolved[`${travelLevel}-${di}`] = true;
-        fb.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
-        fb.textContent = '✓ Great choice!';
+      const item = p.drills[di];
+      const key = `${travelLevel}-${di}`;
+      if (oi === item.ans) {
+        gramSolved[key] = true;
+        gramLastFb[key] = { ok: true, msg: `✓ Great choice! ${item.why}` };
       } else {
-        fb.className = 'text-xs font-extrabold text-rose-600 dark:text-rose-400';
-        fb.textContent = '✗ Try the other option.';
+        gramLastFb[key] = { ok: false, msg: `✗ Try again. ${item.why}` };
       }
-      const totalForLvl = Object.keys(gramSolved).filter(k => k.startsWith(`${travelLevel}-`)).length;
-      document.getElementById('gramScorePill').textContent = `${totalForLvl} / ${p.drills.length}`;
+      renderPhraseLab();
     };
 
-    // ==================== 06: INTERACTIVE AIRPORT SIMULATOR ====================
+    // ==================== 06: INTERACTIVE AIRPORT SIMULATOR (WITH VISUALS) ====================
     const SIM_ROUNDS = [
       {
+        photo: "https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        visualTag: "CHECK-IN & LUGGAGE",
         promptA: "Step 1: You have one big bag to leave. Where do you go?",
         optsA: ["Baggage drop", "Baggage carousel"],
         whyA: "Baggage drop is for leaving bags.",
@@ -1170,6 +1469,8 @@
         ans: 0
       },
       {
+        photo: "https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        visualTag: "SECURITY CHECKPOINT",
         promptA: "Step 2: You have a big bottle of water at security. What do you do?",
         optsA: ["Drink it or throw it away", "Keep it in your pocket"],
         whyA: "Big liquids cannot pass security.",
@@ -1179,6 +1480,8 @@
         ans: 0
       },
       {
+        photo: "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        visualTag: "DEPARTURE BOARD",
         promptA: "Step 3: Your ticket says Gate A12, but the screen says Gate B08. Where do you go?",
         optsA: ["Gate B08 (on the screen)", "Gate A12"],
         whyA: "The screen shows the new gate.",
@@ -1188,6 +1491,8 @@
         ans: 0
       },
       {
+        photo: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        visualTag: "CABIN SEATING",
         promptA: "Step 4: You want to stand up easily on the plane. Which seat is good?",
         optsA: ["An aisle seat", "A middle seat"],
         whyA: "An aisle seat is next to the walkway.",
@@ -1197,6 +1502,8 @@
         ans: 0
       },
       {
+        photo: "https://images.unsplash.com/photo-1507812984078-917a274065be?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        visualTag: "GATE TRANSFER",
         promptA: "Step 5: You have little time for your next flight. What do you ask?",
         optsA: ["“Where is Gate B42? My flight is soon.”", "“Where is the café?”"],
         whyA: "Ask for the gate quickly.",
@@ -1206,6 +1513,8 @@
         ans: 0
       },
       {
+        photo: "https://images.unsplash.com/photo-1581553680321-4fffae59fccd?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        visualTag: "ARRIVALS & CUSTOMS",
         promptA: "Step 6: You arrive and have nothing to declare. Which door?",
         optsA: ["Green door (Nothing to declare)", "Red door"],
         whyA: "Green is for nothing to declare.",
@@ -1220,16 +1529,17 @@
     let simDone = false;
 
     function renderSimRound() {
-      const idx = simIdx % SIM_ROUNDS.length;
-      const r = SIM_ROUNDS[idx];
+      simIdx = ((simIdx % SIM_ROUNDS.length) + SIM_ROUNDS.length) % SIM_ROUNDS.length;
+      const r = SIM_ROUNDS[simIdx];
       simDone = false;
       const prompt = travelLevel === 'A' ? r.promptA : r.promptB;
       const opts = travelLevel === 'A' ? r.optsA : r.optsB;
 
-      document.getElementById('simRoundBadge').textContent = `STEP ${idx + 1} / ${SIM_ROUNDS.length}`;
-      document.getElementById('simLevelTag').textContent = travelLevel === 'A' ? 'A1–A2 Quick Decisions' : 'B1–B2 Travel Scenarios';
+      document.getElementById('simRoundBadge').textContent = `STEP ${simIdx + 1} / ${SIM_ROUNDS.length}`;
+      document.getElementById('simLevelTag').textContent = r.visualTag;
       document.getElementById('simPrompt').textContent = prompt;
       document.getElementById('simFeedback').classList.add('hidden');
+      mountPhoto(document.getElementById('simPhotoBox'), r.photo, r.visualTag, r.visualTag);
       document.getElementById('simOptions').innerHTML = opts.map((op, i) => `
         <button type="button" onclick="pickSimOpt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border-[1.5px] border-orange-500/20 hover:border-orange-400 text-sm font-extrabold transition">${op}</button>
       `).join('');
@@ -1238,7 +1548,7 @@
     window.pickSimOpt = (picked) => {
       if (simDone) return;
       simDone = true;
-      const r = SIM_ROUNDS[simIdx % SIM_ROUNDS.length];
+      const r = SIM_ROUNDS[simIdx];
       const why = travelLevel === 'A' ? r.whyA : r.whyB;
       const fb = document.getElementById('simFeedback');
       fb.classList.remove('hidden');
@@ -1252,6 +1562,7 @@
       }
       document.getElementById('simScoreBadge').textContent = `SCORE: ${simScore} / ${SIM_ROUNDS.length}`;
     };
+    window.stepSim = (d) => { simIdx += d; renderSimRound(); };
     window.nextSimRound = () => { simIdx++; renderSimRound(); };
     window.resetSimGame = () => {
       simIdx = 0;
@@ -1260,7 +1571,7 @@
       renderSimRound();
     };
 
-    // ==================== 07: 8 MULTILEVEL AIRPORT ROLE-PLAYS ====================
+    // ==================== 07: 8 MULTILEVEL AIRPORT ROLE-PLAYS (HIDDEN MODEL + AI CHECK) ====================
     const AP_CARDS = [
       {
         tag: "Check-In & Luggage",
@@ -1336,31 +1647,203 @@
       }
     ];
     let apIdx = 0;
+    let apModelVisible = false;
+
+    function syncApModelVisibility() {
+      const reveal = document.getElementById('apModelReveal');
+      const lbl = document.getElementById('toggleApModelLabel');
+      if (!reveal || !lbl) return;
+      reveal.classList.toggle('hidden', !apModelVisible);
+      lbl.textContent = apModelVisible ? 'Hide Example Answer' : 'Show Example Answer';
+    }
+
+    window.toggleApModelAnswer = () => {
+      apModelVisible = !apModelVisible;
+      syncApModelVisibility();
+    };
 
     function renderApCard() {
-      apIdx = (apIdx + AP_CARDS.length) % AP_CARDS.length;
+      apIdx = ((apIdx % AP_CARDS.length) + AP_CARDS.length) % AP_CARDS.length;
+      apModelVisible = false;
       const c = AP_CARDS[apIdx];
       document.getElementById('apBadge').textContent = `SITUATION ${apIdx + 1} / ${AP_CARDS.length}`;
       document.getElementById('apTag').textContent = c.tag;
       document.getElementById('apStaffLine').textContent = c.staff;
       document.getElementById('apTask').textContent = `Your Turn: ${c.task}`;
       document.getElementById('apModelLabel').textContent = travelLevel === 'A'
-        ? 'A1–A2 Survival Response'
-        : 'B1–B2 Confident & Polite Response';
+        ? 'A1–A2 Survival Example (Hidden)'
+        : 'B1–B2 Polite Example (Hidden)';
       document.getElementById('apModelAnswer').textContent = travelLevel === 'A' ? c.modelA : c.modelB;
       document.getElementById('apAltTip').textContent = `💡 ${c.tip}`;
+      syncApModelVisibility();
       mountPhoto(document.getElementById('apPhotoBox'), c.photo, c.tag, c.tag);
       document.getElementById('apDots').innerHTML = AP_CARDS.map((_, i) => `
         <button type="button" onclick="apIdx=${i}; renderApCard();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
           i === apIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'
         }">${i + 1}</button>
       `).join('');
+      lucide.createIcons();
     }
     window.stepAp = (d) => { apIdx += d; renderApCard(); };
     window.speakApPrompt = () => speakText(AP_CARDS[apIdx].staff);
     window.speakApModel = () => speakText(travelLevel === 'A' ? AP_CARDS[apIdx].modelA : AP_CARDS[apIdx].modelB);
 
-    // ==================== 08: TRAVEL DILEMMAS (ONE BY ONE) ====================
+    let rpMediaRec = null;
+    let rpChunks = [];
+    let rpBlob = null;
+    let rpMime = 'audio/webm';
+    let rpInterval = null;
+    let rpSecs = 0;
+
+    function showRpCard(html) {
+      const box = document.getElementById('rpFeedback');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    window.startRpRec = async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return showRpCard(buildStructuredFeedbackCard({
+          title: 'Role-Play Check',
+          level: getLevelLabel(),
+          feedback: 'Microphone recording is not supported in this browser.'
+        }));
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        rpChunks = [];
+        rpBlob = null;
+        rpMediaRec = new MediaRecorder(stream);
+        rpMime = rpMediaRec.mimeType || 'audio/webm';
+
+        rpMediaRec.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) rpChunks.push(e.data);
+        };
+
+        rpMediaRec.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          rpBlob = new Blob(rpChunks, { type: rpMime });
+          const audioEl = document.getElementById('rpPlayback');
+          audioEl.src = URL.createObjectURL(rpBlob);
+          audioEl.classList.remove('hidden');
+          document.getElementById('btnCheckRpAi').disabled = false;
+          document.getElementById('btnRpDownload').disabled = false;
+          document.getElementById('btnRpClear').disabled = false;
+          showRpCard(buildStructuredFeedbackCard({
+            title: 'Role-Play Check',
+            level: getLevelLabel(),
+            feedback: 'Role-play recorded. Click Check Speaking for AI feedback or Save to download it.'
+          }));
+        };
+
+        rpMediaRec.start();
+        rpSecs = 0;
+        document.getElementById('rpTimer').textContent = '00:00';
+        document.getElementById('btnRpStart').disabled = true;
+        document.getElementById('btnRpStop').disabled = false;
+        document.getElementById('btnCheckRpAi').disabled = true;
+        document.getElementById('rpFeedback').classList.add('hidden');
+
+        rpInterval = setInterval(() => {
+          rpSecs++;
+          document.getElementById('rpTimer').textContent = fmtClock(rpSecs);
+        }, 1000);
+      } catch (err) {
+        showRpCard(buildStructuredFeedbackCard({
+          title: 'Role-Play Check',
+          level: getLevelLabel(),
+          feedback: 'Please allow microphone access to record your role-play.'
+        }));
+      }
+    };
+
+    window.stopRpRec = () => {
+      if (rpMediaRec && rpMediaRec.state !== 'inactive') {
+        rpMediaRec.stop();
+      }
+      clearInterval(rpInterval);
+      document.getElementById('btnRpStart').disabled = false;
+      document.getElementById('btnRpStop').disabled = true;
+    };
+
+    window.clearRpRec = () => {
+      rpBlob = null;
+      rpChunks = [];
+      const audioEl = document.getElementById('rpPlayback');
+      audioEl.src = '';
+      audioEl.classList.add('hidden');
+      document.getElementById('rpTimer').textContent = '00:00';
+      document.getElementById('btnCheckRpAi').disabled = true;
+      document.getElementById('btnRpDownload').disabled = true;
+      document.getElementById('btnRpClear').disabled = true;
+      document.getElementById('rpFeedback').classList.add('hidden');
+    };
+
+    window.downloadRpRec = () => {
+      if (!rpBlob) return;
+      const student = (apNameInput.value.trim() || 'Student').replace(/\s+/g, '_');
+      const ext = rpMime.includes('mp4') ? 'm4a' : rpMime.includes('ogg') ? 'ogg' : 'webm';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(rpBlob);
+      a.download = `PROVO-Travel-RolePlay-${getLevelLabel()}-${student}-S${apIdx + 1}.${ext}`;
+      a.click();
+    };
+
+    window.checkRpWithAi = async () => {
+      if (!rpBlob) return;
+      const btn = document.getElementById('btnCheckRpAi');
+      const lbl = document.getElementById('checkRpLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const c = AP_CARDS[apIdx];
+      const b64 = await blobToBase64(rpBlob);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'audio_check',
+              lesson: 'Travel Role-Play: Airport & Flights',
+              level: getLevelLabel(),
+              prompt: `${c.tag}. Staff: ${c.staff} Task: ${c.task}`,
+              durationSeconds: rpSecs,
+              mimeType: rpMime,
+              audioBase64: b64
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showRpCard(buildStructuredFeedbackCard({
+              title: 'Role-Play Check',
+              level: data.levelEstimate || getLevelLabel(),
+              transcript: data.transcript || '',
+              feedback: data.feedback,
+              upgrade: data.upgrade || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check Speaking';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local guidance
+        }
+      }
+
+      const exampleLine = (travelLevel === 'A' ? c.modelA : c.modelB).replace(/[“”]/g, '');
+      showRpCard(buildStructuredFeedbackCard({
+        title: 'Role-Play Check',
+        level: `${getLevelLabel()} · Local`,
+        feedback: `Captured ${fmtClock(rpSecs)} for ${c.tag}. Make sure you completed every part of the task.`,
+        upgrade: exampleLine
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check Speaking';
+    };
+
+    // ==================== 08: TRAVEL DILEMMAS + OPINION WRITING & AI CHECK ====================
     const DEBATES = [
       {
         topic: "Dilemma 1 · Packing Style",
@@ -1418,7 +1901,7 @@
     let debIdx = 0;
 
     function renderDebates() {
-      debIdx = (debIdx + DEBATES.length) % DEBATES.length;
+      debIdx = ((debIdx % DEBATES.length) + DEBATES.length) % DEBATES.length;
       const d = DEBATES[debIdx];
       const q = travelLevel === 'A' ? d.questionA : d.questionB;
       const optA = travelLevel === 'A' ? d.aA : d.aB;
@@ -1426,6 +1909,7 @@
       const hint = travelLevel === 'A' ? d.hintA : d.hintB;
       const safeSpeech = `${q} ${optA} Or ${optB}`.replace(/'/g, "\\'");
 
+      document.getElementById('opinionPromptTitle').textContent = `Write your opinion on: ${q}`;
       document.getElementById('debateStarterBar').innerHTML = travelLevel === 'A'
         ? '<strong>A1–A2:</strong> “I like Option A. It is easy.” / “I prefer Option B.”'
         : '<strong>B1–B2:</strong> “Personally, I\'d go for Option A because...” / “On the other hand, Option B makes sense when...”';
@@ -1484,10 +1968,138 @@
       renderDebates();
     };
 
+    const opinionTa = document.getElementById('opinionTextarea');
+    if (localStorage.getItem('provoTravelOpinionDraft')) {
+      opinionTa.value = localStorage.getItem('provoTravelOpinionDraft');
+    }
+
+    function countWords(str) {
+      const t = str.trim();
+      return t ? t.split(/\s+/).filter(Boolean).length : 0;
+    }
+
+    function updateOpinionWordCount() {
+      const txt = opinionTa.value;
+      localStorage.setItem('provoTravelOpinionDraft', txt);
+      const w = countWords(txt);
+      document.getElementById('opinionWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
+    }
+    opinionTa.addEventListener('input', updateOpinionWordCount);
+
+    function showOpinionCard(html) {
+      const box = document.getElementById('opinionFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    window.checkOpinionWithAi = async () => {
+      const body = opinionTa.value.trim();
+      if (!body) {
+        return showOpinionCard(buildStructuredFeedbackCard({
+          title: 'Opinion Check',
+          level: getLevelLabel(),
+          feedback: 'Write your opinion first before clicking Check Opinion.'
+        }));
+      }
+
+      const btn = document.getElementById('btnCheckOpinionAi');
+      const lbl = document.getElementById('checkOpinionLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const d = DEBATES[debIdx];
+      const q = travelLevel === 'A' ? d.questionA : d.questionB;
+      const w = countWords(body);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'text_check',
+              lesson: 'Travel Dilemmas: Airport & Flights',
+              level: getLevelLabel(),
+              topic: `${d.topic} (${w} words)`,
+              task: q,
+              text: body
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showOpinionCard(buildStructuredFeedbackCard({
+              title: 'Opinion Check',
+              level: data.levelEstimate || getLevelLabel(),
+              feedback: data.feedback,
+              improved: data.improved || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check Opinion';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local summary
+        }
+      }
+
+      showOpinionCard(buildStructuredFeedbackCard({
+        title: 'Opinion Check',
+        level: `${getLevelLabel()} · Local`,
+        feedback: `You wrote ${w} words for ${d.topic}. State your choice clearly and add one reason.`
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check Opinion';
+    };
+
+    window.copyOpinionText = async () => {
+      if (!opinionTa.value.trim()) {
+        return showOpinionCard(buildStructuredFeedbackCard({
+          title: 'Opinion Check',
+          level: getLevelLabel(),
+          feedback: 'Write your opinion first before copying.'
+        }));
+      }
+      try {
+        await navigator.clipboard.writeText(opinionTa.value.trim());
+        showOpinionCard(buildStructuredFeedbackCard({
+          title: 'Opinion Check',
+          level: getLevelLabel(),
+          feedback: 'Opinion copied to clipboard.'
+        }));
+      } catch (e) {
+        showOpinionCard(buildStructuredFeedbackCard({
+          title: 'Opinion Check',
+          level: getLevelLabel(),
+          feedback: 'Could not copy automatically.'
+        }));
+      }
+    };
+
+    window.downloadOpinionTxt = () => {
+      if (!opinionTa.value.trim()) {
+        return showOpinionCard(buildStructuredFeedbackCard({
+          title: 'Opinion Check',
+          level: getLevelLabel(),
+          feedback: 'Write your opinion first before downloading.'
+        }));
+      }
+      const student = (apNameInput.value.trim() || 'Student').replace(/\s+/g, '_');
+      const d = DEBATES[debIdx];
+      const q = travelLevel === 'A' ? d.questionA : d.questionB;
+      const w = countWords(opinionTa.value);
+      const content = `PROVO · TRAVEL (${getLevelLabel()}) — ${d.topic}\nPrompt: ${q}\nWords: ${w}\n\n${opinionTa.value.trim()}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PROVO-Travel-Opinion-${student}-D${debIdx + 1}-${w}w.txt`;
+      a.click();
+    };
+
     // Init
     goStage(0);
     setTravelLevel('A');
     setAvMode('single');
+    updateOpinionWordCount();
     lucide.createIcons();
   </script>
 </body>

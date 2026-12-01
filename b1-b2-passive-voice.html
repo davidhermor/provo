@@ -145,13 +145,13 @@
               <span>Start Lesson</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">8 interactive stages · Visual diagrams · Voice recorder</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">8 interactive stages · Instant AI check · Local download</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 02: VISUAL CONVERSATION CARDS (1 BY 1 DEFAULT OR ALL CARDS) + VOICE RECORDER ==================== -->
+    <!-- ==================== 02: VISUAL CONVERSATION CARDS (1 BY 1 DEFAULT OR ALL CARDS) + INSTANT AUDIO CHECK ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-rose-500/20 pb-3">
         <div>
@@ -210,19 +210,19 @@
           <div id="qAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- Voice Recorder Column -->
+        <!-- Instant Speaking Check & Local Download Column -->
         <div class="lg:col-span-5 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md">
           <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Audio recording microphone" class="h-32 w-full object-cover" />
           <div class="p-6 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Voice Note · Drive</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Speaking Check · Instant AI</span>
               <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
             </div>
             <p id="recHelperText" class="text-xs text-slate-500 dark:text-slate-400"></p>
             <input
               id="studentNameInput"
               type="text"
-              placeholder="Your name (e.g. Clara Soler)"
+              placeholder="Your name (optional, for file name)"
               class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F6FA] dark:bg-[#071224] border border-slate-200 dark:border-rose-400/25 text-sm outline-none focus:border-rose-400"
             />
             <div class="flex items-center gap-2">
@@ -240,16 +240,16 @@
             </div>
             <audio id="audioPreview" controls class="w-full hidden rounded-xl"></audio>
             <div class="flex gap-2">
-              <button id="btnSendDrive" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] disabled:opacity-40 text-white text-xs font-bold transition">
-                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                <span id="sendLabel">Send to Teacher</span>
+              <button id="btnCheckAudio" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-700 disabled:opacity-40 text-white text-xs font-bold transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="checkAudioLabel">Check Speaking</span>
               </button>
-              <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-rose-400/25 disabled:opacity-40 text-xs font-semibold">
+              <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-rose-400/25 disabled:opacity-40 text-xs font-bold">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>Save</span>
+                <span>Download</span>
               </button>
             </div>
-            <div id="uploadFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+            <div id="audioFeedbackBox" class="hidden p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/25 text-xs space-y-2"></div>
           </div>
         </div>
       </div>
@@ -477,7 +477,7 @@
       </div>
     </section>
 
-    <!-- ==================== 08: SPEAKING & MINI-REPORT FINALE ==================== -->
+    <!-- ==================== 08: SPEAKING & MINI-REPORT FINALE + INSTANT TEXT CHECK ==================== -->
     <section data-stage="7" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
@@ -502,15 +502,40 @@
         </div>
 
         <div class="lg:col-span-6 bg-white dark:bg-[#0B172E] border-[1.5px] border-rose-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Draft Your News / Process Paragraph</span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Draft Your News / Process Paragraph</span>
+            <span id="finaleWordBadge" class="px-2.5 py-0.5 rounded-full bg-[#F4F6FA] dark:bg-[#071224] text-[11px] font-bold text-slate-600 dark:text-slate-300">0 words</span>
+          </div>
           <textarea
             id="finaleDraftTa"
             rows="6"
             class="w-full p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-slate-200 dark:border-rose-400/25 text-xs sm:text-sm leading-relaxed outline-none focus:border-rose-400"
           ></textarea>
-          <button type="button" onclick="document.getElementById('finaleModelBox').classList.toggle('hidden')" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold text-rose-700 dark:text-rose-300">
-            Show / Hide Sample Report
-          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btnCheckWriting"
+              type="button"
+              onclick="checkFinaleWriting()"
+              class="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="checkWritingLabel">Check Writing</span>
+            </button>
+            <button type="button" onclick="downloadFinaleTxt()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download .TXT</span>
+            </button>
+            <button type="button" onclick="copyFinaleText()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copy</span>
+            </button>
+            <button type="button" onclick="document.getElementById('finaleModelBox').classList.toggle('hidden')" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-rose-400/25 text-xs font-bold text-rose-700 dark:text-rose-300">
+              Sample
+            </button>
+          </div>
+
+          <div id="writingFeedbackBox" class="hidden p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#071224] border border-rose-500/25 text-xs space-y-2"></div>
           <div id="finaleModelBox" class="hidden p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"></div>
         </div>
       </div>
@@ -538,7 +563,9 @@
   </footer>
 
   <script>
-    const DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwBcX7Z4aABKplkUkpYvM2wEnsBHhWCZzi7dFGDkeUarkXwv-RRI0JXAPDakjkrCrBc/exec";
+    // Point this to your server endpoint (Cloudflare Worker / Vercel / Apps Script)
+    // that handles instant text & audio AI feedback without saving to Drive.
+    const AI_COACH_URL = "";
 
     const STAGES = [
       "01 · COVER & BRIEFING",
@@ -652,7 +679,7 @@
       }
     }
 
-    // ==================== LEVEL META (SAME MATERIAL, B1 CLEAR vs B2 NUANCED) ====================
+    // ==================== LEVEL META ====================
     const LEVEL_META = {
       B1: {
         badge: "B1",
@@ -662,7 +689,7 @@
         desc: "Focus on clear, everyday passive forms when the action or object is more important than who did it. Includes 10 visual speaking cards, the active-to-passive diagram, 4 passive patterns, 10 verbs, a reading text + drills, Passive Arena, and a report builder.",
         qHeading: "Inventions, Landmarks & News",
         qSub: "Give clear answers using passive verbs.",
-        recHelper: "Record a 30–45 second B1 answer and send it to your teacher.",
+        recHelper: "Record your answer, check it right away, or download the audio file to your device.",
         r1Title: "We don't know who did it",
         r1Ex: "<em>“My bike <strong>was stolen</strong> outside the station.”</em>",
         r2Title: "The doer is obvious",
@@ -691,7 +718,7 @@
         ],
         readingSpeech: "In recent years, solar paths have been tested in several cities. Special panels are installed under the ground to power lights. Many people think smart paths will be used more in the future. However, costs must be kept low before projects grow.",
         transformTitle: "Sentence Transformations (Active → Passive · B1)",
-        finaleSub: "Choose a topic and write 2–3 clear passive sentences.",
+        finaleSub: "Draft 2–3 clear passive sentences, check them on the spot, or download your text.",
         finalePlaceholder: "Write 2–3 clear sentences using present simple, past simple, or modal passive..."
       },
       B2: {
@@ -702,7 +729,7 @@
         desc: "Master when and why English speakers shift focus from the doer to the action or result. Explore all core tenses, 4 B2 structures (two-object verbs, impersonal reporting, past modals, causative), 10 collocations, a B2 news report, and 8 arena rounds.",
         qHeading: "Inventions, Landmarks & News",
         qSub: "Discuss each prompt naturally—notice how passive forms appear in your answers.",
-        recHelper: "Record a 45–60 second B2 response and send it straight to your teacher's folder.",
+        recHelper: "Record your response, get instant speaking feedback, or download the audio file to your device.",
         r1Title: "We don't know who did it",
         r1Ex: "<em>“My bike <strong>was stolen</strong> outside the station.”</em>",
         r2Title: "Context makes it obvious",
@@ -731,12 +758,12 @@
         ],
         readingSpeech: "Over the past decade, billions of euros have been invested in cleaner urban infrastructure. In several European cities, experimental cycle paths are currently being fitted with durable solar panels capable of powering street lights at night. It is widely believed that smart surfaces could transform how electricity is generated in crowded neighbourhoods. However, engineers warn that installation costs must be reduced before the technology can be rolled out nationwide.",
         transformTitle: "Sentence Transformations (Active → Passive · B2)",
-        finaleSub: "Choose a topic card, build a formal passive opening, and deliver your 45-second report.",
+        finaleSub: "Draft 3–4 sentences with varied passive forms, check them instantly, or download your .TXT.",
         finalePlaceholder: "Write 3–4 sentences using at least three different passive forms (e.g. present simple passive, past simple passive, modal passive, or impersonal passive)..."
       }
     };
 
-    // ==================== 02: 10 CONVERSATION CARDS (1 BY 1 DEFAULT OR ALL CARDS) ====================
+    // ==================== 02: 10 CONVERSATION CARDS ====================
     const Q_CARDS = [
       { tag: "Inventions", qB1: "What modern invention do you use every day? Who made it?", qB2: "Which modern invention could you not live without, and do you know who it was invented by?", fB1: "How did life change after it appeared?", fB2: "How was everyday life changed after it was introduced?", photo: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• I use ___ every day. It was made by...", "• Before that, people had to..."], sB2: ["• One invention I rely on daily is..., which was invented by...", "• Before it was developed, people had to..."] },
       { tag: "Landmarks & Architecture", qB1: "What is a famous building in your city? When was it built?", qB2: "What is the most famous building or monument in your city or country, and when was it built?", fB1: "Why do people visit it?", fB2: "Why do you think it was designed that way?", photo: "https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&amp;fit=crop&amp;w=950&amp;q=80", sB1: ["• A famous place is..., which was built in...", "• Many visitors come because..."], sB2: ["• One iconic landmark is..., which was built in...", "• It is visited by millions of people every year because..."] },
@@ -810,7 +837,7 @@
     window.shuffleQ = () => renderQ(Math.floor(Math.random() * Q_CARDS.length));
     window.speakQ = () => speakText(`${getQPrompt(Q_CARDS[qIdx])} ${getQFollow(Q_CARDS[qIdx])}`);
 
-    // Voice Recorder + Drive Upload (Stage 02)
+    // ==================== INSTANT AUDIO RECORD + CHECK + LOCAL DOWNLOAD (NO DRIVE) ====================
     const nameInputEl = document.getElementById('studentNameInput');
     nameInputEl.value = localStorage.getItem('provoStudentName') || '';
     nameInputEl.addEventListener('input', () => localStorage.setItem('provoStudentName', nameInputEl.value.trim()));
@@ -828,18 +855,27 @@
       return `${m}:${s}`;
     }
 
-    function showUploadFb(msg, ok = true) {
-      const fb = document.getElementById('uploadFeedback');
-      fb.classList.remove('hidden');
-      fb.className = ok
-        ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-        : 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300';
-      fb.textContent = msg;
+    function renderAudioFeedbackHtml(data) {
+      const box = document.getElementById('audioFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Instant Speaking Feedback (${currentLevel})</span>
+          <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold">${data.levelEstimate || currentLevel}</span>
+        </div>
+        ${data.transcript ? `<p class="text-slate-600 dark:text-slate-300"><strong>Heard:</strong> “${data.transcript}”</p>` : ''}
+        <p class="font-semibold text-[#002B5C] dark:text-white">${data.feedback}</p>
+        ${data.upgrade ? `<p class="text-emerald-700 dark:text-emerald-300 font-semibold"><strong>Try this passive upgrade:</strong> ${data.upgrade}</p>` : ''}
+      `;
     }
 
     document.getElementById('btnRecord').addEventListener('click', async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return showUploadFb('Microphone recording is not supported in this browser.', false);
+        return renderAudioFeedbackHtml({
+          levelEstimate: currentLevel,
+          feedback: 'Microphone recording is not supported in this browser.',
+          upgrade: ''
+        });
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -858,10 +894,14 @@
           const preview = document.getElementById('audioPreview');
           preview.src = URL.createObjectURL(audioBlob);
           preview.classList.remove('hidden');
-          document.getElementById('btnSendDrive').disabled = false;
+          document.getElementById('btnCheckAudio').disabled = false;
           document.getElementById('btnDownloadAudio').disabled = false;
           document.getElementById('btnClearAudio').disabled = false;
-          showUploadFb('✓ Recording ready! Listen to check or send to your teacher.', true);
+          renderAudioFeedbackHtml({
+            levelEstimate: currentLevel,
+            feedback: 'Recording ready. Click "Check Speaking" for instant feedback or "Download" to save it locally.',
+            upgrade: ''
+          });
         };
 
         mediaRecorder.start();
@@ -869,15 +909,19 @@
         document.getElementById('recTimer').textContent = '00:00';
         document.getElementById('btnRecord').disabled = true;
         document.getElementById('btnStop').disabled = false;
-        document.getElementById('btnSendDrive').disabled = true;
-        document.getElementById('uploadFeedback').classList.add('hidden');
+        document.getElementById('btnCheckAudio').disabled = true;
+        document.getElementById('audioFeedbackBox').classList.add('hidden');
 
         recTimerId = setInterval(() => {
           recSeconds++;
           document.getElementById('recTimer').textContent = fmtRecTime(recSeconds);
         }, 1000);
       } catch (err) {
-        showUploadFb('Please allow microphone access to record.', false);
+        renderAudioFeedbackHtml({
+          levelEstimate: currentLevel,
+          feedback: 'Please allow microphone access to record your answer.',
+          upgrade: ''
+        });
       }
     });
 
@@ -895,59 +939,68 @@
       preview.src = '';
       preview.classList.add('hidden');
       document.getElementById('recTimer').textContent = '00:00';
-      document.getElementById('btnSendDrive').disabled = true;
+      document.getElementById('btnCheckAudio').disabled = true;
       document.getElementById('btnDownloadAudio').disabled = true;
       document.getElementById('btnClearAudio').disabled = true;
-      document.getElementById('uploadFeedback').classList.add('hidden');
+      document.getElementById('audioFeedbackBox').classList.add('hidden');
     });
 
     document.getElementById('btnDownloadAudio').addEventListener('click', () => {
       if (!audioBlob) return;
       const name = (nameInputEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const ext = audioMime.includes('mp4') ? 'm4a' : audioMime.includes('ogg') ? 'ogg' : 'webm';
       const a = document.createElement('a');
       a.href = URL.createObjectURL(audioBlob);
-      a.download = `PROVO-${currentLevel}-Passive-Voice-${name}-Q${qIdx + 1}.webm`;
+      a.download = `PROVO-${currentLevel}-Passive-Voice-${name}-Q${qIdx + 1}.${ext}`;
       a.click();
     });
 
-    document.getElementById('btnSendDrive').addEventListener('click', async () => {
-      const studentName = nameInputEl.value.trim();
-      if (!studentName) {
-        showUploadFb('Enter your name first before sending.', false);
-        nameInputEl.focus();
-        return;
-      }
-      if (!audioBlob) return showUploadFb('Record your answer first.', false);
-
-      const btn = document.getElementById('btnSendDrive');
-      const lbl = document.getElementById('sendLabel');
+    document.getElementById('btnCheckAudio').addEventListener('click', async () => {
+      if (!audioBlob) return;
+      const btn = document.getElementById('btnCheckAudio');
+      const lbl = document.getElementById('checkAudioLabel');
       btn.disabled = true;
-      lbl.textContent = 'Sending...';
+      lbl.textContent = 'Checking...';
 
+      const promptText = getQPrompt(Q_CARDS[qIdx]);
       const reader = new FileReader();
       reader.onloadend = async () => {
         const b64 = (reader.result || '').toString().split(',')[1] || '';
-        try {
-          const res = await fetch(DRIVE_UPLOAD_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              studentName,
-              lessonTitle: `${currentLevel}-Passive-Voice`,
-              questionNumber: qIdx + 1,
-              mimeType: audioMime,
-              audioBase64: b64
-            })
-          });
-          const data = await res.json();
-          if (data.status === 'ok') showUploadFb(`✓ Sent to teacher (${data.fileName})!`, true);
-          else throw new Error(data.message || 'Upload error');
-        } catch (e) {
-          showUploadFb('Could not reach Drive automatically. Use Save to download your audio.', false);
-        } finally {
-          btn.disabled = false;
-          lbl.textContent = 'Send to Teacher';
+        if (AI_COACH_URL) {
+          try {
+            const res = await fetch(AI_COACH_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                mode: 'audio_check',
+                lesson: 'The Passive Voice',
+                level: currentLevel,
+                prompt: promptText,
+                durationSeconds: recSeconds,
+                mimeType: audioMime,
+                audioBase64: b64
+              })
+            });
+            const data = await res.json();
+            if (data && data.feedback) {
+              renderAudioFeedbackHtml(data);
+              btn.disabled = false;
+              lbl.textContent = 'Check Speaking';
+              return;
+            }
+          } catch (e) {
+            // Fall through to local guidance if endpoint is unreachable
+          }
         }
+
+        const sampleStarter = getQStarters(Q_CARDS[qIdx])[0].replace(/^•\s*/, '');
+        renderAudioFeedbackHtml({
+          levelEstimate: `${currentLevel} · Local Check`,
+          feedback: `Captured ${fmtRecTime(recSeconds)} of audio for "${Q_CARDS[qIdx].tag}". Connect AI_COACH_URL for automatic speech transcription and grammar scoring—meanwhile, check that you used BE + past participle (V3) rather than an active verb when the action or object matters most.`,
+          upgrade: sampleStarter
+        });
+        btn.disabled = false;
+        lbl.textContent = 'Check Speaking';
       };
       reader.readAsDataURL(audioBlob);
     });
@@ -1038,7 +1091,7 @@
       speakText(currentLevel === 'B1' ? t.fullB1 : t.fullB2);
     };
 
-    // ==================== 04: PASSIVE PATTERNS (4 ITEMS IN BOTH B1 & B2) ====================
+    // ==================== 04: PASSIVE PATTERNS ====================
     const PASSIVE_STRUCTURES = [
       {
         tag: "01 · TWO-OBJECT VERBS",
@@ -1155,7 +1208,7 @@
       }
     };
 
-    // ==================== 05: ILLUSTRATED PASSIVE VOCABULARY (10 ITEMS IN BOTH B1 & B2) ====================
+    // ==================== 05: ILLUSTRATED PASSIVE VOCABULARY ====================
     const PASSIVE_VOCAB = [
       { term: "be held (in / at)", tag: "Events", dB1: "Take place in a city or hall.", dB2: "Take place or be organized in a specific venue or city.", eB1: "The meeting is held in the hall.", eB2: "The next climate summit will be held in Geneva.", photo: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
       { term: "be launched", tag: "Tech & Products", dB1: "Be introduced for the first time.", dB2: "Be introduced to the public or market for the first time.", eB1: "The new app was launched today.", eB2: "The new satellite was launched from French Guiana last night.", photo: "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&amp;fit=crop&amp;w=900&amp;q=80" },
@@ -1251,7 +1304,7 @@
       lucide.createIcons();
     }
 
-    // ==================== 06: READING & TRANSFORMATIONS (4 ITEMS IN BOTH B1 & B2) ====================
+    // ==================== 06: READING & TRANSFORMATIONS ====================
     window.speakPassiveArticle = () => {
       speakText(LEVEL_META[currentLevel].readingSpeech);
     };
@@ -1313,7 +1366,7 @@
       `).join('');
     }
 
-    // ==================== 07: PASSIVE ARENA GAME (8 ROUNDS IN BOTH B1 & B2) ====================
+    // ==================== 07: PASSIVE ARENA GAME ====================
     const ARENA_ROUNDS = [
       {
         pB1: "1. “The painting ___ by Michelangelo.”",
@@ -1441,7 +1494,7 @@
       renderArena();
     };
 
-    // ==================== 08: PRODUCTION FINALE ====================
+    // ==================== 08: PRODUCTION FINALE + INSTANT TEXT CHECK + LOCAL DOWNLOAD ====================
     const FINALE_TOPICS = [
       {
         label: "1. Breaking News",
@@ -1479,6 +1532,127 @@
     ];
     let finIdx = 0;
 
+    const finaleTa = document.getElementById('finaleDraftTa');
+    if (localStorage.getItem('provoPassiveFinaleDraft')) {
+      finaleTa.value = localStorage.getItem('provoPassiveFinaleDraft');
+    }
+
+    function updateFinaleWords() {
+      const text = finaleTa.value;
+      localStorage.setItem('provoPassiveFinaleDraft', text);
+      const count = text.trim() ? text.trim().split(/\s+/).filter(Boolean).length : 0;
+      document.getElementById('finaleWordBadge').textContent = `${count} ${count === 1 ? 'word' : 'words'}`;
+    }
+    finaleTa.addEventListener('input', updateFinaleWords);
+
+    function renderWritingFeedbackHtml(data) {
+      const box = document.getElementById('writingFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Instant Writing Check (${currentLevel})</span>
+          <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold">${data.levelEstimate || currentLevel}</span>
+        </div>
+        <p class="font-semibold text-[#002B5C] dark:text-white">${data.feedback}</p>
+        ${data.improved ? `<p class="text-emerald-700 dark:text-emerald-300 font-semibold"><strong>Polished version:</strong> ${data.improved}</p>` : ''}
+      `;
+    }
+
+    window.checkFinaleWriting = async () => {
+      const draft = finaleTa.value.trim();
+      if (!draft) {
+        return renderWritingFeedbackHtml({
+          levelEstimate: currentLevel,
+          feedback: 'Write a short paragraph first before clicking Check Writing.',
+          improved: ''
+        });
+      }
+
+      const btn = document.getElementById('btnCheckWriting');
+      const lbl = document.getElementById('checkWritingLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const topic = FINALE_TOPICS[finIdx];
+      const taskText = currentLevel === 'B1' ? topic.taskB1 : topic.taskB2;
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'text_check',
+              lesson: 'The Passive Voice',
+              level: currentLevel,
+              topic: currentLevel === 'B1' ? topic.tB1 : topic.tB2,
+              task: taskText,
+              text: draft
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            renderWritingFeedbackHtml(data);
+            btn.disabled = false;
+            lbl.textContent = 'Check Writing';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local heuristic check
+        }
+      }
+
+      const hasPassiveAux = /\b(am|is|are|was|were|be|been|being|get|gets|got|getting)\b/i.test(draft);
+      const hasParticiple = /\b\w+(ed|en|wn|t)\b/i.test(draft);
+      const passiveDetected = hasPassiveAux && hasParticiple;
+      const modelClean = (currentLevel === 'B1' ? topic.mB1 : topic.mB2).replace(/^[“”]+|[“”]+$/g, '');
+
+      renderWritingFeedbackHtml({
+        levelEstimate: `${currentLevel} · Local Check`,
+        feedback: passiveDetected
+          ? 'Good start—you included a form of BE/GET alongside a past-participle-style verb. Check that every passive verb matches singular/plural subject agreement and omits obvious agents when unnecessary.'
+          : 'No clear passive form (BE + past participle) stood out yet. Try shifting the receiver of the action to the subject position (for example, "is made", "was built", or "have been tested").',
+        improved: modelClean
+      });
+
+      btn.disabled = false;
+      lbl.textContent = 'Check Writing';
+    };
+
+    window.copyFinaleText = async () => {
+      const draft = finaleTa.value.trim();
+      if (!draft) return;
+      try {
+        await navigator.clipboard.writeText(draft);
+        renderWritingFeedbackHtml({
+          levelEstimate: currentLevel,
+          feedback: '✓ Copied your paragraph to the clipboard.',
+          improved: ''
+        });
+      } catch (e) {
+        // Ignore clipboard errors
+      }
+    };
+
+    window.downloadFinaleTxt = () => {
+      const draft = finaleTa.value.trim();
+      if (!draft) {
+        return renderWritingFeedbackHtml({
+          levelEstimate: currentLevel,
+          feedback: 'Write a short paragraph first before downloading.',
+          improved: ''
+        });
+      }
+      const name = (nameInputEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const words = draft.split(/\s+/).filter(Boolean).length;
+      const content = `PROVO · ${currentLevel} THE PASSIVE VOICE (WRITING)\nStudent: ${nameInputEl.value.trim() || 'Student'}\nWords: ${words}\n\n${draft}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PROVO-${currentLevel}-Passive-Voice-${name}-${words}w.txt`;
+      a.click();
+    };
+
     function renderFinale() {
       const isB1 = currentLevel === 'B1';
       const f = FINALE_TOPICS[finIdx];
@@ -1493,6 +1667,7 @@
       document.getElementById('finalePrompts').innerHTML = f.prompts.map(p => `<div>${p}</div>`).join('');
       document.getElementById('finaleModelBox').innerHTML = `<strong>${currentLevel} Sample Report:</strong> ${isB1 ? f.mB1 : f.mB2}`;
       document.getElementById('finaleModelBox').classList.add('hidden');
+      updateFinaleWords();
     }
 
     // ==================== LEVEL SWITCHER ====================

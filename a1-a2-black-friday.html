@@ -29,7 +29,7 @@
 </head>
 <body class="bg-[#F2F7FA] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-<!-- Sticky Top Bar -->
+  <!-- Sticky Top Bar -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
       <!-- Fila 1 izquierda: Logo + Etiqueta corta de nivel -->
@@ -94,7 +94,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 shadow-xl">
         <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1050&q=80"
+            src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
             alt="Shopping bags during Black Friday sales"
             class="w-full h-full object-cover"
           />
@@ -137,11 +137,11 @@
       </div>
     </section>
 
-    <!-- ==================== 02: CONVERSATION CARDS (1 BY 1 OR ALL CARDS) + VOICE RECORDER ==================== -->
+    <!-- ==================== 02: CONVERSATION CARDS (1 BY 1 OR ALL CARDS) + INSTANT AI SPEAKING CHECK ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-teal-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 02 · Speaking &amp; Voice Notes</span>
+          <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 02 · Speaking &amp; Instant AI Check</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Black Friday Speaking Cards (8 Cards)</h2>
         </div>
         <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 self-start sm:self-auto">
@@ -150,65 +150,68 @@
         </div>
       </div>
 
-      <div id="bfSingleWrap" class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 shadow-xl max-w-4xl mx-auto w-full">
-        <div id="bfPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div id="bfSingleWrap" class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl overflow-hidden shadow-xl flex flex-col">
+            <div id="bfPhotoBox" class="h-56 bg-[#091726] relative overflow-hidden"></div>
 
-        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span id="bfBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
-                <span id="bfTag" class="px-3 py-1 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-bold"></span>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span id="bfBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
+                    <span id="bfTag" class="px-3 py-1 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-bold"></span>
+                  </div>
+                  <button type="button" onclick="speakBfQ()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0089A7] hover:bg-[#00748E] text-white text-xs font-bold transition">
+                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                    <span>Listen</span>
+                  </button>
+                </div>
+
+                <h3 id="bfQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+                <p id="bfFollow" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+
+                <div>
+                  <button type="button" onclick="document.getElementById('bfStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-300 hover:underline">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Helpful Answers</span>
+                  </button>
+                  <div id="bfStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-xs space-y-1"></div>
+                </div>
               </div>
-              <button type="button" onclick="speakBfQ()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0089A7] hover:bg-[#00748E] text-white text-xs font-bold transition">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                <span>Listen</span>
-              </button>
-            </div>
 
-            <h3 id="bfQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-            <p id="bfFollow" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
-
-            <div>
-              <button type="button" onclick="document.getElementById('bfStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-300 hover:underline">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span>Helpful Answers</span>
-              </button>
-              <div id="bfStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-xs space-y-1"></div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+                <button type="button" onclick="stepBf(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+                <div id="bfDots" class="flex flex-wrap gap-1"></div>
+                <button type="button" onclick="stepBf(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+              </div>
             </div>
           </div>
 
-          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="stepBf(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-            <div id="bfDots" class="flex flex-wrap gap-1"></div>
-            <button type="button" onclick="stepBf(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+          <div id="bfAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Instant AI Speaking Check & Local Audio Download -->
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-300">Speaking Check · Instant AI</span>
+            <span id="recTimer" class="font-mono text-xs font-extrabold text-slate-500 dark:text-slate-400">00:00</span>
           </div>
-        </div>
-      </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Record your speaking answer, check it right away, or save the audio locally.</p>
 
-      <div id="bfAllGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-      <!-- Voice Note Recorder (Always Accessible in Stage 02) -->
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-5 sm:p-6 max-w-4xl mx-auto w-full shadow-md space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-300">Voice Note Answer · Drive</span>
-          <span id="recTimer" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Ready</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
           <input
             id="bfStudentName"
             type="text"
-            placeholder="Your name (e.g. Laura García)"
-            class="sm:col-span-5 w-full px-3 py-2 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-teal-400"
+            placeholder="Your name (optional, for file name)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-teal-400"
           />
 
-          <div class="sm:col-span-7 flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2">
             <button
               id="btnRecStart"
               type="button"
               onclick="startVoiceRec()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
             >
               <i data-lucide="mic" class="w-3.5 h-3.5"></i>
               <span>Record</span>
@@ -218,26 +221,50 @@
               type="button"
               onclick="stopVoiceRec()"
               disabled
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-700 disabled:opacity-40 text-white text-xs font-bold transition"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-700 disabled:opacity-40 text-white text-xs font-bold transition"
             >
               <i data-lucide="square" class="w-3.5 h-3.5"></i>
               <span>Stop</span>
             </button>
             <button
-              id="btnSendAudioDrive"
+              id="btnClearAudio"
               type="button"
-              onclick="sendAudioToDrive()"
+              onclick="clearVoiceRec()"
               disabled
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] disabled:opacity-40 text-white text-xs font-bold transition"
+              class="p-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40"
+              title="Discard"
             >
-              <i data-lucide="send" class="w-3.5 h-3.5"></i>
-              <span id="sendAudioLabel">Send Audio to Teacher</span>
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
           </div>
-        </div>
 
-        <audio id="recPlayback" controls class="hidden w-full h-9"></audio>
-        <div id="recFeedback" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
+          <audio id="recPlayback" controls class="hidden w-full h-9 rounded-xl"></audio>
+
+          <div class="flex gap-2">
+            <button
+              id="btnCheckAudioAi"
+              type="button"
+              onclick="checkAudioWithAi()"
+              disabled
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] disabled:opacity-40 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="checkAudioLabel">Check Speaking</span>
+            </button>
+            <button
+              id="btnDownloadAudio"
+              type="button"
+              onclick="downloadVoiceRec()"
+              disabled
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold transition"
+            >
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Save</span>
+            </button>
+          </div>
+
+          <div id="recFeedback" class="hidden space-y-2.5"></div>
+        </div>
       </div>
     </section>
 
@@ -274,7 +301,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <article class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl overflow-hidden shadow-lg">
           <img
-            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1050&q=80"
+            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
             alt="Friends comparing online and in-store shopping"
             class="h-48 w-full object-cover"
           />
@@ -390,7 +417,7 @@
       </div>
     </section>
 
-    <!-- ==================== 06: QUICK SHOPPING GAME ==================== -->
+    <!-- ==================== 06: QUICK SHOPPING GAME (WITH VISUAL CUE) ==================== -->
     <section data-stage="5" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-teal-500/20 pb-3">
         <div>
@@ -405,20 +432,26 @@
         </div>
       </div>
 
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-6 sm:p-9 max-w-4xl mx-auto w-full space-y-6 shadow-xl">
-        <div class="flex items-center justify-between gap-2">
-          <span id="saleRoundBadge" class="px-3.5 py-1 rounded-full bg-[#0089A7] text-white text-xs font-extrabold">ROUND 1 / 6</span>
-          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Shopping Challenge</span>
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 shadow-xl max-w-4xl mx-auto w-full">
+        <div id="salePhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
 
-        <h3 id="salePrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-        <div id="saleOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        <div id="saleFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="saleRoundBadge" class="px-3.5 py-1 rounded-full bg-[#0089A7] text-white text-xs font-extrabold">ROUND 1 / 6</span>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Shopping Challenge</span>
+            </div>
 
-        <div class="flex justify-end">
-          <button type="button" onclick="nextSaleRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-[#0089A7] text-white text-xs sm:text-sm font-bold">
-            Next Question →
-          </button>
+            <h3 id="salePrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="saleOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="saleFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
+            <button type="button" onclick="nextSaleRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-[#0089A7] text-white text-xs sm:text-sm font-bold">
+              Next Question →
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -444,17 +477,17 @@
           <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">Useful Debate Starters</span>
           <p id="debateStartersLine" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
         </div>
-        <button type="button" onclick="goStage(1)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] text-white text-xs font-bold shrink-0 transition">
-          Record Final Opinion →
+        <button type="button" onclick="goStage(7)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] text-white text-xs font-bold shrink-0 transition">
+          Compare Prices &amp; Write →
         </button>
       </div>
     </section>
 
-    <!-- ==================== 08: GUESS THE PRICE (1 BY 1 CARD DEFAULT OR ALL CARDS) ==================== -->
+    <!-- ==================== 08: GUESS THE PRICE + INSTANT AI WRITING CHECK ==================== -->
     <section data-stage="7" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-teal-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 08 · Guess the Price</span>
+          <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 08 · Guess the Price &amp; Writing Check</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Higher or Lower? More Expensive or Cheaper?</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -468,6 +501,61 @@
 
       <div id="guessSingleBox" class="max-w-3xl mx-auto w-full"></div>
       <div id="guessCardsGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Short Writing + Instant AI Check + Local Download -->
+      <div class="max-w-3xl mx-auto w-full bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">Short Sales Note · Instant AI</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white mt-0.5">Write 2–4 Sentences About a Sale or Price</h3>
+          </div>
+          <span id="bfWordBadge" class="px-3 py-1 rounded-full bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-xs font-extrabold">0 WORDS</span>
+        </div>
+
+        <input
+          id="bfWriteStudentName"
+          type="text"
+          placeholder="Your name (optional, for .TXT file name)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-teal-400"
+        />
+
+        <textarea
+          id="bfWritingTextarea"
+          rows="4"
+          placeholder="This jacket is cheaper than last month. Online shopping is easier than long queues."
+          class="w-full p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-teal-500/20 text-sm leading-relaxed outline-none focus:border-teal-400 resize-y"
+        ></textarea>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnCheckBfWriting"
+            type="button"
+            onclick="checkBfWriting()"
+            class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] text-white text-xs font-bold transition"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span id="checkBfWriteLabel">Check Writing</span>
+          </button>
+          <button
+            type="button"
+            onclick="downloadBfTxt()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+          >
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download .TXT</span>
+          </button>
+          <button
+            type="button"
+            onclick="copyBfText()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+          >
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copy</span>
+          </button>
+        </div>
+
+        <div id="bfWriteFeedback" class="hidden space-y-2.5"></div>
+      </div>
     </section>
 
   </main>
@@ -492,22 +580,75 @@
   </footer>
 
   <script>
-    const DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwBcX7Z4aABKplkUkpYvM2wEnsBHhWCZzi7dFGDkeUarkXwv-RRI0JXAPDakjkrCrBc/exec";
+    const AI_COACH_URL = "https://script.google.com/macros/s/AKfycbxWQbXuStByDOvFa7iZz37bM7ILQ-KxysRZy8HKCpLZRNfW3juOI7FzlALYfRqCKIc/exec";
 
     const STAGES = [
       "01 · WARM-UP",
-      "02 · SPEAKING + AUDIO",
+      "02 · SPEAKING + AI",
       "03 · SALES WORDS",
       "04 · READING",
       "05 · GRAMMAR SPOTLIGHT",
       "06 · QUICK GAME",
       "07 · MINI-DEBATE",
-      "08 · GUESS THE PRICE"
+      "08 · PRICES & WRITING"
     ];
 
     let currentLevel = localStorage.getItem('provoBfLevel') === 'A2' ? 'A2' : 'A1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
+
+    function splitFeedbackBullets(text) {
+      if (!text) return [];
+      const parts = text
+        .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ])/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      return parts.length > 1 ? parts : [text.trim()];
+    }
+
+    function buildStructuredFeedbackCard({ title, level, transcript, feedback, improved, upgrade }) {
+      const points = splitFeedbackBullets(feedback);
+      const bestLine = improved || upgrade || '';
+      const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
+
+      return `
+        <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/25 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-teal-500/15">
+            <span class="font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 font-extrabold">${level}</span>
+          </div>
+          ${transcript ? `
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
+              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            </div>
+          ` : ''}
+          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-teal-600 dark:text-teal-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          </ul>
+          ${bestLine ? `
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+              <span>${bestLine}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function fmtClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve((reader.result || '').toString().split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
 
     function goStage(idx) {
       if (idx < 0 || idx >= stageSections.length) return;
@@ -589,7 +730,7 @@
       window.speechSynthesis.speak(u);
     }
 
-    // ==================== LEVEL META (SAME MATERIAL, SIMPLER A1 vs RICHER A2) ====================
+    // ==================== LEVEL META ====================
     const LEVEL_META = {
       A1: {
         badge: "A1",
@@ -613,7 +754,7 @@
       }
     };
 
-    // ==================== 02: 8 SPEAKING CARDS (SAME 8 CARDS IN A1 & A2) ====================
+    // ==================== 02: 8 SPEAKING CARDS + INSTANT AI SPEAKING CHECK ====================
     const BF_CARDS = [
       {
         tag: "Sales Days",
@@ -698,7 +839,6 @@
     ];
 
     let bfIdx = 0;
-    let bfViewMode = 'single';
 
     function getCardQ(c) {
       return currentLevel === 'A1' ? c.qA1 : c.qA2;
@@ -711,7 +851,6 @@
     }
 
     window.setBfView = (mode) => {
-      bfViewMode = mode;
       document.getElementById('bfSingleWrap').classList.toggle('hidden', mode !== 'single');
       const g = document.getElementById('bfAllGrid');
       g.classList.toggle('hidden', mode !== 'grid');
@@ -767,7 +906,6 @@
       speakText(`${getCardQ(c)} ${getCardFollow(c)}`);
     };
 
-    // Voice Recorder + Drive Upload
     const bfNameInput = document.getElementById('bfStudentName');
     bfNameInput.value = localStorage.getItem('provoStudentName') || '';
     bfNameInput.addEventListener('input', () => localStorage.setItem('provoStudentName', bfNameInput.value.trim()));
@@ -779,18 +917,19 @@
     let recInterval = null;
     let recSecs = 0;
 
-    function showRecFb(msg, ok = true) {
+    function showRecCard(html) {
       const box = document.getElementById('recFeedback');
       box.classList.remove('hidden');
-      box.className = ok
-        ? 'text-xs font-bold p-2.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-        : 'text-xs font-bold p-2.5 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300';
-      box.textContent = msg;
+      box.innerHTML = html;
     }
 
     window.startVoiceRec = async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return showRecFb('Microphone recording is not supported in this browser.', false);
+        return showRecCard(buildStructuredFeedbackCard({
+          title: 'Speaking Check',
+          level: currentLevel,
+          feedback: 'Microphone recording is not supported in this browser.'
+        }));
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -809,24 +948,34 @@
           const audioEl = document.getElementById('recPlayback');
           audioEl.src = URL.createObjectURL(recordedBlob);
           audioEl.classList.remove('hidden');
-          document.getElementById('btnSendAudioDrive').disabled = false;
-          showRecFb('✓ Recording ready! Listen to check or send it to your teacher.', true);
+          document.getElementById('btnCheckAudioAi').disabled = false;
+          document.getElementById('btnDownloadAudio').disabled = false;
+          document.getElementById('btnClearAudio').disabled = false;
+          showRecCard(buildStructuredFeedbackCard({
+            title: 'Speaking Check',
+            level: currentLevel,
+            feedback: 'Audio recorded. Click Check Speaking for AI feedback or Save to download it.'
+          }));
         };
 
         mediaRec.start();
         recSecs = 0;
-        document.getElementById('recTimer').textContent = 'Recording: 0s';
+        document.getElementById('recTimer').textContent = '00:00';
         document.getElementById('btnRecStart').disabled = true;
         document.getElementById('btnRecStop').disabled = false;
-        document.getElementById('btnSendAudioDrive').disabled = true;
+        document.getElementById('btnCheckAudioAi').disabled = true;
         document.getElementById('recFeedback').classList.add('hidden');
 
         recInterval = setInterval(() => {
           recSecs++;
-          document.getElementById('recTimer').textContent = `Recording: ${recSecs}s`;
+          document.getElementById('recTimer').textContent = fmtClock(recSecs);
         }, 1000);
       } catch (err) {
-        showRecFb('Please allow microphone access to record your answer.', false);
+        showRecCard(buildStructuredFeedbackCard({
+          title: 'Speaking Check',
+          level: currentLevel,
+          feedback: 'Please allow microphone access to record your answer.'
+        }));
       }
     };
 
@@ -835,65 +984,89 @@
         mediaRec.stop();
       }
       clearInterval(recInterval);
-      document.getElementById('recTimer').textContent = `Recorded (${recSecs}s)`;
       document.getElementById('btnRecStart').disabled = false;
       document.getElementById('btnRecStop').disabled = true;
     };
 
-    window.sendAudioToDrive = async () => {
-      const studentName = bfNameInput.value.trim();
-      if (!studentName) {
-        showRecFb('Enter your name first before sending.', false);
-        bfNameInput.focus();
-        return;
-      }
-      if (!recordedBlob) {
-        return showRecFb('Record your voice answer first.', false);
-      }
-
-      const sendBtn = document.getElementById('btnSendAudioDrive');
-      const sendLabel = document.getElementById('sendAudioLabel');
-      sendBtn.disabled = true;
-      sendLabel.textContent = 'Sending...';
-
-      try {
-        const reader = new FileReader();
-        reader.onloadend = async () => {
-          const base64Data = (reader.result || '').toString().split(',')[1] || '';
-          try {
-            const res = await fetch(DRIVE_UPLOAD_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                studentName,
-                lessonTitle: `${currentLevel}-Black-Friday`,
-                questionNumber: bfIdx + 1,
-                mimeType: recordedMime,
-                audioBase64: base64Data
-              })
-            });
-            const data = await res.json();
-            if (data.status === 'ok') {
-              showRecFb(`✓ Voice note sent to teacher (${data.fileName})!`, true);
-            } else {
-              throw new Error(data.message || 'Upload error');
-            }
-          } catch (e) {
-            showRecFb('Could not send automatically. Check your internet connection and try again.', false);
-          } finally {
-            sendBtn.disabled = false;
-            sendLabel.textContent = 'Send Audio to Teacher';
-          }
-        };
-        reader.readAsDataURL(recordedBlob);
-      } catch (e) {
-        sendBtn.disabled = false;
-        sendLabel.textContent = 'Send Audio to Teacher';
-        showRecFb('Error preparing audio file.', false);
-      }
+    window.clearVoiceRec = () => {
+      recordedBlob = null;
+      audioChunks = [];
+      const audioEl = document.getElementById('recPlayback');
+      audioEl.src = '';
+      audioEl.classList.add('hidden');
+      document.getElementById('recTimer').textContent = '00:00';
+      document.getElementById('btnCheckAudioAi').disabled = true;
+      document.getElementById('btnDownloadAudio').disabled = true;
+      document.getElementById('btnClearAudio').disabled = true;
+      document.getElementById('recFeedback').classList.add('hidden');
     };
 
-    // ==================== 03: 10 SALES & SHOPPING WORDS (SAME 10 WORDS) ====================
+    window.downloadVoiceRec = () => {
+      if (!recordedBlob) return;
+      const student = (bfNameInput.value.trim() || 'Student').replace(/\s+/g, '_');
+      const ext = recordedMime.includes('mp4') ? 'm4a' : recordedMime.includes('ogg') ? 'ogg' : 'webm';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(recordedBlob);
+      a.download = `PROVO-${currentLevel}-BlackFriday-${student}-C${bfIdx + 1}.${ext}`;
+      a.click();
+    };
+
+    window.checkAudioWithAi = async () => {
+      if (!recordedBlob) return;
+      const btn = document.getElementById('btnCheckAudioAi');
+      const lbl = document.getElementById('checkAudioLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const c = BF_CARDS[bfIdx];
+      const promptText = getCardQ(c);
+      const b64 = await blobToBase64(recordedBlob);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'audio_check',
+              lesson: 'Black Friday & Big Sales',
+              level: currentLevel,
+              prompt: `${c.tag}: ${promptText}`,
+              durationSeconds: recSecs,
+              mimeType: recordedMime,
+              audioBase64: b64
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showRecCard(buildStructuredFeedbackCard({
+              title: 'Speaking Check',
+              level: data.levelEstimate || currentLevel,
+              transcript: data.transcript || '',
+              feedback: data.feedback,
+              upgrade: data.upgrade || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check Speaking';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local guidance
+        }
+      }
+
+      const starter = getCardStarters(c)[0].replace(/^•\s*/, '');
+      showRecCard(buildStructuredFeedbackCard({
+        title: 'Speaking Check',
+        level: `${currentLevel} · Local`,
+        feedback: `Captured ${fmtClock(recSecs)} for ${c.tag}. Give a clear answer and add a reason or shopping word.`,
+        upgrade: starter
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check Speaking';
+    };
+
+    // ==================== 03: 10 SALES & SHOPPING WORDS ====================
     const SALES_WORDS = [
       { word: "a discount", pos: "noun", mA1: "A lower price.", mA2: "A lower price than usual.", exA1: "There is a 20% discount today.", exA2: "There is a 20% discount on winter coats today.", photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80" },
       { word: "a bargain", pos: "noun", mA1: "A very good, low price.", mA2: "Something bought for a very good, low price.", exA1: "These shoes were a bargain (€35).", exA2: "These trainers were a real bargain at €35.", photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" },
@@ -908,7 +1081,6 @@
     ];
 
     let vwIdx = 0;
-    let vwMode = 'single';
 
     function getWordMeaning(w) {
       return currentLevel === 'A1' ? w.mA1 : w.mA2;
@@ -918,7 +1090,6 @@
     }
 
     window.setVwMode = (mode) => {
-      vwMode = mode;
       document.getElementById('vwSingleBox').classList.toggle('hidden', mode !== 'single');
       const g = document.getElementById('vwGridBox');
       g.classList.toggle('hidden', mode !== 'grid');
@@ -1118,14 +1289,14 @@
       document.getElementById('gramScorePill').textContent = `${gramSolved.size} / ${GRAM_DRILLS.length}`;
     };
 
-    // ==================== 06: QUICK GAME ====================
+    // ==================== 06: QUICK GAME (WITH VISUAL CUE) ====================
     const SALE_ROUNDS = [
-      { prompt: "A sweater costs €50 normally, and today it costs €25. It is...", opts: ["half price", "a receipt"], ans: 0, why: "€25 out of €50 is half price (50% off)." },
-      { prompt: "You buy a bag for a very low, lucky price. You found...", opts: ["a queue", "a bargain"], ans: 1, why: "A bargain is something bought for a great, low price." },
-      { prompt: "You want to pay for your items in a shop. You go to the...", opts: ["checkout", "price tag"], ans: 0, why: "You pay at the checkout." },
-      { prompt: "Ten people are waiting in line to pay. There is a long...", opts: ["queue", "discount"], ans: 0, why: "A queue is a line of people waiting." },
-      { prompt: "You want to check how much an item costs on the label. You look at the...", opts: ["price tag", "shopping basket"], ans: 0, why: "The price tag shows the price." },
-      { prompt: "The shirt is too big and you want a smaller size. You ask for an...", opts: ["exchange", "discount"], ans: 0, why: "An exchange swaps an item for another size or product." }
+      { prompt: "A sweater costs €50 normally, and today it costs €25. It is...", opts: ["half price", "a receipt"], ans: 0, why: "€25 out of €50 is half price (50% off).", photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=80", tag: "HALF PRICE" },
+      { prompt: "You buy a bag for a very low, lucky price. You found...", opts: ["a queue", "a bargain"], ans: 1, why: "A bargain is something bought for a great, low price.", photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80", tag: "BARGAIN" },
+      { prompt: "You want to pay for your items in a shop. You go to the...", opts: ["checkout", "price tag"], ans: 0, why: "You pay at the checkout.", photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80", tag: "CHECKOUT" },
+      { prompt: "Ten people are waiting in line to pay. There is a long...", opts: ["queue", "discount"], ans: 0, why: "A queue is a line of people waiting.", photo: "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=900&q=80", tag: "QUEUE" },
+      { prompt: "You want to check how much an item costs on the label. You look at the...", opts: ["price tag", "shopping basket"], ans: 0, why: "The price tag shows the price.", photo: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=900&q=80", tag: "PRICE TAG" },
+      { prompt: "The shirt is too big and you want a smaller size. You ask for an...", opts: ["exchange", "discount"], ans: 0, why: "An exchange swaps an item for another size or product.", photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80", tag: "EXCHANGE" }
     ];
     let saleIdx = 0;
     let saleScore = 0;
@@ -1138,6 +1309,7 @@
       document.getElementById('saleRoundBadge').textContent = `ROUND ${idx + 1} / ${SALE_ROUNDS.length}`;
       document.getElementById('salePrompt').textContent = r.prompt;
       document.getElementById('saleFeedback').classList.add('hidden');
+      mountPhoto(document.getElementById('salePhotoBox'), r.photo, r.tag, r.tag);
       document.getElementById('saleOptions').innerHTML = r.opts.map((op, i) => `
         <button type="button" onclick="pickSaleOpt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-teal-500/20 hover:border-teal-400 text-sm font-extrabold transition">${op}</button>
       `).join('');
@@ -1167,7 +1339,7 @@
       renderSaleRound();
     };
 
-    // ==================== 07: MINI-DEBATE (1-BY-1 DEFAULT OR ALL CARDS) ====================
+    // ==================== 07: MINI-DEBATE ====================
     const DEBATES = [
       {
         topic: "Debate 1 · Where to Shop",
@@ -1207,7 +1379,6 @@
       }
     ];
 
-    let debateViewMode = 'single';
     let debateCardIdx = 0;
     const debateChosen = {};
 
@@ -1249,9 +1420,10 @@
     }
 
     window.setDebateView = (mode) => {
-      debateViewMode = mode;
       document.getElementById('debateSingleBox').classList.toggle('hidden', mode !== 'single');
-      document.getElementById('debateCardsGrid').classList.toggle('hidden', mode !== 'grid');
+      const g = document.getElementById('debateCardsGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
       document.getElementById('btnDebSingle').className = mode === 'single'
         ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
         : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
@@ -1266,7 +1438,7 @@
       renderDebates();
     };
 
-    // ==================== 08: GUESS THE PRICE (1-BY-1 DEFAULT OR ALL CARDS) ====================
+    // ==================== 08: GUESS THE PRICE + INSTANT AI WRITING CHECK ====================
     const GUESS_CARDS = [
       {
         item: "Wireless Headphones",
@@ -1342,7 +1514,6 @@
       }
     ];
 
-    let guessViewMode = 'single';
     let guessCardIdx = 0;
     let guessScore = 0;
     const guessSolved = new Set();
@@ -1405,9 +1576,10 @@
     }
 
     window.setGuessView = (mode) => {
-      guessViewMode = mode;
       document.getElementById('guessSingleBox').classList.toggle('hidden', mode !== 'single');
-      document.getElementById('guessCardsGrid').classList.toggle('hidden', mode !== 'grid');
+      const g = document.getElementById('guessCardsGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
       document.getElementById('btnGuessSingle').className = mode === 'single'
         ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
         : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
@@ -1429,6 +1601,133 @@
         guessFeedbackMap[idx] = { ok: false, msg: '✗ Check the two prices and try again.' };
       }
       renderGuessGame();
+    };
+
+    const bfWriteTa = document.getElementById('bfWritingTextarea');
+    const bfWriteName = document.getElementById('bfWriteStudentName');
+    bfWriteName.value = localStorage.getItem('provoStudentName') || '';
+    bfWriteName.addEventListener('input', () => localStorage.setItem('provoStudentName', bfWriteName.value.trim()));
+    if (localStorage.getItem('provoBfWriteDraft')) {
+      bfWriteTa.value = localStorage.getItem('provoBfWriteDraft');
+    }
+
+    function countWords(str) {
+      const t = str.trim();
+      return t ? t.split(/\s+/).filter(Boolean).length : 0;
+    }
+
+    function updateBfWordCount() {
+      const txt = bfWriteTa.value;
+      localStorage.setItem('provoBfWriteDraft', txt);
+      const w = countWords(txt);
+      document.getElementById('bfWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
+    }
+    bfWriteTa.addEventListener('input', updateBfWordCount);
+
+    function showBfWriteCard(html) {
+      const box = document.getElementById('bfWriteFeedback');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    window.checkBfWriting = async () => {
+      const body = bfWriteTa.value.trim();
+      if (!body) {
+        return showBfWriteCard(buildStructuredFeedbackCard({
+          title: 'Writing Check',
+          level: currentLevel,
+          feedback: 'Write a short note first before clicking Check Writing.'
+        }));
+      }
+
+      const btn = document.getElementById('btnCheckBfWriting');
+      const lbl = document.getElementById('checkBfWriteLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const w = countWords(body);
+      const g = GUESS_CARDS[guessCardIdx];
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'text_check',
+              lesson: 'Black Friday & Big Sales',
+              level: currentLevel,
+              topic: `Sales & Prices (${w} words)`,
+              task: `Compare prices or shopping options using comparatives and sales vocabulary (current item: ${g.item}).`,
+              text: body
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showBfWriteCard(buildStructuredFeedbackCard({
+              title: 'Writing Check',
+              level: data.levelEstimate || currentLevel,
+              feedback: data.feedback,
+              improved: data.improved || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check Writing';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local summary
+        }
+      }
+
+      showBfWriteCard(buildStructuredFeedbackCard({
+        title: 'Writing Check',
+        level: `${currentLevel} · Local`,
+        feedback: `You wrote ${w} words. Check your comparative forms (-er than / more ... than) and spelling.`
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check Writing';
+    };
+
+    window.copyBfText = async () => {
+      if (!bfWriteTa.value.trim()) {
+        return showBfWriteCard(buildStructuredFeedbackCard({
+          title: 'Writing Check',
+          level: currentLevel,
+          feedback: 'Write something first before copying.'
+        }));
+      }
+      try {
+        await navigator.clipboard.writeText(bfWriteTa.value.trim());
+        showBfWriteCard(buildStructuredFeedbackCard({
+          title: 'Writing Check',
+          level: currentLevel,
+          feedback: 'Text copied to clipboard.'
+        }));
+      } catch (e) {
+        showBfWriteCard(buildStructuredFeedbackCard({
+          title: 'Writing Check',
+          level: currentLevel,
+          feedback: 'Could not copy automatically.'
+        }));
+      }
+    };
+
+    window.downloadBfTxt = () => {
+      if (!bfWriteTa.value.trim()) {
+        return showBfWriteCard(buildStructuredFeedbackCard({
+          title: 'Writing Check',
+          level: currentLevel,
+          feedback: 'Write something first before downloading.'
+        }));
+      }
+      const student = (bfWriteName.value.trim() || 'Student').replace(/\s+/g, '_');
+      const w = countWords(bfWriteTa.value);
+      const content = `PROVO · ${currentLevel} BLACK FRIDAY & BIG SALES\nWords: ${w}\n\n${bfWriteTa.value.trim()}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PROVO-${currentLevel}-BlackFriday-${student}-${w}w.txt`;
+      a.click();
     };
 
     // ==================== LEVEL SWITCHER ====================
@@ -1472,6 +1771,7 @@
     renderReadingQuiz();
     renderGramDrills();
     renderSaleRound();
+    updateBfWordCount();
     applyLevelUI();
     lucide.createIcons();
   </script>

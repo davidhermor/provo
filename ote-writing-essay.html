@@ -156,49 +156,91 @@
       </div>
     </section>
 
-    <!-- ==================== 02: RELAXED CONVERSATION WARM-UP WITH IMAGES ==================== -->
+    <!-- ==================== 02: RELAXED CONVERSATION WARM-UP + INSTANT AUDIO CHECK ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 02 · Icebreaker &amp; Speaking</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Writing &amp; Exam Essays: Conversation Cards (8)</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Relaxed chat about exams, writing habits, and blank-page moments.</p>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Warm up out loud, check your answer with AI, or download your audio.</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
-        <div id="convPhotoBox" class="lg:col-span-5 h-60 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-xl flex flex-col">
+          <div id="convPhotoBox" class="h-56 sm:h-64 bg-[#091726] relative overflow-hidden"></div>
 
-        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span id="convBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
-                <span id="convTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="convBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
+                  <span id="convTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+                </div>
+                <button type="button" onclick="speakConvQuestion()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>Listen</span>
+                </button>
               </div>
-              <button type="button" onclick="speakConvQuestion()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                <span>Listen</span>
-              </button>
+
+              <h3 id="convQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+              <p id="convFollowUp" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+
+              <div>
+                <button type="button" onclick="document.getElementById('convHintsBox').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300 hover:underline">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Show Chat Starters</span>
+                </button>
+                <div id="convHintsBox" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 text-xs space-y-1 text-slate-700 dark:text-slate-200"></div>
+              </div>
             </div>
 
-            <h3 id="convQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-            <p id="convFollowUp" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
-
-            <div>
-              <button type="button" onclick="document.getElementById('convHintsBox').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300 hover:underline">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span>Show Chat Starters</span>
-              </button>
-              <div id="convHintsBox" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 text-xs space-y-1 text-slate-700 dark:text-slate-200"></div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="stepConv(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+              <div id="convDots" class="flex flex-wrap gap-1"></div>
+              <button type="button" onclick="stepConv(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
             </div>
           </div>
+        </div>
 
-          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="stepConv(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-            <div id="convDots" class="flex flex-wrap gap-1"></div>
-            <button type="button" onclick="stepConv(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+        <!-- Instant Speaking Check & Local Download Column -->
+        <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Speaking Check · Instant AI</span>
+            <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
           </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Record a quick speaking answer, check it right away, or download the audio file to your device.</p>
+          <input
+            id="convStudentName"
+            type="text"
+            placeholder="Your name (optional, for file name)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border border-slate-200 dark:border-sky-400/25 text-sm outline-none focus:border-sky-400"
+          />
+          <div class="flex items-center gap-2">
+            <button id="btnRecord" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+              <span>Record</span>
+            </button>
+            <button id="btnStop" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
+              <i data-lucide="square" class="w-4 h-4"></i>
+              <span>Stop</span>
+            </button>
+            <button id="btnClearAudio" type="button" disabled class="p-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40" title="Discard">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <audio id="audioPreview" controls class="w-full hidden rounded-xl"></audio>
+          <div class="flex gap-2">
+            <button id="btnCheckAudio" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="checkAudioLabel">Check Speaking</span>
+            </button>
+            <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Download</span>
+            </button>
+          </div>
+          <div id="audioFeedbackBox" class="hidden p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 text-xs space-y-2"></div>
         </div>
       </div>
     </section>
@@ -762,7 +804,176 @@
     }
     window.stepConv = (d) => { convIdx += d; renderConvCard(); };
     window.speakConvQuestion = () => speakText(`${CONVERSATION_CARDS[convIdx].q} ${CONVERSATION_CARDS[convIdx].follow}`);
+    
+// ==================== INSTANT AUDIO RECORD + CHECK + LOCAL DOWNLOAD (STAGE 02) ====================
+    const convNameEl = document.getElementById('convStudentName');
+    if (convNameEl) {
+      convNameEl.value = localStorage.getItem('provoStudentName') || '';
+      convNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', convNameEl.value.trim()));
+    }
 
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioBlob = null;
+    let audioMime = 'audio/webm';
+    let recTimerId = null;
+    let recSeconds = 0;
+
+    function fmtRecTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderAudioFeedbackHtml(data) {
+      const box = document.getElementById('audioFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Instant Speaking Check</span>
+          <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 font-bold">${data.levelEstimate || 'B1/B2'}</span>
+        </div>
+        ${data.transcript ? `<p class="text-slate-600 dark:text-slate-300"><strong>Heard:</strong> “${data.transcript}”</p>` : ''}
+        <p class="font-semibold text-[#002B5C] dark:text-white">${data.feedback}</p>
+        ${data.upgrade ? `<p class="text-emerald-700 dark:text-emerald-300 font-semibold"><strong>Try this upgrade:</strong> ${data.upgrade}</p>` : ''}
+      `;
+    }
+
+    document.getElementById('btnRecord').addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return renderAudioFeedbackHtml({
+          levelEstimate: 'B1/B2',
+          feedback: 'Microphone recording is not supported in this browser.',
+          upgrade: ''
+        });
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        audioBlob = null;
+        mediaRecorder = new MediaRecorder(stream);
+        audioMime = mediaRecorder.mimeType || 'audio/webm';
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          audioBlob = new Blob(audioChunks, { type: audioMime });
+          const preview = document.getElementById('audioPreview');
+          preview.src = URL.createObjectURL(audioBlob);
+          preview.classList.remove('hidden');
+          document.getElementById('btnCheckAudio').disabled = false;
+          document.getElementById('btnDownloadAudio').disabled = false;
+          document.getElementById('btnClearAudio').disabled = false;
+          renderAudioFeedbackHtml({
+            levelEstimate: 'B1/B2',
+            feedback: 'Recording ready. Click "Check Speaking" for instant feedback or "Download" to save it locally.',
+            upgrade: ''
+          });
+        };
+
+        mediaRecorder.start();
+        recSeconds = 0;
+        document.getElementById('recTimer').textContent = '00:00';
+        document.getElementById('btnRecord').disabled = true;
+        document.getElementById('btnStop').disabled = false;
+        document.getElementById('btnCheckAudio').disabled = true;
+        document.getElementById('audioFeedbackBox').classList.add('hidden');
+
+        recTimerId = setInterval(() => {
+          recSeconds++;
+          document.getElementById('recTimer').textContent = fmtRecTime(recSeconds);
+        }, 1000);
+      } catch (err) {
+        renderAudioFeedbackHtml({
+          levelEstimate: 'B1/B2',
+          feedback: 'Please allow microphone access to record your answer.',
+          upgrade: ''
+        });
+      }
+    });
+
+    document.getElementById('btnStop').addEventListener('click', () => {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      clearInterval(recTimerId);
+      document.getElementById('btnRecord').disabled = false;
+      document.getElementById('btnStop').disabled = true;
+    });
+
+    document.getElementById('btnClearAudio').addEventListener('click', () => {
+      audioBlob = null;
+      audioChunks = [];
+      const preview = document.getElementById('audioPreview');
+      preview.src = '';
+      preview.classList.add('hidden');
+      document.getElementById('recTimer').textContent = '00:00';
+      document.getElementById('btnCheckAudio').disabled = true;
+      document.getElementById('btnDownloadAudio').disabled = true;
+      document.getElementById('btnClearAudio').disabled = true;
+      document.getElementById('audioFeedbackBox').classList.add('hidden');
+    });
+
+    document.getElementById('btnDownloadAudio').addEventListener('click', () => {
+      if (!audioBlob) return;
+      const name = ((convNameEl && convNameEl.value.trim()) || 'Student').replace(/\s+/g, '_');
+      const ext = audioMime.includes('mp4') ? 'm4a' : audioMime.includes('ogg') ? 'ogg' : 'webm';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(audioBlob);
+      a.download = `PROVO-OTE-Essay-${name}-C${convIdx + 1}.${ext}`;
+      a.click();
+    });
+
+    document.getElementById('btnCheckAudio').addEventListener('click', async () => {
+      if (!audioBlob) return;
+      const btn = document.getElementById('btnCheckAudio');
+      const lbl = document.getElementById('checkAudioLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const promptText = CONVERSATION_CARDS[convIdx].q;
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const b64 = (reader.result || '').toString().split(',')[1] || '';
+        if (AI_COACH_URL) {
+          try {
+            const res = await fetch(AI_COACH_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                mode: 'audio_check',
+                lesson: 'OTE Writing Part 2: The Essay',
+                level: 'B1/B2',
+                prompt: promptText,
+                durationSeconds: recSeconds,
+                mimeType: audioMime,
+                audioBase64: b64
+              })
+            });
+            const data = await res.json();
+            if (data && data.feedback) {
+              renderAudioFeedbackHtml(data);
+              btn.disabled = false;
+              lbl.textContent = 'Check Speaking';
+              return;
+            }
+          } catch (e) {
+            // Fall through to local guidance
+          }
+        }
+
+        renderAudioFeedbackHtml({
+          levelEstimate: 'B1/B2 · Local Check',
+          feedback: `Captured ${fmtRecTime(recSeconds)} of audio for "${CONVERSATION_CARDS[convIdx].tag}". Check that you gave a clear reason and linked ideas smoothly.`,
+          upgrade: CONVERSATION_CARDS[convIdx].hints[0].replace(/^•\s*/, '')
+        });
+        btn.disabled = false;
+        lbl.textContent = 'Check Speaking';
+      };
+      reader.readAsDataURL(audioBlob);
+    });
+    
     // ==================== 03: CARD-BY-CARD 4-PARAGRAPH BLUEPRINT ====================
     const BLUEPRINT_CARDS = [
       {

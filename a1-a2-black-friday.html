@@ -407,7 +407,7 @@
         </div>
       </div>
 
-      <!-- Quick Grammar Practice (Same 5 Drills in A1 and A2) -->
+      <!-- Quick Grammar Practice -->
       <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-6 sm:p-8 space-y-4 shadow-lg">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Quick Check: Choose the Correct Comparative</h3>
@@ -456,11 +456,11 @@
       </div>
     </section>
 
-    <!-- ==================== 07: MINI-DEBATE (1 BY 1 CARD DEFAULT OR ALL CARDS) ==================== -->
+    <!-- ==================== 07: MINI-DEBATE (VISUAL + JUSTIFY YOUR CHOICE WITH AI) ==================== -->
     <section data-stage="6" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-teal-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 07 · Mini-Debate</span>
+          <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 07 · Mini-Debate &amp; Justification</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Black Friday Debate: Which Side Are You On?</h2>
         </div>
         <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 self-start sm:self-auto">
@@ -469,25 +469,80 @@
         </div>
       </div>
 
-      <div id="debateSingleBox" class="max-w-3xl mx-auto w-full"></div>
+      <div id="debateSingleBox" class="max-w-4xl mx-auto w-full"></div>
       <div id="debateCardsGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-5"></div>
 
-      <div class="p-5 rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+      <!-- Justify Your Choice Box (In Stage 07) -->
+      <div class="max-w-4xl mx-auto w-full bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">Justify Your Decision · Instant AI</span>
+            <h3 id="justifyPromptTitle" class="text-lg font-extrabold text-[#002B5C] dark:text-white mt-0.5"></h3>
+          </div>
+          <span id="justifyWordBadge" class="px-3 py-1 rounded-full bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-xs font-extrabold">0 WORDS</span>
+        </div>
+
+        <input
+          id="justifyStudentName"
+          type="text"
+          placeholder="Your name (optional, for .TXT file name)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-teal-400"
+        />
+
+        <textarea
+          id="justifyTextarea"
+          rows="4"
+          placeholder="I choose Option A because... It is better than Option B because..."
+          class="w-full p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-teal-500/20 text-sm leading-relaxed outline-none focus:border-teal-400 resize-y"
+        ></textarea>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnCheckJustifyAi"
+            type="button"
+            onclick="checkJustificationWithAi()"
+            class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] text-white text-xs font-bold transition"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span id="checkJustifyLabel">Check Justification</span>
+          </button>
+          <button
+            type="button"
+            onclick="downloadJustifyTxt()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+          >
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download .TXT</span>
+          </button>
+          <button
+            type="button"
+            onclick="copyJustifyText()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+          >
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copy</span>
+          </button>
+        </div>
+
+        <div id="justifyFeedbackBox" class="hidden space-y-2.5"></div>
+      </div>
+
+      <div class="max-w-4xl mx-auto w-full p-5 rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
         <div class="space-y-1">
           <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">Useful Debate Starters</span>
           <p id="debateStartersLine" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
         </div>
         <button type="button" onclick="goStage(7)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] text-white text-xs font-bold shrink-0 transition">
-          Compare Prices &amp; Write →
+          Next: Guess the Price →
         </button>
       </div>
     </section>
 
-    <!-- ==================== 08: GUESS THE PRICE + INSTANT AI WRITING CHECK ==================== -->
+    <!-- ==================== 08: GUESS THE PRICE (WITH VISUAL CUE) ==================== -->
     <section data-stage="7" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-teal-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 08 · Guess the Price &amp; Writing Check</span>
+          <span class="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">Stage 08 · Guess the Price</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Higher or Lower? More Expensive or Cheaper?</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -499,63 +554,8 @@
         </div>
       </div>
 
-      <div id="guessSingleBox" class="max-w-3xl mx-auto w-full"></div>
+      <div id="guessSingleBox" class="max-w-4xl mx-auto w-full"></div>
       <div id="guessCardsGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-5"></div>
-
-      <!-- Short Writing + Instant AI Check + Local Download -->
-      <div class="max-w-3xl mx-auto w-full bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">Short Sales Note · Instant AI</span>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white mt-0.5">Write 2–4 Sentences About a Sale or Price</h3>
-          </div>
-          <span id="bfWordBadge" class="px-3 py-1 rounded-full bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-xs font-extrabold">0 WORDS</span>
-        </div>
-
-        <input
-          id="bfWriteStudentName"
-          type="text"
-          placeholder="Your name (optional, for .TXT file name)"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-teal-400"
-        />
-
-        <textarea
-          id="bfWritingTextarea"
-          rows="4"
-          placeholder="This jacket is cheaper than last month. Online shopping is easier than long queues."
-          class="w-full p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-teal-500/20 text-sm leading-relaxed outline-none focus:border-teal-400 resize-y"
-        ></textarea>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            id="btnCheckBfWriting"
-            type="button"
-            onclick="checkBfWriting()"
-            class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] text-white text-xs font-bold transition"
-          >
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span id="checkBfWriteLabel">Check Writing</span>
-          </button>
-          <button
-            type="button"
-            onclick="downloadBfTxt()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
-          >
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download .TXT</span>
-          </button>
-          <button
-            type="button"
-            onclick="copyBfText()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
-          >
-            <i data-lucide="copy" class="w-4 h-4"></i>
-            <span>Copy</span>
-          </button>
-        </div>
-
-        <div id="bfWriteFeedback" class="hidden space-y-2.5"></div>
-      </div>
     </section>
 
   </main>
@@ -589,8 +589,8 @@
       "04 · READING",
       "05 · GRAMMAR SPOTLIGHT",
       "06 · QUICK GAME",
-      "07 · MINI-DEBATE",
-      "08 · PRICES & WRITING"
+      "07 · DEBATE + AI",
+      "08 · GUESS THE PRICE"
     ];
 
     let currentLevel = localStorage.getItem('provoBfLevel') === 'A2' ? 'A2' : 'A1';
@@ -1339,10 +1339,11 @@
       renderSaleRound();
     };
 
-    // ==================== 07: MINI-DEBATE ====================
+    // ==================== 07: MINI-DEBATE (VISUAL + JUSTIFY YOUR CHOICE WITH AI) ====================
     const DEBATES = [
       {
         topic: "Debate 1 · Where to Shop",
+        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
         aA1: "A: Online shopping is easier than shops.",
         aA2: "Option A: Shopping online from home is better than going to busy shops.",
         bA1: "B: Shops are better because you try clothes on.",
@@ -1352,6 +1353,7 @@
       },
       {
         topic: "Debate 2 · Quality vs. Price",
+        photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80",
         aA1: "A: One good jacket is better than three cheap ones.",
         aA2: "Option A: Buying one expensive, good-quality jacket is smarter.",
         bA1: "B: Three cheap items on sale are more fun.",
@@ -1361,6 +1363,7 @@
       },
       {
         topic: "Debate 3 · Black Friday Sales",
+        photo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=80",
         aA1: "A: Black Friday helps people save money.",
         aA2: "Option A: Black Friday helps people save money on gifts and tech.",
         bA1: "B: Black Friday makes people buy too much.",
@@ -1370,6 +1373,7 @@
       },
       {
         topic: "Debate 4 · Big Shops vs. Local Shops",
+        photo: "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=900&q=80",
         aA1: "A: Big shops have more discounts.",
         aA2: "Option A: Big shopping centers have better discounts and more choice.",
         bA1: "B: Small shops are quieter and friendly.",
@@ -1382,7 +1386,7 @@
     let debateCardIdx = 0;
     const debateChosen = {};
 
-    function buildDebateCardHtml(d, i) {
+    function buildDebateCardHtml(d, i, includePhoto = true) {
       const pick = debateChosen[i];
       const clsA = pick === 'A' ? 'ring-2 ring-teal-500 border-teal-400' : 'border-teal-500/20 hover:border-teal-400';
       const clsB = pick === 'B' ? 'ring-2 ring-teal-500 border-teal-400' : 'border-teal-500/20 hover:border-teal-400';
@@ -1391,25 +1395,48 @@
       const hint = currentLevel === 'A1' ? d.hintA1 : d.hintA2;
 
       return `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-6 space-y-3 shadow-md">
-          <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">${d.topic}</span>
-          <div class="space-y-2 pt-1">
-            <button type="button" onclick="selectDebateSide(${i}, 'A')" class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${clsA} text-xs sm:text-sm font-bold transition">${textA}</button>
-            <button type="button" onclick="selectDebateSide(${i}, 'B')" class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${clsB} text-xs sm:text-sm font-bold transition">${textB}</button>
+        <div class="grid grid-cols-1 ${includePhoto ? 'lg:grid-cols-12' : ''} rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 shadow-md">
+          ${includePhoto ? `
+            <div class="lg:col-span-5 h-52 lg:h-auto bg-[#091726] relative overflow-hidden">
+              <img src="${d.photo}" alt="${d.topic}" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+          ` : ''}
+          <div class="${includePhoto ? 'lg:col-span-7' : ''} p-6 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">${d.topic}</span>
+                ${pick ? `<span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-extrabold">Selected: Option ${pick}</span>` : ''}
+              </div>
+              <div class="space-y-2 pt-1">
+                <button type="button" onclick="selectDebateSide(${i}, 'A')" class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${clsA} text-xs sm:text-sm font-bold transition">${textA}</button>
+                <button type="button" onclick="selectDebateSide(${i}, 'B')" class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${clsB} text-xs sm:text-sm font-bold transition">${textB}</button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 pt-1">💡 ${hint}</p>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">💡 ${hint}</p>
         </div>
       `;
     }
 
+    function updateJustifyPrompt() {
+      const d = DEBATES[debateCardIdx % DEBATES.length];
+      const pick = debateChosen[debateCardIdx];
+      const choiceLabel = pick === 'A'
+        ? (currentLevel === 'A1' ? d.aA1 : d.aA2)
+        : pick === 'B'
+          ? (currentLevel === 'A1' ? d.bA1 : d.bA2)
+          : 'your chosen option';
+      document.getElementById('justifyPromptTitle').textContent = `Why did you choose ${choiceLabel} (${d.topic})?`;
+    }
+
     function renderDebates() {
-      document.getElementById('debateCardsGrid').innerHTML = DEBATES.map((d, i) => buildDebateCardHtml(d, i)).join('');
+      document.getElementById('debateCardsGrid').innerHTML = DEBATES.map((d, i) => buildDebateCardHtml(d, i, false)).join('');
 
       debateCardIdx = ((debateCardIdx % DEBATES.length) + DEBATES.length) % DEBATES.length;
       const cur = DEBATES[debateCardIdx];
       document.getElementById('debateSingleBox').innerHTML = `
         <div class="space-y-4">
-          ${buildDebateCardHtml(cur, debateCardIdx)}
+          ${buildDebateCardHtml(cur, debateCardIdx, true)}
           <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-2xl px-4 py-3 shadow-sm">
             <button type="button" onclick="debateCardIdx--; renderDebates();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
             <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">CARD ${debateCardIdx + 1} / ${DEBATES.length}</span>
@@ -1417,6 +1444,7 @@
           </div>
         </div>
       `;
+      updateJustifyPrompt();
     }
 
     window.setDebateView = (mode) => {
@@ -1435,13 +1463,146 @@
 
     window.selectDebateSide = (i, side) => {
       debateChosen[i] = side;
+      debateCardIdx = i;
       renderDebates();
     };
 
-    // ==================== 08: GUESS THE PRICE + INSTANT AI WRITING CHECK ====================
+    const justifyTa = document.getElementById('justifyTextarea');
+    const justifyName = document.getElementById('justifyStudentName');
+    justifyName.value = localStorage.getItem('provoStudentName') || '';
+    justifyName.addEventListener('input', () => localStorage.setItem('provoStudentName', justifyName.value.trim()));
+    if (localStorage.getItem('provoBfJustifyDraft')) {
+      justifyTa.value = localStorage.getItem('provoBfJustifyDraft');
+    }
+
+    function countWords(str) {
+      const t = str.trim();
+      return t ? t.split(/\s+/).filter(Boolean).length : 0;
+    }
+
+    function updateJustifyWordCount() {
+      const txt = justifyTa.value;
+      localStorage.setItem('provoBfJustifyDraft', txt);
+      const w = countWords(txt);
+      document.getElementById('justifyWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
+    }
+    justifyTa.addEventListener('input', updateJustifyWordCount);
+
+    function showJustifyCard(html) {
+      const box = document.getElementById('justifyFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    window.checkJustificationWithAi = async () => {
+      const body = justifyTa.value.trim();
+      if (!body) {
+        return showJustifyCard(buildStructuredFeedbackCard({
+          title: 'Justification Check',
+          level: currentLevel,
+          feedback: 'Write your reason first before clicking Check Justification.'
+        }));
+      }
+
+      const btn = document.getElementById('btnCheckJustifyAi');
+      const lbl = document.getElementById('checkJustifyLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const d = DEBATES[debateCardIdx % DEBATES.length];
+      const pick = debateChosen[debateCardIdx];
+      const optA = currentLevel === 'A1' ? d.aA1 : d.aA2;
+      const optB = currentLevel === 'A1' ? d.bA1 : d.bA2;
+      const w = countWords(body);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'text_check',
+              lesson: 'Black Friday Debate: Justify Your Choice',
+              level: currentLevel,
+              topic: `${d.topic} (${w} words)${pick ? ` — Picked Option ${pick}` : ''}`,
+              task: `Justify why you prefer one side in this debate: "${optA}" vs "${optB}".`,
+              text: body
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showJustifyCard(buildStructuredFeedbackCard({
+              title: 'Justification Check',
+              level: data.levelEstimate || currentLevel,
+              feedback: data.feedback,
+              improved: data.improved || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check Justification';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local summary
+        }
+      }
+
+      showJustifyCard(buildStructuredFeedbackCard({
+        title: 'Justification Check',
+        level: `${currentLevel} · Local`,
+        feedback: `You wrote ${w} words for ${d.topic}. State clearly why your choice is better using 'because' or a comparative.`
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check Justification';
+    };
+
+    window.copyJustifyText = async () => {
+      if (!justifyTa.value.trim()) {
+        return showJustifyCard(buildStructuredFeedbackCard({
+          title: 'Justification Check',
+          level: currentLevel,
+          feedback: 'Write your justification first before copying.'
+        }));
+      }
+      try {
+        await navigator.clipboard.writeText(justifyTa.value.trim());
+        showJustifyCard(buildStructuredFeedbackCard({
+          title: 'Justification Check',
+          level: currentLevel,
+          feedback: 'Justification copied to clipboard.'
+        }));
+      } catch (e) {
+        showJustifyCard(buildStructuredFeedbackCard({
+          title: 'Justification Check',
+          level: currentLevel,
+          feedback: 'Could not copy automatically.'
+        }));
+      }
+    };
+
+    window.downloadJustifyTxt = () => {
+      if (!justifyTa.value.trim()) {
+        return showJustifyCard(buildStructuredFeedbackCard({
+          title: 'Justification Check',
+          level: currentLevel,
+          feedback: 'Write your justification first before downloading.'
+        }));
+      }
+      const student = (justifyName.value.trim() || 'Student').replace(/\s+/g, '_');
+      const d = DEBATES[debateCardIdx % DEBATES.length];
+      const w = countWords(justifyTa.value);
+      const content = `PROVO · ${currentLevel} BLACK FRIDAY DEBATE (${d.topic})\nWords: ${w}\n\n${justifyTa.value.trim()}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PROVO-${currentLevel}-Debate-${student}-D${debateCardIdx + 1}-${w}w.txt`;
+      a.click();
+    };
+
+    // ==================== 08: GUESS THE PRICE (WITH VISUAL CUE) ====================
     const GUESS_CARDS = [
       {
         item: "Wireless Headphones",
+        photo: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
         leftLabel: "Shop A price",
         leftPrice: "€80",
         rightLabel: "Shop B price",
@@ -1454,6 +1615,7 @@
       },
       {
         item: "Winter Coat",
+        photo: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80",
         leftLabel: "Normal price",
         leftPrice: "€90",
         rightLabel: "Black Friday",
@@ -1466,6 +1628,7 @@
       },
       {
         item: "Running Trainers",
+        photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
         leftLabel: "October price",
         leftPrice: "€75",
         rightLabel: "Sale price",
@@ -1478,6 +1641,7 @@
       },
       {
         item: "Smartwatch",
+        photo: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
         leftLabel: "Store 1",
         leftPrice: "€65",
         rightLabel: "Store 2",
@@ -1490,6 +1654,7 @@
       },
       {
         item: "Travel Backpack",
+        photo: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
         leftLabel: "Online",
         leftPrice: "€32",
         rightLabel: "Airport shop",
@@ -1502,6 +1667,7 @@
       },
       {
         item: "Desk Lamp",
+        photo: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80",
         leftLabel: "Last week",
         leftPrice: "€44",
         rightLabel: "Today's sale",
@@ -1519,7 +1685,7 @@
     const guessSolved = new Set();
     const guessFeedbackMap = {};
 
-    function buildGuessCardHtml(g, idx) {
+    function buildGuessCardHtml(g, idx, includePhoto = true) {
       const promptText = currentLevel === 'A1' ? g.qA1 : g.qA2;
       const fb = guessFeedbackMap[idx];
       const fbHtml = fb
@@ -1527,45 +1693,54 @@
         : '';
 
       return `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-3xl p-6 space-y-4 shadow-md">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">ITEM ${idx + 1} / ${GUESS_CARDS.length}</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white">${g.item}</h3>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-center">
-              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${g.leftLabel}</div>
-              <div class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-0.5">${g.leftPrice}</div>
+        <div class="grid grid-cols-1 ${includePhoto ? 'lg:grid-cols-12' : ''} rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 shadow-md">
+          ${includePhoto ? `
+            <div class="lg:col-span-5 h-52 lg:h-auto bg-[#091726] relative overflow-hidden">
+              <img src="${g.photo}" alt="${g.item}" class="w-full h-full object-cover" loading="lazy" />
             </div>
-            <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-center">
-              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${g.rightLabel}</div>
-              <div class="text-xl font-extrabold text-teal-600 dark:text-teal-400 mt-0.5">${g.rightPrice}</div>
+          ` : ''}
+          <div class="${includePhoto ? 'lg:col-span-7' : ''} p-6 space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">ITEM ${idx + 1} / ${GUESS_CARDS.length}</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white">${g.item}</h3>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-center">
+                  <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${g.leftLabel}</div>
+                  <div class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-0.5">${g.leftPrice}</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-teal-500/20 text-center">
+                  <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${g.rightLabel}</div>
+                  <div class="text-xl font-extrabold text-teal-600 dark:text-teal-400 mt-0.5">${g.rightPrice}</div>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${promptText}</p>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                ${g.opts.map((op, oi) => `
+                  <button type="button" onclick="pickGuess(${idx}, ${oi})" class="p-3 rounded-2xl bg-[#F2F7FA] dark:bg-[#071628] border-[1.5px] border-teal-500/25 hover:border-teal-400 text-xs sm:text-sm font-extrabold transition">${op}</button>
+                `).join('')}
+              </div>
             </div>
+
+            ${fbHtml}
           </div>
-
-          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${promptText}</p>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            ${g.opts.map((op, oi) => `
-              <button type="button" onclick="pickGuess(${idx}, ${oi})" class="p-3 rounded-2xl bg-[#F2F7FA] dark:bg-[#071628] border-[1.5px] border-teal-500/25 hover:border-teal-400 text-xs sm:text-sm font-extrabold transition">${op}</button>
-            `).join('')}
-          </div>
-
-          ${fbHtml}
         </div>
       `;
     }
 
     function renderGuessGame() {
       document.getElementById('guessScoreBadge').textContent = `SCORE: ${guessScore} / ${GUESS_CARDS.length}`;
-      document.getElementById('guessCardsGrid').innerHTML = GUESS_CARDS.map((g, i) => buildGuessCardHtml(g, i)).join('');
+      document.getElementById('guessCardsGrid').innerHTML = GUESS_CARDS.map((g, i) => buildGuessCardHtml(g, i, false)).join('');
 
       guessCardIdx = ((guessCardIdx % GUESS_CARDS.length) + GUESS_CARDS.length) % GUESS_CARDS.length;
       const cur = GUESS_CARDS[guessCardIdx];
       document.getElementById('guessSingleBox').innerHTML = `
         <div class="space-y-4">
-          ${buildGuessCardHtml(cur, guessCardIdx)}
+          ${buildGuessCardHtml(cur, guessCardIdx, true)}
           <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#0C1E33] border-[1.5px] border-teal-500/25 rounded-2xl px-4 py-3 shadow-sm">
             <button type="button" onclick="guessCardIdx--; renderGuessGame();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
             <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">CARD ${guessCardIdx + 1} / ${GUESS_CARDS.length}</span>
@@ -1601,133 +1776,6 @@
         guessFeedbackMap[idx] = { ok: false, msg: '✗ Check the two prices and try again.' };
       }
       renderGuessGame();
-    };
-
-    const bfWriteTa = document.getElementById('bfWritingTextarea');
-    const bfWriteName = document.getElementById('bfWriteStudentName');
-    bfWriteName.value = localStorage.getItem('provoStudentName') || '';
-    bfWriteName.addEventListener('input', () => localStorage.setItem('provoStudentName', bfWriteName.value.trim()));
-    if (localStorage.getItem('provoBfWriteDraft')) {
-      bfWriteTa.value = localStorage.getItem('provoBfWriteDraft');
-    }
-
-    function countWords(str) {
-      const t = str.trim();
-      return t ? t.split(/\s+/).filter(Boolean).length : 0;
-    }
-
-    function updateBfWordCount() {
-      const txt = bfWriteTa.value;
-      localStorage.setItem('provoBfWriteDraft', txt);
-      const w = countWords(txt);
-      document.getElementById('bfWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
-    }
-    bfWriteTa.addEventListener('input', updateBfWordCount);
-
-    function showBfWriteCard(html) {
-      const box = document.getElementById('bfWriteFeedback');
-      box.classList.remove('hidden');
-      box.innerHTML = html;
-    }
-
-    window.checkBfWriting = async () => {
-      const body = bfWriteTa.value.trim();
-      if (!body) {
-        return showBfWriteCard(buildStructuredFeedbackCard({
-          title: 'Writing Check',
-          level: currentLevel,
-          feedback: 'Write a short note first before clicking Check Writing.'
-        }));
-      }
-
-      const btn = document.getElementById('btnCheckBfWriting');
-      const lbl = document.getElementById('checkBfWriteLabel');
-      btn.disabled = true;
-      lbl.textContent = 'Checking...';
-
-      const w = countWords(body);
-      const g = GUESS_CARDS[guessCardIdx];
-
-      if (AI_COACH_URL) {
-        try {
-          const res = await fetch(AI_COACH_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              mode: 'text_check',
-              lesson: 'Black Friday & Big Sales',
-              level: currentLevel,
-              topic: `Sales & Prices (${w} words)`,
-              task: `Compare prices or shopping options using comparatives and sales vocabulary (current item: ${g.item}).`,
-              text: body
-            })
-          });
-          const data = await res.json();
-          if (data && data.feedback) {
-            showBfWriteCard(buildStructuredFeedbackCard({
-              title: 'Writing Check',
-              level: data.levelEstimate || currentLevel,
-              feedback: data.feedback,
-              improved: data.improved || ''
-            }));
-            btn.disabled = false;
-            lbl.textContent = 'Check Writing';
-            return;
-          }
-        } catch (e) {
-          // Fall through to local summary
-        }
-      }
-
-      showBfWriteCard(buildStructuredFeedbackCard({
-        title: 'Writing Check',
-        level: `${currentLevel} · Local`,
-        feedback: `You wrote ${w} words. Check your comparative forms (-er than / more ... than) and spelling.`
-      }));
-      btn.disabled = false;
-      lbl.textContent = 'Check Writing';
-    };
-
-    window.copyBfText = async () => {
-      if (!bfWriteTa.value.trim()) {
-        return showBfWriteCard(buildStructuredFeedbackCard({
-          title: 'Writing Check',
-          level: currentLevel,
-          feedback: 'Write something first before copying.'
-        }));
-      }
-      try {
-        await navigator.clipboard.writeText(bfWriteTa.value.trim());
-        showBfWriteCard(buildStructuredFeedbackCard({
-          title: 'Writing Check',
-          level: currentLevel,
-          feedback: 'Text copied to clipboard.'
-        }));
-      } catch (e) {
-        showBfWriteCard(buildStructuredFeedbackCard({
-          title: 'Writing Check',
-          level: currentLevel,
-          feedback: 'Could not copy automatically.'
-        }));
-      }
-    };
-
-    window.downloadBfTxt = () => {
-      if (!bfWriteTa.value.trim()) {
-        return showBfWriteCard(buildStructuredFeedbackCard({
-          title: 'Writing Check',
-          level: currentLevel,
-          feedback: 'Write something first before downloading.'
-        }));
-      }
-      const student = (bfWriteName.value.trim() || 'Student').replace(/\s+/g, '_');
-      const w = countWords(bfWriteTa.value);
-      const content = `PROVO · ${currentLevel} BLACK FRIDAY & BIG SALES\nWords: ${w}\n\n${bfWriteTa.value.trim()}`;
-      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `PROVO-${currentLevel}-BlackFriday-${student}-${w}w.txt`;
-      a.click();
     };
 
     // ==================== LEVEL SWITCHER ====================
@@ -1771,7 +1819,7 @@
     renderReadingQuiz();
     renderGramDrills();
     renderSaleRound();
-    updateBfWordCount();
+    updateJustifyWordCount();
     applyLevelUI();
     lucide.createIcons();
   </script>

@@ -303,7 +303,7 @@
       </div>
     </section>
 
-    <!-- ==================== 05: QUICK INTERACTIVE PRACTICE LAB (CARD-BY-CARD OR GRID) ==================== -->
+       <!-- ==================== 05: QUICK INTERACTIVE PRACTICE LAB (VISUAL + CARD-BY-CARD OR GRID) ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-emerald-500/20 pb-3">
         <div>
@@ -316,7 +316,7 @@
         </div>
       </div>
 
-      <div id="teenPracticeSingleBox" class="max-w-3xl mx-auto w-full"></div>
+      <div id="teenPracticeSingleBox" class="max-w-4xl mx-auto w-full"></div>
       <div id="teenPracticeGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
@@ -706,7 +706,14 @@
 
     // ==================== 02: 12 TEEN CONVERSATION CARDS ====================
     const TEEN_CARDS = [
-      { tag: "Lurker vs. Poster", q: "Are you more of a lurker who just scrolls and likes, or do you actually post stories and videos?", follow: "When do you actually decide to post something vs. keep it in your drafts?", photo: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=950&q=80", starters: ["• Honestly, I mostly just scroll and send memes to...", "• Usually I post when something funny happens like..."] },
+      {
+  tag: "Lurker vs. Poster",
+  q: "Are you more of a lurker who just scrolls and likes, or do you actually post stories and videos?",
+  follow: "When do you actually decide to post something vs. keep it in your drafts?",
+  photo: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=950&q=80",
+  starters: ["• Honestly, I mostly just scroll and send memes to...", "• Usually I post when something funny happens like..."]
+},
+
       { tag: "The Algorithm", q: "What kind of stuff is your feed or For You page full of right now?", follow: "Football, music, gaming, cooking, art, or random weird clips?", photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=950&q=80", starters: ["• My algorithm knows me way too well—it's all...", "• One random thing I somehow ended up watching is..."] },
       { tag: "Group Chats", q: "What are your group chats with friends actually like—non-stop memes or super quiet?", follow: "Do you mute them or read every single message?", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=950&q=80", starters: ["• Our group chat goes crazy whenever...", "• I keep most chats muted except..."] },
       { tag: "Late Night Scrolling", q: "How often do you end up staying awake later than planned just watching short videos?", follow: "What makes you finally put the phone down?", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=950&q=80", starters: ["• It happens way too often when...", "• I usually stop when I realize..."] },
@@ -832,14 +839,14 @@
     };
     window.nextReadCheck = () => { rcIdx++; renderReadCheck(); };
 
-    // ==================== 05: QUICK PRACTICE LAB (1 BY 1 CARD OR GRID) ====================
+        // ==================== 05: QUICK PRACTICE LAB (VISUAL + 1 BY 1 CARD OR GRID) ====================
     const TEEN_PRACTICE = [
-      { q: "1. You don't want 200 notifications from a group chat while doing homework:", opts: ["A) I'll mute the chat for a bit.", "B) I'll silence the speech of the chat."], ans: 0, why: "'Mute the chat' is natural everyday English." },
-      { q: "2. A video has a huge title like 'YOU WON'T BELIEVE WHAT HAPPENED!' but nothing happens:", opts: ["A) That's total clickbait.", "B) That's total clickfood."], ans: 0, why: "'Clickbait' describes sensationalized titles/thumbnails made just for clicks." },
-      { q: "3. Someone watches clips all day without ever posting or commenting:", opts: ["A) They're a lurker.", "B) They're a walker."], ans: 0, why: "A 'lurker' browses or watches without actively posting." },
-      { q: "4. A small clip suddenly gets shared by thousands of people:", opts: ["A) It went viral.", "B) It went infected."], ans: 0, why: "'Go viral' means spread rapidly online." },
-      { q: "5. You stay up till 1 a.m. reading bad news and stressful posts:", opts: ["A) Doomscrolling.", "B) Moodtyping."], ans: 0, why: "'Doomscrolling' is endless scrolling through stressful/negative content." },
-      { q: "6. Someone posts only their best outfits and trips, never boring days:", opts: ["A) A highlight reel.", "B) A spotlight wheel."], ans: 0, why: "'Highlight reel' refers to curated best moments." }
+      { q: "1. You don't want 200 notifications from a group chat while doing homework:", opts: ["A) I'll mute the chat for a bit.", "B) I'll silence the speech of the chat."], ans: 0, why: "'Mute the chat' is natural everyday English.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80", tag: "GROUP CHATS" },
+      { q: "2. A video has a huge title like 'YOU WON'T BELIEVE WHAT HAPPENED!' but nothing happens:", opts: ["A) That's total clickbait.", "B) That's total clickfood."], ans: 0, why: "'Clickbait' describes sensationalized titles/thumbnails made just for clicks.", photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80", tag: "HEADLINES" },
+      { q: "3. Someone watches clips all day without ever posting or commenting:", opts: ["A) They're a lurker.", "B) They're a walker."], ans: 0, why: "A 'lurker' browses or watches without actively posting.", photo: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80", tag: "SCROLLING" },
+      { q: "4. A small clip suddenly gets shared by thousands of people:", opts: ["A) It went viral.", "B) It went infected."], ans: 0, why: "'Go viral' means spread rapidly online.", photo: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80", tag: "TRENDING" },
+      { q: "5. You stay up till 1 a.m. reading bad news and stressful posts:", opts: ["A) Doomscrolling.", "B) Moodtyping."], ans: 0, why: "'Doomscrolling' is endless scrolling through stressful/negative content.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80", tag: "LATE NIGHT" },
+      { q: "6. Someone posts only their best outfits and trips, never boring days:", opts: ["A) A highlight reel.", "B) A spotlight wheel."], ans: 0, why: "'Highlight reel' refers to curated best moments.", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80", tag: "STORIES" }
     ];
 
     let teenPracIdx = 0;
@@ -862,70 +869,57 @@
       const singleItem = TEEN_PRACTICE[teenPracIdx];
 
       document.getElementById('teenPracticeSingleBox').innerHTML = `
-        <div class="bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 rounded-3xl p-6 sm:p-9 space-y-5 shadow-xl">
-          <div class="flex items-center justify-between">
-            <span class="px-3.5 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">DRILL ${teenPracIdx + 1} / ${TEEN_PRACTICE.length}</span>
-            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">NATURAL PHRASING</span>
-          </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 shadow-xl">
+          <div id="tpSinglePhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
 
-          <p class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white leading-snug">${singleItem.q}</p>
+          <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3.5 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">DRILL ${teenPracIdx + 1} / ${TEEN_PRACTICE.length}</span>
+                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${singleItem.tag}</span>
+              </div>
 
-          <div class="space-y-2.5 text-sm font-semibold">
-            ${singleItem.opts.map((op, i) => `
-              <button type="button" onclick="checkTeenPracticeSingle(${i})" class="w-full text-left px-4 py-3.5 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border-[1.5px] border-emerald-500/20 hover:border-emerald-400 transition">${op}</button>
-            `).join('')}
-          </div>
+              <p class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white leading-snug">${singleItem.q}</p>
 
-          <div id="tpSingleFb" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
+              <div class="space-y-2.5 text-sm font-semibold">
+                ${singleItem.opts.map((op, i) => `
+                  <button type="button" onclick="checkTeenPracticeSingle(${i})" class="w-full text-left px-4 py-3.5 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border-[1.5px] border-emerald-500/20 hover:border-emerald-400 transition">${op}</button>
+                `).join('')}
+              </div>
 
-          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-emerald-400/15">
-            <button type="button" onclick="teenPracIdx--; renderTeenPractice();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-emerald-400/25 text-xs font-bold">← Prev Card</button>
-            <div class="flex gap-1.5">
-              ${TEEN_PRACTICE.map((_, i) => `<button type="button" onclick="teenPracIdx=${i}; renderTeenPractice();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === teenPracIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071922]'}">${i + 1}</button>`).join('')}
+              <div id="tpSingleFb" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
             </div>
-            <button type="button" onclick="teenPracIdx++; renderTeenPractice();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-emerald-400/15">
+              <button type="button" onclick="teenPracIdx--; renderTeenPractice();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-emerald-400/25 text-xs font-bold">← Prev Card</button>
+              <div class="flex gap-1.5">
+                ${TEEN_PRACTICE.map((_, i) => `<button type="button" onclick="teenPracIdx=${i}; renderTeenPractice();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === teenPracIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071922]'}">${i + 1}</button>`).join('')}
+              </div>
+              <button type="button" onclick="teenPracIdx++; renderTeenPractice();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+            </div>
           </div>
         </div>
       `;
+      mountPhoto(document.getElementById('tpSinglePhotoBox'), singleItem.photo, singleItem.tag, singleItem.tag);
 
       document.getElementById('teenPracticeGrid').innerHTML = TEEN_PRACTICE.map((item, idx) => `
-        <div class="bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 rounded-3xl p-5 space-y-3 shadow-md">
-          <p class="text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
-          <div class="space-y-1.5 text-xs sm:text-sm font-semibold">
-            ${item.opts.map((op, i) => `
-              <button type="button" onclick="checkTeenPractice(${idx}, ${i})" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#F2FBF7] dark:bg-[#071922] border border-emerald-500/20 hover:border-emerald-400 transition">${op}</button>
-            `).join('')}
+        <div class="bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
+          <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+            <div class="space-y-3">
+              <p class="text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+              <div class="space-y-1.5 text-xs sm:text-sm font-semibold">
+                ${item.opts.map((op, i) => `
+                  <button type="button" onclick="checkTeenPractice(${idx}, ${i})" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#F2FBF7] dark:bg-[#071922] border border-emerald-500/20 hover:border-emerald-400 transition">${op}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div id="tpFb${idx}" class="hidden p-3 rounded-xl text-xs font-bold"></div>
           </div>
-          <div id="tpFb${idx}" class="hidden p-3 rounded-xl text-xs font-bold"></div>
         </div>
       `).join('');
+      lucide.createIcons();
     }
-
-    window.checkTeenPracticeSingle = (picked) => {
-      const item = TEEN_PRACTICE[teenPracIdx];
-      const fb = document.getElementById('tpSingleFb');
-      fb.classList.remove('hidden');
-      if (picked === item.ans) {
-        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = `✓ Nice! ${item.why}`;
-      } else {
-        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = `✗ Try again. ${item.why}`;
-      }
-    };
-
-    window.checkTeenPractice = (idx, picked) => {
-      const item = TEEN_PRACTICE[idx];
-      const fb = document.getElementById(`tpFb${idx}`);
-      fb.classList.remove('hidden');
-      if (picked === item.ans) {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = `✓ Nice! ${item.why}`;
-      } else {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = `✗ Try again. ${item.why}`;
-      }
-    };
 
     // ==================== 06: THIS OR THAT — FEED EDITION ====================
     const TOT_ROUNDS = [

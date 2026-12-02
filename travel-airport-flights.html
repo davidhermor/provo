@@ -348,7 +348,7 @@
       </div>
     </section>
 
-    <!-- ==================== 05: MULTILEVEL REQUESTS & GRAMMAR MATRIX (VISUAL + CARD BY CARD) ==================== -->
+        <!-- ==================== 05: MULTILEVEL REQUESTS & GRAMMAR MATRIX (VISUAL + CARD BY CARD) ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-500/20 pb-3">
         <div>
@@ -358,13 +358,14 @@
         <span id="s5Pill" class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-extrabold"></span>
       </div>
 
-      <div id="phraseTipsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      <!-- 3 Illustrated Phrase Cards -->
+      <div id="phraseTipsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
 
-      <!-- Card-by-Card Grammar Drill -->
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto w-full space-y-5 shadow-lg">
+      <!-- Card-by-Card Visual Grammar Drill -->
+      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto w-full space-y-5 shadow-xl">
         <div class="flex items-center justify-between gap-2">
-          <h3 id="gramPracticeTitle" class="text-lg font-extrabold text-[#002B5C] dark:text-white"></h3>
-          <span id="gramScorePill" class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-extrabold">0 / 6</span>
+          <h3 id="gramPracticeTitle" class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white"></h3>
+          <span id="gramScorePill" class="px-3.5 py-1 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-extrabold">0 / 6</span>
         </div>
         <div id="gramDrillCardBox"></div>
       </div>
@@ -1328,24 +1329,87 @@
 
     window.speakReadingText = () => speakText(document.getElementById('apReadingBody').innerText);
 
-    // ==================== 05: MULTILEVEL PHRASE & CARD-BY-CARD GRAMMAR LAB ====================
+        // ==================== 05: MULTILEVEL PHRASE & CARD-BY-CARD GRAMMAR LAB ====================
     const PHRASE_LAB = {
       A: {
         heading: "Simple & Clear Airport Sentences (A1–A2)",
         pill: "A1–A2 · Everyday Basics",
         practiceTitle: "Card-by-Card Check: Choose the Clear Phrase",
         cards: [
-          { badge: "1. SEATS & BAGS", color: "bg-[#002B5C]", icon: "briefcase", line1: "“Can I have a window seat, please?”", line2: "“I have one bag to check in.”" },
-          { badge: "2. QUESTIONS", color: "bg-orange-700", icon: "compass", line1: "“Where is Gate B24?”", line2: "“Is the flight on time?”" },
-          { badge: "3. HELP", color: "bg-orange-600", icon: "life-buoy", line1: "“My bag is not here.”", line2: "“Can you help me, please?”" }
+          {
+            badge: "1. SEATS & BAGS",
+            color: "bg-[#002B5C]",
+            icon: "briefcase",
+            photo: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            line1: "“Can I have a window seat, please?”",
+            line2: "“I have one bag to check in.”"
+          },
+          {
+            badge: "2. QUESTIONS",
+            color: "bg-orange-700",
+            icon: "compass",
+            photo: "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            line1: "“Where is Gate B24?”",
+            line2: "“Is the flight on time?”"
+          },
+          {
+            badge: "3. HELP",
+            color: "bg-orange-600",
+            icon: "life-buoy",
+            photo: "https://images.unsplash.com/photo-1581553680321-4fffae59fccd?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            line1: "“My bag is not here.”",
+            line2: "“Can you help me, please?”"
+          }
         ],
         drills: [
-          { prompt: "1. Ask for a seat: “________ a window seat, please?”", opts: ["Can I have", "I have"], ans: 0, why: "Use 'Can I have...' to ask politely for something." },
-          { prompt: "2. Ask about a gate: “________ Gate B24?”", opts: ["Where is", "Where are"], ans: 0, why: "A single gate takes singular 'Where is'." },
-          { prompt: "3. Say your bag is late: “My suitcase ________ here.”", opts: ["is not", "are not"], ans: 0, why: "'My suitcase' is singular, so use 'is not'." },
-          { prompt: "4. Ask about time: “________ my flight on time?”", opts: ["Is", "Are"], ans: 0, why: "'My flight' is singular, so start with 'Is'." },
-          { prompt: "5. Ask for help: “________ help me, please?”", opts: ["Can you", "You can"], ans: 0, why: "Invert 'Can you' to ask for help." },
-          { prompt: "6. Say where you go: “I am ________ to London.”", opts: ["flying", "fly"], ans: 0, why: "After 'I am', use '-ing' ('flying') for a plan/action now." }
+          {
+            tag: "SEAT REQUEST",
+            photo: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "1. Ask for a seat: “________ a window seat, please?”",
+            opts: ["Can I have", "I have"],
+            ans: 0,
+            why: "Use 'Can I have...' to ask politely for something."
+          },
+          {
+            tag: "FINDING YOUR GATE",
+            photo: "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "2. Ask about a gate: “________ Gate B24?”",
+            opts: ["Where is", "Where are"],
+            ans: 0,
+            why: "A single gate takes singular 'Where is'."
+          },
+          {
+            tag: "BAGGAGE CLAIM",
+            photo: "https://images.unsplash.com/photo-1581553680321-4fffae59fccd?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "3. Say your bag is late: “My suitcase ________ here.”",
+            opts: ["is not", "are not"],
+            ans: 0,
+            why: "'My suitcase' is singular, so use 'is not'."
+          },
+          {
+            tag: "FLIGHT STATUS",
+            photo: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "4. Ask about time: “________ my flight on time?”",
+            opts: ["Is", "Are"],
+            ans: 0,
+            why: "'My flight' is singular, so start with 'Is'."
+          },
+          {
+            tag: "STAFF ASSISTANCE",
+            photo: "https://images.unsplash.com/photo-1507812984078-917a274065be?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "5. Ask for help: “________ help me, please?”",
+            opts: ["Can you", "You can"],
+            ans: 0,
+            why: "Invert 'Can you' to ask for help."
+          },
+          {
+            tag: "DESTINATION",
+            photo: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "6. Say where you go: “I am ________ to London.”",
+            opts: ["flying", "fly"],
+            ans: 0,
+            why: "After 'I am', use '-ing' ('flying') for a plan/action now."
+          }
         ]
       },
       B: {
@@ -1353,17 +1417,80 @@
         pill: "B1–B2 · Polite & Nuanced",
         practiceTitle: "Card-by-Card Check: Choose the Natural B1–B2 Phrase",
         cards: [
-          { badge: "1. POLITE REQUESTS", color: "bg-[#002B5C]", icon: "sparkles", line1: "“Would it be possible to switch to an aisle seat?”", line2: "“Do you mind if I put my bag here?”" },
-          { badge: "2. EXPLAINING ISSUES", color: "bg-orange-700", icon: "alert-circle", line1: "“My suitcase hasn't appeared on the carousel yet.”", line2: "“I'm worried I might miss my connection.”" },
-          { badge: "3. INDIRECT QUESTIONS", color: "bg-orange-600", icon: "help-circle", line1: "“Could you tell me the quickest way to Gate B42?”", line2: "“Do you know if there's a delay?”" }
+          {
+            badge: "1. POLITE REQUESTS",
+            color: "bg-[#002B5C]",
+            icon: "sparkles",
+            photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            line1: "“Would it be possible to switch to an aisle seat?”",
+            line2: "“Do you mind if I put my bag here?”"
+          },
+          {
+            badge: "2. EXPLAINING ISSUES",
+            color: "bg-orange-700",
+            icon: "alert-circle",
+            photo: "https://images.unsplash.com/photo-1581553680321-4fffae59fccd?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            line1: "“My suitcase hasn't appeared on the carousel yet.”",
+            line2: "“I'm worried I might miss my connection.”"
+          },
+          {
+            badge: "3. INDIRECT QUESTIONS",
+            color: "bg-orange-600",
+            icon: "help-circle",
+            photo: "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            line1: "“Could you tell me the quickest way to Gate B42?”",
+            line2: "“Do you know if there's a delay?”"
+          }
         ],
         drills: [
-          { prompt: "1. Polite request: “________ to switch to an aisle seat?”", opts: ["Would it be possible", "I want switch"], ans: 0, why: "'Would it be possible to + verb' is natural and polite." },
-          { prompt: "2. Unfinished luggage arrival: “My suitcase ________ on the carousel yet.”", opts: ["hasn't appeared", "didn't appeared"], ans: 0, why: "Use Present Perfect negative ('hasn't appeared') with 'yet'." },
-          { prompt: "3. Indirect question: “Could you tell me ________ Gate B24 is?”", opts: ["where", "where is"], ans: 0, why: "In indirect questions, keep statement word order ('where Gate B24 is')." },
-          { prompt: "4. Security obligation: “You ________ take liquids out of your carry-on.”", opts: ["have to", "must to"], ans: 0, why: "Use 'have to' (never 'must to')." },
-          { prompt: "5. Passive delay: “Our flight ________ by 45 minutes due to fog.”", opts: ["has been delayed", "has delayed"], ans: 0, why: "The flight receives the delay, so use passive 'has been delayed'." },
-          { prompt: "6. Asking permission: “Do you mind ________ I put my backpack here?”", opts: ["if", "that"], ans: 0, why: "Use 'Do you mind if...' to ask permission politely." }
+          {
+            tag: "POLITE UPGRADE",
+            photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "1. Polite request: “________ to switch to an aisle seat?”",
+            opts: ["Would it be possible", "I want switch"],
+            ans: 0,
+            why: "'Would it be possible to + verb' is natural and polite."
+          },
+          {
+            tag: "MISSING LUGGAGE",
+            photo: "https://images.unsplash.com/photo-1581553680321-4fffae59fccd?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "2. Unfinished luggage arrival: “My suitcase ________ on the carousel yet.”",
+            opts: ["hasn't appeared", "didn't appeared"],
+            ans: 0,
+            why: "Use Present Perfect negative ('hasn't appeared') with 'yet'."
+          },
+          {
+            tag: "INDIRECT QUESTION",
+            photo: "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "3. Indirect question: “Could you tell me ________ Gate B24 is?”",
+            opts: ["where", "where is"],
+            ans: 0,
+            why: "In indirect questions, keep statement word order ('where Gate B24 is')."
+          },
+          {
+            tag: "SECURITY RULES",
+            photo: "https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "4. Security obligation: “You ________ take liquids out of your carry-on.”",
+            opts: ["have to", "must to"],
+            ans: 0,
+            why: "Use 'have to' (never 'must to')."
+          },
+          {
+            tag: "PASSIVE DELAY",
+            photo: "https://images.unsplash.com/photo-1507812984078-917a274065be?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "5. Passive delay: “Our flight ________ by 45 minutes due to fog.”",
+            opts: ["has been delayed", "has delayed"],
+            ans: 0,
+            why: "The flight receives the delay, so use passive 'has been delayed'."
+          },
+          {
+            tag: "CABIN PERMISSION",
+            photo: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+            prompt: "6. Asking permission: “Do you mind ________ I put my backpack here?”",
+            opts: ["if", "that"],
+            ans: 0,
+            why: "Use 'Do you mind if...' to ask permission politely."
+          }
         ]
       }
     };
@@ -1378,21 +1505,27 @@
       document.getElementById('gramPracticeTitle').textContent = p.practiceTitle;
 
       document.getElementById('phraseTipsGrid').innerHTML = p.cards.map(c => `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl p-5 space-y-3 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-lg ${c.color} text-white text-xs font-extrabold">${c.badge}</span>
-            <span class="w-8 h-8 rounded-xl bg-orange-500/15 text-orange-600 dark:text-orange-300 inline-flex items-center justify-center">
-              <i data-lucide="${c.icon}" class="w-4 h-4"></i>
-            </span>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#FFF7ED] dark:bg-[#081526] text-xs font-semibold space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span>• ${c.line1}</span>
-              <button type="button" onclick="speakText('${c.line1.replace(/[“”']/g, "\\'")}')" class="text-orange-600 dark:text-orange-300 shrink-0" title="Listen"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-orange-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <div class="relative h-32 w-full bg-[#091726]">
+            <img src="${c.photo}" alt="${c.badge}" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/85 via-[#061322]/25 to-transparent"></div>
+            <div class="absolute bottom-2.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg ${c.color} text-white text-[11px] font-extrabold shadow">${c.badge}</span>
+              <span class="w-7 h-7 rounded-lg bg-white/15 backdrop-blur-sm text-white inline-flex items-center justify-center">
+                <i data-lucide="${c.icon}" class="w-3.5 h-3.5"></i>
+              </span>
             </div>
-            <div class="flex items-center justify-between gap-2">
-              <span>• ${c.line2}</span>
-              <button type="button" onclick="speakText('${c.line2.replace(/[“”']/g, "\\'")}')" class="text-orange-600 dark:text-orange-300 shrink-0" title="Listen"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-center">
+            <div class="p-3.5 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] text-xs font-semibold space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <span>• ${c.line1}</span>
+                <button type="button" onclick="speakText('${c.line1.replace(/[“”']/g, "\\'")}')" class="text-orange-600 dark:text-orange-300 shrink-0 mt-0.5" title="Listen"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span>• ${c.line2}</span>
+                <button type="button" onclick="speakText('${c.line2.replace(/[“”']/g, "\\'")}')" class="text-orange-600 dark:text-orange-300 shrink-0 mt-0.5" title="Listen"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+              </div>
             </div>
           </div>
         </div>
@@ -1404,56 +1537,53 @@
       const fbState = gramLastFb[key];
 
       document.getElementById('gramDrillCardBox').innerHTML = `
-        <div class="p-5 sm:p-6 rounded-2xl bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/20 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${gramCardIdx + 1} / ${p.drills.length}</span>
-            <div class="flex gap-1">
-              ${p.drills.map((_, i) => `
-                <button type="button" onclick="gramCardIdx=${i}; renderPhraseLab();" class="w-7 h-7 rounded-lg text-xs font-bold ${
-                  i === gramCardIdx ? 'bg-orange-600 text-white' : 'bg-white dark:bg-[#0C1E33] border border-orange-500/20'
-                }">${i + 1}</button>
-              `).join('')}
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-[#FFF7ED] dark:bg-[#081526] border border-orange-500/25">
+          <div id="gramDrillPhotoBox" class="lg:col-span-4 h-48 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${gramCardIdx + 1} / ${p.drills.length}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-[11px] font-bold">${d.tag}</span>
+                </div>
+                <div class="flex gap-1">
+                  ${p.drills.map((_, i) => `
+                    <button type="button" onclick="gramCardIdx=${i}; renderPhraseLab();" class="w-7 h-7 rounded-lg text-xs font-bold ${
+                      i === gramCardIdx ? 'bg-orange-600 text-white' : 'bg-white dark:bg-[#0C1E33] border border-orange-500/20'
+                    }">${i + 1}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <p class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white leading-snug">${d.prompt}</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${d.opts.map((op, oi) => `
+                  <button type="button" onclick="pickGram(${gramCardIdx}, ${oi})" class="px-4 py-3 rounded-xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-slate-200 dark:border-sky-400/25 hover:border-orange-400 text-xs sm:text-sm font-bold text-left transition">${op}</button>
+                `).join('')}
+              </div>
+
+              ${fbState ? `
+                <div class="p-3 rounded-xl text-xs font-bold ${fbState.ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">
+                  ${fbState.msg}
+                </div>
+              ` : ''}
             </div>
-          </div>
 
-          <p class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">${d.prompt}</p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            ${d.opts.map((op, oi) => `
-              <button type="button" onclick="pickGram(${gramCardIdx}, ${oi})" class="px-4 py-3 rounded-xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-slate-200 dark:border-sky-400/25 hover:border-orange-400 text-xs sm:text-sm font-bold text-left transition">${op}</button>
-            `).join('')}
-          </div>
-
-          ${fbState ? `
-            <div class="p-3 rounded-xl text-xs font-bold ${fbState.ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">
-              ${fbState.msg}
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-orange-500/15">
+              <button type="button" onclick="gramCardIdx--; renderPhraseLab();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
+              <button type="button" onclick="gramCardIdx++; renderPhraseLab();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
             </div>
-          ` : ''}
-
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-orange-500/15">
-            <button type="button" onclick="gramCardIdx--; renderPhraseLab();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
-            <button type="button" onclick="gramCardIdx++; renderPhraseLab();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
           </div>
         </div>
       `;
+
+      mountPhoto(document.getElementById('gramDrillPhotoBox'), d.photo, d.tag, d.tag);
 
       const totalForLvl = Object.keys(gramSolved).filter(k => k.startsWith(`${travelLevel}-`)).length;
       document.getElementById('gramScorePill').textContent = `${totalForLvl} / ${p.drills.length}`;
       lucide.createIcons();
     }
-
-    window.pickGram = (di, oi) => {
-      const p = PHRASE_LAB[travelLevel];
-      const item = p.drills[di];
-      const key = `${travelLevel}-${di}`;
-      if (oi === item.ans) {
-        gramSolved[key] = true;
-        gramLastFb[key] = { ok: true, msg: `✓ Great choice! ${item.why}` };
-      } else {
-        gramLastFb[key] = { ok: false, msg: `✗ Try again. ${item.why}` };
-      }
-      renderPhraseLab();
-    };
 
     // ==================== 06: INTERACTIVE AIRPORT SIMULATOR (WITH VISUALS) ====================
     const SIM_ROUNDS = [

@@ -29,7 +29,7 @@
 </head>
 <body class="bg-[#F2F7FB] text-slate-900 dark:bg-[#061120] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-    <!-- Sticky Top Bar (OTE Prep Sky/Cyan Accent) -->
+  <!-- Sticky Top Bar (OTE Prep Sky/Cyan Accent) -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
       <!-- Fila 1 izquierda: Logo + Píldora del tema -->
@@ -38,12 +38,12 @@
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
-            class="h-7 sm:h-8 w-auto object-contain block"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
             onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-sky-400/25 border border-sky-300/45 text-sky-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap truncate max-w-[145px] sm:max-w-none">
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-400/25 border border-sky-300/45 text-sky-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap truncate max-w-[145px] sm:max-w-none leading-none">
           OTE · B1/B2
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-sky-200">
@@ -111,7 +111,7 @@
           </h1>
 
           <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            In <strong>Writing Part 2</strong> of the Oxford Test of English (B1/B2), you write a structured <strong>100–160 word</strong> essay in <strong>25 minutes</strong> responding to the prompt and developing your own arguments clearly. Warm up with relaxed conversation questions, explore paragraph blueprints card by card, upgrade B1 to B2 connectors, inspect a scored model, and write &amp; check your timed essay with instant AI feedback.
+            In <strong>Writing Part 2</strong> of the Oxford Test of English (B1/B2), you write a structured <strong>100–160 word</strong> essay in <strong>25 minutes</strong> responding to the prompt and developing your own arguments clearly. Warm up with conversation questions, explore paragraph blueprints card by card, upgrade B1 to B2 connectors, inspect a scored model, and write &amp; check your timed essay with instant AI feedback.
           </p>
 
           <!-- Key OTE Specs Strip -->
@@ -161,9 +161,9 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 02 · Icebreaker &amp; Speaking</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Writing &amp; Exam Essays: Conversation Cards (8)</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Writing &amp; Exam Essays: Conversation</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Warm up out loud, check your answer with AI, or download your audio.</p>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Speak your answer, check it with AI, or download your audio locally.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -204,43 +204,50 @@
         </div>
 
         <!-- Instant Speaking Check & Local Download Column -->
-        <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 space-y-4 shadow-xl">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Speaking Check · Instant AI</span>
-            <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Record a quick speaking answer, check it right away, or download the audio file to your device.</p>
-          <input
-            id="convStudentName"
-            type="text"
-            placeholder="Your name (optional, for file name)"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border border-slate-200 dark:border-sky-400/25 text-sm outline-none focus:border-sky-400"
+        <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-xl">
+          <img
+            src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80"
+            alt="Microphone for speaking practice"
+            class="h-36 w-full object-cover"
           />
-          <div class="flex items-center gap-2">
-            <button id="btnRecord" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
-              <i data-lucide="mic" class="w-4 h-4"></i>
-              <span>Record</span>
-            </button>
-            <button id="btnStop" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
-              <i data-lucide="square" class="w-4 h-4"></i>
-              <span>Stop</span>
-            </button>
-            <button id="btnClearAudio" type="button" disabled class="p-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40" title="Discard">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Speaking Check · Instant AI</span>
+              <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Record a quick speaking answer, check it right away, or download the audio file locally.</p>
+            <input
+              id="convStudentName"
+              type="text"
+              placeholder="Your name (optional, for file name)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border border-slate-200 dark:border-sky-400/25 text-sm outline-none focus:border-sky-400"
+            />
+            <div class="flex items-center gap-2">
+              <button id="btnRecord" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+                <span>Record</span>
+              </button>
+              <button id="btnStop" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
+                <i data-lucide="square" class="w-4 h-4"></i>
+                <span>Stop</span>
+              </button>
+              <button id="btnClearAudio" type="button" disabled class="p-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40" title="Discard">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <audio id="audioPreview" controls class="w-full hidden rounded-xl"></audio>
+            <div class="flex gap-2">
+              <button id="btnCheckAudio" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="checkAudioLabel">Check Speaking</span>
+              </button>
+              <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Download</span>
+              </button>
+            </div>
+            <div id="audioFeedbackBox" class="hidden space-y-2.5"></div>
           </div>
-          <audio id="audioPreview" controls class="w-full hidden rounded-xl"></audio>
-          <div class="flex gap-2">
-            <button id="btnCheckAudio" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold transition">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              <span id="checkAudioLabel">Check Speaking</span>
-            </button>
-            <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Download</span>
-            </button>
-          </div>
-          <div id="audioFeedbackBox" class="hidden p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 text-xs space-y-2"></div>
         </div>
       </div>
     </section>
@@ -255,33 +262,59 @@
         <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">Target: 100–160 Words</span>
       </div>
 
-      <!-- Card-by-Card Blueprint Viewer -->
-      <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-9 max-w-4xl mx-auto w-full space-y-5 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span id="bpBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">PART 1 / 4</span>
-            <span id="bpBudgetTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold"></span>
+      <!-- Visual 4-Part Map Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto w-full text-xs">
+        <button type="button" onclick="bpIdx=0; renderBlueprintCard();" class="p-3.5 rounded-2xl bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 hover:border-sky-400 text-left shadow-sm transition">
+          <div class="font-extrabold text-sky-600 dark:text-sky-400">1. INTRO</div>
+          <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">~25–30 words</div>
+        </button>
+        <button type="button" onclick="bpIdx=1; renderBlueprintCard();" class="p-3.5 rounded-2xl bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 hover:border-sky-400 text-left shadow-sm transition">
+          <div class="font-extrabold text-sky-600 dark:text-sky-400">2. BODY 1</div>
+          <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">~45–55 words</div>
+        </button>
+        <button type="button" onclick="bpIdx=2; renderBlueprintCard();" class="p-3.5 rounded-2xl bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 hover:border-sky-400 text-left shadow-sm transition">
+          <div class="font-extrabold text-sky-600 dark:text-sky-400">3. BODY 2</div>
+          <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">~35–40 words</div>
+        </button>
+        <button type="button" onclick="bpIdx=3; renderBlueprintCard();" class="p-3.5 rounded-2xl bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 hover:border-sky-400 text-left shadow-sm transition">
+          <div class="font-extrabold text-sky-600 dark:text-sky-400">4. CONCLUSION</div>
+          <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">~20–25 words</div>
+        </button>
+      </div>
+
+      <!-- Card-by-Card Blueprint Viewer with Visual -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 max-w-4xl mx-auto w-full shadow-xl">
+        <div id="bpPhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+
+        <div class="lg:col-span-8 p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="bpBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">PART 1 / 4</span>
+                <span id="bpBudgetTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold"></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="stepBlueprint(-1)" class="p-2 rounded-xl border border-slate-200 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A]"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                <button type="button" onclick="stepBlueprint(1)" class="p-2 rounded-xl border border-slate-200 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A]"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+
+            <h3 id="bpTitle" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white"></h3>
+            <p id="bpDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+            <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 flex items-center justify-between gap-3">
+              <p id="bpSample" class="text-xs sm:text-sm italic font-semibold text-[#002B5C] dark:text-sky-200"></p>
+              <button type="button" onclick="speakBlueprintSample()" class="p-2.5 rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300 shrink-0" title="Listen to sample">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="stepBlueprint(-1)" class="p-2 rounded-xl border border-slate-200 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A]"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-            <button type="button" onclick="stepBlueprint(1)" class="p-2 rounded-xl border border-slate-200 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A]"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-sky-400/15">
+            <button type="button" onclick="stepBlueprint(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
+            <div id="bpDots" class="flex gap-1.5"></div>
+            <button type="button" onclick="stepBlueprint(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
           </div>
-        </div>
-
-        <h3 id="bpTitle" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h3>
-        <p id="bpDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-
-        <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 flex items-center justify-between gap-3">
-          <p id="bpSample" class="text-xs sm:text-sm italic font-semibold text-[#002B5C] dark:text-sky-200"></p>
-          <button type="button" onclick="speakBlueprintSample()" class="p-2.5 rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300 shrink-0" title="Listen to sample">
-            <i data-lucide="volume-2" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-sky-400/15">
-          <button type="button" onclick="stepBlueprint(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
-          <div id="bpDots" class="flex gap-1.5"></div>
-          <button type="button" onclick="stepBlueprint(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
         </div>
       </div>
 
@@ -303,16 +336,16 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 04 · Card-by-Card Cohesion &amp; Register</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">B1 → B2 Essay Phrasebook (12 Cards)</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">B1 → B2 Essay Phrasebook</h2>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button id="tabLexOpening" type="button" onclick="switchLexGroup('opening')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white">1. Openings &amp; Opinion (4)</button>
-          <button id="tabLexLinking" type="button" onclick="switchLexGroup('linking')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25">2. Adding &amp; Contrasting (4)</button>
-          <button id="tabLexResult" type="button" onclick="switchLexGroup('result')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25">3. Cause, Result &amp; Closing (4)</button>
+          <button id="tabLexOpening" type="button" onclick="switchLexGroup('opening')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white">1. Openings &amp; Opinion</button>
+          <button id="tabLexLinking" type="button" onclick="switchLexGroup('linking')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25">2. Adding &amp; Contrasting</button>
+          <button id="tabLexResult" type="button" onclick="switchLexGroup('result')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25">3. Cause, Result &amp; Closing</button>
         </div>
       </div>
 
-      <!-- Single Card Focus Box -->
+      <!-- Single Card Focus Box with Visual -->
       <div id="lexSingleCardBox" class="max-w-4xl mx-auto w-full"></div>
 
       <!-- Mini Practice Exercise for Stage 04 -->
@@ -332,7 +365,7 @@
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 05 · Annotated Exam Model (146 Words)</span>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 05 · Annotated Exam Model</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">X-Ray of a High-Scoring OTE Essay</h2>
         </div>
         <button type="button" onclick="speakModelEssay()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold self-start sm:self-auto">
@@ -342,23 +375,30 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 space-y-4 shadow-md">
-          <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold uppercase">EXAM TASK</span>
-          <p class="text-sm font-bold text-[#002B5C] dark:text-white leading-relaxed">
-            In your English class, you have been talking about technology in education. Now your teacher has asked you to write an essay.<br /><br />
-            <em>“Should schools replace printed textbooks with digital tablets?”</em>
-          </p>
-          <div class="p-3.5 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] text-xs space-y-1.5">
-            <div class="font-extrabold text-sky-700 dark:text-sky-300">Highlight Layers:</div>
-            <div><span class="inline-block w-3 h-3 rounded bg-amber-400/60 mr-1.5 align-middle"></span><strong>Linkers &amp; Contrast</strong></div>
-            <div><span class="inline-block w-3 h-3 rounded bg-emerald-400/60 mr-1.5 align-middle"></span><strong>B2 Lexicon</strong></div>
-            <div><span class="inline-block w-3 h-3 rounded bg-violet-400/60 mr-1.5 align-middle"></span><strong>Complex B2 Grammar</strong> (Inversion, Passive, Non-defining Relative Clause, Third Conditional)</div>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button type="button" onclick="highlightXray('all')" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">All Layers</button>
-            <button type="button" onclick="highlightXray('linkers')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold">Linkers</button>
-            <button type="button" onclick="highlightXray('vocab')" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-xs font-bold">B2 Lexicon</button>
-            <button type="button" onclick="highlightXray('grammar')" class="px-3 py-1.5 rounded-xl bg-violet-500/20 text-violet-800 dark:text-violet-200 text-xs font-bold">Complex Grammar</button>
+        <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md">
+          <img
+            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=950&q=80"
+            alt="Students and digital tablets in class"
+            class="h-40 w-full object-cover"
+          />
+          <div class="p-6 space-y-4">
+            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold uppercase">EXAM TASK</span>
+            <p class="text-sm font-bold text-[#002B5C] dark:text-white leading-relaxed">
+              In your English class, you have been talking about technology in education. Now your teacher has asked you to write an essay.<br /><br />
+              <em>“Should schools replace printed textbooks with digital tablets?”</em>
+            </p>
+            <div class="p-3.5 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] text-xs space-y-1.5">
+              <div class="font-extrabold text-sky-700 dark:text-sky-300">Highlight Layers:</div>
+              <div><span class="inline-block w-3 h-3 rounded bg-amber-400/60 mr-1.5 align-middle"></span><strong>Linkers &amp; Contrast</strong></div>
+              <div><span class="inline-block w-3 h-3 rounded bg-emerald-400/60 mr-1.5 align-middle"></span><strong>B2 Lexicon</strong></div>
+              <div><span class="inline-block w-3 h-3 rounded bg-violet-400/60 mr-1.5 align-middle"></span><strong>Complex B2 Grammar</strong> (Inversion, Passive, Non-defining Relative Clause, Third Conditional)</div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="highlightXray('all')" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">All Layers</button>
+              <button type="button" onclick="highlightXray('linkers')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold">Linkers</button>
+              <button type="button" onclick="highlightXray('vocab')" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-xs font-bold">B2 Lexicon</button>
+              <button type="button" onclick="highlightXray('grammar')" class="px-3 py-1.5 rounded-xl bg-violet-500/20 text-violet-800 dark:text-violet-200 text-xs font-bold">Complex Grammar</button>
+            </div>
           </div>
         </div>
 
@@ -389,7 +429,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 06 · Card-by-Card Editing &amp; Accuracy Lab</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Fix Informal &amp; Grammar Traps (6 Cards)</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Fix Informal &amp; Grammar Traps</h2>
         </div>
         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Step through each card, inspect the visual cue, and pick the exam-ready fix.</p>
       </div>
@@ -397,7 +437,7 @@
       <div id="fixerSingleCardBox" class="max-w-4xl mx-auto w-full"></div>
     </section>
 
-    <!-- ==================== 07: GAMIFIED CHALLENGE — "ESSAY POLISH RUSH" ==================== -->
+    <!-- ==================== 07: GAMIFIED CHALLENGE — "ESSAY POLISH RUSH" (SUBTLE OPTIONS + VISUAL) ==================== -->
     <section data-stage="6" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
@@ -410,27 +450,33 @@
         </div>
       </div>
 
-      <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-9 max-w-4xl mx-auto w-full space-y-6 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="polishRoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 6</span>
-          <button type="button" onclick="restartPolishGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
-            Restart Game
-          </button>
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
+        <div id="polishPhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
 
-        <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 space-y-1">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">DRAFT SENTENCE TO UPGRADE</span>
-          <p id="polishPrompt" class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white"></p>
-        </div>
+        <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="polishRoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 6</span>
+              <button type="button" onclick="restartPolishGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+                Restart Game
+              </button>
+            </div>
 
-        <div id="polishOptions" class="grid grid-cols-1 gap-2.5"></div>
+            <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 space-y-1">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">DRAFT SENTENCE TO UPGRADE</span>
+              <p id="polishPrompt" class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white"></p>
+            </div>
 
-        <div id="polishFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+            <div id="polishOptions" class="grid grid-cols-1 gap-2.5"></div>
 
-        <div class="flex justify-end">
-          <button type="button" onclick="nextPolishRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
-            Next Challenge →
-          </button>
+            <div id="polishFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
+            <button type="button" onclick="nextPolishRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
+              Next Challenge →
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -450,35 +496,42 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left Column: Task Selector & Student Details -->
-        <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 space-y-5 shadow-lg">
-          <div class="space-y-2">
-            <label for="essayTaskSelect" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
-              1. Choose Your Exam Task
-            </label>
-            <select
-              id="essayTaskSelect"
-              onchange="renderSelectedEssayTask()"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/25 text-xs sm:text-sm font-bold outline-none focus:border-sky-400"
-            >
-              <option value="0">Task A: Working from Home vs. Office</option>
-              <option value="1">Task B: Social Media &amp; Teenagers</option>
-              <option value="2">Task C: Banning Cars from City Centres</option>
-            </select>
-          </div>
+        <!-- Left Column: Task Selector, Visual Banner & Student Details -->
+        <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=950&q=80"
+            alt="Planning notes and checklist for essay writing"
+            class="h-36 w-full object-cover"
+          />
+          <div class="p-6 space-y-5">
+            <div class="space-y-2">
+              <label for="essayTaskSelect" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
+                1. Choose Your Exam Task
+              </label>
+              <select
+                id="essayTaskSelect"
+                onchange="renderSelectedEssayTask()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/25 text-xs sm:text-sm font-bold outline-none focus:border-sky-400"
+              >
+                <option value="0">Task A: Working from Home vs. Office</option>
+                <option value="1">Task B: Social Media &amp; Teenagers</option>
+                <option value="2">Task C: Banning Cars from City Centres</option>
+              </select>
+            </div>
 
-          <div id="selectedTaskCard" class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 space-y-2.5 text-xs sm:text-sm"></div>
+            <div id="selectedTaskCard" class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 space-y-2.5 text-xs sm:text-sm"></div>
 
-          <div class="space-y-2 pt-1 border-t border-slate-100 dark:border-sky-400/15">
-            <label for="essayStudentName" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
-              2. Student Name (Optional, for .TXT File Name)
-            </label>
-            <input
-              id="essayStudentName"
-              type="text"
-              placeholder="e.g. Laura Martín"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/25 text-sm font-semibold outline-none focus:border-sky-400"
-            />
+            <div class="space-y-2 pt-1 border-t border-slate-100 dark:border-sky-400/15">
+              <label for="essayStudentName" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
+                2. Student Name (Optional, for .TXT File Name)
+              </label>
+              <input
+                id="essayStudentName"
+                type="text"
+                placeholder="e.g. Laura Martín"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/25 text-sm font-semibold outline-none focus:border-sky-400"
+              />
+            </div>
           </div>
         </div>
 
@@ -545,7 +598,7 @@
             </button>
           </div>
 
-          <div id="essaySubmitFeedback" class="hidden p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 text-xs sm:text-sm space-y-2"></div>
+          <div id="essaySubmitFeedback" class="hidden space-y-2.5"></div>
         </div>
       </div>
 
@@ -626,6 +679,44 @@
 
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
+
+    function splitFeedbackBullets(text) {
+      if (!text) return [];
+      const parts = text
+        .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ])/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      return parts.length > 1 ? parts : [text.trim()];
+    }
+
+    function buildStructuredFeedbackCard({ title, level, transcript, feedback, improved, upgrade }) {
+      const points = splitFeedbackBullets(feedback);
+      const bestLine = improved || upgrade || '';
+      const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
+
+      return `
+        <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-sky-500/15">
+            <span class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-extrabold">${level}</span>
+          </div>
+          ${transcript ? `
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0B1B32] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
+              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            </div>
+          ` : ''}
+          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-600 dark:text-sky-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          </ul>
+          ${bestLine ? `
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+              <span>${bestLine}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
 
     function goStage(idx) {
       if (idx < 0 || idx >= stageSections.length) return;
@@ -804,8 +895,8 @@
     }
     window.stepConv = (d) => { convIdx += d; renderConvCard(); };
     window.speakConvQuestion = () => speakText(`${CONVERSATION_CARDS[convIdx].q} ${CONVERSATION_CARDS[convIdx].follow}`);
-    
-// ==================== INSTANT AUDIO RECORD + CHECK + LOCAL DOWNLOAD (STAGE 02) ====================
+
+    // ==================== INSTANT AUDIO RECORD + CHECK + LOCAL DOWNLOAD (STAGE 02) ====================
     const convNameEl = document.getElementById('convStudentName');
     if (convNameEl) {
       convNameEl.value = localStorage.getItem('provoStudentName') || '';
@@ -828,15 +919,13 @@
     function renderAudioFeedbackHtml(data) {
       const box = document.getElementById('audioFeedbackBox');
       box.classList.remove('hidden');
-      box.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Instant Speaking Check</span>
-          <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 font-bold">${data.levelEstimate || 'B1/B2'}</span>
-        </div>
-        ${data.transcript ? `<p class="text-slate-600 dark:text-slate-300"><strong>Heard:</strong> “${data.transcript}”</p>` : ''}
-        <p class="font-semibold text-[#002B5C] dark:text-white">${data.feedback}</p>
-        ${data.upgrade ? `<p class="text-emerald-700 dark:text-emerald-300 font-semibold"><strong>Try this upgrade:</strong> ${data.upgrade}</p>` : ''}
-      `;
+      box.innerHTML = buildStructuredFeedbackCard({
+        title: 'Instant Speaking Check',
+        level: data.levelEstimate || 'B1/B2',
+        transcript: data.transcript || '',
+        feedback: data.feedback || 'Speaking feedback generated.',
+        upgrade: data.upgrade || ''
+      });
     }
 
     document.getElementById('btnRecord').addEventListener('click', async () => {
@@ -869,7 +958,7 @@
           document.getElementById('btnClearAudio').disabled = false;
           renderAudioFeedbackHtml({
             levelEstimate: 'B1/B2',
-            feedback: 'Recording ready. Click "Check Speaking" for instant feedback or "Download" to save it locally.',
+            feedback: 'Recording ready. Click Check Speaking for AI feedback or Download to save it locally.',
             upgrade: ''
           });
         };
@@ -973,7 +1062,7 @@
       };
       reader.readAsDataURL(audioBlob);
     });
-    
+
     // ==================== 03: CARD-BY-CARD 4-PARAGRAPH BLUEPRINT ====================
     const BLUEPRINT_CARDS = [
       {
@@ -981,28 +1070,36 @@
         budget: "~25–30 WORDS · INTRODUCTION",
         title: "Paraphrase the Question + State Your Position",
         desc: "Introduce the topic in your own words (avoid copying the question word for word) and make your stance clear right away.",
-        sample: "“Nowadays, many people debate whether public transport should be free. In my view, although this policy has high costs, its benefits outweigh the drawbacks.”"
+        sample: "“Nowadays, many people debate whether public transport should be free. In my view, although this policy has high costs, its benefits outweigh the drawbacks.”",
+        photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80",
+        tag: "INTRO BLUEPRINT"
       },
       {
         badge: "PART 2 / 4",
         budget: "~45–55 WORDS · FIRST BODY PARAGRAPH",
         title: "Develop Your Core Supporting Arguments",
         desc: "Present your first main ideas clearly using topic linkers (Firstly, Furthermore) and back them up with concrete reasons or examples.",
-        sample: "“Firstly, free buses and trains would significantly reduce traffic congestion and air pollution in city centres. Moreover, commuters would save a noticeable share of their monthly income.”"
+        sample: "“Firstly, free buses and trains would significantly reduce traffic congestion and air pollution in city centres. Moreover, commuters would save a noticeable share of their monthly income.”",
+        photo: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+        tag: "BODY 1 · ARGUMENTS"
       },
       {
         badge: "PART 3 / 4",
         budget: "~35–40 WORDS · SECOND BODY PARAGRAPH",
         title: "Counter-Argument or Additional Dimension",
         desc: "Add depth and balance by examining a contrasting view or a practical challenge (such as cost, logistics, or long-term impact).",
-        sample: "“On the other hand, funding such a scheme could require higher local taxes, which might limit investment in service frequency and maintenance.”"
+        sample: "“On the other hand, funding such a scheme could require higher local taxes, which might limit investment in service frequency and maintenance.”",
+        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
+        tag: "BODY 2 · BALANCE"
       },
       {
         badge: "PART 4 / 4",
         budget: "~20–25 WORDS · CONCLUSION",
         title: "Summarize & Give a Clear Final Verdict",
         desc: "Signal the closing with To sum up or In conclusion, restate your position cleanly, and make sure your total count stays inside 100–160 words.",
-        sample: "“In conclusion, despite the financial challenges, free public transport is a worthwhile investment for cleaner, fairer cities.”"
+        sample: "“In conclusion, despite the financial challenges, free public transport is a worthwhile investment for cleaner, fairer cities.”",
+        photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
+        tag: "CONCLUSION"
       }
     ];
     let bpIdx = 0;
@@ -1015,11 +1112,13 @@
       document.getElementById('bpTitle').textContent = b.title;
       document.getElementById('bpDesc').textContent = b.desc;
       document.getElementById('bpSample').textContent = b.sample;
+      mountPhoto(document.getElementById('bpPhotoBox'), b.photo, b.tag, b.tag);
       document.getElementById('bpDots').innerHTML = BLUEPRINT_CARDS.map((_, i) => `
         <button type="button" onclick="bpIdx=${i}; renderBlueprintCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${
           i === bpIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071324]'
         }">${i + 1}</button>
       `).join('');
+      lucide.createIcons();
     }
     window.stepBlueprint = (d) => { bpIdx += d; renderBlueprintCard(); };
     window.speakBlueprintSample = () => speakText(BLUEPRINT_CARDS[bpIdx].sample);
@@ -1039,22 +1138,22 @@
     // ==================== 04: CARD-BY-CARD B1 -> B2 PHRASEBOOK ====================
     const LEX_GROUPS = {
       opening: [
-        { fn: "INTRODUCING A DEBATE", b1: "Many people talk about...", b2: "There is ongoing debate over whether...", ex: "There is ongoing debate over whether remote work improves productivity." },
-        { fn: "STATING YOUR OPINION", b1: "I think that...", b2: "From my perspective, / It seems clear that...", ex: "From my perspective, public transport must remain affordable for students." },
-        { fn: "BALANCED THESIS", b1: "There are good and bad things.", b2: "Although this trend offers clear benefits, it also poses certain risks.", ex: "Although online learning offers flexibility, it also poses risks to motivation." },
-        { fn: "INTRODUCING AN ANGLE", b1: "Also, another thing is...", b2: "Another crucial factor worth considering is...", ex: "Another crucial factor worth considering is the long-term environmental impact." }
+        { fn: "INTRODUCING A DEBATE", b1: "Many people talk about...", b2: "There is ongoing debate over whether...", ex: "There is ongoing debate over whether remote work improves productivity.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" },
+        { fn: "STATING YOUR OPINION", b1: "I think that...", b2: "From my perspective, / It seems clear that...", ex: "From my perspective, public transport must remain affordable for students.", photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" },
+        { fn: "BALANCED THESIS", b1: "There are good and bad things.", b2: "Although this trend offers clear benefits, it also poses certain risks.", ex: "Although online learning offers flexibility, it also poses risks to motivation.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" },
+        { fn: "INTRODUCING AN ANGLE", b1: "Also, another thing is...", b2: "Another crucial factor worth considering is...", ex: "Another crucial factor worth considering is the long-term environmental impact.", photo: "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=800&q=80" }
       ],
       linking: [
-        { fn: "ADDING A STRONG POINT", b1: "Also / And...", b2: "Furthermore, / In addition to this,", ex: "Furthermore, regular exercise lowers stress levels during exam periods." },
-        { fn: "CONTRASTING TWO IDEAS", b1: "But...", b2: "However, / On the other hand, / Whereas...", ex: "Whereas cities offer wider job prospects, rural areas provide a calmer lifestyle." },
-        { fn: "CONCESSION (+ NOUN / -ING)", b1: "Even if it is expensive...", b2: "Despite the high initial cost, / In spite of...", ex: "Despite the high initial cost, solar panels save households money over time." },
-        { fn: "GIVING CONCRETE EXAMPLES", b1: "For example...", b2: "For instance, / A clear illustration of this is...", ex: "For instance, several European capitals have successfully introduced low-emission zones." }
+        { fn: "ADDING A STRONG POINT", b1: "Also / And...", b2: "Furthermore, / In addition to this,", ex: "Furthermore, regular exercise lowers stress levels during exam periods.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" },
+        { fn: "CONTRASTING TWO IDEAS", b1: "But...", b2: "However, / On the other hand, / Whereas...", ex: "Whereas cities offer wider job prospects, rural areas provide a calmer lifestyle.", photo: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80" },
+        { fn: "CONCESSION (+ NOUN / -ING)", b1: "Even if it is expensive...", b2: "Despite the high initial cost, / In spite of...", ex: "Despite the high initial cost, solar panels save households money over time.", photo: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" },
+        { fn: "GIVING CONCRETE EXAMPLES", b1: "For example...", b2: "For instance, / A clear illustration of this is...", ex: "For instance, several European capitals have successfully introduced low-emission zones.", photo: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80" }
       ],
       result: [
-        { fn: "EXPRESSING CONSEQUENCE", b1: "So...", b2: "Consequently, / As a result, / Therefore,", ex: "Consequently, fewer commuters rely on private cars to reach the city centre." },
-        { fn: "EXPLAINING CAUSE", b1: "Because...", b2: "Due to / Owing to (+ noun phrase)", ex: "Owing to rising housing costs, many young adults share apartments." },
-        { fn: "MAKING A CONDITION", b1: "If we don't...", b2: "Unless governments invest in...", ex: "Unless governments invest in cycling lanes, commuters will continue driving." },
-        { fn: "CONCLUDING CLEARLY", b1: "In the end, I think...", b2: "To sum up, / Taking everything into account,", ex: "Taking everything into account, a balanced approach is far more effective." }
+        { fn: "EXPRESSING CONSEQUENCE", b1: "So...", b2: "Consequently, / As a result, / Therefore,", ex: "Consequently, fewer commuters rely on private cars to reach the city centre.", photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" },
+        { fn: "EXPLAINING CAUSE", b1: "Because...", b2: "Due to / Owing to (+ noun phrase)", ex: "Owing to rising housing costs, many young adults share apartments.", photo: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" },
+        { fn: "MAKING A CONDITION", b1: "If we don't...", b2: "Unless governments invest in...", ex: "Unless governments invest in cycling lanes, commuters will continue driving.", photo: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=80" },
+        { fn: "CONCLUDING CLEARLY", b1: "In the end, I think...", b2: "To sum up, / Taking everything into account,", ex: "Taking everything into account, a balanced approach is far more effective.", photo: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80" }
       ]
     };
 
@@ -1068,42 +1167,48 @@
       const safeEx = item.ex.replace(/'/g, "\\'");
 
       document.getElementById('lexSingleCardBox').innerHTML = `
-        <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-9 space-y-5 shadow-xl">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="px-3.5 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${currentLexIdx + 1} / ${list.length}</span>
-              <span class="px-3.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">${item.fn}</span>
-            </div>
-            <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">
-              <i data-lucide="volume-2" class="w-4 h-4"></i> Hear Example
-            </button>
-          </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl">
+          <div id="lexPhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-8 p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-3.5 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${currentLexIdx + 1} / ${list.length}</span>
+                  <span class="px-3.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">${item.fn}</span>
+                </div>
+                <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> Hear Example
+                </button>
+              </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-[#071324]">
-              <span class="font-extrabold text-slate-400 block mb-1">BASIC (B1)</span>
-              <span class="font-semibold">${item.b1}</span>
-            </div>
-            <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/25">
-              <span class="font-extrabold text-sky-600 dark:text-sky-300 block mb-1">UPGRADED (B2)</span>
-              <strong class="text-sm sm:text-base text-[#002B5C] dark:text-white">${item.b2}</strong>
-            </div>
-          </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-slate-100 dark:bg-[#071324]">
+                  <span class="font-extrabold text-slate-400 block mb-1">BASIC (B1)</span>
+                  <span class="font-semibold">${item.b1}</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/25">
+                  <span class="font-extrabold text-sky-600 dark:text-sky-300 block mb-1">UPGRADED (B2)</span>
+                  <strong class="text-sm sm:text-base text-[#002B5C] dark:text-white">${item.b2}</strong>
+                </div>
+              </div>
 
-          <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block mb-1">Example in Context</span>
-            <p class="text-sm italic font-semibold text-[#002B5C] dark:text-sky-200">“${item.ex}”</p>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="currentLexIdx--; renderLexCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
-            <div class="flex gap-1.5">
-              ${list.map((_, i) => `<button type="button" onclick="currentLexIdx=${i}; renderLexCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === currentLexIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071324]'}">${i + 1}</button>`).join('')}
+              <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block mb-1">Example in Context</span>
+                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-sky-200">“${item.ex}”</p>
+              </div>
             </div>
-            <button type="button" onclick="currentLexIdx++; renderLexCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="currentLexIdx--; renderLexCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
+              <div class="flex gap-1.5">
+                ${list.map((_, i) => `<button type="button" onclick="currentLexIdx=${i}; renderLexCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === currentLexIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071324]'}">${i + 1}</button>`).join('')}
+              </div>
+              <button type="button" onclick="currentLexIdx++; renderLexCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+            </div>
           </div>
         </div>
       `;
+      mountPhoto(document.getElementById('lexPhotoBox'), item.photo, item.fn, item.fn);
       lucide.createIcons();
     }
 
@@ -1269,61 +1374,73 @@
       }
     };
 
-    // ==================== 07: GAMIFIED CHALLENGE — ESSAY POLISH RUSH ====================
+    // ==================== 07: GAMIFIED CHALLENGE — ESSAY POLISH RUSH (SUBTLE DISTRACTORS) ====================
     const POLISH_ROUNDS = [
       {
         prompt: "Upgrade using Negative Inversion: “Tablets save paper and they also reduce backpack weight.”",
         opts: [
-          "A) Not only do tablets save paper, but they also reduce backpack weight.",
-          "B) Not only tablets save paper, but also they reduce backpack weight."
+          "A) Not only tablets save paper, they also reduce backpack weight.",
+          "B) Not only do tablets save paper, but they also reduce backpack weight."
         ],
-        ans: 0,
-        explain: "After 'Not only' at the start of a clause, invert auxiliary + subject ('do tablets save')."
+        ans: 1,
+        explain: "Fronting 'Not only' requires subject-auxiliary inversion ('do tablets save') and a balanced 'but ... also' clause.",
+        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+        tag: "INVERSION"
       },
       {
-        prompt: "Upgrade using Passive Voice: “People widely believe that remote work improves work-life balance.”",
+        prompt: "Upgrade using an Impersonal Passive: “People widely believe that remote work improves work-life balance.”",
         opts: [
           "A) It is widely believed that remote work improves work-life balance.",
-          "B) It widely believes that remote work improves work-life balance."
+          "B) It has widely believed that remote work improves work-life balance."
         ],
         ans: 0,
-        explain: "Impersonal passive ('It is widely believed that...') creates an objective B2 essay tone."
+        explain: "Use 'It is + past participle (believed) + that...' rather than 'has believed' for a passive reporting structure.",
+        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80",
+        tag: "PASSIVE STYLE"
       },
       {
         prompt: "Upgrade using a Non-Defining Relative Clause: “Notifications distract students. This lowers their grades.”",
         opts: [
-          "A) Notifications distract students, that lowers their grades.",
+          "A) Notifications distract students, which it lowers their grades.",
           "B) Notifications distract students, which lowers their grades."
         ],
         ans: 1,
-        explain: "Use ', which' (never ', that') to refer back to the whole preceding clause."
+        explain: "In a sentential relative clause with ', which', do not repeat the subject pronoun ('it').",
+        photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80",
+        tag: "RELATIVE CLAUSE"
       },
       {
-        prompt: "Upgrade using Third Conditional: “Cities didn't invest in buses earlier, so traffic got worse.”",
+        prompt: "Upgrade using a Third Conditional: “Cities didn't invest in buses earlier, so traffic got worse.”",
         opts: [
           "A) If cities had invested in buses earlier, traffic would not have worsened.",
-          "B) If cities would have invested in buses earlier, traffic hadn't worsened."
+          "B) If cities had invested in buses earlier, traffic would not worsen."
         ],
         ans: 0,
-        explain: "Third conditional uses 'If + past perfect (had invested), would have + past participle'."
+        explain: "Past unreal results in the third conditional require 'would not have + past participle' ('would not have worsened').",
+        photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
+        tag: "THIRD CONDITIONAL"
       },
       {
-        prompt: "Upgrade using Past Perfect: “By the time the ban started, many shops already lost customers.”",
+        prompt: "Upgrade for Past Sequence: “By the time the ban started, many shops already lost customers.”",
         opts: [
-          "A) By the time the ban started, many shops had already lost customers.",
-          "B) By the time the ban had started, many shops already lose customers."
-        ],
-        ans: 0,
-        explain: "Use Past Perfect ('had already lost') for an action completed before another past point."
-      },
-      {
-        prompt: "Upgrade using Inversion with 'Rarely': “Public transport has rarely been so affordable.”",
-        opts: [
-          "A) Rarely public transport has been so affordable.",
-          "B) Rarely has public transport been so affordable."
+          "A) By the time the ban had started, many shops already lost customers.",
+          "B) By the time the ban started, many shops had already lost customers."
         ],
         ans: 1,
-        explain: "Limiting adverbs like 'Rarely' at the beginning trigger auxiliary + subject inversion ('has public transport')."
+        explain: "Put the earlier completed action in Past Perfect ('had already lost') and the later reference point ('started') in Past Simple.",
+        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
+        tag: "PAST PERFECT"
+      },
+      {
+        prompt: "Upgrade using Inversion with 'Seldom': “Public transport has seldom been so affordable.”",
+        opts: [
+          "A) Seldom public transport has been so affordable.",
+          "B) Seldom has public transport been so affordable."
+        ],
+        ans: 1,
+        explain: "Starting with a restrictive adverb like 'Seldom' inverts auxiliary and subject ('has public transport been').",
+        photo: "https://images.unsplash.com/photo-1507812984078-917a274065be?auto=format&fit=crop&w=800&q=80",
+        tag: "FRONTED ADVERB"
       }
     ];
 
@@ -1339,9 +1456,11 @@
       document.getElementById('polishRoundBadge').textContent = `ROUND ${idx + 1} / ${POLISH_ROUNDS.length}`;
       document.getElementById('polishPrompt').textContent = r.prompt;
       document.getElementById('polishFeedback').classList.add('hidden');
+      mountPhoto(document.getElementById('polishPhotoBox'), r.photo, r.tag, r.tag);
       document.getElementById('polishOptions').innerHTML = r.opts.map((op, i) => `
         <button type="button" onclick="pickPolishOption(${i})" class="w-full text-left p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] hover:border-sky-400 border-[1.5px] border-sky-500/20 text-xs sm:text-sm font-bold transition">${op}</button>
       `).join('');
+      lucide.createIcons();
     }
 
     window.pickPolishOption = (picked) => {
@@ -1512,14 +1631,12 @@
     function renderEssayAiFeedback(data) {
       const fb = document.getElementById('essaySubmitFeedback');
       fb.classList.remove('hidden');
-      fb.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Instant OTE Writing Check</span>
-          <span class="px-2.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 font-bold">${data.levelEstimate || 'B1/B2'}</span>
-        </div>
-        <p class="font-semibold text-[#002B5C] dark:text-white">${data.feedback}</p>
-        ${data.improved ? `<p class="text-emerald-700 dark:text-emerald-300 font-semibold"><strong>Polished model upgrade:</strong> ${data.improved}</p>` : ''}
-      `;
+      fb.innerHTML = buildStructuredFeedbackCard({
+        title: 'Instant OTE Writing Check',
+        level: data.levelEstimate || 'B1/B2',
+        feedback: data.feedback || 'Feedback generated.',
+        improved: data.improved || ''
+      });
     }
 
     window.downloadEssayTxt = () => {
@@ -1553,7 +1670,7 @@
         await navigator.clipboard.writeText(buildFormattedSubmission());
         renderEssayAiFeedback({
           levelEstimate: 'B1/B2',
-          feedback: '✓ Essay copied to clipboard!',
+          feedback: 'Essay copied to clipboard.',
           improved: ''
         });
       } catch (e) {

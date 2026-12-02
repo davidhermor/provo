@@ -300,7 +300,7 @@
       </div>
     </section>
 
-        <!-- ==================== 05: EXPANDED PRACTICE LAB (VISUAL + CARD BY CARD) ==================== -->
+    <!-- ==================== 05: EXPANDED PRACTICE LAB (VISUAL + CARD BY CARD) ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-indigo-500/20 dark:border-indigo-400/20 pb-3">
         <div>
@@ -1035,13 +1035,13 @@
       document.getElementById('btnToggleSimHelpLabel').textContent = hidden ? 'Show Model Response' : 'Hide Model Response';
     };
 
-        // ==================== 05: EXPANDED PRACTICE LAB (VISUAL + CARD BY CARD) ====================
+    // ==================== 05: EXPANDED PRACTICE LAB (VISUAL + CARD BY CARD) ====================
     let stage5ActiveTab = 'choice';
     let ex5ChoiceIdx = 0;
     let ex5UpgradeIdx = 0;
 
     const EX5_CHOICE_PHOTOS = [
-      { photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80", tag: "GREETING & ID" },
+      { photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80", tag: "GREETING &amp; ID" },
       { photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=800&amp;q=80", tag: "TRANSFERRING" },
       { photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80", tag: "LINE QUALITY" },
       { photo: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=800&amp;q=80", tag: "CALL PURPOSE" },
@@ -1054,6 +1054,22 @@
       { photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80", tag: "UNAVAILABLE STAFF" },
       { photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80", tag: "VERB PATTERN" },
       { photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80", tag: "EMAIL DETAILS" }
+    ];
+
+    const CALL_QUIZZES = [
+      { qA2: "1. A caller does not say their name. What do you ask?", qB1: "1. Someone calls and does not say their name. What do you ask?", qB2: "1. You answer an external call and the person doesn't give their name.", opts: ["A) Who are you?", "B) May I ask who's calling, please?", "C) Tell me your name."], ans: "B", wA2: "Option B is polite.", wB1: "Option B is polite on the phone.", wB2: "'May I ask who's calling, please?' is polite and standard in professional calls." },
+      { qA2: "2. How do you connect a caller to Sales?", qB1: "2. How do you connect someone to Sales?", qB2: "2. You want to connect a caller to your colleague in Sales.", opts: ["A) I'll put you through to Sales.", "B) I'll put you across Sales.", "C) I'll pass you over Sales."], ans: "A", wA2: "We say 'put you through to'.", wB1: "We say 'put you through to'.", wB2: "'Put someone through (to someone/a department)' is the natural phrasal verb for transferring calls." },
+      { qA2: "3. The phone sound is not clear. What do you say?", qB1: "3. The phone sound is bad and stops. What do you say?", qB2: "3. The caller's voice is cutting in and out on a weak mobile signal.", opts: ["A) You are breaking down.", "B) You're breaking up a bit.", "C) You are breaking out."], ans: "B", wA2: "Use 'breaking up' for a bad signal.", wB1: "Use 'breaking up' for a bad call signal.", wB2: "'Breaking up' is used when a phone or audio connection drops in and out." },
+      { qA2: "4. You call about a price from yesterday. What do you say?", qB1: "4. You call about a price from yesterday. What do you say?", qB2: "4. You need to call a client to follow up on a quote you sent yesterday.", opts: ["A) I'm calling for the quote.", "B) I'm calling regarding the quote I sent yesterday.", "C) I call you for quote."], ans: "B", wA2: "Option B is clear.", wB1: "Option B is clear and natural.", wB2: "'I'm calling regarding...' states the topic clearly and professionally." },
+      { qA2: "5. You answer the phone at Provo. What do you say?", qB1: "5. You answer the phone at Provo. What do you say?", qB2: "5. You answer the phone at Provo and introduce yourself.", opts: ["A) Hello, Provo, I am David.", "B) Hello, Provo, David speaking.", "C) Hello, Provo, here is David."], ans: "B", wA2: "'David speaking' is natural on the phone.", wB1: "'David speaking' is natural on the phone.", wB2: "On the phone in English, use '[Name] speaking' or 'This is [Name]' rather than 'I am...'." },
+      { qA2: "6. You missed a call and call back. What do you say?", qB1: "6. You missed a call and phone back. What do you say?", qB2: "6. You missed a client's call earlier and phone them back.", opts: ["A) I'm returning your call from earlier today.", "B) I give you back your call.", "C) I repeat your call now."], ans: "A", wA2: "We say 'returning your call'.", wB1: "We say 'returning your call'.", wB2: "'Return someone's call' or 'call someone back' are the natural collocations." }
+    ];
+
+    const UPGRADE_EXERCISES = [
+      { blunt: 'Too short: "Wait. I check."', pA2: "Make this polite:", pB1: "Make this a polite hold line:", pB2: "Upgrade this into a polite hold phrase:", mA2: `✓ "One moment, please. I will check."`, mB1: `✓ "Just a moment, please. I'll check that for you."`, mB2: `✓ "Just a moment, please. I'll check that for you right away."` },
+      { blunt: 'Too short: "She is busy. Call later."', pA2: "Make this polite:", pB1: "Make this polite when she is in a meeting:", pB2: "Upgrade this when a colleague is in a meeting:", mA2: `✓ "Sorry, she is in a meeting. Can I take a message?"`, mB1: `✓ "I'm afraid she's in a meeting. Can I take a message?"`, mB2: `✓ "I'm afraid she's in a meeting at the moment. Can I take a message or have her call you back?"` },
+      { blunt: 'Grammar slip: "I am calling for confirm the meeting."', pA2: "Fix the sentence:", pB1: "Fix the verb form:", pB2: "Fix the preposition / verb form:", mA2: `✓ "I'm calling to confirm the meeting."`, mB1: `✓ "I'm calling to confirm tomorrow's meeting."`, mB2: `✓ "I'm calling to confirm tomorrow's meeting." (Use to + infinitive for purpose, or regarding + noun).` },
+      { blunt: 'Too short: "Tell me your email."', pA2: "Ask politely for the email:", pB1: "Ask for the email and check it:", pB2: "Ask for an email address and read it back politely:", mA2: `✓ "What is your email address, please?"`, mB1: `✓ "Could I take your email address, please?"`, mB2: `✓ "Could I take your email address, please? Let me read that back to make sure I have it right."` }
     ];
 
     window.switchStage5Tab = (tab) => {
@@ -1599,8 +1615,7 @@
       renderPhraseBank();
       renderDictation();
       renderSim();
-      renderCallQuiz();
-      renderUpgradeExercises();
+      renderStage5Cards();
       renderGameRound();
       renderScriptBrief();
       lucide.createIcons();

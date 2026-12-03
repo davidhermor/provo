@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B1–B2 · BRIDGING THE LINGUISTIC GAP | PROVO</title>
+  <title>B1 / B2 · BRIDGING THE LINGUISTIC GAP | PROVO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -27,12 +27,12 @@
     .stage-anim { animation: stageIn 0.24s ease-out forwards; }
   </style>
 </head>
-<body class="bg-[#F2F8F9] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-[#F4F7FA] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- Sticky Top Bar -->
-  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-cyan-400/35 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Fila 1 izquierda: Logo + Píldora del tema -->
+  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-rose-400/35 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Fila 1 izquierda: Logo + Etiqueta corta de nivel -->
       <div class="flex items-center gap-2.5 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="PROVO">
           <img
@@ -43,22 +43,27 @@
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/45 text-cyan-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
-          B1–B2 · CONVERSATION
+        <span id="headerLevelBadge" class="px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-300/45 text-rose-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
+          B1
         </span>
-        <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-cyan-200">
-          01 · BRIEFING &amp; WARM-UP
+        <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-rose-200">
+          01 · BRIEFING
         </span>
       </div>
 
-      <!-- Fila 2 en móvil / Centro en escritorio: Números de los stages -->
+      <!-- Fila 2 en móvil/tablet / Centro en escritorio: Números de los stages -->
       <div
         id="stagePills"
-        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+        class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
       ></div>
 
-      <!-- Fila 1 derecha: Botones -->
-      <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
+      <!-- Fila 1 derecha: Selector B1/B2 + Botones -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
+        <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (B1 / B2)">
+          <button id="lvlBtnB1" type="button" onclick="setLessonLevel('B1')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-400 text-slate-950 transition">B1</button>
+          <button id="lvlBtnB2" type="button" onclick="setLessonLevel('B2')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B2</button>
+        </div>
+
         <button
           id="themeBtn"
           type="button"
@@ -69,7 +74,7 @@
         </button>
         <a
           href="index.html"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
         >
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">PORTAL</span>
@@ -77,7 +82,7 @@
       </div>
     </div>
     <div class="w-full h-1.5 bg-black/25">
-      <div id="stageProgress" class="h-full bg-cyan-400 transition-all duration-300" style="width: 12.5%"></div>
+      <div id="stageProgress" class="h-full bg-rose-400 transition-all duration-300" style="width: 12.5%"></div>
     </div>
   </header>
 
@@ -86,60 +91,45 @@
 
     <!-- ==================== 01: BRIEFING & WARM-UP ==================== -->
     <section data-stage="0" class="stage stage-anim">
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 dark:border-cyan-400/25 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
         <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
-            alt="People from different backgrounds talking and connecting"
+            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
+            alt="Friends chatting and laughing together"
             class="w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/25 to-transparent"></div>
           <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span class="text-xs font-bold tracking-widest text-cyan-300 uppercase">PROVO · B1–B2 Conversation Lab</span>
-            <p class="text-sm font-semibold text-slate-200">False Friends · Directness &amp; Tone · Clarification · Shared Meaning</p>
+            <span id="coverKicker" class="text-xs font-bold tracking-widest text-rose-300 uppercase"></span>
+            <p id="coverSub" class="text-sm font-semibold text-slate-200"></p>
           </div>
         </div>
 
         <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
-          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-700 dark:text-cyan-300 text-xs font-bold tracking-wider">
-            <i data-lucide="languages" class="w-4 h-4"></i>
-            <span>PROVO STAGE LAB · B1–B2 INTERCULTURAL COMMUNICATION</span>
+          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-700 dark:text-rose-300 text-xs font-bold tracking-wider">
+            <i data-lucide="messages-square" class="w-4 h-4"></i>
+            <span id="coverPillText"></span>
           </span>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
-            Bridging the <span class="text-[#0089A7] dark:text-cyan-400">Linguistic Gap</span>
+            Bridging the <span class="text-rose-600 dark:text-rose-400">Linguistic Gap</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Communicating across languages isn't just about knowing words—it's about reading tone, avoiding literal traps, checking shared meaning, and adapting smoothly when cultures or habits collide. Work through speaking cards with instant AI feedback, key vocabulary, a reading passage, phrasing &amp; grammar practice, a quick game, debate justifications, and a rewrite lab.
-          </p>
+          <p id="coverDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
-            <button type="button" onclick="goStage(1)" class="p-3 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 hover:border-cyan-400 text-left transition">
-              <div class="font-extrabold text-[#0089A7] dark:text-cyan-400">02 · SPEAKING</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Real Talk + AI</div>
-            </button>
-            <button type="button" onclick="goStage(2)" class="p-3 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 hover:border-cyan-400 text-left transition">
-              <div class="font-extrabold text-[#0089A7] dark:text-cyan-400">03 · VOCAB</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Gap &amp; Tone Terms</div>
-            </button>
-            <button type="button" onclick="goStage(5)" class="p-3 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 hover:border-cyan-400 text-left transition">
-              <div class="font-extrabold text-[#0089A7] dark:text-cyan-400">06 · GAME</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Gap Bridge Rush</div>
-            </button>
-            <button type="button" onclick="goStage(7)" class="p-3 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 hover:border-cyan-400 text-left transition">
-              <div class="font-extrabold text-[#0089A7] dark:text-cyan-400">08 · REWRITE LAB</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Draft + AI Check</div>
-            </button>
+          <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Warm-Up Prompt</div>
+            <p id="warmupPromptText" class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white"></p>
+            <p id="warmupFrameText" class="text-xs text-slate-600 dark:text-slate-300"></p>
           </div>
 
           <div class="pt-1">
             <button
               type="button"
               onclick="goStage(1)"
-              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-[#0089A7] hover:opacity-95 text-white text-sm sm:text-base font-bold shadow-lg transition"
+              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-rose-700 to-rose-600 hover:opacity-95 text-white text-sm sm:text-base font-bold shadow-lg transition"
             >
-              <span>Start Lesson</span>
+              <span>Start Conversation Lab</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </div>
@@ -147,253 +137,297 @@
       </div>
     </section>
 
-    <!-- ==================== 02: CONVERSATION CARDS (1 BY 1 OR ALL CARDS) + INSTANT AI SPEAKING CHECK ==================== -->
+    <!-- ==================== 02: CONVERSATION CARDS (1 BY 1 OR ALL CARDS) + AI SPEAKING CHECK ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-cyan-500/20 pb-3">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-rose-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 02 · Speaking &amp; Instant AI Check</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Bridging the Gap: Discussion Prompts</h2>
+          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 02 · Real Talk &amp; Speaking Check</span>
+          <h2 id="gapStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25">
-            <button id="btnSpkSingle" type="button" onclick="setSpkView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
-            <button id="btnSpkGrid" type="button" onclick="setSpkView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+          <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25">
+            <button id="btnGapSingle" type="button" onclick="setGapView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
+            <button id="btnGapAll" type="button" onclick="setGapView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Share real examples and check your spoken response.</p>
+          <p id="gapStageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 space-y-4">
-          <div id="spkSingleWrap" class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-2xl px-4 py-3 shadow-sm">
-              <div class="flex items-center gap-2">
-                <span id="spkBadge" class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
-                <span id="spkTag" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-bold"></span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="stepSpk(-1)" class="p-2 rounded-xl border border-slate-200 dark:border-cyan-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A]"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-                <button type="button" onclick="stepSpk(1)" class="p-2 rounded-xl border border-slate-200 dark:border-cyan-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A]"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-                <button type="button" onclick="speakCurrentSpk()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#0089A7] text-white text-xs font-bold">
-                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                  <span>Listen</span>
-                </button>
-              </div>
-            </div>
+          <div id="gapSingleWrap" class="grid grid-cols-1 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
+            <div class="grid grid-cols-1 md:grid-cols-12">
+              <div id="gapPhotoBox" class="md:col-span-5 h-56 md:h-auto bg-[#091726] relative overflow-hidden"></div>
 
-            <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md">
-              <div id="spkPhotoBox" class="h-56 sm:h-64 bg-[#091726] relative overflow-hidden"></div>
-              <div class="p-6 sm:p-8 space-y-4">
-                <h3 id="spkQuestion" class="text-xl sm:text-2xl font-extrabold leading-snug text-[#002B5C] dark:text-white"></h3>
-                <p id="spkFollow" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
-                <div>
-                  <button type="button" onclick="document.getElementById('spkStartersBox').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-300 hover:underline">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    <span>Show Speaking Starters</span>
-                  </button>
-                  <div id="spkStartersBox" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border border-cyan-500/20 text-xs space-y-1"></div>
+              <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span id="gapBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 11</span>
+                      <span id="gapTag" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold"></span>
+                    </div>
+                    <button type="button" onclick="speakGapQ()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                      <span>Listen</span>
+                    </button>
+                  </div>
+
+                  <h3 id="gapQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+                  <p id="gapFollow" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+
+                  <div>
+                    <button type="button" onclick="document.getElementById('gapStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300 hover:underline">
+                      <i data-lucide="message-square" class="w-4 h-4"></i>
+                      <span id="gapStartersBtnLabel"></span>
+                    </button>
+                    <div id="gapStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 text-xs space-y-1"></div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+                  <button type="button" onclick="stepGap(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+                  <div id="gapDots" class="flex flex-wrap gap-1"></div>
+                  <button type="button" onclick="stepGap(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
                 </div>
               </div>
             </div>
-
-            <div id="spkPills" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <div id="spkAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          <div id="gapAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
         </div>
 
         <!-- Instant AI Speaking Check & Local Download -->
-        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md">
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-xl">
           <img
-            src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
-            alt="Microphone for speaking practice"
-            class="h-32 w-full object-cover"
+            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            alt="Recording a voice note in English"
+            class="h-36 w-full object-cover"
           />
           <div class="p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400">Speaking Check · Instant AI</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Speaking Check · Instant AI</span>
               <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Record your answer, check clarity and natural phrasing with AI, or save the audio locally.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Speak your answer naturally, check it with AI, or save the audio to your device.</p>
+
             <input
-              id="studentNameInput"
+              id="gapStudentName"
               type="text"
               placeholder="Your name (optional, for file name)"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F8F9] dark:bg-[#071628] border border-slate-200 dark:border-cyan-400/25 text-sm outline-none focus:border-cyan-400"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs sm:text-sm outline-none focus:border-rose-400"
             />
+
             <div class="flex items-center gap-2">
-              <button id="btnRecord" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0089A7] hover:opacity-95 text-white text-xs font-bold transition">
+              <button
+                id="btnRecStart"
+                type="button"
+                onclick="startVoiceRec()"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+              >
                 <i data-lucide="mic" class="w-4 h-4"></i>
                 <span>Record</span>
               </button>
-              <button id="btnStop" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
+              <button
+                id="btnRecStop"
+                type="button"
+                onclick="stopVoiceRec()"
+                disabled
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-700 disabled:opacity-40 text-white text-xs font-bold transition"
+              >
                 <i data-lucide="square" class="w-4 h-4"></i>
                 <span>Stop</span>
               </button>
-              <button id="btnClearAudio" type="button" disabled class="p-2.5 rounded-xl border border-slate-200 dark:border-cyan-400/25 disabled:opacity-40" title="Discard">
+              <button
+                id="btnClearAudio"
+                type="button"
+                onclick="clearVoiceRec()"
+                disabled
+                class="p-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40"
+                title="Discard"
+              >
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </div>
-            <audio id="audioPreview" controls class="w-full hidden rounded-xl"></audio>
+
+            <audio id="recPlayback" controls class="hidden w-full h-9 rounded-xl"></audio>
+
             <div class="flex gap-2">
-              <button id="btnCheckAudioAi" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] disabled:opacity-40 text-white text-xs font-bold transition">
+              <button
+                id="btnCheckAudioAi"
+                type="button"
+                onclick="checkAudioWithAi()"
+                disabled
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-600 disabled:opacity-40 text-white text-xs font-bold transition"
+              >
                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                 <span id="checkAudioLabel">Check Speaking</span>
               </button>
-              <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-cyan-400/25 disabled:opacity-40 text-xs font-bold">
+              <button
+                id="btnDownloadAudio"
+                type="button"
+                onclick="downloadVoiceRec()"
+                disabled
+                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold"
+              >
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 <span>Save</span>
               </button>
             </div>
-            <div id="audioFeedbackBox" class="hidden space-y-2.5"></div>
+
+            <div id="recFeedback" class="hidden space-y-2.5"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 03: VOCABULARY GALLERY (1 BY 1 DEFAULT OR ALL CARDS) ==================== -->
+    <!-- ==================== 03: VOCABULARY CARDS (1 BY 1 OR ALL CARDS) ==================== -->
     <section data-stage="2" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-cyan-500/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-rose-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 03 · Key Vocabulary</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Communication &amp; Nuance Terms</h2>
+          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 03 · Everyday Language &amp; Vibe</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Words &amp; Expressions That Bridge the Gap</h2>
         </div>
-        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 self-start sm:self-auto">
-          <button id="btnVocSingle" type="button" onclick="setVocView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition">1 by 1 Card</button>
-          <button id="btnVocGrid" type="button" onclick="setVocView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 self-start sm:self-auto">
+          <button id="btnGvSingle" type="button" onclick="setGvMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
+          <button id="btnGvGrid" type="button" onclick="setGvMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
         </div>
       </div>
 
-      <div id="vocSingleBox" class="max-w-4xl mx-auto w-full"></div>
-      <div id="vocGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="gvSingleBox" class="max-w-4xl mx-auto w-full"></div>
+      <div id="gvGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== 04: SHORT READING & COMPREHENSION ==================== -->
+    <!-- ==================== 04: READING & COMPREHENSION ==================== -->
     <section data-stage="3" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 04 · Short Reading</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">When Words Mean Two Different Things</h2>
+          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 04 · Reading &amp; Real Life</span>
+          <h2 id="gapReadingTitle" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
         </div>
-        <button type="button" onclick="speakReadingPassage()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0089A7] hover:opacity-95 text-white text-xs font-bold self-start sm:self-auto transition">
+        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold self-start sm:self-auto transition">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
-          <span>Listen to Passage</span>
+          <span>Listen to Story</span>
         </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <article class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-lg">
+        <article class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-lg">
           <img
-            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
-            alt="Colleagues working together across cultures"
-            class="h-44 w-full object-cover"
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
+            alt="Friends talking and clearing up a misunderstanding"
+            class="h-48 w-full object-cover"
           />
-          <div id="gapReadingBody" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
-            <p>
-              Many communication breakdowns happen not because people lack vocabulary, but because they assume their words carry the same <strong>tone and expectations</strong> in every language. A sentence that sounds direct and efficient in one culture can sound abrupt—or even unfriendly—in another.
-            </p>
-            <p>
-              <strong>Bridging the gap</strong> starts with slowing down when stakes are high. Instead of guessing what someone meant, strong communicators paraphrase what they heard, ask a clear clarifying question, and adjust their phrasing without losing their own voice.
-            </p>
-          </div>
+          <div id="gapReadingBody" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></div>
         </article>
 
-        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-lg">
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-lg">
           <img
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
-            alt="Checking reading comprehension"
-            class="h-32 w-full object-cover"
+            src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            alt="Notebook for reading comprehension"
+            class="h-36 w-full object-cover"
           />
           <div class="p-6 space-y-4">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400">Comprehension Check</span>
-            <div id="gapReadingQuiz" class="space-y-4"></div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Comprehension Check</span>
+            <div id="readingQuizBox" class="space-y-4"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 05: VISUAL GRAMMAR & CLARIFICATION LAB (CARD BY CARD) ==================== -->
+    <!-- ==================== 05: GRAMMAR & PHRASING LAB (VISUAL + CARD BY CARD) ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 05 · Visual Structure &amp; Practice</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Checking Meaning &amp; Softening Tone</h2>
+          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 05 · Grammar &amp; Phrasing Spotlight</span>
+          <h2 id="gramStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-extrabold">Visual Formula + Drills</span>
+        <span id="gramStageBadge" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold"></span>
       </div>
 
-      <!-- Visual Formula Strip -->
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400">VISUAL BLOCKS · TAP A PATTERN</span>
-          <div class="flex flex-wrap gap-1.5" id="gapPatternTabs"></div>
-        </div>
-
-        <div class="rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border border-cyan-500/20 p-4 sm:p-5 overflow-x-auto">
-          <svg viewBox="0 0 820 140" class="w-full min-w-[620px] h-auto" role="img" aria-label="Clarification pattern visual blocks">
-            <rect x="20" y="20" width="220" height="96" rx="16" fill="#002B5C" stroke="#38BDF8" stroke-width="2" />
-            <text x="130" y="44" fill="#7DD3FC" font-size="10" font-weight="800" text-anchor="middle">SOFTENER / FRAME</text>
-            <text id="gapSvgLeft" x="130" y="78" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">Just to make sure</text>
-
-            <rect x="265" y="20" width="265" height="96" rx="16" fill="#0F766E" stroke="#2DD4BF" stroke-width="2" />
-            <text x="397" y="44" fill="#99F6E4" font-size="10" font-weight="800" text-anchor="middle">CHECK / CLARIFICATION</text>
-            <text id="gapSvgMid" x="397" y="78" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">I'm following you,</text>
-
-            <rect x="555" y="20" width="245" height="96" rx="16" fill="#0369A1" stroke="#7DD3FC" stroke-width="2" />
-            <text x="677" y="44" fill="#BAE6FD" font-size="10" font-weight="800" text-anchor="middle">TARGET POINT</text>
-            <text id="gapSvgRight" x="677" y="78" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">you mean Friday?</text>
-          </svg>
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/25">
-          <div class="space-y-0.5">
-            <div id="gapPatternLine" class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white"></div>
-            <div id="gapPatternNote" class="text-xs text-slate-600 dark:text-slate-300"></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Checking meaning in conversation" class="h-32 w-full object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">1. CHECKING MEANING</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">indirect questions &amp; tags</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Check what someone meant without sounding doubtful or rude.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
+              <div>• Just to make sure I get you, <strong>you mean</strong> tonight?</div>
+              <div>• Let me check—<strong>did you say</strong> seven or eight?</div>
+            </div>
           </div>
-          <button type="button" onclick="speakGapPattern()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0089A7] text-white text-xs font-bold shrink-0">
-            <i data-lucide="volume-2" class="w-4 h-4"></i>
-            <span>Listen</span>
-          </button>
+        </div>
+
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Friendly tone and softening" class="h-32 w-full object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <span class="px-2.5 py-1 rounded-lg bg-rose-700 text-white text-xs font-extrabold">2. SOFTENING TONE</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">hedging &amp; intent</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Keep a casual chat warm when a phrase could sound too sharp.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
+              <div>• I <strong>didn't mean to</strong> sound blunt earlier.</div>
+              <div>• It <strong>came across a bit</strong> harsher than I planned.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Paraphrasing and explaining ideas" class="h-32 w-full object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">3. PARAPHRASING</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">another way to put it</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Say the same idea in simpler words when a word gets stuck.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
+              <div>• In other words, we're pushing the plan back a day.</div>
+              <div>• What I'm trying to say is that it felt a bit rushed.</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Card-by-Card Practice Drill -->
-      <div id="gapDrillCardBox" class="max-w-4xl mx-auto w-full"></div>
+      <!-- Card-by-Card Grammar Drill -->
+      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto w-full space-y-5 shadow-lg">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Card-by-Card Check: Pick the Natural Fit</h3>
+          <span id="gramScorePill" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">0 / 6</span>
+        </div>
+        <div id="gramDrillCardBox"></div>
+      </div>
     </section>
 
     <!-- ==================== 06: GAMIFIED CHALLENGE — "GAP BRIDGE RUSH" ==================== -->
     <section data-stage="5" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 06 · Interactive Game</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Gap Bridge Rush: Pick the Clear Move!</h2>
+          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 06 · Interactive Game</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Gap Bridge Rush: Save the Chat!</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="rushScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-cyan-300 text-xs font-extrabold">SCORE: 0 / 6</span>
-          <span id="rushStreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-cyan-500/25 text-xs font-extrabold">STREAK: 0 🔥</span>
+          <span id="gapScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-rose-300 text-xs font-extrabold">SCORE: 0 / 6</span>
+          <span id="gapStreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-rose-500/25 text-xs font-extrabold">STREAK: 0 🔥</span>
+          <button type="button" onclick="resetGapGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+            Restart
+          </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 max-w-4xl mx-auto w-full shadow-xl">
-        <div id="rushPhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-
-        <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 max-w-4xl mx-auto w-full shadow-xl">
+        <div id="gapGamePhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+        <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span id="rushRoundBadge" class="px-3.5 py-1 rounded-full bg-[#0089A7] text-white text-xs font-extrabold">ROUND 1 / 6</span>
-              <button type="button" onclick="restartRush()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">
-                Reset
-              </button>
+              <span id="gapRoundBadge" class="px-3.5 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">ROUND 1 / 6</span>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Tone &amp; Meaning</span>
             </div>
 
-            <h3 id="rushSituation" class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-            <div id="rushOptions" class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm font-bold"></div>
-            <div id="rushFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+            <h3 id="gapPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="gapOptions" class="grid grid-cols-1 gap-3"></div>
+            <div id="gapFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
           </div>
 
-          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-cyan-400/15">
-            <button type="button" onclick="nextRush()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-[#0089A7] text-white text-xs sm:text-sm font-bold">
-              Next Situation →
+          <div class="flex justify-end">
+            <button type="button" onclick="nextGapRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-rose-600 text-white text-xs sm:text-sm font-bold">
+              Next Round →
             </button>
           </div>
         </div>
@@ -402,31 +436,31 @@
 
     <!-- ==================== 07: DEBATE & JUSTIFICATION + INSTANT AI WRITING CHECK ==================== -->
     <section data-stage="6" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 07 · Debate &amp; Justification</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Communication Dilemmas: Defend Your View</h2>
+          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 07 · Debate &amp; Opinion</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Everyday Language Dilemmas</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-extrabold">1 Dilemma at a Time</span>
+        <span id="debateBadgeTop" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold"></span>
       </div>
 
       <div id="debateSingleBox" class="max-w-4xl mx-auto w-full"></div>
 
-      <!-- Justify Your Decision Box + Instant AI Check -->
-      <div class="max-w-4xl mx-auto w-full bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
+      <!-- Justify Your Decision + Instant AI Check -->
+      <div class="max-w-4xl mx-auto w-full bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400">Justify Your Decision · Instant AI</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Back Up Your Pick · Instant AI</span>
             <h3 id="justifyPromptTitle" class="text-lg font-extrabold text-[#002B5C] dark:text-white mt-0.5"></h3>
           </div>
-          <span id="justifyWordBadge" class="px-3 py-1 rounded-full bg-[#F2F8F9] dark:bg-[#071628] border border-cyan-500/20 text-xs font-extrabold">0 WORDS</span>
+          <span id="justifyWordBadge" class="px-3 py-1 rounded-full bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 text-xs font-extrabold">0 WORDS</span>
         </div>
 
         <textarea
           id="justifyTextarea"
           rows="4"
-          placeholder="I lean toward Option A because... When people don't share the same language habits, it helps to..."
-          class="w-full p-4 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 text-sm leading-relaxed outline-none focus:border-cyan-400 resize-y"
+          placeholder="I'd go with Option A because... In real chats, it's easier when..."
+          class="w-full p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-rose-500/20 text-sm leading-relaxed outline-none focus:border-rose-400 resize-y"
         ></textarea>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -434,7 +468,7 @@
             id="btnCheckJustifyAi"
             type="button"
             onclick="checkJustificationWithAi()"
-            class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] text-white text-xs font-bold transition"
+            class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-600 text-white text-xs font-bold transition"
           >
             <i data-lucide="sparkles" class="w-4 h-4"></i>
             <span id="checkJustifyLabel">Check Writing</span>
@@ -442,7 +476,7 @@
           <button
             type="button"
             onclick="downloadJustifyTxt()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold transition"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
           >
             <i data-lucide="download" class="w-4 h-4"></i>
             <span>Download .TXT</span>
@@ -450,7 +484,7 @@
           <button
             type="button"
             onclick="copyJustifyText()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold transition"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
           >
             <i data-lucide="copy" class="w-4 h-4"></i>
             <span>Copy</span>
@@ -459,87 +493,104 @@
 
         <div id="justifyFeedbackBox" class="hidden space-y-2.5"></div>
       </div>
+
+      <div class="max-w-4xl mx-auto w-full rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-4 h-36 md:h-auto bg-[#091726] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Conversational starters for debating" class="w-full h-full object-cover" />
+          </div>
+          <div class="md:col-span-8 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Handy Starters</span>
+              <p id="balancedPhrasesText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+            </div>
+            <button type="button" onclick="goStage(7)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-600 text-white text-xs font-bold shrink-0 transition">
+              Next: Rewrite Lab →
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== 08: PRACTICAL REWRITE LAB + INSTANT AI CHECK ==================== -->
+    <!-- ==================== 08: REWRITE & PARAPHRASE LAB + INSTANT AI CHECK ==================== -->
     <section data-stage="7" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cyan-500/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#0089A7] dark:text-cyan-400 uppercase">Stage 08 · Practical Rewrite Lab</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Bridge the Gap in Your Own Words</h2>
+          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 08 · Practical Rewrite Lab</span>
+          <h2 id="revHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-extrabold">Instant AI Check · Local Save</span>
+        <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">Instant AI Check · Local Save</span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto w-full">
-        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-lg">
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-lg">
           <img
-            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
-            alt="Writing and revising a clear message"
+            src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            alt="Rewriting messages clearly"
             class="h-36 w-full object-cover"
           />
           <div class="p-6 space-y-4">
             <div class="space-y-1.5">
-              <label for="bridgeCaseSelect" class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400 block">
-                1. Pick a Gap Scenario
+              <label for="rewriteCaseSelect" class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400 block">
+                1. Pick a Situation to Rewrite
               </label>
               <select
-                id="bridgeCaseSelect"
-                onchange="renderBridgeCase()"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] border-cyan-500/25 text-xs sm:text-sm font-bold outline-none focus:border-cyan-400"
+                id="rewriteCaseSelect"
+                onchange="renderRewriteCase()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-rose-500/25 text-xs sm:text-sm font-bold outline-none focus:border-rose-400"
               >
-                <option value="0">Case 1: Blunt vs. Tactful Feedback</option>
-                <option value="1">Case 2: Checking a Misunderstanding</option>
-                <option value="2">Case 3: Explaining a Cultural Difference</option>
+                <option value="0">Case 1: Fixing a False-Friend Mix-Up</option>
+                <option value="1">Case 2: Softening a Blunt Message</option>
+                <option value="2">Case 3: Paraphrasing When You Forget a Word</option>
               </select>
             </div>
 
-            <div id="bridgeCaseCard" class="p-4 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border border-cyan-500/25 space-y-2 text-xs sm:text-sm"></div>
+            <div id="rewriteCaseCard" class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/25 space-y-2 text-xs sm:text-sm"></div>
           </div>
         </div>
 
-        <div class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
+        <div class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400">2. Draft Your Improved Message</span>
-            <span id="bridgeWordBadge" class="px-3 py-1 rounded-full bg-[#F2F8F9] dark:bg-[#071628] border border-cyan-500/20 text-xs font-extrabold">0 WORDS</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">2. Write Your Natural Version</span>
+            <span id="rewriteWordBadge" class="px-3 py-1 rounded-full bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 text-xs font-extrabold">0 WORDS</span>
           </div>
 
           <textarea
-            id="bridgeTextarea"
+            id="rewriteTextarea"
             rows="6"
-            placeholder="Write a clear, natural B1–B2 response that bridges the gap smoothly..."
-            class="w-full p-4 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 text-sm leading-relaxed outline-none focus:border-cyan-400 resize-y"
+            placeholder="Write what you would actually say or text to bridge the gap..."
+            class="w-full p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-rose-500/20 text-sm leading-relaxed outline-none focus:border-rose-400 resize-y"
           ></textarea>
 
           <div class="flex flex-wrap items-center gap-2">
             <button
-              id="btnCheckBridgeAi"
+              id="btnCheckRewriteAi"
               type="button"
-              onclick="checkBridgeWithAi()"
-              class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#0089A7] text-white text-xs font-bold transition"
+              onclick="checkRewriteWithAi()"
+              class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-600 text-white text-xs font-bold transition"
             >
               <i data-lucide="sparkles" class="w-4 h-4"></i>
-              <span id="checkBridgeLabel">Check Writing</span>
+              <span id="checkRewriteLabel">Check Writing</span>
             </button>
             <button
               type="button"
-              onclick="downloadBridgeTxt()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold transition"
+              onclick="downloadRewriteTxt()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
             >
               <i data-lucide="download" class="w-4 h-4"></i>
               <span>Download .TXT</span>
             </button>
             <button
               type="button"
-              onclick="copyBridgeText()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold transition"
+              onclick="copyRewriteText()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
             >
               <i data-lucide="copy" class="w-4 h-4"></i>
               <span>Copy</span>
             </button>
           </div>
 
-          <div id="bridgeFeedbackBox" class="hidden space-y-2.5"></div>
+          <div id="rewriteFeedbackBox" class="hidden space-y-2.5"></div>
         </div>
       </div>
     </section>
@@ -547,9 +598,9 @@
   </main>
 
   <!-- Bottom Navigation -->
-  <footer class="border-t border-cyan-500/20 bg-white dark:bg-[#061322] py-4 px-4 sm:px-6">
+  <footer class="border-t border-rose-500/20 bg-white dark:bg-[#061322] py-4 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-cyan-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-30 text-xs font-bold transition">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-30 text-xs font-bold transition">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Previous</span>
       </button>
@@ -558,7 +609,7 @@
         01 / 08
       </span>
 
-      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#005A8D] disabled:opacity-30 text-xs font-bold text-white transition">
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-700 disabled:opacity-30 text-xs font-bold text-white transition">
         <span>Next</span>
         <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
@@ -569,16 +620,17 @@
     const AI_COACH_URL = "https://script.google.com/macros/s/AKfycbxWQbXuStByDOvFa7iZz37bM7ILQ-KxysRZy8HKCpLZRNfW3juOI7FzlALYfRqCKIc/exec";
 
     const STAGES = [
-      "01 · BRIEFING & WARM-UP",
+      "01 · BRIEFING",
       "02 · SPEAKING + AI",
-      "03 · GAP VOCABULARY",
-      "04 · SHORT READING",
-      "05 · CLARIFICATION LAB",
+      "03 · VOCABULARY",
+      "04 · READING",
+      "05 · GRAMMAR & TONE",
       "06 · GAP BRIDGE RUSH",
       "07 · DEBATE + AI",
       "08 · REWRITE + AI"
     ];
 
+    let currentLevel = localStorage.getItem('provoGapLevel') === 'B2' ? 'B2' : 'B1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
@@ -597,18 +649,18 @@
       const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
 
       return `
-        <div class="p-4 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border border-cyan-500/25 space-y-3 text-xs">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-cyan-500/15">
-            <span class="font-extrabold uppercase tracking-wider text-[#0089A7] dark:text-cyan-400">${title}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-extrabold">${level}</span>
+        <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/25 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-rose-500/15">
+            <span class="font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 font-extrabold">${level}</span>
           </div>
           ${transcript ? `
-            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/15 text-slate-600 dark:text-slate-300">
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
               <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
             </div>
           ` : ''}
           <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
-            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-[#0089A7] dark:text-cyan-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-rose-600 dark:text-rose-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
           </ul>
           ${bestLine ? `
             <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
@@ -658,7 +710,7 @@
     function renderStagePills() {
       document.getElementById('stagePills').innerHTML = STAGES.map((_, i) => `
         <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
-          i === currentStage ? 'bg-[#0089A7] text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
+          i === currentStage ? 'bg-rose-600 text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
         }">${String(i + 1).padStart(2, '0')}</button>
       `).join('');
     }
@@ -683,7 +735,7 @@
         img.addEventListener('error', () => {
           container.innerHTML = `
             <div class="w-full h-full flex flex-col items-center justify-center bg-[#002B5C] text-white p-6 text-center">
-              <i data-lucide="languages" class="w-8 h-8 text-cyan-300 mb-2"></i>
+              <i data-lucide="messages-square" class="w-8 h-8 text-rose-300 mb-2"></i>
               <span class="text-xs font-extrabold uppercase tracking-widest">${fallbackTitle}</span>
             </div>
           `;
@@ -692,232 +744,369 @@
       }
     }
 
-    function pickSoniaVoice() {
+    function pickVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return null;
       return (
         voices.find(v => /sonia/i.test(v.name)) ||
-        voices.find(v => /en[-_]GB/i.test(v.lang) && /natural|online|google|neural/i.test(v.name)) ||
         voices.find(v => /en[-_]GB/i.test(v.lang)) ||
         voices.find(v => /^en/i.test(v.lang)) ||
         null
       );
     }
 
-    if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-      window.speechSynthesis.onvoiceschanged = () => pickSoniaVoice();
-    }
-
     function speakText(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-      const runUtterance = () => {
-        const u = new SpeechSynthesisUtterance(text);
-        const voice = pickSoniaVoice();
-        if (voice) {
-          u.voice = voice;
-          u.lang = voice.lang;
-        } else {
-          u.lang = 'en-GB';
-        }
-        u.rate = 0.94;
-        u.pitch = 1.02;
-        window.speechSynthesis.speak(u);
-      };
-      if ((window.speechSynthesis.getVoices() || []).length === 0 && 'onvoiceschanged' in window) {
-        const once = () => {
-          window.speechSynthesis.removeEventListener('voiceschanged', once);
-          runUtterance();
-        };
-        window.speechSynthesis.addEventListener('voiceschanged', once);
-        setTimeout(runUtterance, 120);
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice();
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang;
       } else {
-        runUtterance();
+        u.lang = 'en-GB';
       }
+      u.rate = currentLevel === 'B1' ? 0.91 : 0.96;
+      u.pitch = 1.02;
+      window.speechSynthesis.speak(u);
     }
 
-    // ==================== 02: SPEAKING CARDS + INSTANT AI SPEAKING CHECK ====================
-    const SPK_CARDS = [
-      { tag: "False Friends", q: "Have you ever used a word that looked familiar in another language and meant something slightly different?", follow: "What happened when you realized the real meaning?", starters: ["• I used to mix up ___ because in Spanish/Catalan it sounds like...", "• Once I checked the context, it made sense that..."], photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Direct vs. Soft Tone", q: "When can being too direct in English sound a bit abrupt—or when does over-softening hide your point?", follow: "How do you find the right balance for the situation?", starters: ["• In short messages, a direct line can sound colder than I mean...", "• If you soften too much, the other person might miss what you're asking."], photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Idioms & Metaphors", q: "Do idioms help conversation feel natural, or do they sometimes get in the way of clarity?", follow: "When do you prefer plain, clear English over an idiom?", starters: ["• A good phrase adds color, as long as both people get it...", "• When clarity matters most, simple and direct wording is safer."], photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Checking Meaning", q: "How do you ask someone to repeat or clarify without feeling awkward?", follow: "What phrase do you use most often when you lose the thread?", starters: ["• Usually I say, 'Just to make sure I'm following you...'", "• Asking a quick question early saves time later."], photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Code-Switching & Habits", q: "When you speak English, what habits from your first language do you notice most?", follow: "Word order, prepositions, rhythm, or sentence length?", starters: ["• I sometimes notice my sentence order feels very...", "• Slowing down slightly helps me choose cleaner structures."], photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Online Misreadings", q: "Why is it easier to misunderstand tone in a text or email than in a face-to-face chat?", follow: "What helps prevent misunderstandings in written messages?", starters: ["• Without body language or voice tone, short replies can look...", "• Adding a brief context line makes written notes much clearer."], photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Accent & Confidence", q: "What matters more in international communication: a 'native' accent or being clear and easy to understand?", follow: "What makes a speaker easy to follow?", starters: ["• Being clear, structured, and calm matters far more than...", "• Stressing the right words makes a big difference."], photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Bridging Perspectives", q: "What's one thing you've learned by talking with people who see things differently?", follow: "Did it change how you explain your own ideas?", starters: ["• Talking through examples helps when words alone aren't enough...", "• Explaining the 'why' behind an idea usually bridges the gap."], photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=950&amp;q=80" }
-    ];
-
-    let spkIdx = 0;
-
-    window.setSpkView = (mode) => {
-      document.getElementById('spkSingleWrap').classList.toggle('hidden', mode !== 'single');
-      const g = document.getElementById('spkAllGrid');
-      g.classList.toggle('hidden', mode !== 'grid');
-      g.classList.toggle('grid', mode === 'grid');
-      document.getElementById('btnSpkSingle').className = mode === 'single'
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      document.getElementById('btnSpkGrid').className = mode === 'grid'
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      renderSpkCards();
+    // ==================== LEVEL META (B1 CLEAR vs B2 NATURAL & NUANCED) ====================
+    const LEVEL_META = {
+      B1: {
+        badge: "B1",
+        kicker: "PROVO · B1 Everyday Conversation",
+        sub: "False Friends · Tone & Texts · Explaining Ideas · Chats",
+        pillText: "B1 · CLEAR & FRIENDLY",
+        desc: "Talk about real moments when languages and habits don't match—like false friends, short texts that look cold, or forgetting a word mid-sentence. Built in a relaxed, everyday style with B1 and B2 versions.",
+        warmupPrompt: "“Have you ever said a word in English and realized it meant something different from what you thought?”",
+        warmupFrame: "Starter: “Once I said... because it sounded like...” or “In texts, it's easy to...”",
+        gapHeading: "Real Talk: Languages, Tone & Everyday Mix-Ups",
+        gapSub: "Share real stories and check your speaking.",
+        startersBtn: "B1 Speaking Starters",
+        readingTitle: "When a Quick Text Sounds Rude by Accident",
+        readingParas: [
+          "<p><strong>Alex</strong> and <strong>Sofía</strong> are friends from different backgrounds who usually chat in English. One busy afternoon, Sofía sends a two-word reply: <em>“Fine. Tomorrow.”</em></p>",
+          "<p>Alex reads it on the bus and wonders if Sofía is annoyed. In her head, a short message in English is just fast and practical—not cold at all. Meanwhile, in her own language, people often add a warmer phrase so it doesn't sound dry.</p>",
+          "<p>Later that evening, they laugh about it over coffee. Talking out loud makes it clear that neither of them was upset—they just had different habits with tone and brevity.</p>"
+        ],
+        gramHeading: "Checking Meaning & Softening Tone (B1)",
+        gramBadge: "Clear & Friendly · B1",
+        debateBadgeTop: "1 Dilemma at a Time · B1",
+        balancedPhrases: "<strong>• I prefer A because...</strong> &nbsp;|&nbsp; <strong>• Both are okay, but...</strong> &nbsp;|&nbsp; <strong>• In real life, I usually...</strong>",
+        revHeading: "Rewrite & Paraphrase Lab (B1)"
+      },
+      B2: {
+        badge: "B2",
+        kicker: "PROVO · B2 Everyday Conversation",
+        sub: "False Friends · Tone & Nuance · Paraphrasing · Culture",
+        pillText: "B2 · NATURAL & NUANCED",
+        desc: "Explore how tone, false friends, phrasing habits, and unspoken rules shape everyday chats—without dry corporate jargon. Switch between B1 and B2 at any point to compare simpler and more nuanced phrasing.",
+        warmupPrompt: "“Have you ever used a word or phrase that looked familiar from another language, only to realize the vibe or meaning was off?”",
+        warmupFrame: "Starter: “What happened was...” or “In casual chats, I've noticed that...”",
+        gapHeading: "Real Talk: Languages, Tone & Everyday Mix-Ups",
+        gapSub: "Compare everyday habits and check your speaking.",
+        startersBtn: "B2 Conversation Starters",
+        readingTitle: "When a Quick Text Sounds Rude by Accident",
+        readingParas: [
+          "<p><strong>Alex</strong> and <strong>Sofía</strong> get along great, yet every so often a tiny phrasing difference trips them up. One afternoon, Sofía shoots back a brisk reply—<em>“Sure, works for me.”</em>—while juggling errands.</p>",
+          "<p>For Sofía, keeping it short is simply how she types on the move. For Alex, reading the same words without body language or voice tone makes the message feel a bit distant.</p>",
+          "<p>When they catch up later, a quick honest check clears the air right away. Bridging the gap often comes down to asking what someone meant instead of guessing the mood behind a screen.</p>"
+        ],
+        gramHeading: "Checking Meaning & Softening Tone (B2)",
+        gramBadge: "Nuanced & Natural · B2",
+        debateBadgeTop: "1 Dilemma at a Time · B2",
+        balancedPhrases: "<strong>• Personally, I lean toward A because...</strong> &nbsp;|&nbsp; <strong>• That said, Option B makes sense when...</strong> &nbsp;|&nbsp; <strong>• It really depends on...</strong>",
+        revHeading: "Rewrite & Paraphrase Lab (B2)"
+      }
     };
 
-    function renderSpkCards() {
-      spkIdx = ((spkIdx % SPK_CARDS.length) + SPK_CARDS.length) % SPK_CARDS.length;
-      const c = SPK_CARDS[spkIdx];
-      document.getElementById('spkBadge').textContent = `CARD ${spkIdx + 1} / ${SPK_CARDS.length}`;
-      document.getElementById('spkTag').textContent = c.tag;
-      document.getElementById('spkQuestion').textContent = c.q;
-      document.getElementById('spkFollow').textContent = c.follow;
-      document.getElementById('spkStartersBox').innerHTML = c.starters.map(s => `<div>${s}</div>`).join('');
-      document.getElementById('spkStartersBox').classList.add('hidden');
-      mountPhoto(document.getElementById('spkPhotoBox'), c.photo, c.tag, c.tag);
+    // ==================== 02: 11 CONVERSATION CARDS (FROM PRESENTATION, NO STUDY QUESTIONS) ====================
+    const GAP_CARDS = [
+      {
+        tag: "False Friends",
+        qB1: "What is a 'false friend' word you have mixed up before?",
+        qB2: "Which 'false friends' between languages have tripped you up—or made you laugh?",
+        fB1: "How did you find out the real meaning?",
+        fB2: "Did it change how you use that word today?",
+        sB1: ["• I mixed up ___ because it sounds similar to...", "• Now I check the meaning before using it."],
+        sB2: ["• I used to say ___ thinking it meant..., until someone pointed out...", "• Now I pay way more attention to context."],
+        photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      },
+      {
+        tag: "Text Tone",
+        qB1: "Can a short text message sound cold when you don't mean it?",
+        qB2: "Why do short texts or voice notes sometimes sound colder or sharper than we intend?",
+        fB1: "How do you keep your messages friendly?",
+        fB2: "Do you add extra warmth or emojis to avoid sounding dry?",
+        sB1: ["• A short text can look cold when you are busy.", "• I add a smiley or 'Thanks!' so it sounds nice."],
+        sB2: ["• Without tone of voice, short lines can read as a bit abrupt.", "• I usually soften quick replies so friends know I'm not annoyed."],
+        photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      },
+      {
+        tag: "Lost for Words",
+        qB1: "What do you do when you forget a word in English?",
+        qB2: "When a word disappears from your head mid-conversation, how do you keep going smoothly?",
+        fB1: "Do you explain it in other words?",
+        fB2: "Do you paraphrase, use an example, or ask for the word?",
+        sB1: ["• I explain what it is in easy words.", "• I give an example and keep talking."],
+        sB2: ["• Usually I describe what it does or compare it to something similar.", "• Keeping the flow going is better than getting stuck on one word."],
+        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      },
+      {
+        tag: "Idioms & Jokes",
+        qB1: "Are English jokes and idioms easy or hard to understand?",
+        qB2: "Which feels harder to pick up in another language: everyday idioms, sarcasm, or wordplay?",
+        fB1: "Give an example if you know one.",
+        fB2: "Why does humor often get lost across languages?",
+        sB1: ["• Jokes and idioms can be tricky at first.", "• When I hear them often, they get easier."],
+        sB2: ["• Sarcasm and quick wordplay rely so much on timing and culture.", "• Once you get the back-story, it clicks much faster."],
+        photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      },
+      {
+        tag: "Directness",
+        qB1: "Is it better to be direct or polite and soft when you ask for something?",
+        qB2: "When does being super direct feel refreshing—and when does it rub people the wrong way?",
+        fB1: "What do you do with friends vs. strangers?",
+        f2: "How do you adjust your tone depending on who you're talking to?",
+        sB1: ["• With friends, short and direct is fine.", "• With people I don't know well, I am softer."],
+        sB2: ["• Being clear and direct saves time, especially when making plans.", "• With people you don't know well, a softer opener sets a nicer vibe."],
+        photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      },
+      {
+        tag: "Speaking Speed",
+        qB1: "Do you prefer people to speak slowly or at normal speed?",
+        qB2: "When someone speaks fast in English, what helps you follow without asking 'What?' ten times?",
+        fB1: "Do you ask them to repeat?",
+        fB2: "Do you catch the gist first or ask them to slow down a bit?",
+        sB1: ["• Normal speed is okay if it is clear.", "• Sometimes I say 'Can you say that again, please?'"],
+        sB2: ["• Catching the key words and context usually gives me the main idea.", "• If a detail matters, I ask them to repeat that part."],
+        photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      },
+      {
+        tag: "Saying 'No' Nicely",
+        qB1: "How do you say 'no' to a plan and stay friendly?",
+        qB2: "How do you turn down an invite or a request so the other person doesn't take it personally?",
+        fB1: "Do you give a reason or another day?",
+        fB2: "What makes a 'no' sound warm and genuine?",
+        sB1: ["• I say 'Sorry, I can't today, maybe next week?'", "• Giving a reason helps."],
+        sB2: ["• Thanking them and offering another day softens it right away.", "• Being honest and warm beats making up a complicated excuse."],
+        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      },
+      {
+        tag: "First Language Habits",
+        qB1: "What words or habits from your own language do you use in English?",
+        qB2: "What habits from your first language—like punctuation, fillers, or sentence structure—show up in your English?",
+        fB1: "Is it good or funny sometimes?",
+        fB2: "Which habit are you trying to keep, and which one are you changing?",
+        sB1: ["• Sometimes I use my own word order.", "• It can be funny when we notice it."],
+        sB2: ["• Longer sentences with lots of commas are a classic habit of mine.", "• Breaking ideas into shorter sentences makes things punchier."],
+        photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      },
+      {
+        tag: "Accent & Identity",
+        qB1: "Do you want to sound like a native speaker or just speak clearly?",
+        qB2: "Do you care about sounding like a native speaker, or is clear, confident communication your main goal?",
+        fB1: "Why?",
+        fB2: "What makes a speaker pleasant to listen to?",
+        sB1: ["• I just want to speak clearly and easily.", "• Being understood is the main thing."],
+        sB2: ["• Being clear, expressive, and easy to follow matters way more to me.", "• Everyone has an accent—clarity is what connects people."],
+        photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      },
+      {
+        tag: "Checking Understanding",
+        qB1: "How do you check if someone understood you?",
+        qB2: "How do you check that you and another person are on the same page without sounding patronizing?",
+        fB1: "What do you ask?",
+        fB2: "Do you ask a light question or summarize the plan?",
+        sB1: ["• I ask 'Does that make sense?' or 'Is that clear?'", "• I repeat the plan."],
+        sB2: ["• I usually say 'Does that make sense?' or recap the main point casually.", "• Checking in lightly avoids awkward mix-ups later."],
+        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      },
+      {
+        tag: "Everyday Slang",
+        qB1: "Do you like learning casual phrases and slang or standard English?",
+        qB2: "How useful is everyday slang and casual phrasing compared to standard textbook English?",
+        fB1: "Where do you hear casual English?",
+        fB2: "When does slang help, and when can it feel forced?",
+        sB1: ["• I like casual phrases for chats and shows.", "• I hear them in series and songs."],
+        sB2: ["• Casual phrases help you catch what people really mean in shows and chats.", "• Using slang only when it fits naturally is much better than forcing it."],
+        photo: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+      }
+    ];
+    let gapIdx = 0;
 
-      document.getElementById('spkPills').innerHTML = SPK_CARDS.map((_, i) => `
-        <button type="button" onclick="spkIdx=${i}; renderSpkCards();" class="w-8 h-8 rounded-lg text-xs font-extrabold ${
-          i === spkIdx ? 'bg-[#002B5C] text-white' : 'bg-white dark:bg-[#0C1E33] border border-cyan-500/20'
+    function getGapQ(c) { return currentLevel === 'B1' ? c.qB1 : c.qB2; }
+    function getGapFollow(c) { return currentLevel === 'B1' ? c.fB1 : c.fB2; }
+    function getGapStarters(c) { return currentLevel === 'B1' ? c.sB1 : c.sB2; }
+
+    window.setGapView = (mode) => {
+      document.getElementById('gapSingleWrap').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('gapAllGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnGapSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnGapAll').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderGapCard();
+    };
+
+    function renderGapCard() {
+      gapIdx = ((gapIdx % GAP_CARDS.length) + GAP_CARDS.length) % GAP_CARDS.length;
+      const c = GAP_CARDS[gapIdx];
+      document.getElementById('gapBadge').textContent = `CARD ${gapIdx + 1} / ${GAP_CARDS.length}`;
+      document.getElementById('gapTag').textContent = c.tag;
+      document.getElementById('gapQuestion').textContent = getGapQ(c);
+      document.getElementById('gapFollow').textContent = getGapFollow(c);
+      document.getElementById('gapStarters').innerHTML = getGapStarters(c).map(s => `<div>${s}</div>`).join('');
+      document.getElementById('gapStarters').classList.add('hidden');
+      mountPhoto(document.getElementById('gapPhotoBox'), c.photo, c.tag, c.tag);
+      document.getElementById('gapDots').innerHTML = GAP_CARDS.map((_, i) => `
+        <button type="button" onclick="gapIdx=${i}; renderGapCard();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
+          i === gapIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'
         }">${i + 1}</button>
       `).join('');
 
-      document.getElementById('spkAllGrid').innerHTML = SPK_CARDS.map((item, i) => `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+      document.getElementById('gapAllGrid').innerHTML = GAP_CARDS.map((item, i) => `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
           <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
           <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
             <div class="space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">CARD ${i + 1} · ${item.tag}</span>
-                <button type="button" onclick="speakText('${(item.q + ' ' + item.follow).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-cyan-500/15 text-[#0089A7] dark:text-cyan-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">C${i + 1} · ${item.tag}</span>
+                <button type="button" onclick="speakText('${(getGapQ(item) + ' ' + getGapFollow(item)).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
               </div>
-              <h4 class="text-sm font-extrabold text-[#002B5C] dark:text-white">${item.q}</h4>
-              <p class="text-xs text-slate-600 dark:text-slate-300">${item.follow}</p>
+              <h4 class="text-sm font-extrabold text-[#002B5C] dark:text-white">${getGapQ(item)}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${getGapFollow(item)}</p>
             </div>
-            <div class="p-2.5 rounded-xl bg-[#F2F8F9] dark:bg-[#071628] text-[11px] space-y-0.5">
-              ${item.starters.map(s => `<div>${s}</div>`).join('')}
+            <div class="p-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-[11px] space-y-0.5">
+              ${getGapStarters(item).map(s => `<div>${s}</div>`).join('')}
             </div>
           </div>
         </div>
       `).join('');
       lucide.createIcons();
     }
-    window.stepSpk = (d) => { spkIdx += d; renderSpkCards(); };
-    window.speakCurrentSpk = () => speakText(`${SPK_CARDS[spkIdx].q} ${SPK_CARDS[spkIdx].follow}`);
+    window.stepGap = (d) => { gapIdx += d; renderGapCard(); };
+    window.speakGapQ = () => speakText(`${getGapQ(GAP_CARDS[gapIdx])} ${getGapFollow(GAP_CARDS[gapIdx])}`);
 
     // Voice Recorder + Instant AI Speaking Check + Local Download
-    const nameInputEl = document.getElementById('studentNameInput');
-    nameInputEl.value = localStorage.getItem('provoStudentName') || '';
-    nameInputEl.addEventListener('input', () => localStorage.setItem('provoStudentName', nameInputEl.value.trim()));
+    const gapNameEl = document.getElementById('gapStudentName');
+    gapNameEl.value = localStorage.getItem('provoStudentName') || '';
+    gapNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', gapNameEl.value.trim()));
 
-    let mediaRecorder = null;
+    let mediaRec = null;
     let audioChunks = [];
-    let audioBlob = null;
-    let audioMime = 'audio/webm';
-    let recTimerId = null;
-    let recSeconds = 0;
+    let recordedBlob = null;
+    let recordedMime = 'audio/webm';
+    let recInterval = null;
+    let recSecs = 0;
 
-    function showAudioCard(html) {
-      const box = document.getElementById('audioFeedbackBox');
+    function showRecCard(html) {
+      const box = document.getElementById('recFeedback');
       box.classList.remove('hidden');
       box.innerHTML = html;
     }
 
-    document.getElementById('btnRecord').addEventListener('click', async () => {
+    window.startVoiceRec = async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return showAudioCard(buildStructuredFeedbackCard({
+        return showRecCard(buildStructuredFeedbackCard({
           title: 'Speaking Check',
-          level: 'B1–B2',
+          level: currentLevel,
           feedback: 'Microphone recording is not supported in this browser.'
         }));
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         audioChunks = [];
-        audioBlob = null;
-        mediaRecorder = new MediaRecorder(stream);
-        audioMime = mediaRecorder.mimeType || 'audio/webm';
+        recordedBlob = null;
+        mediaRec = new MediaRecorder(stream);
+        recordedMime = mediaRec.mimeType || 'audio/webm';
 
-        mediaRecorder.ondataavailable = (e) => {
+        mediaRec.ondataavailable = (e) => {
           if (e.data && e.data.size > 0) audioChunks.push(e.data);
         };
 
-        mediaRecorder.onstop = () => {
+        mediaRec.onstop = () => {
           stream.getTracks().forEach(t => t.stop());
-          audioBlob = new Blob(audioChunks, { type: audioMime });
-          const preview = document.getElementById('audioPreview');
-          preview.src = URL.createObjectURL(audioBlob);
-          preview.classList.remove('hidden');
+          recordedBlob = new Blob(audioChunks, { type: recordedMime });
+          const audioEl = document.getElementById('recPlayback');
+          audioEl.src = URL.createObjectURL(recordedBlob);
+          audioEl.classList.remove('hidden');
           document.getElementById('btnCheckAudioAi').disabled = false;
           document.getElementById('btnDownloadAudio').disabled = false;
           document.getElementById('btnClearAudio').disabled = false;
-          showAudioCard(buildStructuredFeedbackCard({
+          showRecCard(buildStructuredFeedbackCard({
             title: 'Speaking Check',
-            level: 'B1–B2',
+            level: currentLevel,
             feedback: 'Audio recorded. Click Check Speaking for AI feedback or Save to download it.'
           }));
         };
 
-        mediaRecorder.start();
-        recSeconds = 0;
+        mediaRec.start();
+        recSecs = 0;
         document.getElementById('recTimer').textContent = '00:00';
-        document.getElementById('btnRecord').disabled = true;
-        document.getElementById('btnStop').disabled = false;
+        document.getElementById('btnRecStart').disabled = true;
+        document.getElementById('btnRecStop').disabled = false;
         document.getElementById('btnCheckAudioAi').disabled = true;
-        document.getElementById('audioFeedbackBox').classList.add('hidden');
+        document.getElementById('recFeedback').classList.add('hidden');
 
-        recTimerId = setInterval(() => {
-          recSeconds++;
-          document.getElementById('recTimer').textContent = fmtClock(recSeconds);
+        recInterval = setInterval(() => {
+          recSecs++;
+          document.getElementById('recTimer').textContent = fmtClock(recSecs);
         }, 1000);
       } catch (err) {
-        showAudioCard(buildStructuredFeedbackCard({
+        showRecCard(buildStructuredFeedbackCard({
           title: 'Speaking Check',
-          level: 'B1–B2',
+          level: currentLevel,
           feedback: 'Please allow microphone access to record your answer.'
         }));
       }
-    });
+    };
 
-    document.getElementById('btnStop').addEventListener('click', () => {
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-      clearInterval(recTimerId);
-      document.getElementById('btnRecord').disabled = false;
-      document.getElementById('btnStop').disabled = true;
-    });
+    window.stopVoiceRec = () => {
+      if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+      clearInterval(recInterval);
+      document.getElementById('btnRecStart').disabled = false;
+      document.getElementById('btnRecStop').disabled = true;
+    };
 
-    document.getElementById('btnClearAudio').addEventListener('click', () => {
-      audioBlob = null;
+    window.clearVoiceRec = () => {
+      recordedBlob = null;
       audioChunks = [];
-      const preview = document.getElementById('audioPreview');
-      preview.src = '';
-      preview.classList.add('hidden');
+      const audioEl = document.getElementById('recPlayback');
+      audioEl.src = '';
+      audioEl.classList.add('hidden');
       document.getElementById('recTimer').textContent = '00:00';
       document.getElementById('btnCheckAudioAi').disabled = true;
       document.getElementById('btnDownloadAudio').disabled = true;
       document.getElementById('btnClearAudio').disabled = true;
-      document.getElementById('audioFeedbackBox').classList.add('hidden');
-    });
+      document.getElementById('recFeedback').classList.add('hidden');
+    };
 
-    document.getElementById('btnDownloadAudio').addEventListener('click', () => {
-      if (!audioBlob) return;
-      const student = (nameInputEl.value.trim() || 'Student').replace(/\s+/g, '_');
-      const ext = audioMime.includes('mp4') ? 'm4a' : audioMime.includes('ogg') ? 'ogg' : 'webm';
+    window.downloadVoiceRec = () => {
+      if (!recordedBlob) return;
+      const student = (gapNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const ext = recordedMime.includes('mp4') ? 'm4a' : recordedMime.includes('ogg') ? 'ogg' : 'webm';
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(audioBlob);
-      a.download = `PROVO-Linguistic-Gap-${student}-C${spkIdx + 1}.${ext}`;
+      a.href = URL.createObjectURL(recordedBlob);
+      a.download = `PROVO-Linguistic-Gap-${currentLevel}-${student}-C${gapIdx + 1}.${ext}`;
       a.click();
-    });
+    };
 
-    document.getElementById('btnCheckAudioAi').addEventListener('click', async () => {
-      if (!audioBlob) return;
+    window.checkAudioWithAi = async () => {
+      if (!recordedBlob) return;
       const btn = document.getElementById('btnCheckAudioAi');
       const lbl = document.getElementById('checkAudioLabel');
       btn.disabled = true;
       lbl.textContent = 'Checking...';
 
-      const c = SPK_CARDS[spkIdx];
-      const b64 = await blobToBase64(audioBlob);
+      const c = GAP_CARDS[gapIdx];
+      const b64 = await blobToBase64(recordedBlob);
 
       if (AI_COACH_URL) {
         try {
@@ -927,18 +1116,18 @@
             body: JSON.stringify({
               mode: 'audio_check',
               lesson: 'Bridging the Linguistic Gap',
-              level: 'B1–B2',
-              prompt: `${c.tag}: ${c.q}`,
-              durationSeconds: recSeconds,
-              mimeType: audioMime,
+              level: currentLevel,
+              prompt: `${c.tag}: ${getGapQ(c)}`,
+              durationSeconds: recSecs,
+              mimeType: recordedMime,
               audioBase64: b64
             })
           });
           const data = await res.json();
           if (data && data.feedback) {
-            showAudioCard(buildStructuredFeedbackCard({
+            showRecCard(buildStructuredFeedbackCard({
               title: 'Speaking Check',
-              level: data.levelEstimate || 'B1–B2',
+              level: data.levelEstimate || currentLevel,
               transcript: data.transcript || '',
               feedback: data.feedback,
               upgrade: data.upgrade || ''
@@ -952,466 +1141,411 @@
         }
       }
 
-      showAudioCard(buildStructuredFeedbackCard({
+      showRecCard(buildStructuredFeedbackCard({
         title: 'Speaking Check',
-        level: 'B1–B2 · Local',
-        feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Give a clear answer and explain why with an example.`,
-        upgrade: c.starters[0].replace(/^•\s*/, '')
+        level: `${currentLevel} · Local`,
+        feedback: `Captured ${fmtClock(recSecs)} for ${c.tag}. Give a natural answer and add a quick example from real life.`,
+        upgrade: getGapStarters(c)[0].replace(/^•\s*/, '')
       }));
       btn.disabled = false;
       lbl.textContent = 'Check Speaking';
-    });
-
-    // ==================== 03: VOCABULARY GALLERY (1 BY 1 DEFAULT OR ALL CARDS) ====================
-    const VOC_ITEMS = [
-      { word: "false friend", tag: "Lexical Trap", def: "A word in another language that looks or sounds similar to a word in yours, but means something different.", ex: "Watch out for false friends when translating quickly.", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { word: "paraphrase", tag: "Clarity Skill", def: "Restate an idea in different words to check understanding or avoid repetition.", ex: "Let me paraphrase that to make sure we mean the same thing.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { word: "nuance", tag: "Tone & Meaning", def: "A subtle difference in meaning, feeling, or tone.", ex: "Small word choices can change the nuance of a message.", photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { word: "misunderstanding", tag: "Communication", def: "A failure to understand each other in the intended way.", ex: "A quick question can prevent a big misunderstanding.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { word: "on the same page", tag: "Idiom", def: "In agreement and sharing the same understanding of a plan or idea.", ex: "Before we finish, let's make sure we're on the same page.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { word: "read between the lines", tag: "Idiom", def: "Understand an implied meaning that isn't stated directly.", ex: "Sometimes you have to read between the lines in short messages.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { word: "bridge the gap", tag: "Collocation", def: "Reduce a divide or difference between people, languages, or viewpoints.", ex: "Listening carefully helps bridge the gap between speakers.", photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { word: "come across", tag: "Phrasal Verb", def: "Give a particular impression or sound a certain way to others.", ex: "I didn't mean to come across as rude in that reply.", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
-      { word: "iron out", tag: "Phrasal Verb", def: "Resolve small problems, differences, or details.", ex: "We can iron out the remaining details on a short call.", photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
-    ];
-
-    let vocIdx = 0;
-
-    window.setVocView = (mode) => {
-      document.getElementById('vocSingleBox').classList.toggle('hidden', mode !== 'single');
-      const g = document.getElementById('vocGridBox');
-      g.classList.toggle('hidden', mode !== 'grid');
-      g.classList.toggle('grid', mode === 'grid');
-      document.getElementById('btnVocSingle').className = mode === 'single'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      document.getElementById('btnVocGrid').className = mode === 'grid'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0089A7] text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      renderVocStage();
     };
 
-    function renderVocStage() {
-      vocIdx = ((vocIdx % VOC_ITEMS.length) + VOC_ITEMS.length) % VOC_ITEMS.length;
-      const cur = VOC_ITEMS[vocIdx];
-      const safeEx = cur.ex.replace(/'/g, "\\'");
+    // ==================== 03: VOCABULARY CARDS (DISTINCT PHOTOS) ====================
+    const GAP_VOCAB = [
+      { word: "false friend", pos: "noun", mB1: "A word that looks familiar but means something else.", mB2: "A word that looks or sounds similar in two languages but carries a different meaning.", exB1: "Watch out for false friends when you translate fast.", exB2: "False friends are hilarious until one causes a real mix-up.", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "paraphrase", pos: "verb", mB1: "Say an idea in different, easier words.", mB2: "Restate an idea using different words to make it clearer or check meaning.", exB1: "I can paraphrase that if it sounds hard.", exB2: "If the exact word escapes me, I just paraphrase the idea.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "vibe / tone", pos: "nouns", mB1: "The feeling or mood of a message or chat.", mB2: "The emotional feeling or attitude behind words, texts, or voice notes.", exB1: "A short text can have a cold vibe.", exB2: "Adding a friendly line changes the whole tone of a quick text.", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "on the same page", pos: "idiom", mB1: "Thinking the same thing and understanding the plan.", mB2: "Sharing the same understanding or agreement so nobody is guessing.", exB1: "Let's check so we are on the same page.", exB2: "Let's quickly recap so we're on the same page about the plan.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "come across", pos: "phrasal verb", mB1: "Sound or look a certain way to another person.", mB2: "Give a particular impression or sound a certain way when speaking or writing.", exB1: "I didn't want to come across as rude.", exB2: "Sometimes a direct joke can come across differently over text.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "read between the lines", pos: "idiom", mB1: "Understand what someone really means even if they don't say it.", mB2: "Pick up on implied meaning or subtext that isn't spelled out directly.", exB1: "Sometimes you read between the lines in a reply.", exB2: "When someone says 'Whatever works,' you sometimes read between the lines.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "get the gist", pos: "phrase", mB1: "Understand the main idea even if you miss some words.", mB2: "Catch the overall point or main idea without needing every single word.", exB1: "I didn't know every word, but I got the gist.", exB2: "Even when people talk fast, I can usually get the gist.", photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { word: "smooth over", pos: "phrasal verb", mB1: "Make a small problem or awkward moment feel easy again.", mB2: "Calm down or resolve a minor awkwardness or misunderstanding.", exB1: "A quick joke smoothed things over.", exB2: "A quick laugh smoothed over the awkward moment right away.", photo: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
+    ];
+    let gvIdx = 0;
+    let gvMode = 'single';
 
-      document.getElementById('vocSingleBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 shadow-xl">
-          <div id="vocSinglePhoto" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+    window.setGvMode = (mode) => {
+      gvMode = mode;
+      document.getElementById('gvSingleBox').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('gvGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnGvSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnGvGrid').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderGapVocab();
+    };
+
+    function renderGapVocab() {
+      gvIdx = ((gvIdx % GAP_VOCAB.length) + GAP_VOCAB.length) % GAP_VOCAB.length;
+      const w = GAP_VOCAB[gvIdx];
+      const meaning = currentLevel === 'B1' ? w.mB1 : w.mB2;
+      const ex = currentLevel === 'B1' ? w.exB1 : w.exB2;
+      const safeEx = ex.replace(/'/g, "\\'");
+
+      document.getElementById('gvSingleBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
+          <div id="gvPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${vocIdx + 1} / ${VOC_ITEMS.length}</span>
-                  <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-bold">${cur.tag}</span>
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">WORD ${gvIdx + 1} / ${GAP_VOCAB.length}</span>
+                  <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">${w.pos}</span>
                 </div>
-                <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0089A7] text-white text-xs font-bold">
+                <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">
                   <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
                 </button>
               </div>
-              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${cur.word}</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300">${cur.def}</p>
-              <div class="p-4 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border border-cyan-500/20">
-                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-cyan-200">“${cur.ex}”</p>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${w.word}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">${meaning}</p>
+              <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20">
+                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-rose-200">“${ex}”</p>
               </div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-cyan-400/15">
-              <button type="button" onclick="vocIdx--; renderVocStage();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Prev</button>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="gvIdx--; renderGapVocab();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
               <div class="flex flex-wrap gap-1">
-                ${VOC_ITEMS.map((_, i) => `<button type="button" onclick="vocIdx=${i}; renderVocStage();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === vocIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071628]'}">${i + 1}</button>`).join('')}
+                ${GAP_VOCAB.map((_, i) => `<button type="button" onclick="gvIdx=${i}; renderGapVocab();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === gvIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
               </div>
-              <button type="button" onclick="vocIdx++; renderVocStage();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+              <button type="button" onclick="gvIdx++; renderGapVocab();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
             </div>
           </div>
         </div>
       `;
-      mountPhoto(document.getElementById('vocSinglePhoto'), cur.photo, cur.word, cur.word.toUpperCase());
+      mountPhoto(document.getElementById('gvPhotoBox'), w.photo, w.word, w.word.toUpperCase());
 
-      document.getElementById('vocGridBox').innerHTML = VOC_ITEMS.map(item => `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
-          <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
-          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
-                <button type="button" onclick="speakText('${item.ex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#F2F8F9] dark:bg-[#071628] text-[#0089A7] dark:text-cyan-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+      document.getElementById('gvGridBox').innerHTML = GAP_VOCAB.map(item => {
+        const mText = currentLevel === 'B1' ? item.mB1 : item.mB2;
+        const eText = currentLevel === 'B1' ? item.exB1 : item.exB2;
+        return `
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+            <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
+                  <button type="button" onclick="speakText('${eText.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#081526] text-rose-600 dark:text-rose-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                </div>
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">${item.pos}</span>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${mText}</p>
               </div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">${item.tag}</span>
-              <p class="text-xs text-slate-600 dark:text-slate-300">${item.def}</p>
+              <p class="text-xs italic text-[#002B5C] dark:text-rose-200 border-t border-slate-100 dark:border-sky-400/15 pt-2">“${eText}”</p>
             </div>
-            <p class="text-xs italic text-[#002B5C] dark:text-cyan-200 border-t border-slate-100 dark:border-cyan-400/15 pt-2">“${item.ex}”</p>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
       lucide.createIcons();
     }
 
     // ==================== 04: READING & COMPREHENSION ====================
     const READING_QS = [
-      { q: "1. What often causes misunderstandings between speakers?", opts: ["Assuming words carry the same tone and expectations", "Speaking slowly and clearly"], ans: 0 },
-      { q: "2. What is a practical first step when stakes are high?", opts: ["Guessing silently without asking", "Slowing down, paraphrasing, and checking meaning"], ans: 1 }
+      { qB1: "1. Why did Alex wonder if Sofía was annoyed?", qB2: "1. Why did Alex wonder about Sofía's mood when reading the text?", opts: ["Because the reply was very short with no extra warmth", "Because Sofía forgot to come to coffee"], ans: 0 },
+      { qB1: "2. What happened when they talked later?", qB2: "2. How did Alex and Sofía resolve the misunderstanding?", opts: ["They talked it over and laughed about the different habits", "They stopped texting each other"], ans: 0 }
     ];
 
     function renderReadingQuiz() {
-      document.getElementById('gapReadingQuiz').innerHTML = READING_QS.map((item, qi) => `
-        <div class="p-3.5 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border border-cyan-500/20 space-y-2">
-          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+      document.getElementById('readingQuizBox').innerHTML = READING_QS.map((item, qi) => `
+        <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 space-y-2">
+          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${currentLevel === 'B1' ? item.qB1 : item.qB2}</p>
           <div class="grid grid-cols-1 gap-1.5">
             ${item.opts.map((op, oi) => `
-              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 hover:border-cyan-400 text-xs font-semibold transition">${op}</button>
+              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/20 hover:border-rose-400 text-xs font-semibold transition">${op}</button>
             `).join('')}
           </div>
-          <div id="grqFb${qi}" class="hidden text-xs font-extrabold"></div>
+          <div id="rqFb${qi}" class="hidden text-xs font-extrabold"></div>
         </div>
       `).join('');
     }
 
     window.checkReadQ = (qi, oi) => {
-      const fb = document.getElementById(`grqFb${qi}`);
+      const fb = document.getElementById(`rqFb${qi}`);
       fb.classList.remove('hidden');
       if (oi === READING_QS[qi].ans) {
         fb.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
         fb.textContent = '✓ Spot on!';
       } else {
         fb.className = 'text-xs font-extrabold text-rose-600 dark:text-rose-400';
-        fb.textContent = '✗ Re-read the passage and try again.';
+        fb.textContent = '✗ Try again.';
       }
     };
 
-    window.speakReadingPassage = () => {
-      speakText(document.getElementById('gapReadingBody').innerText);
-    };
+    window.speakReadingText = () => speakText(document.getElementById('gapReadingBody').innerText);
 
-    // ==================== 05: VISUAL GRAMMAR & CARD-BY-CARD DRILLS ====================
-    const GAP_PATTERNS = [
-      {
-        tab: "Checking alignment",
-        left: "Just to make sure",
-        mid: "I'm following you,",
-        right: "you mean Friday?",
-        line: "“Just to make sure I'm following you, you mean Friday?”",
-        note: "Checks understanding politely without sounding confrontational."
-      },
-      {
-        tab: "Softening a request",
-        left: "Would you mind",
-        mid: "sending a quick summary",
-        right: "before noon?",
-        line: "“Would you mind sending a quick summary before noon?”",
-        note: "Uses 'Would you mind + -ing' for a polite, clear request."
-      },
-      {
-        tab: "Clarifying tone",
-        left: "I didn't mean to",
-        mid: "come across as blunt—",
-        right: "here's what I meant.",
-        line: "“I didn't mean to come across as blunt—here's what I meant.”",
-        note: "Resets tone smoothly when a message could sound too sharp."
-      }
-    ];
-    let gapPatIdx = 0;
-
-    function renderGapPatterns() {
-      const p = GAP_PATTERNS[gapPatIdx];
-      document.getElementById('gapPatternTabs').innerHTML = GAP_PATTERNS.map((item, i) => `
-        <button type="button" onclick="gapPatIdx=${i}; renderGapPatterns();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-          i === gapPatIdx ? 'bg-[#0089A7] text-white' : 'bg-[#F2F8F9] dark:bg-[#071628] border border-cyan-500/20'
-        }">${item.tab}</button>
-      `).join('');
-
-      document.getElementById('gapSvgLeft').textContent = p.left;
-      document.getElementById('gapSvgMid').textContent = p.mid;
-      document.getElementById('gapSvgRight').textContent = p.right;
-      document.getElementById('gapPatternLine').textContent = p.line;
-      document.getElementById('gapPatternNote').textContent = p.note;
-    }
-    window.speakGapPattern = () => speakText(GAP_PATTERNS[gapPatIdx].line.replace(/[“”]/g, ''));
-
-    const GAP_DRILLS = [
-      {
-        tag: "TONE & IMPRESSION",
-        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        q: "1. Choose the natural phrasing to explain how a remark sounded:",
-        opts: [
-          "A) I didn't mean to come across as harsh in that note.",
-          "B) I didn't mean to come over as harsh of that note."
-        ],
-        ans: 1,
-        why: "'Come across as + adjective' is the natural way to describe the impression someone or something gives."
-      },
+    // ==================== 05: CARD-BY-CARD GRAMMAR & PHRASING DRILL (DISTINCT PHOTOS + ALTERNATING ANSWERS) ====================
+    const GRAM_DRILLS = [
       {
         tag: "CHECKING MEANING",
-        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        q: "2. Pick the clearest way to confirm shared understanding:",
-        opts: [
-          "A) Just to be on the same page, are we launching on Monday or Tuesday?",
-          "B) Just to be on the same sheet, are we launching Monday or Tuesday?"
-        ],
+        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        promptB1: "1. Choose the natural way to check what someone meant:",
+        promptB2: "1. Pick the natural way to check alignment without sounding skeptical:",
+        opts: ["Just to make sure I get you, you mean Friday?", "Just to make sure I get you, do you mean Friday? No, say it."],
         ans: 0,
-        why: "'Be on the same page' means sharing the same understanding or plan."
+        why: "'Just to make sure I get you, you mean...' checks meaning smoothly."
       },
       {
-        tag: "RESOLVING DETAILS",
-        photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        q: "3. Which sentence best expresses working out remaining details together?",
-        opts: [
-          "A) We can iron up the remaining details after lunch.",
-          "B) We can iron out the remaining details after lunch."
-        ],
+        tag: "SOFTENING TONE",
+        photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        promptB1: "2. Choose the friendly way to say your message sounded too direct:",
+        promptB2: "2. Choose the natural phrasing to explain how a quick line sounded:",
+        opts: ["I didn't mean to sound sharp—I was just typing fast.", "I didn't mean for sounding sharp—I typed fast."],
+        ans: 0,
+        why: "Use 'mean to + infinitive' ('mean to sound') to explain your intention."
+      },
+      {
+        tag: "PARAPHRASING",
+        photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        promptB1: "3. Pick the natural way to explain an idea in simpler words:",
+        promptB2: "3. Select the smooth phrasing when rephrasing an idea in plain English:",
+        opts: ["What I'm trying to say is that it felt a bit rushed.", "What I'm trying to say is that it feels bit rushed."],
+        ans: 0,
+        why: "'What I'm trying to say is...' introduces a clear paraphrase naturally."
+      },
+      {
+        tag: "IMPRESSION",
+        photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        promptB1: "4. Which phrase means 'sound or look a certain way'?",
+        promptB2: "4. Which phrase fits best when talking about how a message reads to others?",
+        opts: ["come over as", "come across as"],
         ans: 1,
-        why: "'Iron out' is the natural phrasal verb for resolving minor issues or details."
+        why: "'Come across as + adjective' is the standard expression for how someone or a message sounds."
       },
       {
-        tag: "POLITE REQUEST",
-        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        q: "4. Select the grammatically accurate polite request:",
-        opts: [
-          "A) Would you mind sharing that slide deck before 5:00 p.m.?",
-          "B) Would you mind to share that slide deck before 5:00 p.m.?"
-        ],
+        tag: "SHARED PLAN",
+        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        promptB1: "5. Which phrase means 'sharing the same idea or plan'?",
+        promptB2: "5. Pick the natural idiom for confirming shared understanding:",
+        opts: ["on the same book", "on the same page"],
+        ans: 1,
+        why: "'On the same page' means having the same understanding."
+      },
+      {
+        tag: "MAIN IDEA",
+        photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
+        promptB1: "6. Which phrase means 'understand the main point'?",
+        promptB2: "6. Choose the natural phrase for catching the overall point of a fast chat:",
+        opts: ["get the gist", "get the gift"],
         ans: 0,
-        why: "After 'Would you mind...', use the -ing form ('sharing'), not 'to + infinitive'."
+        why: "'Get the gist' means understanding the main point."
       }
     ];
-    let gapDrillIdx = 0;
-    const gapDrillFb = {};
+    let gramIdx = 0;
+    const gramSolved = {};
+    const gramFbMap = {};
 
-    function renderGapDrillCard() {
-      gapDrillIdx = ((gapDrillIdx % GAP_DRILLS.length) + GAP_DRILLS.length) % GAP_DRILLS.length;
-      const d = GAP_DRILLS[gapDrillIdx];
-      const fb = gapDrillFb[gapDrillIdx];
+    function renderGramCard() {
+      gramIdx = ((gramIdx % GRAM_DRILLS.length) + GRAM_DRILLS.length) % GRAM_DRILLS.length;
+      const d = GRAM_DRILLS[gramIdx];
+      const prompt = currentLevel === 'B1' ? d.promptB1 : d.promptB2;
+      const fb = gramFbMap[gramIdx];
 
-      document.getElementById('gapDrillCardBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 shadow-xl">
-          <div id="gapDrillPhoto" class="lg:col-span-4 h-48 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-          <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+      document.getElementById('gramDrillCardBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20">
+          <div id="gramCardPhoto" class="lg:col-span-4 h-48 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${gapDrillIdx + 1} / ${GAP_DRILLS.length}</span>
-                <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-bold">${d.tag}</span>
+                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${gramIdx + 1} / ${GRAM_DRILLS.length}</span>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-[11px] font-bold">${d.tag}</span>
               </div>
-              <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">${d.q}</p>
-              <div class="space-y-2">
-                ${d.opts.map((op, i) => `
-                  <button type="button" onclick="checkGapDrill(${gapDrillIdx}, ${i})" class="w-full text-left p-3.5 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 hover:border-cyan-400 text-xs sm:text-sm font-bold transition">${op}</button>
+
+              <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">${prompt}</p>
+
+              <div class="grid grid-cols-1 gap-2">
+                ${d.opts.map((op, oi) => `
+                  <button type="button" onclick="pickGram(${gramIdx}, ${oi})" class="w-full text-left px-4 py-3 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/25 hover:border-rose-400 text-xs sm:text-sm font-bold transition">${op}</button>
                 `).join('')}
               </div>
+
               ${fb ? `
-                <div class="p-3 rounded-xl text-xs font-bold ${fb.ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">
+                <div class="p-3 rounded-xl text-xs font-extrabold ${fb.ok ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">
                   ${fb.msg}
                 </div>
               ` : ''}
             </div>
 
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-cyan-400/15">
-              <button type="button" onclick="gapDrillIdx--; renderGapDrillCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Prev Card</button>
-              <div class="flex gap-1.5">
-                ${GAP_DRILLS.map((_, i) => `<button type="button" onclick="gapDrillIdx=${i}; renderGapDrillCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === gapDrillIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071628]'}">${i + 1}</button>`).join('')}
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-rose-500/15">
+              <button type="button" onclick="gramIdx--; renderGramCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
+              <div class="flex gap-1">
+                ${GRAM_DRILLS.map((_, i) => `<button type="button" onclick="gramIdx=${i}; renderGramCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === gramIdx ? 'bg-[#002B5C] text-white' : 'bg-white dark:bg-[#0C1E33]'}">${i + 1}</button>`).join('')}
               </div>
-              <button type="button" onclick="gapDrillIdx++; renderGapDrillCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+              <button type="button" onclick="gramIdx++; renderGramCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
             </div>
           </div>
         </div>
       `;
-      mountPhoto(document.getElementById('gapDrillPhoto'), d.photo, d.tag, d.tag);
+      mountPhoto(document.getElementById('gramCardPhoto'), d.photo, d.tag, d.tag);
+      document.getElementById('gramScorePill').textContent = `${Object.keys(gramSolved).length} / ${GRAM_DRILLS.length}`;
       lucide.createIcons();
     }
 
-    window.checkGapDrill = (idx, picked) => {
-      const d = GAP_DRILLS[idx];
-      if (picked === d.ans) {
-        gapDrillFb[idx] = { ok: true, msg: `✓ Great choice! ${d.why}` };
+    window.pickGram = (di, oi) => {
+      const d = GRAM_DRILLS[di];
+      if (oi === d.ans) {
+        gramSolved[di] = true;
+        gramFbMap[di] = { ok: true, msg: `✓ Spot on! ${d.why}` };
       } else {
-        gapDrillFb[idx] = { ok: false, msg: `✗ Try again. ${d.why}` };
+        gramFbMap[di] = { ok: false, msg: `✗ Try the other option. ${d.why}` };
       }
-      renderGapDrillCard();
+      renderGramCard();
     };
 
-    // ==================== 06: GAMIFIED CHALLENGE — GAP BRIDGE RUSH ====================
-    const RUSH_ROUNDS = [
-      {
-        tag: "TONE CHECK",
-        photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        sit: "A colleague writes 'Fix this now.' in a rushed message. How do you respond constructively?",
-        opts: [
-          "Sure—happy to adjust it. Which part needs the biggest change first?",
-          "That sounds really rude, why did you write it like that?"
-        ],
-        ans: 0,
-        why: "Responding calmly and asking for priorities keeps momentum without escalating tension."
-      },
-      {
-        tag: "PARAPHRASING",
-        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        sit: "Someone explains a complex idea fast in a second language. What builds clarity fastest?",
-        opts: [
-          "Nodding and saying 'Yes, totally' even when unsure.",
-          "Paraphrasing it simply: 'So if I follow you, we're prioritizing X before Y—right?'"
-        ],
-        ans: 1,
-        why: "Paraphrasing catches hidden gaps before work is wasted."
-      },
-      {
-        tag: "FALSE FRIEND ALERT",
-        photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        sit: "You're not 100% sure whether a word means what it looks like in your language. What's smart?",
-        opts: [
-          "Check the context or meaning before locking in an important decision.",
-          "Assume it's identical because the spelling is close."
-        ],
-        ans: 0,
-        why: "False friends often look close on the surface while carrying different real-world meanings."
-      },
-      {
-        tag: "WRITTEN CLARITY",
-        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        sit: "You're sending a quick request to a busy partner across time zones. What helps most?",
-        opts: [
-          "A clear subject, one short paragraph, and a specific question with a deadline.",
-          "A long, winding paragraph with three questions hidden in the middle."
-        ],
-        ans: 0,
-        why: "Structure and a clear ask make cross-border replies faster and more accurate."
-      },
-      {
-        tag: "ADAPTING REGISTER",
-        photo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        sit: "You're speaking with a new external contact for the first time. How do you set a good tone?",
-        opts: [
-          "Keep it polite, clear, and welcoming while stating your goal plainly.",
-          "Use heavy slang and inside jokes right from the first line."
-        ],
-        ans: 0,
-        why: "Starting clear and polite builds trust before using more casual shorthand."
-      },
-      {
-        tag: "CLOSING THE LOOP",
-        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        sit: "A tricky conversation ends with a new plan. How do you lock it in?",
-        opts: [
-          "Leave it open so nobody feels pressured.",
-          "Summarize the agreed next step and who owns what in a short recap."
-        ],
-        ans: 1,
-        why: "A brief recap turns a good conversation into clear follow-through."
-      }
+    // ==================== 06: GAP BRIDGE RUSH GAME (DISTINCT PHOTOS) ====================
+    const GAP_ROUNDS = [
+      { promptB1: "A friend sends 'K.' in a chat and you wonder if they are okay. What's a friendly check?", promptB2: "A friend replies with just 'K.' during a busy afternoon. What's a natural, relaxed way to check in?", opts: ["Hey, all good? Just checking we're on the same page!", "Why are you so cold with me?"], ans: 0, why: "A light, friendly check keeps things easy and avoids guessing.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { promptB1: "You forget the word 'umbrella' in English. What do you say?", promptB2: "You're chatting in English and forget the word 'umbrella'. How do you bridge the gap?", opts: ["Say nothing and stop talking.", "Paraphrase it: 'You know, the thing you open when it rains!'"], ans: 1, why: "Describing what it's for keeps the conversation moving naturally.", photo: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { promptB1: "Someone uses a word that sounds like a false friend in your language. What's smart?", promptB2: "A word looks just like a false friend in your language. What's the best move?", opts: ["Check the context before reacting.", "Assume it means the exact same thing."], ans: 0, why: "False friends often look familiar while meaning something else.", photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { promptB1: "You sent a fast message that sounded a bit harsh. How do you fix it?", promptB2: "You realize a quick reply came across a bit harsher than intended. How do you smooth it over?", opts: ["Sorry, I didn't mean to sound sharp—here's what I meant!", "I always talk like that, deal with it."], ans: 0, why: "Owning the tone lightly and clarifying your meaning works great.", photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { promptB1: "Someone explains a plan fast and you want to be sure of the time:", promptB2: "A friend rattles off a plan quickly and you want to confirm the exact time:", opts: ["Just to make sure I get you, we're meeting at eight, right?", "I didn't listen at all."], ans: 0, why: "Checking the detail directly prevents a missed hangout.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" },
+      { promptB1: "A small awkwardness happens in a group chat. How do you lighten the mood?", promptB2: "A tiny wording mix-up makes a group chat slightly awkward. How do you keep it light?", opts: ["Laugh it off and clarify what you meant in plain words.", "Leave the chat forever."], ans: 0, why: "Humor and plain words clear up small mix-ups quickly.", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=800&amp;q=80" }
     ];
+    let gapRoundIdx = 0;
+    let gapScore = 0;
+    let gapStreak = 0;
+    let gapDone = false;
 
-    let rushIdx = 0;
-    let rushScore = 0;
-    let rushStreak = 0;
-    let rushDone = false;
-
-    function renderRush() {
-      const idx = rushIdx % RUSH_ROUNDS.length;
-      const r = RUSH_ROUNDS[idx];
-      rushDone = false;
-      document.getElementById('rushRoundBadge').textContent = `ROUND ${idx + 1} / ${RUSH_ROUNDS.length} · ${r.tag}`;
-      document.getElementById('rushSituation').textContent = r.sit;
-      document.getElementById('rushFeedback').classList.add('hidden');
-      mountPhoto(document.getElementById('rushPhotoBox'), r.photo, r.tag, r.tag);
-      document.getElementById('rushOptions').innerHTML = r.opts.map((op, i) => `
-        <button type="button" onclick="pickRush(${i})" class="w-full text-left p-4 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] border-cyan-500/20 hover:border-cyan-400 transition">${op}</button>
+    function renderGapRound() {
+      const idx = gapRoundIdx % GAP_ROUNDS.length;
+      const r = GAP_ROUNDS[idx];
+      gapDone = false;
+      document.getElementById('gapRoundBadge').textContent = `ROUND ${idx + 1} / ${GAP_ROUNDS.length}`;
+      document.getElementById('gapPrompt').textContent = currentLevel === 'B1' ? r.promptB1 : r.promptB2;
+      document.getElementById('gapFeedback').classList.add('hidden');
+      mountPhoto(document.getElementById('gapGamePhotoBox'), r.photo, `Round ${idx + 1}`, `ROUND ${idx + 1}`);
+      document.getElementById('gapOptions').innerHTML = r.opts.map((op, i) => `
+        <button type="button" onclick="pickGapOpt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-rose-500/20 hover:border-rose-400 text-sm font-extrabold transition">${op}</button>
       `).join('');
       lucide.createIcons();
     }
 
-    window.pickRush = (picked) => {
-      if (rushDone) return;
-      rushDone = true;
-      const r = RUSH_ROUNDS[rushIdx % RUSH_ROUNDS.length];
-      const fb = document.getElementById('rushFeedback');
+    window.pickGapOpt = (picked) => {
+      if (gapDone) return;
+      gapDone = true;
+      const r = GAP_ROUNDS[gapRoundIdx % GAP_ROUNDS.length];
+      const fb = document.getElementById('gapFeedback');
       fb.classList.remove('hidden');
       if (picked === r.ans) {
-        rushScore++;
-        rushStreak++;
+        gapScore++;
+        gapStreak++;
         fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
         fb.textContent = `✓ Great bridge! (+1 pt) — ${r.why}`;
       } else {
-        rushStreak = 0;
+        gapStreak = 0;
         fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
         fb.textContent = `✗ Not quite — ${r.why}`;
       }
-      document.getElementById('rushScoreBadge').textContent = `SCORE: ${rushScore} / ${RUSH_ROUNDS.length}`;
-      document.getElementById('rushStreakBadge').textContent = `STREAK: ${rushStreak} 🔥`;
+      document.getElementById('gapScoreBadge').textContent = `SCORE: ${gapScore} / ${GAP_ROUNDS.length}`;
+      document.getElementById('gapStreakBadge').textContent = `STREAK: ${gapStreak} 🔥`;
     };
-    window.nextRush = () => { rushIdx++; renderRush(); };
-    window.restartRush = () => {
-      rushIdx = 0;
-      rushScore = 0;
-      rushStreak = 0;
-      document.getElementById('rushScoreBadge').textContent = `SCORE: 0 / ${RUSH_ROUNDS.length}`;
-      document.getElementById('rushStreakBadge').textContent = `STREAK: 0 🔥`;
-      renderRush();
+    window.nextGapRound = () => { gapRoundIdx++; renderGapRound(); };
+    window.resetGapGame = () => {
+      gapRoundIdx = 0;
+      gapScore = 0;
+      gapStreak = 0;
+      document.getElementById('gapScoreBadge').textContent = `SCORE: 0 / ${GAP_ROUNDS.length}`;
+      document.getElementById('gapStreakBadge').textContent = `STREAK: 0 🔥`;
+      renderGapRound();
     };
 
     // ==================== 07: DEBATE & JUSTIFICATION + INSTANT AI WRITING CHECK ====================
     const DEBATES = [
       {
-        topic: "Dilemma 1 · Directness vs. Softening",
-        q: "Which approach bridges language gaps better in everyday teamwork?",
-        optA: "Option A: Clear, direct sentences with a friendly closing so the main point is never missed.",
-        optB: "Option B: Extra-soft, indirect phrasing so nobody could ever feel pushed.",
-        photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        topic: "Dilemma 1 · Short Texts vs. Voice Notes",
+        qB1: "In everyday chats, are short texts or voice notes better?",
+        qB2: "In casual chats with friends, do short texts or voice notes avoid more misunderstandings?",
+        aB1: "Option A: Short texts are quick and easy to read anywhere.",
+        aB2: "Option A: Short texts are fast and easy to skim when you're out and about.",
+        bB1: "Option B: Voice notes show your real tone and emotion.",
+        bB2: "Option B: Voice notes carry your real tone, so people don't misread your mood.",
+        hint: "When does each one work best in real life?",
+        photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
         picked: null
       },
       {
-        topic: "Dilemma 2 · Handling Misunderstandings",
-        q: "When a conversation gets confusing across languages, what works better?",
-        optA: "Option A: Paraphrase what you heard and ask a quick question right away.",
-        optB: "Option B: Move on and hope the details become clear later.",
-        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        topic: "Dilemma 2 · Directness vs. Softening",
+        qB1: "Is it better to be direct or soft when making plans?",
+        qB2: "When making plans or asking favors, is it better to keep things direct or soften them?",
+        aB1: "Option A: Direct is clear and fast.",
+        aB2: "Option A: Being direct makes the plan crystal clear with zero guessing.",
+        bB1: "Option B: Softening feels warmer and polite.",
+        bB2: "Option B: Softening the wording feels warmer and gives people space.",
+        hint: "How do you balance clarity and warmth?",
+        photo: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
         picked: null
       },
       {
-        topic: "Dilemma 3 · Idioms in Global Chats",
-        q: "In international or mixed-background chats, how should we use idioms?",
-        optA: "Option A: Keep wording straightforward and explain any idiom you use.",
-        optB: "Option B: Use plenty of idioms so your English sounds more native.",
-        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        topic: "Dilemma 3 · Asking When Unsure",
+        qB1: "Should you ask when you don't understand or guess?",
+        qB2: "When you miss part of what someone said in another language, what's better?",
+        aB1: "Option A: Ask right away so you know for sure.",
+        aB2: "Option A: Ask a quick question right away so you don't get the wrong end of the stick.",
+        bB1: "Option B: Wait and see if it becomes clear later.",
+        bB2: "Option B: Let it pass unless it changes the plan.",
+        hint: "When is it worth interrupting to check?",
+        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=950&amp;q=80",
         picked: null
       }
     ];
     let debIdx = 0;
 
-    function renderDebateCard() {
+    function renderDebates() {
       debIdx = ((debIdx % DEBATES.length) + DEBATES.length) % DEBATES.length;
       const d = DEBATES[debIdx];
-      const chosenStr = d.picked === 'A' ? d.optA : d.picked === 'B' ? d.optB : 'your chosen option';
-      document.getElementById('justifyPromptTitle').textContent = `Why do you prefer ${chosenStr} (${d.topic})?`;
+      const isB1 = currentLevel === 'B1';
+      const qText = isB1 ? d.qB1 : d.qB2;
+      const aText = isB1 ? d.aB1 : d.aB2;
+      const bText = isB1 ? d.bB1 : d.bB2;
+      const safeSpeech = `${qText} ${aText} Or ${bText}`.replace(/'/g, "\\'");
+
+      const chosenLabel = d.picked === 'A' ? aText : d.picked === 'B' ? bText : 'your chosen option';
+      document.getElementById('justifyPromptTitle').textContent = `Why do you pick ${chosenLabel} (${d.topic})?`;
 
       document.getElementById('debateSingleBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-cyan-500/25 shadow-xl">
-          <div id="debPhotoBox" class="lg:col-span-5 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">DILEMMA ${debIdx + 1} / ${DEBATES.length}</span>
-                <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-bold">${d.topic}</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
+          <div id="debPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">DILEMMA ${debIdx + 1} / ${DEBATES.length}</span>
+                  <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">${d.topic}</span>
+                </div>
+                <button type="button" onclick="speakText('${safeSpeech}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>Listen</span>
+                </button>
               </div>
-              <h3 class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white">${d.q}</h3>
-              <div class="space-y-2">
+
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug">${qText}</h3>
+
+              <div class="space-y-2.5">
                 <button
                   type="button"
-                  onclick="selectDebate(${debIdx}, 'A')"
-                  class="w-full text-left p-3.5 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] ${d.picked === 'A' ? 'border-cyan-500 ring-2 ring-cyan-500/40' : 'border-cyan-500/20 hover:border-cyan-400'} text-xs sm:text-sm font-bold transition"
-                >${d.optA}</button>
+                  onclick="selectDebateSide(${debIdx}, 'A')"
+                  class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'A' ? 'border-rose-500 ring-2 ring-rose-500/40' : 'border-rose-500/20 hover:border-rose-400'} text-xs sm:text-sm font-bold transition"
+                >${aText}</button>
+
                 <button
                   type="button"
-                  onclick="selectDebate(${debIdx}, 'B')"
-                  class="w-full text-left p-3.5 rounded-2xl bg-[#F2F8F9] dark:bg-[#071628] border-[1.5px] ${d.picked === 'B' ? 'border-cyan-500 ring-2 ring-cyan-500/40' : 'border-cyan-500/20 hover:border-cyan-400'} text-xs sm:text-sm font-bold transition"
-                >${d.optB}</button>
+                  onclick="selectDebateSide(${debIdx}, 'B')"
+                  class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'B' ? 'border-rose-500 ring-2 ring-rose-500/40' : 'border-rose-500/20 hover:border-rose-400'} text-xs sm:text-sm font-bold transition"
+                >${bText}</button>
               </div>
+
+              <p class="text-xs text-slate-500 dark:text-slate-400">💡 ${d.hint}</p>
             </div>
 
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-cyan-400/15">
-              <button type="button" onclick="debIdx--; renderDebateCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/25 text-xs font-bold">← Prev</button>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="debIdx--; renderDebates();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
               <div class="flex gap-1.5">
-                ${DEBATES.map((_, i) => `<button type="button" onclick="debIdx=${i}; renderDebateCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === debIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071628]'}">${i + 1}</button>`).join('')}
+                ${DEBATES.map((_, i) => `<button type="button" onclick="debIdx=${i}; renderDebates();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === debIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
               </div>
-              <button type="button" onclick="debIdx++; renderDebateCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+              <button type="button" onclick="debIdx++; renderDebates();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
             </div>
           </div>
         </div>
@@ -1420,10 +1554,10 @@
       lucide.createIcons();
     }
 
-    window.selectDebate = (i, side) => {
+    window.selectDebateSide = (i, side) => {
       DEBATES[i].picked = side;
       debIdx = i;
-      renderDebateCard();
+      renderDebates();
     };
 
     const justifyTa = document.getElementById('justifyTextarea');
@@ -1431,13 +1565,13 @@
       justifyTa.value = localStorage.getItem('provoGapJustifyDraft');
     }
 
-    function updateJustifyCount() {
+    function updateJustifyWords() {
       const txt = justifyTa.value;
       localStorage.setItem('provoGapJustifyDraft', txt);
       const w = countWords(txt);
       document.getElementById('justifyWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
     }
-    justifyTa.addEventListener('input', updateJustifyCount);
+    justifyTa.addEventListener('input', updateJustifyWords);
 
     function showJustifyCard(html) {
       const box = document.getElementById('justifyFeedbackBox');
@@ -1450,8 +1584,8 @@
       if (!body) {
         return showJustifyCard(buildStructuredFeedbackCard({
           title: 'Justification Check',
-          level: 'B1–B2',
-          feedback: 'Write your justification first before clicking Check Writing.'
+          level: currentLevel,
+          feedback: 'Write your reason first before clicking Check Writing.'
         }));
       }
 
@@ -1461,6 +1595,7 @@
       lbl.textContent = 'Checking...';
 
       const d = DEBATES[debIdx];
+      const qText = currentLevel === 'B1' ? d.qB1 : d.qB2;
       const w = countWords(body);
 
       if (AI_COACH_URL) {
@@ -1471,9 +1606,9 @@
             body: JSON.stringify({
               mode: 'text_check',
               lesson: 'Bridging the Linguistic Gap',
-              level: 'B1–B2',
-              topic: `${d.topic} (${w} words)${d.picked ? ` — Choice: ${d.picked}` : ''}`,
-              task: `${d.q} Compare "${d.optA}" and "${d.optB}" and defend your choice.`,
+              level: currentLevel,
+              topic: `${d.topic} (${w} words)${d.picked ? ` — Picked ${d.picked}` : ''}`,
+              task: `${qText} Explain why you prefer your choice.`,
               text: body
             })
           });
@@ -1481,7 +1616,7 @@
           if (data && data.feedback) {
             showJustifyCard(buildStructuredFeedbackCard({
               title: 'Justification Check',
-              level: data.levelEstimate || 'B1–B2',
+              level: data.levelEstimate || currentLevel,
               feedback: data.feedback,
               improved: data.improved || ''
             }));
@@ -1496,8 +1631,8 @@
 
       showJustifyCard(buildStructuredFeedbackCard({
         title: 'Justification Check',
-        level: 'B1–B2 · Local',
-        feedback: `You wrote ${w} words for ${d.topic}. State your preference clearly and give a concrete example.`
+        level: `${currentLevel} · Local`,
+        feedback: `You wrote ${w} words for ${d.topic}. State your choice clearly and add a reason using 'because'.`
       }));
       btn.disabled = false;
       lbl.textContent = 'Check Writing';
@@ -1507,21 +1642,21 @@
       if (!justifyTa.value.trim()) {
         return showJustifyCard(buildStructuredFeedbackCard({
           title: 'Justification Check',
-          level: 'B1–B2',
-          feedback: 'Write your justification first before copying.'
+          level: currentLevel,
+          feedback: 'Write something first before copying.'
         }));
       }
       try {
         await navigator.clipboard.writeText(justifyTa.value.trim());
         showJustifyCard(buildStructuredFeedbackCard({
           title: 'Justification Check',
-          level: 'B1–B2',
-          feedback: 'Justification copied to clipboard.'
+          level: currentLevel,
+          feedback: 'Text copied to clipboard.'
         }));
       } catch (e) {
         showJustifyCard(buildStructuredFeedbackCard({
           title: 'Justification Check',
-          level: 'B1–B2',
+          level: currentLevel,
           feedback: 'Could not copy automatically.'
         }));
       }
@@ -1531,14 +1666,14 @@
       if (!justifyTa.value.trim()) {
         return showJustifyCard(buildStructuredFeedbackCard({
           title: 'Justification Check',
-          level: 'B1–B2',
-          feedback: 'Write your justification first before downloading.'
+          level: currentLevel,
+          feedback: 'Write something first before downloading.'
         }));
       }
-      const student = (nameInputEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const student = (gapNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
       const d = DEBATES[debIdx];
       const w = countWords(justifyTa.value);
-      const content = `PROVO · BRIDGING THE LINGUISTIC GAP (${d.topic})\nWords: ${w}\n\n${justifyTa.value.trim()}`;
+      const content = `PROVO · BRIDGING THE LINGUISTIC GAP (${currentLevel}) — ${d.topic}\nWords: ${w}\n\n${justifyTa.value.trim()}`;
       const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -1546,71 +1681,75 @@
       a.click();
     };
 
-    // ==================== 08: PRACTICAL REWRITE LAB + INSTANT AI CHECK ====================
-    const BRIDGE_CASES = [
+    // ==================== 08: REWRITE & PARAPHRASE LAB + INSTANT AI CHECK ====================
+    const REWRITE_CASES = [
       {
-        title: "Blunt vs. Tactful Feedback",
-        raw: "“Your draft has too many mistakes. Fix the structure and don't write like that.”",
-        goal: "Keep the message honest and clear, but remove the harsh edge and point to a practical next step."
+        title: "Fixing a False-Friend Mix-Up",
+        raw: "“I am embarrassed because I have two babies in my bag.” (meaning 'embarrassed' vs. 'pregnant' or 'luggage')",
+        bB1: "Say what you really mean in simple, clear English.",
+        bB2: "Rewrite this so it sounds natural and avoids the false friend cleanly."
       },
       {
-        title: "Checking a Misunderstanding",
-        raw: "“You didn't understand what I said earlier about the timeline.”",
-        goal: "Check alignment calmly and paraphrase what you think was agreed."
+        title: "Softening a Blunt Message",
+        raw: "“Your text sounded cold. Don't write like that.”",
+        bB1: "Say it more gently and clearly to a friend.",
+        bB2: "Rewrite this in a friendly, natural way that clears up the tone without blaming."
       },
       {
-        title: "Explaining a Cultural Difference",
-        raw: "“In my country we don't talk like that, it sounds strange.”",
-        goal: "Explain the difference in tone or habit constructively so both sides understand."
+        title: "Paraphrasing When You Forget a Word",
+        raw: "“I don't know the word for the thing you use to cut paper.”",
+        bB1: "Explain 'scissors' in easy words.",
+        bB2: "Paraphrase the item naturally so the other person gets it right away."
       }
     ];
 
-    function renderBridgeCase() {
-      const idx = Number(document.getElementById('bridgeCaseSelect').value || 0);
-      const c = BRIDGE_CASES[idx];
-      document.getElementById('bridgeCaseCard').innerHTML = `
-        <div class="text-xs font-extrabold uppercase text-[#0089A7] dark:text-cyan-400">${c.title}</div>
-        <p class="font-bold text-rose-700 dark:text-rose-300">Raw line: ${c.raw}</p>
-        <p class="text-xs text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-cyan-400/15">${c.goal}</p>
+    function renderRewriteCase() {
+      const idx = Number(document.getElementById('rewriteCaseSelect').value || 0);
+      const c = REWRITE_CASES[idx];
+      const guide = currentLevel === 'B1' ? c.bB1 : c.bB2;
+      document.getElementById('rewriteCaseCard').innerHTML = `
+        <div class="text-xs font-extrabold uppercase text-rose-600 dark:text-rose-400">${c.title}</div>
+        <p class="font-bold text-[#002B5C] dark:text-white">${c.raw}</p>
+        <p class="text-xs text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-sky-400/15">${guide}</p>
       `;
     }
 
-    const bridgeTa = document.getElementById('bridgeTextarea');
-    if (localStorage.getItem('provoGapBridgeDraft')) {
-      bridgeTa.value = localStorage.getItem('provoGapBridgeDraft');
+    const rewriteTa = document.getElementById('rewriteTextarea');
+    if (localStorage.getItem('provoGapRewriteDraft')) {
+      rewriteTa.value = localStorage.getItem('provoGapRewriteDraft');
     }
 
-    function updateBridgeWords() {
-      const txt = bridgeTa.value;
-      localStorage.setItem('provoGapBridgeDraft', txt);
+    function updateRewriteWords() {
+      const txt = rewriteTa.value;
+      localStorage.setItem('provoGapRewriteDraft', txt);
       const w = countWords(txt);
-      document.getElementById('bridgeWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
+      document.getElementById('rewriteWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
     }
-    bridgeTa.addEventListener('input', updateBridgeWords);
+    rewriteTa.addEventListener('input', updateRewriteWords);
 
-    function showBridgeCard(html) {
-      const box = document.getElementById('bridgeFeedbackBox');
+    function showRewriteCard(html) {
+      const box = document.getElementById('rewriteFeedbackBox');
       box.classList.remove('hidden');
       box.innerHTML = html;
     }
 
-    window.checkBridgeWithAi = async () => {
-      const body = bridgeTa.value.trim();
+    window.checkRewriteWithAi = async () => {
+      const body = rewriteTa.value.trim();
       if (!body) {
-        return showBridgeCard(buildStructuredFeedbackCard({
+        return showRewriteCard(buildStructuredFeedbackCard({
           title: 'Rewrite Check',
-          level: 'B1–B2',
-          feedback: 'Write your improved message first before clicking Check Writing.'
+          level: currentLevel,
+          feedback: 'Write your natural rewrite first before clicking Check Writing.'
         }));
       }
 
-      const btn = document.getElementById('btnCheckBridgeAi');
-      const lbl = document.getElementById('checkBridgeLabel');
+      const btn = document.getElementById('btnCheckRewriteAi');
+      const lbl = document.getElementById('checkRewriteLabel');
       btn.disabled = true;
       lbl.textContent = 'Checking...';
 
-      const idx = Number(document.getElementById('bridgeCaseSelect').value || 0);
-      const c = BRIDGE_CASES[idx];
+      const idx = Number(document.getElementById('rewriteCaseSelect').value || 0);
+      const c = REWRITE_CASES[idx];
       const w = countWords(body);
 
       if (AI_COACH_URL) {
@@ -1621,17 +1760,17 @@
             body: JSON.stringify({
               mode: 'text_check',
               lesson: 'Bridging the Linguistic Gap',
-              level: 'B1–B2',
+              level: currentLevel,
               topic: `${c.title} (${w} words)`,
-              task: `Rewrite this line to bridge the gap: ${c.raw} — ${c.goal}`,
+              task: `${c.raw} — ${currentLevel === 'B1' ? c.bB1 : c.bB2}`,
               text: body
             })
           });
           const data = await res.json();
           if (data && data.feedback) {
-            showBridgeCard(buildStructuredFeedbackCard({
+            showRewriteCard(buildStructuredFeedbackCard({
               title: 'Rewrite Check',
-              level: data.levelEstimate || 'B1–B2',
+              level: data.levelEstimate || currentLevel,
               feedback: data.feedback,
               improved: data.improved || ''
             }));
@@ -1644,71 +1783,114 @@
         }
       }
 
-      showBridgeCard(buildStructuredFeedbackCard({
+      showRewriteCard(buildStructuredFeedbackCard({
         title: 'Rewrite Check',
-        level: 'B1–B2 · Local',
-        feedback: `You wrote ${w} words for "${c.title}". Check that your tone is constructive and your meaning is clear.`
+        level: `${currentLevel} · Local`,
+        feedback: `You wrote ${w} words for "${c.title}". Check that the meaning is clear and natural in English.`
       }));
       btn.disabled = false;
       lbl.textContent = 'Check Writing';
     };
 
-    window.copyBridgeText = async () => {
-      if (!bridgeTa.value.trim()) {
-        return showBridgeCard(buildStructuredFeedbackCard({
+    window.copyRewriteText = async () => {
+      if (!rewriteTa.value.trim()) {
+        return showRewriteCard(buildStructuredFeedbackCard({
           title: 'Rewrite Check',
-          level: 'B1–B2',
+          level: currentLevel,
           feedback: 'Write something first before copying.'
         }));
       }
       try {
-        await navigator.clipboard.writeText(bridgeTa.value.trim());
-        showBridgeCard(buildStructuredFeedbackCard({
+        await navigator.clipboard.writeText(rewriteTa.value.trim());
+        showRewriteCard(buildStructuredFeedbackCard({
           title: 'Rewrite Check',
-          level: 'B1–B2',
-          feedback: 'Message copied to clipboard.'
+          level: currentLevel,
+          feedback: 'Text copied to clipboard.'
         }));
       } catch (e) {
-        showBridgeCard(buildStructuredFeedbackCard({
+        showRewriteCard(buildStructuredFeedbackCard({
           title: 'Rewrite Check',
-          level: 'B1–B2',
+          level: currentLevel,
           feedback: 'Could not copy automatically.'
         }));
       }
     };
 
-    window.downloadBridgeTxt = () => {
-      if (!bridgeTa.value.trim()) {
-        return showBridgeCard(buildStructuredFeedbackCard({
+    window.downloadRewriteTxt = () => {
+      if (!rewriteTa.value.trim()) {
+        return showRewriteCard(buildStructuredFeedbackCard({
           title: 'Rewrite Check',
-          level: 'B1–B2',
+          level: currentLevel,
           feedback: 'Write something first before downloading.'
         }));
       }
-      const student = (nameInputEl.value.trim() || 'Student').replace(/\s+/g, '_');
-      const idx = Number(document.getElementById('bridgeCaseSelect').value || 0);
-      const c = BRIDGE_CASES[idx];
-      const w = countWords(bridgeTa.value);
-      const content = `PROVO · BRIDGING THE LINGUISTIC GAP (${c.title})\nWords: ${w}\n\n${bridgeTa.value.trim()}`;
+      const student = (gapNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const idx = Number(document.getElementById('rewriteCaseSelect').value || 0);
+      const c = REWRITE_CASES[idx];
+      const w = countWords(rewriteTa.value);
+      const content = `PROVO · BRIDGING THE LINGUISTIC GAP (${currentLevel}) — ${c.title}\nWords: ${w}\n\n${rewriteTa.value.trim()}`;
       const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `PROVO-Bridge-Rewrite-${student}-C${idx + 1}-${w}w.txt`;
+      a.download = `PROVO-Gap-Rewrite-${student}-R${idx + 1}-${w}w.txt`;
       a.click();
+    };
+
+    // ==================== LEVEL SWITCHER ====================
+    function applyLevelUI() {
+      const meta = LEVEL_META[currentLevel];
+      const isB1 = currentLevel === 'B1';
+
+      document.getElementById('lvlBtnB1').className = isB1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+      document.getElementById('lvlBtnB2').className = !isB1
+        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-rose-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+
+      document.getElementById('headerLevelBadge').textContent = meta.badge;
+      document.getElementById('coverKicker').textContent = meta.kicker;
+      document.getElementById('coverSub').textContent = meta.sub;
+      document.getElementById('coverPillText').textContent = meta.pillText;
+      document.getElementById('coverDesc').textContent = meta.desc;
+      document.getElementById('warmupPromptText').textContent = meta.warmupPrompt;
+      document.getElementById('warmupFrameText').innerHTML = meta.warmupFrame;
+
+      document.getElementById('gapStageHeading').textContent = meta.gapHeading;
+      document.getElementById('gapStageSub').textContent = meta.gapSub;
+      document.getElementById('gapStartersBtnLabel').textContent = meta.startersBtn;
+
+      document.getElementById('gapReadingTitle').textContent = meta.readingTitle;
+      document.getElementById('gapReadingBody').innerHTML = meta.readingParas.join('');
+      document.getElementById('gramStageHeading').textContent = meta.gramHeading;
+      document.getElementById('gramStageBadge').textContent = meta.gramBadge;
+
+      document.getElementById('debateBadgeTop').textContent = meta.debateBadgeTop;
+      document.getElementById('balancedPhrasesText').innerHTML = meta.balancedPhrases;
+      document.getElementById('revHeading').textContent = meta.revHeading;
+
+      renderGapCard();
+      renderGapVocab();
+      renderReadingQuiz();
+      renderGramCard();
+      renderGapRound();
+      renderDebates();
+      renderRewriteCase();
+      lucide.createIcons();
+    }
+
+    window.setLessonLevel = (lvl) => {
+      if (lvl !== 'B1' && lvl !== 'B2') return;
+      currentLevel = lvl;
+      localStorage.setItem('provoGapLevel', currentLevel);
+      applyLevelUI();
     };
 
     // Init
     goStage(0);
-    renderSpkCards();
-    renderVocStage();
-    renderReadingQuiz();
-    renderGapPatterns();
-    renderGapDrillCard();
-    renderRush();
-    renderDebateCard();
-    renderBridgeCase();
-    updateJustifyCount();
-    updateBridgeWords();
+    applyLevelUI();
+    updateJustifyWords();
+    updateRewriteWords();
     lucide.createIcons();
   </script>
 </body>

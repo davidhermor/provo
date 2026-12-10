@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVO LAB KIDS — HOBBIES &amp; LIKE + -ING (AGES 8–9)</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            provo: {
+              navy: '#002B5C',
+              mid: '#005A8D',
+              teal: '#0089A7',
+              gold: '#FBBF24',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Enforce UPPERCASE across UI text, titles, buttons, inputs, and sample sentences while keeping brand image natural */
+    body, button, input, select, textarea, h1, h2, h3, h4, p, span, div, label, a {
+      text-transform: uppercase;
+    }
+
+    @keyframes stageIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .stage-anim {
+      animation: stageIn 0.24s ease-out forwards;
+    }
+
+    @keyframes popBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .pop-bounce {
+      animation: popBounce 0.35s ease-in-out;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    .rec-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 9999px;
+      border: 3px solid #f43f5e;
+      animation: pulseRing 1.3s infinite;
+    }
+
+    ::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(251, 191, 36, 0.55);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#FFFBEB] dark:bg-[#081224] text-slate-900 dark:text-slate-100 font-sans uppercase transition-colors duration-200 selection:bg-amber-400/30">
+
+  <!-- =========================================================
+       STICKY HEADER (PROVO LAB KIDS DESIGN SYSTEM)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-amber-400/35 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
+
+      <!-- Group 1: Official PROVO LAB Logo + KIDS · HOBBIES Pill + Stage Title -->
+      <div class="order-1 flex items-center gap-3">
+        <a href="https://lab.provo.cat" class="flex items-center focus:outline-none group" aria-label="PROVO LAB HOME">
+          <img src="./provo-lab.svg" alt="PROVO LAB" class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]">
+        </a>
+
+        <span class="px-3 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold tracking-wider uppercase shadow-sm">
+          KIDS · HOBBIES
+        </span>
+
+        <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-extrabold tracking-wider text-[#FBBF24] border-l border-white/15 pl-3 uppercase">
+          01 · WELCOME!
+        </span>
+      </div>
+
+      <!-- Group 2: Stage Pills (01 - 08) -->
+      <nav id="stagePills" aria-label="LESSON STAGES" class="order-3 md:order-2 w-full md:w-auto pt-2 md:pt-0 border-t border-white/10 md:border-none flex items-center justify-between md:justify-center gap-1 sm:gap-1.5 overflow-x-auto">
+        <!-- Populated dynamically by JS -->
+      </nav>
+
+      <!-- Group 3: Star Badge + Dark/Light Theme Toggle + PORTAL Link -->
+      <div class="order-2 md:order-3 flex items-center gap-2">
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FBBF24]/20 border border-[#FBBF24]/50 text-[#FBBF24] text-xs font-extrabold" title="STARS EARNED">
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-[#FBBF24] text-[#FBBF24]"></i>
+          <span id="starCountBadge">0</span>
+        </div>
+
+        <button
+          id="btnThemeToggle"
+          type="button"
+          aria-label="TOGGLE DARK MODE"
+          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
+        >
+          <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden"></i>
+          <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+
+        <a
+          href="https://lab.provo.cat"
+          class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-extrabold flex items-center gap-1.5 transition uppercase"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">PORTAL</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Golden-Amber Progress Bar -->
+    <div class="w-full h-1.5 bg-black/25">
+      <div id="stageProgress" class="h-full bg-[#FBBF24] transition-all duration-300" style="width: 12.5%;"></div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed top-20 right-4 z-50 max-w-sm hidden">
+    <div class="px-4 py-3 rounded-2xl bg-[#002B5C] text-white border-2 border-[#FBBF24] shadow-xl flex items-center gap-3 text-xs font-extrabold uppercase">
+      <i data-lucide="sparkles" class="w-4 h-4 text-[#FBBF24] shrink-0"></i>
+      <span id="toastText">MESSAGE</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN STAGE VIEWPORT (8 STAGES: data-stage="0..7")
+       ========================================================= -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-1 flex flex-col justify-center">
+
+    <!-- =======================================================
+         STAGE 01 (data-stage="0"): WELCOME TO HOBBY LAB!
+         ======================================================= -->
+    <section data-stage="0" class="stage stage-anim">
+      <div class="rounded-3xl overflow-hidden bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+
+          <!-- Left 5 Cols: River Fishing, Chess Board & Skateboarding SVG Scene -->
+          <div class="lg:col-span-5 relative min-h-[340px] sm:min-h-[410px] bg-gradient-to-b from-sky-200 via-teal-100 to-emerald-200 dark:from-[#0B2545] dark:via-[#13315C] dark:to-[#0F1E36] flex flex-col justify-between overflow-hidden">
+            <svg viewBox="0 0 420 430" class="w-full h-full object-cover" role="img" aria-label="KIDS HOBBIES SCENE: FISHING BY THE RIVER, CHESS, AND SKATEBOARDING">
+              <defs>
+                <linearGradient id="heroSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#FEF08A" stop-opacity="0.4" />
+                </linearGradient>
+                <linearGradient id="heroBottomGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#002B5C" stop-opacity="0" />
+                  <stop offset="65%" stop-color="#002B5C" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#002B5C" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              <rect width="420" height="430" fill="url(#heroSkyGrad)" />
+
+              <!-- River on Right -->
+              <path d="M 305 140 Q 275 215 315 295 Q 345 345 310 430 H 420 V 140 Z" fill="#38BDF8" opacity="0.55" />
+              <path d="M 332 185 Q 315 220 340 255" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+              <path d="M 355 275 Q 338 310 362 345" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+
+              <!-- Green Meadow -->
+              <ellipse cx="185" cy="315" rx="185" ry="65" fill="#4ADE80" opacity="0.45" />
+
+              <!-- Tree Trunk & Canopy -->
+              <rect x="44" y="135" width="26" height="145" rx="8" fill="#92400E" />
+              <circle cx="57" cy="112" r="52" fill="#22C55E" />
+              <circle cx="28" cy="132" r="36" fill="#16A34A" />
+              <circle cx="88" cy="130" r="38" fill="#16A34A" />
+
+              <!-- Boy Holding Fishing Rod -->
+              <circle cx="156" cy="182" r="20" fill="#FDBA74" stroke="#002B5C" stroke-width="3.5" />
+              <path d="M 136 176 Q 156 156 176 176" fill="#002B5C" />
+              <circle cx="150" cy="182" r="2.3" fill="#002B5C" />
+              <circle cx="163" cy="182" r="2.3" fill="#002B5C" />
+              <path d="M 152 190 Q 157 195 163 190" fill="none" stroke="#002B5C" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Shirt & Legs -->
+              <rect x="138" y="204" width="36" height="44" rx="12" fill="#FBBF24" stroke="#002B5C" stroke-width="3.5" />
+              <path d="M 144 248 L 128 292 L 154 292 L 160 254 L 182 288 L 200 278 L 170 246 Z" fill="#2563EB" stroke="#002B5C" stroke-width="3" stroke-linejoin="round" />
+              <!-- Fishing Rod & Line -->
+              <line x1="172" y1="222" x2="368" y2="112" stroke="#78350F" stroke-width="5" stroke-linecap="round" />
+              <line x1="368" y1="112" x2="368" y2="235" stroke="#0284C7" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="368" y="252" text-anchor="middle" font-size="22">🐟</text>
+
+              <!-- Friend Sitting Next to Him -->
+              <circle cx="234" cy="194" r="19" fill="#FED7AA" stroke="#002B5C" stroke-width="3.5" />
+              <path d="M 215 190 Q 234 166 254 190 L 258 228 L 245 228 L 242 198 L 222 198 L 218 228 L 210 228 Z" fill="#EC4899" />
+              <circle cx="228" cy="195" r="2.2" fill="#002B5C" />
+              <circle cx="240" cy="195" r="2.2" fill="#002B5C" />
+              <rect x="216" y="215" width="36" height="40" rx="11" fill="#A855F7" stroke="#002B5C" stroke-width="3" />
+
+              <!-- Chess Board & Book -->
+              <rect x="188" y="284" width="68" height="24" rx="6" fill="#FFFFFF" stroke="#002B5C" stroke-width="3" />
+              <rect x="196" y="289" width="10" height="14" fill="#002B5C" />
+              <rect x="216" y="289" width="10" height="14" fill="#002B5C" />
+              <rect x="236" y="289" width="10" height="14" fill="#002B5C" />
+
+              <!-- Hobby Badges Top -->
+              <rect x="128" y="34" width="118" height="32" rx="16" fill="#002B5C" />
+              <text x="187" y="55" text-anchor="middle" fill="#FBBF24" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13">🎣 FISHING</text>
+
+              <rect x="256" y="34" width="124" height="32" rx="16" fill="#FFFFFF" stroke="#002B5C" stroke-width="2.5" />
+              <text x="318" y="55" text-anchor="middle" fill="#002B5C" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13">♟️ CHESS</text>
+
+              <!-- Bottom Overlay -->
+              <rect x="0" y="305" width="420" height="125" fill="url(#heroBottomGrad)" />
+              <text x="24" y="384" fill="#FBBF24" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="12" letter-spacing="1">PROVO KIDS · AGES 8–9</text>
+              <text x="24" y="406" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14">LIKE · DON'T LIKE · DOESN'T LIKE + -ING</text>
+            </svg>
+          </div>
+
+          <!-- Right 7 Cols: Title, 3 Goals & Interactive Warm-Up Poll -->
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 dark:bg-amber-400/15 border border-amber-300/80 dark:border-amber-400/30 text-amber-800 dark:text-amber-300 text-xs font-extrabold tracking-wider mb-4">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 dark:text-amber-300"></i>
+                <span>PROVO KIDS STAGE LAB · AGES 8–9</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+                <span class="text-[#002B5C] dark:text-white">COOL HOBBIES &amp;</span>
+                <span class="text-[#F59E0B]">-ING GRAMMAR</span>
+              </h1>
+
+              <p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
+                LEARN HOW TO TALK ABOUT HOBBIES WITH <span class="text-[#002B5C] dark:text-amber-300 font-extrabold">LIKE, DON'T LIKE, DOESN'T LIKE</span>, AND QUESTIONS WITH <span class="text-[#002B5C] dark:text-amber-300 font-extrabold">DO</span> &amp; <span class="text-[#002B5C] dark:text-amber-300 font-extrabold">DOES</span> + <span class="underline">-ING</span>!
+              </p>
+            </div>
+
+            <!-- 3 Visual Mission Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/70">
+                <div class="text-2xl mb-1">🛹♟️</div>
+                <div class="text-xs font-extrabold text-[#002B5C] dark:text-white">10 HOBBIES</div>
+                <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400"> verbs + -ING</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/70">
+                <div class="text-2xl mb-1">🎣❌</div>
+                <div class="text-xs font-extrabold text-[#002B5C] dark:text-white">I / WE / THEY</div>
+                <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">LIKE · DON'T LIKE · DO</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/70">
+                <div class="text-2xl mb-1">🧒❓</div>
+                <div class="text-xs font-extrabold text-[#002B5C] dark:text-white">HE / SHE / IT</div>
+                <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">DOESN'T LIKE · DOES</div>
+              </div>
+            </div>
+
+            <!-- Interactive Warm-Up Poll: DO YOU LIKE FISHING OR PLAYING CHESS? -->
+            <div class="p-4 rounded-2xl bg-sky-50 dark:bg-[#081224] border-2 border-sky-300/70 dark:border-sky-400/25 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-extrabold text-[#002B5C] dark:text-sky-300">
+                  WARM-UP POLL: DO YOU LIKE FISHING OR PLAYING CHESS?
+                </span>
+                <button
+                  type="button"
+                  onclick="speakText('DO YOU LIKE FISHING OR PLAYING CHESS?')"
+                  class="p-2 rounded-xl bg-[#002B5C] text-white hover:bg-amber-500 hover:text-[#002B5C] transition shrink-0"
+                  aria-label="LISTEN TO WARM-UP QUESTION"
+                >
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onclick="answerWarmupPoll('I LIKE FISHING!')"
+                  class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#0F1E36] border-2 border-sky-400 hover:bg-sky-500 hover:text-white text-xs font-extrabold transition"
+                >
+                  🎣 I LIKE FISHING!
+                </button>
+                <button
+                  type="button"
+                  onclick="answerWarmupPoll('I LIKE PLAYING CHESS!')"
+                  class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#0F1E36] border-2 border-amber-400 hover:bg-amber-400 hover:text-[#002B5C] text-xs font-extrabold transition"
+                >
+                  ♟️ I LIKE PLAYING CHESS!
+                </button>
+                <button
+                  type="button"
+                  onclick="answerWarmupPoll('I LIKE BOTH!')"
+                  class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#0F1E36] border-2 border-emerald-400 hover:bg-emerald-500 hover:text-white text-xs font-extrabold transition"
+                >
+                  🌟 I LIKE BOTH!
+                </button>
+                <button
+                  type="button"
+                  onclick="answerWarmupPoll('NO, I DON\'T LIKE FISHING!')"
+                  class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#0F1E36] border-2 border-rose-400 hover:bg-rose-500 hover:text-white text-xs font-extrabold transition"
+                >
+                  ❌ NO, I DON'T!
+                </button>
+              </div>
+
+              <div id="warmupPollResult" class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-300">
+                TAP AN ANSWER ABOVE TO START!
+              </div>
+            </div>
+
+            <!-- Primary CTA -->
+            <div class="pt-1">
+              <button
+                type="button"
+                onclick="goToStage(1)"
+                class="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-amber-500 hover:opacity-95 text-white text-sm sm:text-base font-extrabold shadow-lg transition flex items-center gap-2.5"
+              >
+                <span>START HOBBY LAB!</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         STAGE 02 (data-stage="1"): HOBBY EXPLORER (CARD BY CARD DEFAULT + GRID)
+         ======================================================= -->
+    <section data-stage="1" class="stage hidden">
+      <div class="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold tracking-wider mb-1.5">
+            STAGE 02 · HOBBY VOCABULARY (-ING)
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">
+            10 COOL HOBBIES WITH -ING! 🎯
+          </h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">
+            EXPLORE CARD BY CARD OR SWITCH TO GRID VIEW AND TAP LISTEN!
+          </p>
+        </div>
+
+        <!-- View Mode Toggle: CARD BY CARD active by default -->
+        <div class="inline-flex p-1 rounded-2xl bg-white dark:bg-[#0F1E36] border border-amber-300/70 shadow-sm self-start lg:self-auto">
+          <button
+            id="btnHobbyCardView"
+            type="button"
+            onclick="setHobbyViewMode('CARD')"
+            class="px-4 py-2 rounded-xl bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="gallery-horizontal" class="w-3.5 h-3.5"></i>
+            <span>CARD BY CARD</span>
+          </button>
+          <button
+            id="btnHobbyGridView"
+            type="button"
+            onclick="setHobbyViewMode('GRID')"
+            class="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-amber-400/15 text-xs font-extrabold flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            <span>GRID VIEW</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD BY CARD VIEW (Default visible) -->
+      <div id="hobbyCardMode" class="max-w-3xl mx-auto w-full">
+        <div id="hobbySingleCardBox" class="rounded-3xl bg-white dark:bg-[#0F1E36] border-2 border-amber-300/80 dark:border-amber-400/30 shadow-2xl overflow-hidden">
+          <!-- Populated dynamically by renderHobbyCard() -->
+        </div>
+
+        <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <button
+            type="button"
+            onclick="prevHobbyCard()"
+            class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white dark:bg-[#0F1E36] border-2 border-amber-300/70 hover:bg-amber-400/20 text-[#002B5C] dark:text-white text-xs sm:text-sm font-extrabold shadow flex items-center justify-center gap-2 transition"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>PREVIOUS HOBBY</span>
+          </button>
+
+          <div id="hobbyCardDots" class="flex flex-wrap items-center justify-center gap-1.5">
+            <!-- 10 dots populated by JS -->
+          </div>
+
+          <button
+            type="button"
+            onclick="nextHobbyCard()"
+            class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-[#002B5C] hover:bg-amber-500 hover:text-[#002B5C] text-white text-xs sm:text-sm font-extrabold shadow flex items-center justify-center gap-2 transition"
+          >
+            <span>NEXT HOBBY</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- GRID VIEW (Hidden by default) -->
+      <div id="hobbyGridMode" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <!-- Populated dynamically by renderHobbyGrid() -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         STAGE 03 (data-stage="2"): GRAMMAR LAB — LIKE / DON'T LIKE / DOESN'T LIKE + -ING
+         ======================================================= -->
+    <section data-stage="2" class="stage hidden max-w-6xl mx-auto w-full">
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold tracking-wider mb-1.5">
+          STAGE 03 · GRAMMAR LAB
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">
+          I / YOU / WE / THEY VS. HE / SHE / IT + -ING! 🧠
+        </h2>
+        <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">
+          KEY RULE FOR AGES 8–9: KEEP THE HOBBY IN <span class="text-amber-600 dark:text-amber-300">-ING</span> AND USE <span class="text-sky-600 dark:text-sky-300">LIKE</span> (NOT LIKES) AFTER <span class="text-sky-600 dark:text-sky-300">DO / DOES</span>!
+        </p>
+      </div>
+
+      <!-- 2-Column Grammar Comparison Board -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-7">
+        <!-- Left Box: I / YOU / WE / THEY -->
+        <div class="rounded-3xl bg-white dark:bg-[#0F1E36] border-2 border-sky-400/70 shadow-xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3.5 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold">
+              GROUP 1 · I / YOU / WE / THEY
+            </span>
+            <button
+              type="button"
+              onclick="speakText('I LIKE READING. I DON\'T LIKE FISHING. DO YOU LIKE PLAYING CHESS? YES, I DO. NO, I DON\'T.')"
+              class="px-3 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold flex items-center gap-1"
+            >
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> LISTEN
+            </button>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm font-extrabold">
+            <div class="p-3 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/60 flex items-center justify-between gap-2">
+              <span>I <span class="text-emerald-600 dark:text-emerald-300">LIKE</span> READ<span class="text-amber-600 dark:text-amber-300 underline">ING</span>.</span>
+              <button type="button" onclick="speakText('I LIKE READING.')" class="text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+            </div>
+            <div class="p-3 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/60 flex items-center justify-between gap-2">
+              <span>I <span class="text-rose-600 dark:text-rose-400">DON'T LIKE</span> FISH<span class="text-amber-600 dark:text-amber-300 underline">ING</span>.</span>
+              <button type="button" onclick="speakText('I DON\'T LIKE FISHING.')" class="text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+            </div>
+            <div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-300/60 space-y-1">
+              <div class="flex items-center justify-between">
+                <span><span class="text-sky-700 dark:text-sky-300">DO</span> YOU <span class="text-sky-700 dark:text-sky-300">LIKE</span> PLAY<span class="text-amber-600 dark:text-amber-300 underline">ING</span> CHESS?</span>
+                <button type="button" onclick="speakText('DO YOU LIKE PLAYING CHESS? YES, I DO. NO, I DON\'T.')" class="text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <div class="text-xs text-emerald-700 dark:text-emerald-300">
+                YES, I <span class="underline">DO</span>. &nbsp;/&nbsp; NO, I <span class="text-rose-600 dark:text-rose-400 underline">DON'T</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Box: HE / SHE / IT -->
+        <div class="rounded-3xl bg-white dark:bg-[#0F1E36] border-2 border-amber-400/80 shadow-xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3.5 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold">
+              GROUP 2 · HE / SHE / IT
+            </span>
+            <button
+              type="button"
+              onclick="speakText('HE DOESN\'T LIKE SKATEBOARDING. DOES HE LIKE PLAYING CHESS? YES, HE DOES. NO, HE DOESN\'T.')"
+              class="px-3 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold flex items-center gap-1"
+            >
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> LISTEN
+            </button>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm font-extrabold">
+            <div class="p-3 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/60 flex items-center justify-between gap-2">
+              <span>HE <span class="text-emerald-600 dark:text-emerald-300">LIKES</span> SKATEBOARD<span class="text-amber-600 dark:text-amber-300 underline">ING</span>.</span>
+              <button type="button" onclick="speakText('HE LIKES SKATEBOARDING.')" class="text-amber-600 dark:text-amber-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+            </div>
+            <div class="p-3 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/60 flex items-center justify-between gap-2">
+              <span>HE <span class="text-rose-600 dark:text-rose-400">DOESN'T LIKE</span> SKATEBOARD<span class="text-amber-600 dark:text-amber-300 underline">ING</span>.</span>
+              <button type="button" onclick="speakText('HE DOESN\'T LIKE SKATEBOARDING.')" class="text-amber-600 dark:text-amber-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+            </div>
+            <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/70 space-y-1">
+              <div class="flex items-center justify-between">
+                <span><span class="text-amber-700 dark:text-amber-300">DOES</span> HE <span class="text-amber-700 dark:text-amber-300">LIKE</span> PLAY<span class="text-amber-600 dark:text-amber-300 underline">ING</span> CHESS?</span>
+                <button type="button" onclick="speakText('DOES HE LIKE PLAYING CHESS? YES, HE DOES. NO, HE DOESN\'T.')" class="text-amber-600 dark:text-amber-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <div class="text-xs text-emerald-700 dark:text-emerald-300">
+                YES, HE <span class="underline">DOES</span>. &nbsp;/&nbsp; NO, HE <span class="text-rose-600 dark:text-rose-400 underline">DOESN'T</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Grammar Sentence & Short-Answer Builder -->
+      <div class="rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 shadow-xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-400/25 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold">
+              INTERACTIVE GRAMMAR MACHINE 🛠️
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white mt-1">
+              PICK SUBJECT, TYPE (+ / - / ?) &amp; HOBBY (-ING)
+            </h3>
+          </div>
+          <button
+            type="button"
+            onclick="speakGrammarBuilder()"
+            class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#002B5C] to-amber-500 text-white text-xs font-extrabold shadow flex items-center gap-1.5"
+          >
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>LISTEN</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+          <!-- Subject -->
+          <div>
+            <div class="text-[11px] font-extrabold text-slate-500 mb-1.5">1. SUBJECT</div>
+            <div id="gramSubjectBtns" class="grid grid-cols-3 gap-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Type: + / - / ? -->
+          <div>
+            <div class="text-[11px] font-extrabold text-slate-500 mb-1.5">2. SENTENCE TYPE</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-gtype="POS" onclick="setGrammarType('POS')" class="gram-type-btn py-2.5 px-2 rounded-xl bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold transition">
+                + LIKE
+              </button>
+              <button type="button" data-gtype="NEG" onclick="setGrammarType('NEG')" class="gram-type-btn py-2.5 px-2 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/60 text-xs font-extrabold transition">
+                - DON'T / DOESN'T
+              </button>
+              <button type="button" data-gtype="Q" onclick="setGrammarType('Q')" class="gram-type-btn py-2.5 px-2 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/60 text-xs font-extrabold transition">
+                ? DO / DOES
+              </button>
+            </div>
+          </div>
+
+          <!-- Hobby (-ING) -->
+          <div>
+            <label for="gramHobbySelect" class="block text-[11px] font-extrabold text-slate-500 mb-1.5">3. HOBBY (-ING)</label>
+            <select
+              id="gramHobbySelect"
+              onchange="updateGrammarBuilder(); speakGrammarBuilder();"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border-2 border-amber-300/70 text-xs sm:text-sm font-extrabold uppercase focus:outline-none"
+            ></select>
+          </div>
+        </div>
+
+        <!-- Output Banner -->
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-[#0089A7] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div id="gramMainSentence" class="text-lg sm:text-2xl font-extrabold text-[#FBBF24]">
+              I LIKE FISHING.
+            </div>
+            <div id="gramShortAnswerTip" class="text-xs sm:text-sm font-bold text-sky-100 mt-1">
+              RULE: SUBJECT + LIKE + VERB-ING!
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="speakGrammarBuilder()"
+            class="px-4 py-3 rounded-xl bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs font-extrabold shrink-0"
+          >
+            SAY IT LOUD 🔊
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         STAGE 04 (data-stage="3"): COMIC STORY — BY THE RIVER & CHESS CLUB!
+         ======================================================= -->
+    <section data-stage="3" class="stage hidden">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold tracking-wider mb-1.5">
+            STAGE 04 · ILLUSTRATED COMIC
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">
+            BY THE RIVER &amp; CHESS CLUB! 🎣♟️
+          </h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">
+            TAP EACH PANEL TO HEAR THE CONVERSATION!
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="playHobbiesComic()"
+          class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-amber-500 text-white text-xs sm:text-sm font-extrabold shadow-md hover:opacity-95 transition flex items-center gap-2 self-start sm:self-auto"
+        >
+          <i data-lucide="play-circle" class="w-4 h-4"></i>
+          <span>PLAY FULL COMIC</span>
+        </button>
+      </div>
+
+      <!-- 4 Comic Panels -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <!-- Panel 1 -->
+        <div onclick="speakText('I LIKE FISHING! DO YOU LIKE FISHING?')" class="cursor-pointer group rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 hover:border-amber-500 shadow-lg overflow-hidden flex flex-col justify-between transition">
+          <div class="bg-sky-100 dark:bg-sky-950/60 p-4 text-center relative">
+            <span class="absolute top-3 left-3 w-7 h-7 rounded-full bg-[#002B5C] text-white text-xs font-extrabold flex items-center justify-center">1</span>
+            <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-white/85 dark:bg-black/30 text-[#002B5C] dark:text-amber-300 text-[10px] font-extrabold flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3 h-3"></i> LISTEN
+            </span>
+            <div class="text-6xl my-3 group-hover:scale-110 transition-transform">👦🎣🌊</div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <div class="text-[11px] font-extrabold text-sky-600 dark:text-sky-400">SAM BY THE RIVER</div>
+            <p class="text-xs sm:text-sm font-extrabold leading-snug">
+              “I <span class="text-emerald-600 dark:text-emerald-300">LIKE FISHING</span>! <span class="text-sky-600 dark:text-sky-300">DO YOU LIKE FISHING</span>?”
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 2 -->
+        <div onclick="speakText('NO, I DON\'T! I DON\'T LIKE FISHING, BUT I LIKE READING!')" class="cursor-pointer group rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 hover:border-amber-500 shadow-lg overflow-hidden flex flex-col justify-between transition">
+          <div class="bg-amber-100 dark:bg-amber-950/50 p-4 text-center relative">
+            <span class="absolute top-3 left-3 w-7 h-7 rounded-full bg-[#002B5C] text-white text-xs font-extrabold flex items-center justify-center">2</span>
+            <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-white/85 dark:bg-black/30 text-[#002B5C] dark:text-amber-300 text-[10px] font-extrabold flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3 h-3"></i> LISTEN
+            </span>
+            <div class="text-6xl my-3 group-hover:scale-110 transition-transform">👧📖❌</div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <div class="text-[11px] font-extrabold text-pink-600 dark:text-pink-400">CLAIRE</div>
+            <p class="text-xs sm:text-sm font-extrabold leading-snug">
+              “<span class="text-rose-600 dark:text-rose-400">NO, I DON'T!</span> I <span class="text-rose-600 dark:text-rose-400">DON'T LIKE</span> FISHING, BUT I LIKE READING!”
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 3 -->
+        <div onclick="speakText('DOES HE LIKE PLAYING CHESS? YES, HE DOES! HE LOVES CHESS!')" class="cursor-pointer group rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 hover:border-amber-500 shadow-lg overflow-hidden flex flex-col justify-between transition">
+          <div class="bg-emerald-100 dark:bg-emerald-950/50 p-4 text-center relative">
+            <span class="absolute top-3 left-3 w-7 h-7 rounded-full bg-[#002B5C] text-white text-xs font-extrabold flex items-center justify-center">3</span>
+            <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-white/85 dark:bg-black/30 text-[#002B5C] dark:text-amber-300 text-[10px] font-extrabold flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3 h-3"></i> LISTEN
+            </span>
+            <div class="text-6xl my-3 group-hover:scale-110 transition-transform">♟️✅👦</div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <div class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">CHESS QUESTION</div>
+            <p class="text-xs sm:text-sm font-extrabold leading-snug">
+              “<span class="text-amber-600 dark:text-amber-300">DOES HE LIKE</span> PLAYING CHESS?”<br/>
+              “<span class="text-emerald-600 dark:text-emerald-300">YES, HE DOES!</span>”
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 4 -->
+        <div onclick="speakText('HE DOESN\'T LIKE SKATEBOARDING! NO, HE DOESN\'T!')" class="cursor-pointer group rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 hover:border-amber-500 shadow-lg overflow-hidden flex flex-col justify-between transition">
+          <div class="bg-orange-100 dark:bg-orange-950/50 p-4 text-center relative">
+            <span class="absolute top-3 left-3 w-7 h-7 rounded-full bg-[#002B5C] text-white text-xs font-extrabold flex items-center justify-center">4</span>
+            <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-white/85 dark:bg-black/30 text-[#002B5C] dark:text-amber-300 text-[10px] font-extrabold flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3 h-3"></i> LISTEN
+            </span>
+            <div class="text-6xl my-3 group-hover:scale-110 transition-transform">🛹❌👦</div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <div class="text-[11px] font-extrabold text-orange-600 dark:text-orange-400">SKATEBOARDING</div>
+            <p class="text-xs sm:text-sm font-extrabold leading-snug">
+              “HE <span class="text-rose-600 dark:text-rose-400">DOESN'T LIKE</span> SKATEBOARDING! <span class="text-rose-600 dark:text-rose-400">NO, HE DOESN'T!</span>”
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comic Comprehension Check -->
+      <div class="rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 shadow-xl p-5 sm:p-6">
+        <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300 tracking-wider mb-3">
+          🧠 STORY CHECK — PICK THE RIGHT SHORT ANSWER!
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/50">
+            <p class="text-xs sm:text-sm font-extrabold mb-3">1. DOES SAM LIKE PLAYING CHESS? ♟️</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="checkComicAnswer(1, 'YES', this)" class="p-3 rounded-xl bg-white dark:bg-[#0F1E36] border border-amber-300/60 hover:border-amber-500 text-xs font-extrabold transition">
+                YES, HE DOES.
+              </button>
+              <button type="button" onclick="checkComicAnswer(1, 'NO', this)" class="p-3 rounded-xl bg-white dark:bg-[#0F1E36] border border-amber-300/60 hover:border-amber-500 text-xs font-extrabold transition">
+                NO, HE DOESN'T.
+              </button>
+            </div>
+            <p id="comicFb1" class="text-xs font-extrabold mt-2 hidden"></p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/50">
+            <p class="text-xs sm:text-sm font-extrabold mb-3">2. DOES SAM LIKE SKATEBOARDING? 🛹</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="checkComicAnswer(2, 'YES', this)" class="p-3 rounded-xl bg-white dark:bg-[#0F1E36] border border-amber-300/60 hover:border-amber-500 text-xs font-extrabold transition">
+                YES, HE DOES.
+              </button>
+              <button type="button" onclick="checkComicAnswer(2, 'NO', this)" class="p-3 rounded-xl bg-white dark:bg-[#0F1E36] border border-amber-300/60 hover:border-amber-500 text-xs font-extrabold transition">
+                NO, HE DOESN'T.
+              </button>
+            </div>
+            <p id="comicFb2" class="text-xs font-extrabold mt-2 hidden"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         STAGE 05 (data-stage="4"): SPOT THE GRAMMAR TRAP!
+         ======================================================= -->
+    <section data-stage="4" class="stage hidden max-w-4xl mx-auto w-full">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold tracking-wider mb-1.5">
+            STAGE 05 · GRAMMAR DETECTIVE
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">
+            SPOT THE GRAMMAR TRAP! 🕵️‍♂️⚡
+          </h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">
+            FIND THE CORRECT SENTENCE FOR AGES 8–9 AND EARN STARS!
+          </p>
+        </div>
+
+        <span class="px-3.5 py-1.5 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold">
+          ⭐ TRAP SCORE: <span id="trapScore">0</span> / 5
+        </span>
+      </div>
+
+      <div class="rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 shadow-xl p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-5">
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold">
+            CASE <span id="trapCaseNum">1</span> OF 5
+          </span>
+          <span id="trapHintBadge" class="text-xs font-extrabold text-sky-600 dark:text-sky-300">
+            WATCH THE VERB AFTER DOES!
+          </span>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border-2 border-amber-300/70 text-center mb-6">
+          <div id="trapVisualIcon" class="text-5xl mb-2 float-slow inline-block">♟️</div>
+          <h3 id="trapPromptTitle" class="text-base sm:text-xl font-extrabold text-[#002B5C] dark:text-white">
+            WHICH QUESTION IS 100% CORRECT?
+          </h3>
+        </div>
+
+        <div id="trapChoicesGrid" class="grid grid-cols-1 gap-3 max-w-2xl mx-auto">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="trapFeedbackBox" class="mt-6 p-4 rounded-2xl bg-slate-50 dark:bg-[#081224] border border-amber-300/50 text-center hidden">
+          <p id="trapFeedbackMsg" class="text-xs sm:text-sm font-extrabold mb-3"></p>
+          <button
+            type="button"
+            onclick="nextTrapCase()"
+            class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-amber-500 text-white text-xs sm:text-sm font-extrabold shadow transition"
+          >
+            NEXT CASE →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         STAGE 06 (data-stage="5"): SENTENCE & QUESTION TILE BUILDER
+         ======================================================= -->
+    <section data-stage="5" class="stage hidden max-w-4xl mx-auto w-full">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold tracking-wider mb-1.5">
+            STAGE 06 · TILE BUILDER
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">
+            BUILD THE HOBBY SENTENCE! 🧩
+          </h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">
+            TAP THE WORD TILES IN ORDER TO BUILD EACH SENTENCE OR QUESTION!
+          </p>
+        </div>
+
+        <span class="px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold">
+          PUZZLE <span id="tilePuzzleNum">1</span> OF 4
+        </span>
+      </div>
+
+      <div class="rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 shadow-xl p-6 sm:p-8 space-y-6">
+        <!-- Target Clue -->
+        <div class="p-4 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/70 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="tileClueEmoji" class="text-4xl">🎣</span>
+            <div>
+              <div class="text-[11px] font-extrabold text-amber-700 dark:text-amber-300">TARGET MEANING:</div>
+              <div id="tileClueText" class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white">
+                NEGATIVE FOR "I" + FISHING
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="speakCurrentTileTarget()"
+            class="px-3.5 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold flex items-center gap-1.5 shrink-0"
+          >
+            <i data-lucide="volume-2" class="w-4 h-4"></i> HINT
+          </button>
+        </div>
+
+        <!-- Built Sentence Tray -->
+        <div>
+          <div class="text-[11px] font-extrabold text-slate-500 mb-2">YOUR SENTENCE TRAY:</div>
+          <div id="tileTray" class="min-h-[62px] p-3.5 rounded-2xl bg-slate-100 dark:bg-[#081224] border-2 border-dashed border-[#002B5C]/40 dark:border-amber-400/30 flex flex-wrap items-center gap-2">
+            <!-- Selected tiles appear here -->
+          </div>
+        </div>
+
+        <!-- Available Scrambled Tiles -->
+        <div>
+          <div class="text-[11px] font-extrabold text-slate-500 mb-2">TAP TILES BELOW:</div>
+          <div id="tileBank" class="flex flex-wrap gap-2.5">
+            <!-- Scrambled tiles appear here -->
+          </div>
+        </div>
+
+        <!-- Action Buttons & Feedback -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onclick="checkTileSentence()"
+              class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-amber-500 text-white text-xs sm:text-sm font-extrabold shadow transition"
+            >
+              CHECK SENTENCE ✓
+            </button>
+            <button
+              type="button"
+              onclick="resetTilePuzzle()"
+              class="px-4 py-3 rounded-2xl border border-slate-300 dark:border-white/20 text-xs font-extrabold hover:bg-amber-400/15 transition"
+            >
+              CLEAR
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextTilePuzzle()"
+            class="px-5 py-3 rounded-2xl bg-[#002B5C] hover:bg-amber-500 hover:text-[#002B5C] text-white text-xs font-extrabold transition"
+          >
+            NEXT PUZZLE →
+          </button>
+        </div>
+
+        <p id="tileFeedback" class="text-xs sm:text-sm font-extrabold hidden"></p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         STAGE 07 (data-stage="6"): SPEAKING STUDIO
+         ======================================================= -->
+    <section data-stage="6" class="stage hidden">
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold tracking-wider mb-1.5">
+          STAGE 07 · SPEAKING CHALLENGE
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">
+          SPEAKING STUDIO — SAY IT OUT LOUD! 🎤
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left 8 Cols: 3 Challenge Cards -->
+        <div class="lg:col-span-8 space-y-4">
+          <!-- Challenge 1 -->
+          <div class="rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 shadow-lg p-5 flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-20 h-20 rounded-3xl bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-5xl shrink-0">
+              🎣
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">CHALLENGE 01 · ABOUT YOU (I)</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white">
+                SAY WHAT YOU LIKE &amp; DON'T LIKE!
+              </h3>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-700 dark:text-amber-300 mt-1">
+                MODEL: “I LIKE READING. I DON'T LIKE FISHING.”
+              </p>
+            </div>
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <button type="button" onclick="speakText('I LIKE READING. I DON\'T LIKE FISHING.')" class="px-3.5 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> LISTEN
+              </button>
+              <button type="button" onclick="completeSpeakingChallenge(1, this)" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+                ✓ DONE!
+              </button>
+            </div>
+          </div>
+
+          <!-- Challenge 2 -->
+          <div class="rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 shadow-lg p-5 flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-20 h-20 rounded-3xl bg-sky-100 dark:bg-sky-950/60 flex items-center justify-center text-5xl shrink-0">
+              ♟️
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <span class="text-[11px] font-extrabold text-sky-600 dark:text-sky-400">CHALLENGE 02 · ASK A FRIEND (DO YOU LIKE...?)</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white">
+                ASK &amp; GIVE A SHORT ANSWER!
+              </h3>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-700 dark:text-amber-300 mt-1">
+                MODEL: “DO YOU LIKE PLAYING CHESS?” — “YES, I DO. / NO, I DON'T.”
+              </p>
+            </div>
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <button type="button" onclick="speakText('DO YOU LIKE PLAYING CHESS? YES, I DO. NO, I DON\'T.')" class="px-3.5 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> LISTEN
+              </button>
+              <button type="button" onclick="completeSpeakingChallenge(2, this)" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+                ✓ DONE!
+              </button>
+            </div>
+          </div>
+
+          <!-- Challenge 3 -->
+          <div class="rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 shadow-lg p-5 flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-20 h-20 rounded-3xl bg-amber-100 dark:bg-amber-950/60 flex items-center justify-center text-5xl shrink-0">
+              🛹
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <span class="text-[11px] font-extrabold text-amber-600 dark:text-amber-400">CHALLENGE 03 · TALK ABOUT A FRIEND (HE / SHE)</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white">
+                USE DOESN'T LIKE &amp; DOES HE/SHE LIKE...?
+              </h3>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-700 dark:text-amber-300 mt-1">
+                MODEL: “HE DOESN'T LIKE SKATEBOARDING.” — “DOES SHE LIKE PAINTING?”
+              </p>
+            </div>
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <button type="button" onclick="speakText('HE DOESN\'T LIKE SKATEBOARDING. DOES SHE LIKE PAINTING? YES, SHE DOES.')" class="px-3.5 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> LISTEN
+              </button>
+              <button type="button" onclick="completeSpeakingChallenge(3, this)" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+                ✓ DONE!
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Speaking Practice Recorder Booth -->
+        <div class="lg:col-span-4 rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 shadow-xl p-6 flex flex-col items-center justify-between text-center gap-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold">
+              SPEAKING BOOTH 🎙️
+            </span>
+            <h3 class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-3">
+              PRACTICE OUT LOUD!
+            </h3>
+            <p class="text-xs font-bold text-slate-500 dark:text-slate-300 mt-1">
+              TAP THE MIC BUTTON WHILE SPEAKING YOUR SENTENCES!
+            </p>
+          </div>
+
+          <div>
+            <button
+              id="btnHobbyMic"
+              type="button"
+              onclick="toggleHobbyMic()"
+              class="relative w-24 h-24 rounded-full bg-gradient-to-br from-[#002B5C] via-[#005A8D] to-[#FBBF24] text-white flex items-center justify-center shadow-2xl hover:scale-105 transition"
+              aria-label="SPEAKING MICROPHONE"
+            >
+              <i data-lucide="mic" class="w-10 h-10"></i>
+            </button>
+            <p id="hobbyMicLabel" class="text-xs font-extrabold text-[#002B5C] dark:text-amber-300 mt-3">
+              TAP MIC TO START!
+            </p>
+          </div>
+
+          <div class="w-full p-4 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/60">
+            <div class="text-[11px] font-extrabold text-slate-500">CHALLENGES COMPLETED</div>
+            <div class="text-2xl font-extrabold text-[#002B5C] dark:text-white mt-0.5">
+              <span id="speakingChallengeCount">0</span> / 3 🌟
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         STAGE 08 (data-stage="7"): MY HOBBY PROFILE CARD!
+         ======================================================= -->
+    <section data-stage="7" class="stage hidden max-w-5xl mx-auto w-full">
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold tracking-wider mb-1.5">
+          STAGE 08 · MY HOBBY PROFILE CARD
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">
+          MY HOBBY PROFILE BADGE! 🏆
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left 5 Cols: Profile Controls -->
+        <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 shadow-xl p-6 space-y-4">
+          <div>
+            <label for="profileNameInput" class="block text-xs font-extrabold text-[#002B5C] dark:text-amber-300 mb-1">
+              1. YOUR NAME ✏️
+            </label>
+            <input
+              id="profileNameInput"
+              type="text"
+              placeholder="LEO"
+              oninput="updateHobbyProfileCard()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/70 text-sm font-extrabold uppercase focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
+            />
+          </div>
+
+          <div>
+            <label for="profileLikeSelect" class="block text-xs font-extrabold text-[#002B5C] dark:text-amber-300 mb-1">
+              2. HOBBY I LIKE (+ -ING) ⭐
+            </label>
+            <select
+              id="profileLikeSelect"
+              onchange="updateHobbyProfileCard()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/70 text-sm font-extrabold uppercase focus:outline-none"
+            ></select>
+          </div>
+
+          <div>
+            <label for="profileDislikeSelect" class="block text-xs font-extrabold text-[#002B5C] dark:text-amber-300 mb-1">
+              3. HOBBY I DON'T LIKE (- -ING) ❌
+            </label>
+            <select
+              id="profileDislikeSelect"
+              onchange="updateHobbyProfileCard()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/70 text-sm font-extrabold uppercase focus:outline-none"
+            ></select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="profileFriendName" class="block text-xs font-extrabold text-[#002B5C] dark:text-amber-300 mb-1">
+                4. FRIEND'S NAME 🧒
+              </label>
+              <input
+                id="profileFriendName"
+                type="text"
+                placeholder="MIA"
+                oninput="updateHobbyProfileCard()"
+                class="w-full px-3 py-2 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/70 text-xs font-extrabold uppercase focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="profileFriendPronoun" class="block text-xs font-extrabold text-[#002B5C] dark:text-amber-300 mb-1">
+                HE / SHE
+              </label>
+              <select
+                id="profileFriendPronoun"
+                onchange="updateHobbyProfileCard()"
+                class="w-full px-3 py-2 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/70 text-xs font-extrabold uppercase focus:outline-none"
+              >
+                <option value="SHE">SHE</option>
+                <option value="HE">HE</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="profileFriendDislikeSelect" class="block text-xs font-extrabold text-[#002B5C] dark:text-amber-300 mb-1">
+              5. FRIEND DOESN'T LIKE... 🚫
+            </label>
+            <select
+              id="profileFriendDislikeSelect"
+              onchange="updateHobbyProfileCard()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/70 text-sm font-extrabold uppercase focus:outline-none"
+            ></select>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Live Illustrated Hobby Profile Badge -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden bg-gradient-to-br from-[#002B5C] via-[#005A8D] to-[#0089A7] text-white border-[3px] border-[#FBBF24] shadow-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between">
+            <span class="px-3.5 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold tracking-wider">
+              PROVO LAB KIDS · HOBBY PROFILE CARD
+            </span>
+            <span class="text-3xl">🏅</span>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20 space-y-3">
+            <h3 id="cardProfileTitle" class="text-2xl sm:text-3xl font-extrabold text-[#FBBF24]">
+              HI! I'M LEO!
+            </h3>
+            <p id="cardProfileLike" class="text-sm sm:text-lg font-extrabold">
+              ✅ I LIKE PLAYING CHESS!
+            </p>
+            <p id="cardProfileDislike" class="text-sm sm:text-lg font-extrabold">
+              ❌ I DON'T LIKE FISHING!
+            </p>
+            <p id="cardProfileFriend" class="text-sm sm:text-lg font-extrabold text-sky-200">
+              🧒 MIA: SHE DOESN'T LIKE SKATEBOARDING!
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="speakHobbyProfileCard()"
+              class="px-5 py-3.5 rounded-2xl bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2"
+            >
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+              <span>READ MY PROFILE ALOUD!</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="finishHobbyLesson()"
+              class="px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2"
+            >
+              <i data-lucide="award" class="w-4 h-4"></i>
+              <span>FINISH LESSON (+5 ⭐)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER NAVIGATION
+       ========================================================= -->
+  <footer class="border-t border-amber-300/50 dark:border-white/10 bg-white dark:bg-[#081224] py-4 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <button
+        id="btnPrev"
+        type="button"
+        onclick="prevStage()"
+        class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 hover:bg-amber-400/15 disabled:opacity-40 disabled:pointer-events-none text-xs font-extrabold transition flex items-center gap-1.5"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>PREVIOUS</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-600 dark:text-slate-300">
+          01 / 08
+        </span>
+      </div>
+
+      <button
+        id="btnNext"
+        type="button"
+        onclick="nextStage()"
+        class="px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-amber-500 hover:text-[#002B5C] disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow-md"
+      >
+        <span>NEXT</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & HOBBIES + -ING CURRICULUM DATA
+       ========================================================= -->
+  <script>
+    const HOBBIES_DATA = [
+      { id: "fishing", name: "FISHING", baseVerb: "FISH", suffix: "ING", emoji: "🎣", badgeBg: "bg-sky-500", tint: "from-sky-100 to-cyan-50 dark:from-sky-950/60 dark:to-cyan-950/40", sample: "I LIKE FISHING BY THE RIVER." },
+      { id: "reading", name: "READING", baseVerb: "READ", suffix: "ING", emoji: "📖", badgeBg: "bg-indigo-500", tint: "from-indigo-100 to-blue-50 dark:from-indigo-950/60 dark:to-blue-950/40", sample: "I LIKE READING ADVENTURE BOOKS." },
+      { id: "chess", name: "PLAYING CHESS", baseVerb: "PLAY CHESS", suffix: "PLAYING CHESS", emoji: "♟️", badgeBg: "bg-amber-500", tint: "from-amber-100 to-yellow-50 dark:from-amber-950/60 dark:to-yellow-950/40", sample: "DO YOU LIKE PLAYING CHESS?" },
+      { id: "skateboarding", name: "SKATEBOARDING", baseVerb: "SKATEBOARD", suffix: "ING", emoji: "🛹", badgeBg: "bg-orange-500", tint: "from-orange-100 to-amber-50 dark:from-orange-950/60 dark:to-amber-950/40", sample: "HE DOESN'T LIKE SKATEBOARDING." },
+      { id: "painting", name: "PAINTING", baseVerb: "PAINT", suffix: "ING", emoji: "🎨", badgeBg: "bg-pink-500", tint: "from-pink-100 to-rose-50 dark:from-pink-950/60 dark:to-rose-950/40", sample: "SHE LIKES PAINTING COLORFUL PICTURES." },
+      { id: "coding", name: "CODING", baseVerb: "CODE", suffix: "ING", emoji: "💻", badgeBg: "bg-violet-500", tint: "from-violet-100 to-purple-50 dark:from-violet-950/60 dark:to-purple-950/40", sample: "WE LIKE CODING FUN GAMES." },
+      { id: "cycling", name: "CYCLING", baseVerb: "CYCLE", suffix: "ING", emoji: "🚴", badgeBg: "bg-emerald-500", tint: "from-emerald-100 to-green-50 dark:from-emerald-950/60 dark:to-green-950/40", sample: "THEY LIKE CYCLING IN THE PARK." },
+      { id: "singing", name: "SINGING", baseVerb: "SING", suffix: "ING", emoji: "🎤", badgeBg: "bg-rose-500", tint: "from-rose-100 to-pink-50 dark:from-rose-950/60 dark:to-pink-950/40", sample: "DOES SHE LIKE SINGING SONGS?" },
+      { id: "baking", name: "BAKING", baseVerb: "BAKE", suffix: "ING", emoji: "🧁", badgeBg: "bg-amber-600", tint: "from-yellow-100 to-orange-50 dark:from-yellow-950/60 dark:to-orange-950/40", sample: "I LIKE BAKING CUPCAKES." },
+      { id: "swimming", name: "SWIMMING", baseVerb: "SWIM", suffix: "MING", emoji: "🏊", badgeBg: "bg-teal-500", tint: "from-teal-100 to-sky-50 dark:from-teal-950/60 dark:to-sky-950/40", sample: "HE LIKES SWIMMING IN SUMMER." }
+    ];
+
+    const STAGE_TITLES = [
+      "01 · WELCOME!",
+      "02 · 10 HOBBIES",
+      "03 · GRAMMAR LAB",
+      "04 · COMIC STORY",
+      "05 · TRAP DETECTIVE",
+      "06 · TILE BUILDER",
+      "07 · SPEAKING STUDIO",
+      "08 · MY PROFILE"
+    ];
+
+    let currentStage = 0;
+    const totalStages = 8;
+    let starsEarned = 0;
+    const awardedKeys = new Set();
+
+    function addStar(key, amount = 1) {
+      if (awardedKeys.has(key)) return;
+      awardedKeys.add(key);
+      starsEarned += amount;
+      const badge = document.getElementById("starCountBadge");
+      badge.textContent = starsEarned;
+      badge.parentElement.classList.add("pop-bounce");
+      setTimeout(() => badge.parentElement.classList.remove("pop-bounce"), 400);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("AUDIO: " + text.toUpperCase());
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.9;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = msg.toUpperCase();
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add("hidden"), 3200);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("provo_kids_hobbies_theme");
+      if (saved === "dark") document.documentElement.classList.add("dark");
+      updateThemeIcons();
+
+      document.getElementById("btnThemeToggle").addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        localStorage.setItem("provo_kids_hobbies_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+        updateThemeIcons();
+      });
+    }
+
+    function updateThemeIcons() {
+      const isDark = document.documentElement.classList.contains("dark");
+      document.getElementById("themeIconSun").classList.toggle("hidden", !isDark);
+      document.getElementById("themeIconMoon").classList.toggle("hidden", isDark);
+    }
+
+    function buildStagePills() {
+      const nav = document.getElementById("stagePills");
+      nav.innerHTML = "";
+      for (let i = 0; i < totalStages; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(i + 1).padStart(2, "0");
+        btn.title = STAGE_TITLES[i];
+        btn.onclick = () => goToStage(i);
+        nav.appendChild(btn);
+      }
+    }
+
+    function goToStage(index) {
+      if (index < 0 || index >= totalStages) return;
+      currentStage = index;
+
+      document.querySelectorAll(".stage").forEach((sec, idx) => {
+        if (idx === currentStage) {
+          sec.classList.remove("hidden");
+          sec.classList.remove("stage-anim");
+          void sec.offsetWidth;
+          sec.classList.add("stage-anim");
+        } else {
+          sec.classList.add("hidden");
+        }
+      });
+
+      document.getElementById("stageTitleHeader").textContent = STAGE_TITLES[currentStage];
+      document.getElementById("stageProgress").style.width = (((currentStage + 1) / totalStages) * 100) + "%";
+
+      document.querySelectorAll("#stagePills button").forEach((btn, idx) => {
+        if (idx === currentStage) {
+          btn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#FBBF24] text-[#002B5C] shadow-sm transition shrink-0";
+        } else {
+          btn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-white/75 hover:bg-white/10 transition shrink-0";
+        }
+      });
+
+      document.getElementById("stageCounter").textContent =
+        String(currentStage + 1).padStart(2, "0") + " / " + String(totalStages).padStart(2, "0");
+      document.getElementById("btnPrev").disabled = currentStage === 0;
+      document.getElementById("btnNext").disabled = currentStage === totalStages - 1;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nextStage() { goToStage(currentStage + 1); }
+    function prevStage() { goToStage(currentStage - 1); }
+
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (currentStage === 1 && hobbyViewMode === "CARD") {
+        if (e.key === "ArrowRight") { nextHobbyCard(); return; }
+        if (e.key === "ArrowLeft") { prevHobbyCard(); return; }
+      }
+      if (e.key === "ArrowRight") nextStage();
+      if (e.key === "ArrowLeft") prevStage();
+    });
+
+    // STAGE 01: WARM-UP POLL
+    function answerWarmupPoll(phrase) {
+      document.getElementById("warmupPollResult").textContent = "AWESOME ANSWER: “" + phrase + "”";
+      speakText(phrase);
+      addStar("warmup_poll", 1);
+    }
+
+    // STAGE 02: HOBBY EXPLORER (CARD BY CARD BY DEFAULT + GRID VIEW)
+    let hobbyViewMode = "CARD";
+    let currentHobbyIdx = 0;
+
+    function setHobbyViewMode(mode) {
+      hobbyViewMode = mode;
+      const isCard = mode === "CARD";
+      document.getElementById("hobbyCardMode").classList.toggle("hidden", !isCard);
+      document.getElementById("hobbyGridMode").classList.toggle("hidden", isCard);
+
+      document.getElementById("btnHobbyCardView").className = isCard
+        ? "px-4 py-2 rounded-xl bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold flex items-center gap-1.5 transition"
+        : "px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-amber-400/15 text-xs font-extrabold flex items-center gap-1.5 transition";
+
+      document.getElementById("btnHobbyGridView").className = !isCard
+        ? "px-4 py-2 rounded-xl bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold flex items-center gap-1.5 transition"
+        : "px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-amber-400/15 text-xs font-extrabold flex items-center gap-1.5 transition";
+
+      if (isCard) {
+        renderHobbyCard();
+      } else {
+        renderHobbyGrid();
+      }
+      lucide.createIcons();
+    }
+
+    function renderHobbyCard() {
+      const h = HOBBIES_DATA[currentHobbyIdx];
+      const box = document.getElementById("hobbySingleCardBox");
+      box.innerHTML = `
+        <div class="bg-gradient-to-br ${h.tint} p-6 sm:p-8 text-center">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3.5 py-1 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold">
+              HOBBY ${String(currentHobbyIdx + 1).padStart(2, "0")} / 10
+            </span>
+            <span class="px-3.5 py-1 rounded-full ${h.badgeBg} text-white text-xs font-extrabold shadow">
+              ENDS WITH -ING
+            </span>
+          </div>
+          <div class="text-7xl sm:text-8xl my-4 float-slow inline-block">${h.emoji}</div>
+        </div>
+
+        <div class="p-6 sm:p-8 text-center space-y-3">
+          <h3 class="text-3xl sm:text-5xl font-extrabold text-[#002B5C] dark:text-white tracking-tight">
+            ${h.name}
+          </h3>
+          <div class="inline-block px-4 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-extrabold">
+            BASE VERB: ${h.baseVerb} ➔ ${h.name}
+          </div>
+          <p class="text-sm sm:text-lg font-extrabold text-slate-700 dark:text-slate-200 pt-1">
+            “${h.sample}”
+          </p>
+
+          <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onclick="speakText('${h.name}! ${h.sample}'); addStar('hobby_' + '${h.id}', 1);"
+              class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-amber-500 hover:opacity-95 text-white text-sm font-extrabold shadow-lg inline-flex items-center gap-2 transition"
+            >
+              <i data-lucide="volume-2" class="w-5 h-5"></i>
+              <span>LISTEN</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      const dots = document.getElementById("hobbyCardDots");
+      dots.innerHTML = "";
+      HOBBIES_DATA.forEach((item, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.textContent = idx + 1;
+        dot.title = item.name;
+        dot.className = idx === currentHobbyIdx
+          ? `w-8 h-8 rounded-full ${item.badgeBg} text-white text-xs font-extrabold shadow-md scale-110 transition`
+          : "w-7 h-7 rounded-full bg-white dark:bg-[#0F1E36] border border-amber-300/70 text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-amber-400/20 transition";
+        dot.onclick = () => {
+          currentHobbyIdx = idx;
+          renderHobbyCard();
+          speakText(item.name);
+          addStar("hobby_" + item.id, 1);
+        };
+        dots.appendChild(dot);
+      });
+
+      lucide.createIcons();
+    }
+
+    function nextHobbyCard() {
+      currentHobbyIdx = (currentHobbyIdx + 1) % HOBBIES_DATA.length;
+      renderHobbyCard();
+      speakText(HOBBIES_DATA[currentHobbyIdx].name);
+      addStar("hobby_" + HOBBIES_DATA[currentHobbyIdx].id, 1);
+    }
+
+    function prevHobbyCard() {
+      currentHobbyIdx = (currentHobbyIdx - 1 + HOBBIES_DATA.length) % HOBBIES_DATA.length;
+      renderHobbyCard();
+      speakText(HOBBIES_DATA[currentHobbyIdx].name);
+      addStar("hobby_" + HOBBIES_DATA[currentHobbyIdx].id, 1);
+    }
+
+    function renderHobbyGrid() {
+      const grid = document.getElementById("hobbyGridMode");
+      grid.innerHTML = "";
+      HOBBIES_DATA.forEach((h, idx) => {
+        const card = document.createElement("div");
+        card.className = "rounded-3xl bg-white dark:bg-[#0F1E36] border-[1.5px] border-amber-300/70 dark:border-amber-400/25 hover:border-amber-500 shadow-lg overflow-hidden flex flex-col justify-between cursor-pointer group transition";
+        card.onclick = () => {
+          speakText(`${h.name}! ${h.sample}`);
+          addStar("hobby_" + h.id, 1);
+        };
+        card.innerHTML = `
+          <div>
+            <div class="bg-gradient-to-br ${h.tint} p-4 text-center relative">
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#002B5C] text-[#FBBF24] text-[10px] font-extrabold">
+                #${String(idx + 1).padStart(2, "0")}
+              </span>
+              <div class="text-5xl my-2 group-hover:scale-110 transition-transform inline-block">${h.emoji}</div>
+            </div>
+            <div class="p-3.5 text-center">
+              <h3 class="text-base font-extrabold text-[#002B5C] dark:text-white">${h.name}</h3>
+              <p class="text-[11px] font-bold text-slate-500 dark:text-slate-300 mt-1">${h.sample}</p>
+            </div>
+          </div>
+          <div class="px-3.5 pb-3.5 flex gap-1.5">
+            <div class="flex-1 py-2 rounded-xl bg-[#002B5C] group-hover:bg-amber-500 group-hover:text-[#002B5C] text-white text-[11px] font-extrabold flex items-center justify-center gap-1 transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> LISTEN
+            </div>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); currentHobbyIdx = ${idx}; setHobbyViewMode('CARD'); speakText('${h.name}');"
+              class="p-2 rounded-xl bg-amber-400/20 hover:bg-amber-400 text-[#002B5C] dark:text-amber-300 dark:hover:text-[#002B5C] transition"
+              title="OPEN BIG CARD"
+            >
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // STAGE 03: GRAMMAR MACHINE
+    const GRAMMAR_SUBJECTS = ["I", "YOU", "WE", "THEY", "HE", "SHE"];
+    let selectedGramSubject = "I";
+    let selectedGramType = "POS";
+
+    function initGrammarBuilder() {
+      const subjWrap = document.getElementById("gramSubjectBtns");
+      subjWrap.innerHTML = "";
+      GRAMMAR_SUBJECTS.forEach((subj) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.gsubj = subj;
+        btn.textContent = subj;
+        btn.className = subj === selectedGramSubject
+          ? "gram-subj-btn py-2.5 px-2 rounded-xl bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold transition"
+          : "gram-subj-btn py-2.5 px-2 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/60 text-xs font-extrabold transition";
+        btn.onclick = () => {
+          selectedGramSubject = subj;
+          document.querySelectorAll(".gram-subj-btn").forEach((b) => {
+            b.className = b.dataset.gsubj === subj
+              ? "gram-subj-btn py-2.5 px-2 rounded-xl bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold transition"
+              : "gram-subj-btn py-2.5 px-2 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/60 text-xs font-extrabold transition";
+          });
+          updateGrammarBuilder();
+          speakGrammarBuilder();
+          addStar("gram_builder", 1);
+        };
+        subjWrap.appendChild(btn);
+      });
+
+      const sel = document.getElementById("gramHobbySelect");
+      HOBBIES_DATA.forEach((h) => {
+        sel.add(new Option(`${h.emoji} ${h.name}`, h.name));
+      });
+      updateGrammarBuilder();
+    }
+
+    function setGrammarType(type) {
+      selectedGramType = type;
+      document.querySelectorAll(".gram-type-btn").forEach((b) => {
+        if (b.dataset.gtype === type) {
+          b.className = "gram-type-btn py-2.5 px-2 rounded-xl bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold transition";
+        } else {
+          b.className = "gram-type-btn py-2.5 px-2 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border border-amber-300/60 text-xs font-extrabold transition";
+        }
+      });
+      updateGrammarBuilder();
+      speakGrammarBuilder();
+      addStar("gram_builder", 1);
+    }
+
+    function buildGrammarPhrase() {
+      const hobby = document.getElementById("gramHobbySelect").value;
+      const isThirdSingular = ["HE", "SHE", "IT"].includes(selectedGramSubject);
+
+      if (selectedGramType === "POS") {
+        const verb = isThirdSingular ? "LIKES" : "LIKE";
+        return {
+          sentence: `${selectedGramSubject} ${verb} ${hobby}.`,
+          tip: isThirdSingular
+            ? `RULE: ${selectedGramSubject} + LIKES + ${hobby} (-ING).`
+            : `RULE: ${selectedGramSubject} + LIKE + ${hobby} (-ING).`
+        };
+      }
+
+      if (selectedGramType === "NEG") {
+        const negAux = isThirdSingular ? "DOESN'T LIKE" : "DON'T LIKE";
+        return {
+          sentence: `${selectedGramSubject} ${negAux} ${hobby}.`,
+          tip: isThirdSingular
+            ? `RULE: ${selectedGramSubject} + DOESN'T LIKE + ${hobby} (-ING).`
+            : `RULE: ${selectedGramSubject} + DON'T LIKE + ${hobby} (-ING).`
+        };
+      }
+
+      const aux = isThirdSingular ? "DOES" : "DO";
+      const subjLower = selectedGramSubject === "I" ? "YOU" : selectedGramSubject;
+      const shortYes = selectedGramSubject === "I" ? "YES, I DO." : `YES, ${selectedGramSubject} ${isThirdSingular ? "DOES" : "DO"}.`;
+      const shortNo = selectedGramSubject === "I" ? "NO, I DON'T." : `NO, ${selectedGramSubject} ${isThirdSingular ? "DOESN'T" : "DON'T"}.`;
+
+      return {
+        sentence: `${aux} ${subjLower} LIKE ${hobby}?`,
+        tip: `SHORT ANSWERS: ${shortYes}  /  ${shortNo}`
+      };
+    }
+
+    function updateGrammarBuilder() {
+      const res = buildGrammarPhrase();
+      document.getElementById("gramMainSentence").textContent = res.sentence;
+      document.getElementById("gramShortAnswerTip").textContent = res.tip;
+    }
+
+    function speakGrammarBuilder() {
+      const res = buildGrammarPhrase();
+      speakText(`${res.sentence} ${res.tip}`);
+    }
+
+    // STAGE 04: COMIC STORY
+    function playHobbiesComic() {
+      speakText("SAM: I LIKE FISHING! DO YOU LIKE FISHING? CLAIRE: NO, I DON'T! I DON'T LIKE FISHING, BUT I LIKE READING! CHESS: DOES HE LIKE PLAYING CHESS? YES, HE DOES! SKATEBOARDING: HE DOESN'T LIKE SKATEBOARDING! NO, HE DOESN'T!");
+    }
+
+    function checkComicAnswer(qNum, chosen, btn) {
+      const expected = qNum === 1 ? "YES" : "NO";
+      const fb = document.getElementById(`comicFb${qNum}`);
+      fb.classList.remove("hidden");
+
+      if (chosen === expected) {
+        fb.textContent = expected === "YES" ? "✅ CORRECT! YES, HE DOES!" : "✅ CORRECT! NO, HE DOESN'T!";
+        fb.className = "text-xs font-extrabold mt-2 text-emerald-600 dark:text-emerald-300";
+        btn.classList.add("bg-emerald-500/20", "border-emerald-500");
+        speakText(expected === "YES" ? "YES, HE DOES!" : "NO, HE DOESN'T!");
+        addStar("comic_q" + qNum, 1);
+      } else {
+        fb.textContent = "❌ NOT QUITE! CHECK THE COMIC PANELS!";
+        fb.className = "text-xs font-extrabold mt-2 text-rose-600 dark:text-rose-300";
+        speakText("TRY AGAIN!");
+      }
+    }
+
+    // STAGE 05: SPOT THE GRAMMAR TRAP
+    const TRAP_CASES = [
+      {
+        icon: "♟️",
+        prompt: "WHICH QUESTION ABOUT PLAYING CHESS IS CORRECT?",
+        hint: "AFTER DOES, USE LIKE (NOT LIKES)!",
+        correct: "DOES HE LIKE PLAYING CHESS?",
+        options: [
+          "DOES HE LIKES PLAYING CHESS?",
+          "DOES HE LIKE PLAYING CHESS?",
+          "DO HE LIKE PLAYING CHESS?"
+        ],
+        explanation: "GREAT CATCH! AFTER 'DOES', WE SAY 'DOES HE LIKE PLAYING CHESS?'."
+      },
+      {
+        icon: "🛹",
+        prompt: "WHICH NEGATIVE SENTENCE WITH HE IS CORRECT?",
+        hint: "HE / SHE / IT USES DOESN'T LIKE!",
+        correct: "HE DOESN'T LIKE SKATEBOARDING.",
+        options: [
+          "HE DON'T LIKE SKATEBOARDING.",
+          "HE DOESN'T LIKE SKATEBOARDING.",
+          "HE DOESN'T LIKES SKATEBOARDING."
+        ],
+        explanation: "SPOT ON! WITH 'HE', USE 'DOESN'T LIKE SKATEBOARDING'."
+      },
+      {
+        icon: "🎣",
+        prompt: "WHICH SENTENCE ABOUT FISHING IS CORRECT?",
+        hint: "HOBBY VERBS TAKE -ING!",
+        correct: "I DON'T LIKE FISHING.",
+        options: [
+          "I DON'T LIKE FISH.",
+          "I DOESN'T LIKE FISHING.",
+          "I DON'T LIKE FISHING."
+        ],
+        explanation: "NICE WORK! 'I DON'T LIKE FISHING.' USES -ING AND DON'T."
+      },
+      {
+        icon: "📖",
+        prompt: "WHAT IS THE RIGHT SHORT ANSWER FOR 'DO YOU LIKE READING?'",
+        hint: "MATCH 'DO YOU' WITH 'I DO' OR 'I DON'T'!",
+        correct: "NO, I DON'T.",
+        options: [
+          "NO, I DOESN'T.",
+          "NO, I DON'T.",
+          "NO, HE DON'T."
+        ],
+        explanation: "AWESOME! 'DO YOU LIKE...?' ANSWERS WITH 'YES, I DO.' OR 'NO, I DON'T.'."
+      },
+      {
+        icon: "🎨",
+        prompt: "WHAT IS THE RIGHT SHORT ANSWER FOR 'DOES SHE LIKE PAINTING?'",
+        hint: "MATCH 'DOES SHE' WITH 'SHE DOES' OR 'SHE DOESN'T'!",
+        correct: "YES, SHE DOES.",
+        options: [
+          "YES, SHE DOES.",
+          "YES, SHE DO.",
+          "YES, I DOES."
+        ],
+        explanation: "SUPER DETECTIVE! 'DOES SHE LIKE...?' ANSWERS WITH 'YES, SHE DOES.'."
+      }
+    ];
+
+    let trapIdx = 0, trapScore = 0, trapSolved = false;
+
+    function renderTrapCase() {
+      const c = TRAP_CASES[trapIdx];
+      trapSolved = false;
+      document.getElementById("trapCaseNum").textContent = trapIdx + 1;
+      document.getElementById("trapScore").textContent = trapScore;
+      document.getElementById("trapHintBadge").textContent = c.hint;
+      document.getElementById("trapVisualIcon").textContent = c.icon;
+      document.getElementById("trapPromptTitle").textContent = c.prompt;
+      document.getElementById("trapFeedbackBox").classList.add("hidden");
+
+      const grid = document.getElementById("trapChoicesGrid");
+      grid.innerHTML = "";
+      c.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full p-4 rounded-2xl bg-[#FFFBEB] dark:bg-[#081224] hover:bg-amber-400/20 border-2 border-amber-300/70 text-xs sm:text-sm font-extrabold text-left flex items-center justify-between gap-2 transition";
+        btn.innerHTML = `<span>${opt}</span><span class="text-xs text-amber-700 dark:text-amber-300">PICK</span>`;
+        btn.onclick = () => handleTrapChoice(opt, btn, c);
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleTrapChoice(choice, btn, c) {
+      if (trapSolved) return;
+      const fbBox = document.getElementById("trapFeedbackBox");
+      const fbMsg = document.getElementById("trapFeedbackMsg");
+      fbBox.classList.remove("hidden");
+
+      if (choice === c.correct) {
+        trapSolved = true;
+        trapScore++;
+        document.getElementById("trapScore").textContent = trapScore;
+        btn.className = "w-full p-4 rounded-2xl bg-emerald-500 text-white text-xs sm:text-sm font-extrabold text-left flex items-center justify-between shadow";
+        fbMsg.textContent = "🎉 " + c.explanation;
+        fbMsg.className = "text-xs sm:text-sm font-extrabold mb-3 text-emerald-700 dark:text-emerald-300";
+        speakText(c.correct);
+        addStar("trap_" + trapIdx, 1);
+      } else {
+        btn.className = "w-full p-4 rounded-2xl bg-rose-500/20 border-2 border-rose-500 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-extrabold text-left flex items-center justify-between";
+        fbMsg.textContent = "❌ TRAP ALERT! TRY ANOTHER OPTION!";
+        fbMsg.className = "text-xs sm:text-sm font-extrabold mb-3 text-rose-600 dark:text-rose-300";
+        speakText("TRY AGAIN!");
+      }
+    }
+
+    function nextTrapCase() {
+      trapIdx = (trapIdx + 1) % TRAP_CASES.length;
+      renderTrapCase();
+    }
+
+    // STAGE 06: SENTENCE & QUESTION TILE BUILDER
+    const TILE_PUZZLES = [
+      {
+        emoji: "🎣",
+        clue: 'NEGATIVE FOR "I" + FISHING',
+        target: ["I", "DON'T", "LIKE", "FISHING."],
+        bank: ["FISHING.", "I", "DOESN'T", "LIKE", "DON'T"]
+      },
+      {
+        emoji: "♟️",
+        clue: 'QUESTION FOR "YOU" + PLAYING CHESS',
+        target: ["DO", "YOU", "LIKE", "PLAYING", "CHESS?"],
+        bank: ["PLAYING", "DO", "DOES", "CHESS?", "YOU", "LIKE"]
+      },
+      {
+        emoji: "🛹",
+        clue: 'NEGATIVE FOR "HE" + SKATEBOARDING',
+        target: ["HE", "DOESN'T", "LIKE", "SKATEBOARDING."],
+        bank: ["DON'T", "SKATEBOARDING.", "HE", "DOESN'T", "LIKE"]
+      },
+      {
+        emoji: "📖",
+        clue: 'POSITIVE FOR "WE" + READING',
+        target: ["WE", "LIKE", "READING."],
+        bank: ["LIKES", "READING.", "WE", "LIKE"]
+      }
+    ];
+
+    let tileIdx = 0;
+    let placedTiles = [];
+
+    function renderTilePuzzle() {
+      const p = TILE_PUZZLES[tileIdx];
+      placedTiles = [];
+      document.getElementById("tilePuzzleNum").textContent = tileIdx + 1;
+      document.getElementById("tileClueEmoji").textContent = p.emoji;
+      document.getElementById("tileClueText").textContent = p.clue;
+      document.getElementById("tileFeedback").classList.add("hidden");
+      drawTileBoard(p);
+    }
+
+    function drawTileBoard(p) {
+      const tray = document.getElementById("tileTray");
+      const bank = document.getElementById("tileBank");
+      tray.innerHTML = "";
+      bank.innerHTML = "";
+
+      if (placedTiles.length === 0) {
+        tray.innerHTML = `<span class="text-xs font-bold text-slate-400">TAP WORD TILES BELOW TO BUILD YOUR SENTENCE...</span>`;
+      } else {
+        placedTiles.forEach((item, idx) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.textContent = item.word;
+          chip.className = "px-3.5 py-2 rounded-xl bg-[#002B5C] text-[#FBBF24] text-xs sm:text-sm font-extrabold shadow hover:bg-rose-600 hover:text-white transition";
+          chip.onclick = () => {
+            placedTiles.splice(idx, 1);
+            drawTileBoard(p);
+          };
+          tray.appendChild(chip);
+        });
+      }
+
+      const usedIds = new Set(placedTiles.map((t) => t.uid));
+      p.bank.forEach((word, bIdx) => {
+        const uid = `${tileIdx}-${bIdx}`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = word;
+        btn.disabled = usedIds.has(uid);
+        btn.className = usedIds.has(uid)
+          ? "px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-400 text-xs sm:text-sm font-extrabold opacity-40 cursor-not-allowed"
+          : "px-3.5 py-2 rounded-xl bg-[#FFFBEB] dark:bg-[#081224] border-2 border-amber-300/80 hover:border-amber-500 text-[#002B5C] dark:text-white text-xs sm:text-sm font-extrabold shadow-sm transition";
+        btn.onclick = () => {
+          placedTiles.push({ uid, word });
+          drawTileBoard(p);
+          speakText(word);
+        };
+        bank.appendChild(btn);
+      });
+    }
+
+    function checkTileSentence() {
+      const p = TILE_PUZZLES[tileIdx];
+      const fb = document.getElementById("tileFeedback");
+      fb.classList.remove("hidden");
+      const attempt = placedTiles.map((t) => t.word).join(" ");
+      const expected = p.target.join(" ");
+
+      if (attempt === expected) {
+        fb.textContent = `🌟 PERFECT SENTENCE: “${expected}”`;
+        fb.className = "text-xs sm:text-sm font-extrabold text-emerald-600 dark:text-emerald-300";
+        speakText(expected);
+        addStar("tile_puzzle_" + tileIdx, 1);
+      } else {
+        fb.textContent = "❌ NOT QUITE! CHECK THE WORD ORDER AND TAP CLEAR TO TRY AGAIN.";
+        fb.className = "text-xs sm:text-sm font-extrabold text-rose-600 dark:text-rose-300";
+      }
+    }
+
+    function resetTilePuzzle() {
+      renderTilePuzzle();
+    }
+
+    function nextTilePuzzle() {
+      tileIdx = (tileIdx + 1) % TILE_PUZZLES.length;
+      renderTilePuzzle();
+    }
+
+    function speakCurrentTileTarget() {
+      speakText(TILE_PUZZLES[tileIdx].target.join(" "));
+    }
+
+    // STAGE 07: SPEAKING STUDIO
+    const completedSpeakingSet = new Set();
+    let hobbyMicOn = false;
+
+    function completeSpeakingChallenge(num, btn) {
+      completedSpeakingSet.add(num);
+      btn.textContent = "🌟 GREAT!";
+      btn.className = "px-3.5 py-2 rounded-xl bg-emerald-500 text-white text-xs font-extrabold";
+      document.getElementById("speakingChallengeCount").textContent = completedSpeakingSet.size;
+      addStar("speak_chal_" + num, 1);
+      showToast("AWESOME SPEAKING! +1 STAR ⭐");
+    }
+
+    function toggleHobbyMic() {
+      hobbyMicOn = !hobbyMicOn;
+      const btn = document.getElementById("btnHobbyMic");
+      const label = document.getElementById("hobbyMicLabel");
+      if (hobbyMicOn) {
+        btn.classList.add("rec-pulse");
+        label.textContent = "SPEAKING NOW... 🎙️";
+        label.className = "text-xs font-extrabold text-rose-600 dark:text-rose-400 mt-3";
+        addStar("hobby_mic", 1);
+      } else {
+        btn.classList.remove("rec-pulse");
+        label.textContent = "SUPER VOICE! TAP AGAIN ANYTIME ✨";
+        label.className = "text-xs font-extrabold text-emerald-600 dark:text-emerald-400 mt-3";
+      }
+    }
+
+    // STAGE 08: MY HOBBY PROFILE CARD
+    function initHobbyProfileSelects() {
+      const likeSel = document.getElementById("profileLikeSelect");
+      const dislikeSel = document.getElementById("profileDislikeSelect");
+      const friendDislikeSel = document.getElementById("profileFriendDislikeSelect");
+
+      HOBBIES_DATA.forEach((h) => {
+        const o1 = new Option(`${h.emoji} ${h.name}`, h.name);
+        const o2 = new Option(`${h.emoji} ${h.name}`, h.name);
+        const o3 = new Option(`${h.emoji} ${h.name}`, h.name);
+        if (h.name === "PLAYING CHESS") o1.selected = true;
+        if (h.name === "FISHING") o2.selected = true;
+        if (h.name === "SKATEBOARDING") o3.selected = true;
+        likeSel.add(o1);
+        dislikeSel.add(o2);
+        friendDislikeSel.add(o3);
+      });
+
+      updateHobbyProfileCard();
+    }
+
+    function updateHobbyProfileCard() {
+      const myName = (document.getElementById("profileNameInput").value.trim() || "LEO").toUpperCase();
+      const myLike = document.getElementById("profileLikeSelect").value;
+      const myDislike = document.getElementById("profileDislikeSelect").value;
+      const friendName = (document.getElementById("profileFriendName").value.trim() || "MIA").toUpperCase();
+      const friendPronoun = document.getElementById("profileFriendPronoun").value;
+      const friendDislike = document.getElementById("profileFriendDislikeSelect").value;
+
+      document.getElementById("cardProfileTitle").textContent = `HI! I'M ${myName}!`;
+      document.getElementById("cardProfileLike").textContent = `✅ I LIKE ${myLike}!`;
+      document.getElementById("cardProfileDislike").textContent = `❌ I DON'T LIKE ${myDislike}!`;
+      document.getElementById("cardProfileFriend").textContent = `🧒 ${friendName}: ${friendPronoun} DOESN'T LIKE ${friendDislike}!`;
+    }
+
+    function speakHobbyProfileCard() {
+      const myName = (document.getElementById("profileNameInput").value.trim() || "LEO").toUpperCase();
+      const myLike = document.getElementById("profileLikeSelect").value;
+      const myDislike = document.getElementById("profileDislikeSelect").value;
+      const friendName = (document.getElementById("profileFriendName").value.trim() || "MIA").toUpperCase();
+      const friendPronoun = document.getElementById("profileFriendPronoun").value;
+      const friendDislike = document.getElementById("profileFriendDislikeSelect").value;
+
+      speakText(`HI! I'M ${myName}! I LIKE ${myLike}. I DON'T LIKE ${myDislike}. ${friendName}: ${friendPronoun} DOESN'T LIKE ${friendDislike}.`);
+    }
+
+    function finishHobbyLesson() {
+      addStar("hobby_lesson_complete", 5);
+      speakText("CONGRATULATIONS! YOU MASTERED HOBBIES AND LIKE PLUS ING!");
+      showToast("🏆 LESSON COMPLETE! +5 BONUS STARS EARNED!");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      buildStagePills();
+      renderHobbyCard();
+      initGrammarBuilder();
+      renderTrapCase();
+      renderTilePuzzle();
+      initHobbyProfileSelects();
+      goToStage(0);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

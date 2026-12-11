@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Present Simple | PROVO</title>
+  <title>A1–A2 · PRESENT SIMPLE | PROVO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,752 +21,693 @@
   </script>
   <style>
     @keyframes stageIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .stage-anim { animation: stageIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .stage-anim { animation: stageIn 0.24s ease-out forwards; }
   </style>
 </head>
-<body class="bg-[#F2F6FA] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-[#0089A7] selection:text-white">
+<body class="bg-[#F2F7FA] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Sticky Deep Navy Navbar (#002B5C in both modes) -->
-  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-cyan-300/15 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3.5">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Fila 1 izquierda: Logo + Píldora del tema -->
+      <div class="flex items-center gap-2.5 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="PROVO">
           <img
-            src="https://i.postimg.cc/vBt4qH44/download.png"
-            alt="PROVO"
-            class="h-8 w-auto object-contain block"
+            src="./provo-lab.svg"
+            alt="PROVO Lab"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
             onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
           />
           <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
         </a>
-        <span class="hidden md:inline-block h-4 w-px bg-white/20"></span>
-        <span id="headerStageLabel" class="hidden md:inline-block text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">
-          01 · Overview
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/45 text-sky-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
+          A1–A2 · GRAMMAR
+        </span>
+        <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-sky-200">
+          01 · BRIEFING
         </span>
       </div>
 
-      <!-- Stage Switcher Pills (7 Stages) -->
-      <div id="stagePills" class="flex items-center gap-1 overflow-x-auto py-1"></div>
+      <!-- Fila 2 en móvil / Centro en escritorio: Números de los stages -->
+      <div
+        id="stagePills"
+        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+      ></div>
 
-      <!-- Right Controls -->
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Fila 1 derecha: Botones -->
+      <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
         <button
-          id="themeToggle"
+          id="themeBtn"
           type="button"
           class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
-          title="Toggle Light / Navy Dark Mode"
-          aria-label="Toggle Light / Navy Dark Mode"
+          title="Toggle Theme"
         >
           <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
         </button>
         <a
           href="index.html"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
         >
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">All Lessons</span>
+          <span class="hidden sm:inline">PORTAL</span>
         </a>
       </div>
     </div>
-    <div class="w-full h-1 bg-black/30">
-      <div id="progressLine" class="h-full bg-[#0089A7] transition-all duration-300" style="width: 14.28%"></div>
+    <div class="w-full h-1.5 bg-black/25">
+      <div id="stageProgress" class="h-full bg-sky-400 transition-all duration-300" style="width: 12.5%"></div>
     </div>
   </header>
 
-  <!-- Main Stage Container -->
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1 flex flex-col justify-center">
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-1 flex flex-col justify-center">
 
-    <!-- ==================== 01: EDITORIAL COVER ==================== -->
-    <section data-stage="0" class="lesson-stage stage-anim">
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 shadow-2xl">
-        <div class="lg:col-span-6 h-80 sm:h-[470px] relative bg-[#091726] overflow-hidden">
+    <!-- ==================== 01: BRIEFING & WARM-UP ==================== -->
+    <section data-stage="0" class="stage stage-anim">
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+        <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1050&q=80"
+            src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
             alt="Daily routine planner and coffee"
             class="w-full h-full object-cover"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/85 via-black/15 to-transparent"></div>
-          <div class="absolute bottom-5 left-6 right-6 flex items-center justify-between text-xs text-cyan-100/90 font-semibold tracking-wider uppercase">
-            <span>PROVO · A1–A2 Grammar</span>
-            <span>Habits &amp; Routines</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/25 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
+            <span class="text-xs font-bold tracking-widest text-sky-300 uppercase">PROVO · A1–A2 Grammar Lab</span>
+            <p class="text-sm font-semibold text-slate-200">Daily Routines · Third-Person -S · Frequency &amp; Facts</p>
           </div>
         </div>
 
-        <div class="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center space-y-6">
-          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[#0089A7]/15 border border-[#0089A7]/35 text-[#005A8D] dark:text-cyan-300 text-xs font-extrabold uppercase tracking-[0.18em]">
-            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
-            <span>PROVO Stage Lab · Navy Edition</span>
-          </div>
+        <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
+          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-700 dark:text-sky-300 text-xs font-bold tracking-wider">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span>A1–A2 · PRESENT SIMPLE</span>
+          </span>
 
-          <h1 class="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight leading-[1.06] text-[#002B5C] dark:text-white">
-            Present<br/>
-            Simple<br/>
-            <span class="text-[#0089A7]">Daily Life</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
+            Present Simple: <span class="text-sky-600 dark:text-sky-400">Daily Life &amp; Routines</span>
           </h1>
 
-          <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
-            Talk about daily habits, routines, and facts with clear third-person <em>-s / -es / -ies</em> rules, frequency adverbs, live practice, and interactive solo &amp; class games.
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Talk about everyday habits, routines, and facts with clear third-person <strong>-s / -es / -ies</strong> rules, negatives with <strong>don't / doesn't</strong>, questions with <strong>Do / Does</strong>, and frequency adverbs.
           </p>
 
-          <div class="pt-2 flex flex-wrap items-center gap-4">
+          <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Warm-Up Prompt</div>
+            <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">“What time do you usually start your day, and what is one thing you never do on weekdays?”</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Starter: “I usually start at... and I never... on weekdays.”</p>
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onclick="goStage(1)"
-              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] to-[#005A8D] hover:from-[#005A8D] hover:to-[#0089A7] text-white text-sm font-bold shadow-lg shadow-[#002B5C]/25 transition"
+              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-sky-600 hover:opacity-95 text-white text-sm sm:text-base font-bold shadow-lg transition"
             >
-              <span>Start Lesson</span>
+              <span>Start Grammar Lab</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">12 routine prompts · Fullscreen mode · Multi-game arcade</span>
+            <button
+              type="button"
+              onclick="goStage(7)"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-sky-500/35 text-sky-700 dark:text-sky-300 hover:bg-sky-500/10 text-xs font-bold transition"
+            >
+              <i data-lucide="pen-tool" class="w-4 h-4"></i>
+              <span>Jump to Writing Studio</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 02: 12 VISUAL QUESTION CARDS + FULLSCREEN + RECORDER ==================== -->
-    <section data-stage="1" class="lesson-stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-cyan-400/15 pb-4">
+    <!-- ==================== 02: SPEAKING CARDS (1 BY 1 OR ALL CARDS) + COMPACT AI VOICE CHECK ==================== -->
+    <section data-stage="1" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Stage 02</span>
-          <h2 class="text-3xl font-extrabold uppercase tracking-tight text-[#002B5C] dark:text-white mt-1">Routine Warm-Up</h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 02 · Speaking &amp; Instant AI Check</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Talking About Habits &amp; Routines</h2>
         </div>
-        <p class="text-sm text-slate-500 dark:text-slate-400">12 daily habit &amp; routine prompts. Switch to Fullscreen Card when projecting or sharing screen.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25">
+            <button id="btnPsSingle" type="button" onclick="setPsView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
+            <button id="btnPsAll" type="button" onclick="setPsView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+          </div>
+        </div>
       </div>
 
-      <div id="warmupLayout" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div id="warmupCardCol" class="lg:col-span-7 space-y-4 transition-all">
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-2xl px-4 py-3 shadow-sm">
-            <div class="flex items-center gap-2">
-              <span id="qBadge" class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">Q1 / 12</span>
-              <span id="qTag" class="px-2.5 py-1 rounded-lg bg-[#0089A7]/15 text-[#005A8D] dark:text-cyan-300 text-xs font-bold">Mornings</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button id="prevQ" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] transition" title="Previous">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-              </button>
-              <button id="nextQ" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] transition" title="Next">
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </button>
-              <button id="shuffleQ" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#071627] hover:bg-slate-200 dark:hover:bg-[#132C4A] text-xs font-bold transition">
-                <i data-lucide="shuffle" class="w-3.5 h-3.5 text-[#0089A7]"></i>
-                <span>Random</span>
-              </button>
-              <button id="toggleFullscreenCard" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#005A8D]/15 dark:bg-[#0089A7]/20 text-[#005A8D] dark:text-cyan-200 hover:bg-[#0089A7]/30 text-xs font-bold transition" title="Toggle Fullscreen Card">
-                <i id="fullscreenIcon" data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                <span id="fullscreenLabel">Fullscreen Card</span>
-              </button>
-            </div>
-          </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Wide Question Card (8 cols) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="psSingleWrap" class="grid grid-cols-1 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+            <div class="grid grid-cols-1 md:grid-cols-12">
+              <div id="psPhotoBox" class="md:col-span-4 h-52 md:h-auto bg-[#091726] relative overflow-hidden"></div>
 
-          <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl overflow-hidden shadow-sm">
-            <div id="questionPhotoBox" class="h-52 sm:h-64 bg-[#091726] relative overflow-hidden"></div>
+              <div class="md:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span id="psBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
+                      <span id="psTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+                    </div>
+                    <button type="button" onclick="speakPsQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                      <span>Listen</span>
+                    </button>
+                  </div>
 
-            <div class="p-6 sm:p-8 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0089A7]">Speaking Prompt</p>
-                <span id="qAngleBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-[#071627] text-slate-600 dark:text-cyan-200"></span>
-              </div>
-              <h3 id="questionText" class="text-xl sm:text-2xl font-extrabold leading-snug text-[#002B5C] dark:text-white"></h3>
-              <p id="questionFollow" class="text-sm text-slate-600 dark:text-slate-300"></p>
+                  <h3 id="psQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+                  <p id="psFollow" class="text-sm text-slate-600 dark:text-slate-300"></p>
 
-              <div class="pt-3 border-t border-slate-100 dark:border-cyan-400/15">
-                <button id="toggleStarters" type="button" class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#005A8D] dark:text-cyan-300 hover:underline">
-                  <i data-lucide="lightbulb" class="w-4 h-4"></i>
-                  <span>Sentence Starters</span>
-                </button>
-                <div id="startersBox" class="hidden mt-3 bg-slate-50 dark:bg-[#071627] border border-[#0089A7]/25 rounded-2xl p-4 text-xs sm:text-sm">
-                  <ul id="startersList" class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-200"></ul>
+                  <div>
+                    <button type="button" onclick="document.getElementById('psStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300 hover:underline">
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                      <span>Helpful Routine Starters</span>
+                    </button>
+                    <div id="psStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 text-xs space-y-1"></div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+                  <button type="button" onclick="stepPs(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+                  <div id="psDots" class="flex flex-wrap gap-1"></div>
+                  <button type="button" onclick="stepPs(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <div id="questionNumberPills" class="flex flex-wrap gap-1.5"></div>
+          <div id="psAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
         </div>
 
-        <div id="warmupRecorderCol" class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 space-y-4 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0089A7]">Voice Note · Drive</span>
+        <!-- Compact Voice Check Card (4 cols) -->
+        <div class="lg:col-span-4 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-4 sm:p-5 shadow-lg space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Speaking Check · AI</span>
             <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Record your answer out loud and send it straight to your teacher's folder.</p>
+
           <input
-            id="studentNameInput"
+            id="psStudentName"
             type="text"
-            placeholder="Your name (e.g. Sofía Gómez)"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#0089A7]"
+            placeholder="Your name (optional)"
+            class="w-full px-3 py-2 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs outline-none focus:border-sky-400"
           />
-          <div class="flex items-center gap-2">
-            <button id="btnRecord" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
-              <i data-lucide="mic" class="w-4 h-4"></i>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="btnRecord" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
               <span>Record</span>
             </button>
-            <button id="btnStop" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:opacity-40 text-white text-xs font-bold transition">
-              <i data-lucide="square" class="w-4 h-4"></i>
+            <button id="btnStop" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>
               <span>Stop</span>
             </button>
-            <button id="btnClearAudio" type="button" disabled class="p-2.5 rounded-xl border border-slate-200 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-40 transition" title="Discard">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <button id="btnClearAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold" title="Discard">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Clear</span>
             </button>
           </div>
-          <audio id="audioPreview" controls class="w-full hidden rounded-xl"></audio>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <button id="btnSendDrive" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#005A8D] disabled:opacity-40 text-white text-xs font-bold transition">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i>
-              <span id="sendLabel">Send to Teacher</span>
+
+          <audio id="audioPreview" controls class="w-full hidden h-8 rounded-lg"></audio>
+
+          <div class="flex gap-1.5">
+            <button id="btnCheckAudio" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#002B5C] hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="checkAudioLabel">Check AI</span>
             </button>
-            <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-40 text-xs font-semibold transition">
+            <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Backup</span>
+              <span>Save</span>
             </button>
           </div>
-          <div id="uploadFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+
+          <div id="audioFeedbackBox" class="hidden space-y-2"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 03: COMPLETE VOCABULARY LAB ==================== -->
-    <section data-stage="2" class="lesson-stage hidden stage-anim space-y-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 dark:border-cyan-400/15 pb-4">
+    <!-- ==================== 03: COMPLETE GRAMMAR GUIDE ==================== -->
+    <section data-stage="2" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Stage 03</span>
-          <h2 class="text-3xl font-extrabold uppercase tracking-tight text-[#002B5C] dark:text-white mt-1">Routine &amp; Frequency Vocabulary</h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 03 · Complete Grammar Guide</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">How Present Simple Works</h2>
         </div>
-
-        <div class="inline-flex rounded-xl bg-white dark:bg-[#0C1E33] p-1 border border-slate-200 dark:border-cyan-400/20 text-xs font-bold self-start sm:self-auto">
-          <button id="vocabModeGridBtn" type="button" onclick="setVocabView('grid')" class="px-3.5 py-1.5 rounded-lg bg-[#002B5C] text-white transition">
-            All Cards
-          </button>
-          <button id="vocabModeSingleBtn" type="button" onclick="setVocabView('single')" class="px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition">
-            One by One
-          </button>
-        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">A1–A2 · Habits &amp; Facts</span>
       </div>
 
-      <div id="vocabGridView" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <!-- Core Uses -->
+      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 space-y-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">WHEN DO WE USE PRESENT SIMPLE?</span>
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Habits, facts &amp; schedules</span>
+        </div>
 
-      <div id="vocabSingleView" class="hidden max-w-2xl mx-auto w-full space-y-4">
-        <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl overflow-hidden shadow-md">
-          <div id="vocabSinglePhoto" class="h-56 sm:h-64 bg-[#091726] relative overflow-hidden"></div>
-          <div class="p-6 sm:p-8 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span id="vocabSingleCounter" class="text-xs font-extrabold uppercase tracking-widest text-[#0089A7]">Expression 1 / 6</span>
-              <span id="vocabSingleTag" class="px-2.5 py-1 rounded-lg bg-[#0089A7]/15 text-[#005A8D] dark:text-cyan-300 text-xs font-bold"></span>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <h3 id="vocabSinglePhrase" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h3>
-              <button id="vocabSingleAudioBtn" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#071627] text-[#005A8D] dark:text-cyan-300 hover:bg-[#0089A7] hover:text-white transition" title="Listen">
-                <i data-lucide="volume-2" class="w-5 h-5"></i>
-              </button>
-            </div>
-            <p id="vocabSingleDef" class="text-sm sm:text-base text-slate-700 dark:text-slate-200"></p>
-            <p id="vocabSingleEx" class="text-sm italic text-[#005A8D] dark:text-cyan-300 bg-slate-50 dark:bg-[#071627] p-3.5 rounded-2xl border border-slate-200/70 dark:border-cyan-400/15"></p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 space-y-1.5">
+            <div class="font-extrabold text-[#002B5C] dark:text-sky-300">1. Daily Habits &amp; Routines</div>
+            <p class="text-slate-600 dark:text-slate-300">For things we do regularly on weekdays, weekends, or every day.</p>
+            <p class="italic font-semibold text-sky-700 dark:text-sky-200 pt-1">“She usually drinks tea in the morning.”</p>
           </div>
-        </div>
 
-        <div class="flex items-center justify-between gap-3">
-          <button type="button" onclick="stepSingleVocab(-1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] text-xs font-bold">
-            <i data-lucide="chevron-left" class="w-4 h-4"></i>
-            <span>Previous Word</span>
-          </button>
-          <div id="vocabSingleDots" class="flex gap-1.5"></div>
-          <button type="button" onclick="stepSingleVocab(1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#005A8D] hover:bg-[#0089A7] text-white text-xs font-bold">
-            <span>Next Word</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Frequency Adverb Explorer -->
-      <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 space-y-4 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Frequency Scale Explorer</span>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white mt-0.5">Tap a Frequency Adverb for Word Order &amp; Examples</h3>
+          <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 space-y-1.5">
+            <div class="font-extrabold text-[#002B5C] dark:text-sky-300">2. General Truths &amp; Facts</div>
+            <p class="text-slate-600 dark:text-slate-300">For permanent facts or situations that stay true over time.</p>
+            <p class="italic font-semibold text-sky-700 dark:text-sky-200 pt-1">“He lives near the station and works from home.”</p>
           </div>
-          <span id="freqPercentBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold self-start sm:self-auto">100% · Always</span>
-        </div>
-        <div class="flex flex-wrap gap-2" id="freqButtons"></div>
-        <div id="freqDetailCard" class="p-4 rounded-2xl bg-slate-50 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/15 space-y-1.5"></div>
-      </div>
 
-      <!-- Definition Match -->
-      <div class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#005A8D] dark:text-cyan-300">Definition Match</h3>
-          <div class="flex items-center gap-3">
-            <span id="vocabMatchStatus" class="text-xs font-bold text-[#005A8D] dark:text-cyan-300">Pick a definition on the left, then tap its phrase</span>
-            <button type="button" onclick="resetVocabMatch()" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] font-semibold">Reset</button>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div id="vocabDefsCol" class="lg:col-span-7 space-y-2.5"></div>
-          <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 space-y-4 shadow-sm">
-            <h4 class="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Expressions &amp; Audio</h4>
-            <div id="vocabWordsCol" class="flex flex-wrap gap-2.5"></div>
-            <div id="vocabExampleBox" class="hidden pt-4 border-t border-slate-200 dark:border-cyan-400/15 text-xs text-slate-600 dark:text-slate-300 space-y-1"></div>
+          <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 space-y-1.5">
+            <div class="font-extrabold text-[#002B5C] dark:text-sky-300">3. Timetables &amp; Schedules</div>
+            <p class="text-slate-600 dark:text-slate-300">For fixed opening hours, classes, and transport times.</p>
+            <p class="italic font-semibold text-sky-700 dark:text-sky-200 pt-1">“The train leaves at 7:45 every morning.”</p>
           </div>
         </div>
       </div>
 
-      <!-- Guided Production Lab -->
-      <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Guided Production Lab</span>
-            <h3 class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-0.5">Write True Sentences About Your Routine</h3>
-          </div>
-          <button type="button" onclick="toggleProductionModels()" class="self-start sm:self-auto px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] text-xs font-bold text-[#005A8D] dark:text-cyan-300">
-            Show / Hide Model Ideas
-          </button>
+      <!-- Visual Sentence Builder -->
+      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">SENTENCE STRUCTURE · TAP A PATTERN</span>
+          <div class="flex flex-wrap gap-1.5" id="psRuleTabs"></div>
         </div>
-        <div id="productionPromptsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-    </section>
 
-    <!-- ==================== 04: VISUAL GRAMMAR + INSPECTOR + INTEGRATED CLOZE ==================== -->
-    <section data-stage="3" class="lesson-stage hidden stage-anim space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-cyan-400/15 pb-4">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Stage 04</span>
-          <h2 class="text-3xl font-extrabold uppercase tracking-tight text-[#002B5C] dark:text-white mt-1">Grammar Guide &amp; Check</h2>
-        </div>
-        <p class="text-sm text-slate-500 dark:text-slate-400">Visual timeline, third-person verb rules, live form inspector, and summary check.</p>
-      </div>
+        <div class="rounded-2xl bg-[#F2F7FB] dark:bg-[#071628] border border-sky-500/20 p-4 sm:p-5 overflow-x-auto">
+          <svg viewBox="0 0 820 140" class="w-full min-w-[620px] h-auto" role="img" aria-label="Present simple sentence visual structure">
+            <rect x="20" y="20" width="175" height="96" rx="16" fill="#002B5C" stroke="#38BDF8" stroke-width="2" />
+            <text id="psSvgLbl1" x="107" y="44" fill="#7DD3FC" font-size="10" font-weight="800" text-anchor="middle">SUBJECT</text>
+            <text id="psSvgBox1" x="107" y="78" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">She</text>
 
-      <!-- Visual Diagram + Photo -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 space-y-4 shadow-sm flex flex-col justify-center">
-          <div class="flex items-center justify-between text-xs font-extrabold">
-            <span class="px-2.5 py-0.5 rounded bg-[#0089A7] text-white">REPEATED HABITS &amp; FACTS</span>
-            <span class="text-[#0089A7] dark:text-cyan-300">base verb / verb + -s (-es / -ies)</span>
-          </div>
-          <svg viewBox="0 0 500 78" class="w-full h-20 rounded-xl bg-slate-50 dark:bg-[#071627] border border-slate-200/70 dark:border-cyan-400/10">
-            <line x1="25" y1="36" x2="475" y2="36" stroke="#64748B" stroke-width="2" />
-            <circle cx="95" cy="36" r="7" fill="#0089A7" />
-            <circle cx="200" cy="36" r="7" fill="#0089A7" />
-            <circle cx="305" cy="36" r="7" fill="#0089A7" />
-            <circle cx="410" cy="36" r="7" fill="#0089A7" />
-            <text x="250" y="62" text-anchor="middle" font-size="10" font-weight="bold" fill="#0089A7">DAILY ROUTINES · GENERAL TRUTHS · TIMETABLES</text>
+            <rect x="215" y="20" width="230" height="96" rx="16" fill="#0369A1" stroke="#7DD3FC" stroke-width="2" />
+            <text id="psSvgLbl2" x="330" y="44" fill="#BAE6FD" font-size="10" font-weight="800" text-anchor="middle">VERB (+S / -ES)</text>
+            <text id="psSvgBox2" x="330" y="78" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">studies</text>
+
+            <rect x="465" y="20" width="165" height="96" rx="16" fill="#0284C7" stroke="#BAE6FD" stroke-width="2" />
+            <text id="psSvgLbl3" x="547" y="44" fill="#E0F2FE" font-size="10" font-weight="800" text-anchor="middle">DETAIL</text>
+            <text id="psSvgBox3" x="547" y="78" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">English</text>
+
+            <rect x="650" y="20" width="150" height="96" rx="16" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
+            <text id="psSvgLbl4" x="725" y="44" fill="#CBD5E1" font-size="10" font-weight="800" text-anchor="middle">TIME CUE</text>
+            <text id="psSvgBox4" x="725" y="78" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">every day</text>
           </svg>
-          <p class="text-xs text-slate-600 dark:text-slate-300">
-            Present Simple expresses regular habits, routines, permanent facts, and schedules—not just what is happening in this second.
-          </p>
         </div>
 
-        <div class="lg:col-span-5 rounded-3xl overflow-hidden relative bg-[#091726] min-h-[220px] shadow-sm">
-          <img
-            src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=850&q=80"
-            alt="Checklist and daily routine notes"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/35 to-transparent"></div>
-          <div class="absolute bottom-5 left-6 right-6 text-white space-y-1">
-            <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-cyan-300">He / She / It Rule</span>
-            <p class="text-sm font-bold">Add -s in affirmatives, use DOES / DOESN'T</p>
-            <p class="text-xs text-white/80">Say <em>“She <strong>works</strong>”</em> and <em>“She <strong>doesn't work</strong>”</em> (no extra -s after <em>doesn't</em>).</p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-sky-500/10 border border-sky-500/25">
+          <div class="space-y-0.5">
+            <div id="psExampleLine" class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white"></div>
+            <div id="psRuleNote" class="text-xs text-slate-600 dark:text-slate-300"></div>
           </div>
-        </div>
-      </div>
-
-      <!-- Detailed Grammar Rules -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 space-y-2.5 shadow-sm">
-          <span class="inline-block px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold uppercase">01 · He / She / It Endings</span>
-          <h3 class="text-base font-extrabold text-[#002B5C] dark:text-white">Third-Person Spelling</h3>
-          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
-            <li>Most verbs: <strong>+s</strong> (<em>work → works, live → lives</em>).</li>
-            <li><em>-s, -sh, -ch, -x, -o</em>: <strong>+es</strong> (<em>watch → watches, go → goes</em>).</li>
-            <li>Consonant + <em>y</em>: <strong>-ies</strong> (<em>study → studies</em>); vowel + <em>y</em>: <strong>+s</strong> (<em>play → plays</em>).</li>
-            <li>Irregular: <em>have → <strong>has</strong></em>.</li>
-          </ul>
-        </div>
-
-        <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 space-y-2.5 shadow-sm">
-          <span class="inline-block px-2.5 py-1 rounded-lg bg-[#005A8D] text-white text-[11px] font-extrabold uppercase">02 · Do &amp; Does</span>
-          <h3 class="text-base font-extrabold text-[#002B5C] dark:text-white">Negatives &amp; Questions</h3>
-          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
-            <li><strong>I / you / we / they:</strong> <em>don't</em> + base verb; <em>Do you...?</em></li>
-            <li><strong>He / she / it:</strong> <em>doesn't</em> + base verb; <em>Does she...?</em></li>
-            <li>Never add <em>-s</em> to the main verb after <em>doesn't</em> or <em>does</em>.</li>
-          </ul>
-        </div>
-
-        <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 space-y-2.5 shadow-sm">
-          <span class="inline-block px-2.5 py-1 rounded-lg bg-[#0089A7] text-white text-[11px] font-extrabold uppercase">03 · Adverb Position</span>
-          <h3 class="text-base font-extrabold text-[#002B5C] dark:text-white">Frequency Adverbs</h3>
-          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
-            <li><strong>Before</strong> main verbs: <em>I <u>usually</u> walk to work.</em></li>
-            <li><strong>After</strong> <em>to be</em>: <em>He <u>is always</u> on time.</em></li>
-            <li><em>Never</em> already has a negative meaning: <em>I <u>never</u> drink coffee at night.</em></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Interactive Form Inspector -->
-      <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Interactive Form Inspector</span>
-            <h3 class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-0.5">Switch Subject &amp; Sentence Type</h3>
-          </div>
-          <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-[#071627] p-1 rounded-xl border border-slate-200 dark:border-cyan-400/15 text-xs font-bold">
-            <button type="button" data-form="aff" class="form-btn px-3.5 py-1.5 rounded-lg bg-[#002B5C] text-white transition">Affirmative (+)</button>
-            <button type="button" data-form="neg" class="form-btn px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition">Negative (−)</button>
-            <button type="button" data-form="q" class="form-btn px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition">Question (?)</button>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2" id="subjectSelector"></div>
-        <div id="inspectorPreview" class="p-6 rounded-2xl bg-slate-50 dark:bg-[#071627] border border-[#0089A7]/25 space-y-2"></div>
-      </div>
-
-      <!-- Integrated Summary Cloze Exercise -->
-      <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Grammar Check · Fill the Summary</span>
-          <h3 class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-0.5">Complete the Present Simple Summary</h3>
-        </div>
-        <div class="flex flex-wrap gap-2" id="clozeChips"></div>
-        <p class="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-loose" id="clozeText"></p>
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <button type="button" onclick="checkCloze()" class="px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#005A8D] text-white text-xs font-bold transition">
-            Check Summary
+          <button type="button" onclick="speakPsRuleExample()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold shrink-0">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>Listen</span>
           </button>
-          <button type="button" onclick="resetCloze()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] text-xs font-semibold transition">
-            Clear
-          </button>
-          <span id="clozeMsg" class="text-xs font-bold"></span>
+        </div>
+      </div>
+
+      <!-- 3 Detailed Rule Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Spelling rules for third person verbs" class="h-28 w-full object-cover" />
+          <div class="p-5 space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">1. HE / SHE / IT ENDINGS</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">-s · -es · -ies</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Add <strong>-s</strong> in positive sentences with <em>he / she / it</em>:</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1.5">
+              <div>• <em>-ch, -sh, -s, -x, -o</em> → <strong>+es</strong>: <em>watches, goes</em></div>
+              <div>• Consonant + <em>y</em> → <strong>-ies</strong>: <em>studies, tries</em></div>
+              <div>• Vowel + <em>y</em> → <strong>+s</strong>: <em>plays</em> · Irregular: <em>has</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Negatives and questions with do and does" class="h-28 w-full object-cover" />
+          <div class="p-5 space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-700 text-white text-xs font-extrabold">2. DON'T / DOESN'T &amp; DO / DOES</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Base Verb After Auxiliary</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Never add <strong>-s</strong> after <em>doesn't</em> or <em>does</em>:</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1.5">
+              <div>• ✓ She <strong>doesn't work</strong> on Sundays. (NOT <em>works</em>)</div>
+              <div>• ✓ <strong>Does</strong> he <strong>live</strong> nearby? → <em>Yes, he does.</em></div>
+              <div>• I / you / we / they: <strong>don't</strong> + base / <strong>Do</strong> + base?</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Frequency adverbs in daily routines" class="h-28 w-full object-cover" />
+          <div class="p-5 space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-extrabold">3. FREQUENCY ADVERBS</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Where They Go</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Position of <em>always, usually, often, sometimes, rarely, never</em>:</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1.5">
+              <div>• <strong>Before</strong> main verbs: <em>I <u>usually</u> walk.</em></div>
+              <div>• <strong>After</strong> <em>to be</em>: <em>They <u>are always</u> on time.</em></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 05: PRACTICE PACK + MINI-CHAT LIVE ==================== -->
-    <section data-stage="4" class="lesson-stage hidden stage-anim space-y-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-cyan-400/15 pb-4">
+    <!-- ==================== 04: READING & COMPREHENSION ==================== -->
+    <section data-stage="3" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Stage 05 · Class &amp; Homework Pack</span>
-          <h2 class="text-3xl font-extrabold uppercase tracking-tight text-[#002B5C] dark:text-white mt-1">Practice &amp; Mini-Chat</h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 04 · Short Reading</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">A Typical Weekday Routine</h2>
         </div>
-        <p class="text-sm text-slate-500 dark:text-slate-400">Multiple choice, word order, odd one out, live chat replies, and homework rewrites.</p>
-      </div>
-
-      <!-- Set 1: 8 MCQs -->
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#005A8D] dark:text-cyan-300">Set 1 · Choose the Right Form (8 Items)</h3>
-          <span id="practiceResult" class="text-xs sm:text-sm font-extrabold text-[#005A8D] dark:text-cyan-300"></span>
-        </div>
-        <div id="practiceGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        <button type="button" onclick="checkPractice()" class="px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#005A8D] text-white text-xs font-bold transition">
-          Check Set 1
+        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold self-start sm:self-auto transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span>Listen to Story</span>
         </button>
       </div>
 
-      <!-- Set 2: 4 Sentence Scrambles -->
-      <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 space-y-4 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Set 2 · Word Order Scramble (4 Sentences)</span>
-            <h3 id="scrambleTitle" class="text-lg font-extrabold text-[#002B5C] dark:text-white mt-0.5"></h3>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <article class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
+            alt="Notebook and desk during a weekday routine"
+            class="h-48 w-full object-cover"
+          />
+          <div id="psReadingBody" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+            <p>
+              On weekdays, <strong>Daniel</strong> wakes up at seven o'clock and makes herbal tea. He doesn't rush in the morning because he lives close to the station and walks there in twelve minutes.
+            </p>
+            <p>
+              He teaches morning classes and studies new materials in the afternoon. He usually has lunch at two o'clock and never drinks strong coffee late in the day.
+            </p>
+            <p>
+              In the evening, he cooks a simple meal, listens to music, and goes to bed before eleven.
+            </p>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="resetScramble()" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-cyan-400/20 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-[#132C4A]">Clear</button>
-            <button type="button" onclick="nextScramble()" class="px-3.5 py-1.5 rounded-lg bg-[#005A8D] text-white text-xs font-bold hover:bg-[#0089A7] transition">Next Sentence</button>
+        </article>
+
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            alt="Checking comprehension questions"
+            class="h-36 w-full object-cover"
+          />
+          <div class="p-6 space-y-4">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Comprehension Check (4 Questions)</span>
+            <div id="readingQuizBox" class="space-y-4"></div>
           </div>
         </div>
-        <div id="scrambleTray" class="min-h-[54px] p-3.5 rounded-2xl bg-slate-50 dark:bg-[#071627] border border-dashed border-[#0089A7]/50 flex flex-wrap gap-2 items-center"></div>
-        <div id="scrambleBank" class="flex flex-wrap gap-2"></div>
-        <div id="scrambleFeedback" class="text-xs font-bold"></div>
-      </div>
-
-      <!-- Set 3: 4 Odd One Out Groups -->
-      <div class="space-y-4">
-        <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#005A8D] dark:text-cyan-300">Set 3 · Odd One Out (4 Groups)</h3>
-        <div id="oddGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- Set 4: Mini-Chat Live Replies -->
-      <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 space-y-4 shadow-sm">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Set 4 · Mini-Chat Context</span>
-          <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white mt-0.5">Pick the Most Natural Live Reply</h3>
-        </div>
-        <div id="miniChatList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- Set 5: 4 Homework Fix & Write -->
-      <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 space-y-4 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Set 5 · Fix the Trap &amp; Write (Homework Ready)</span>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white mt-0.5">Correct Each Sentence &amp; Add Your Own Example</h3>
-          </div>
-          <button type="button" onclick="toggleFixKey()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] text-xs font-bold text-[#005A8D] dark:text-cyan-300">
-            Show / Hide Corrections
-          </button>
-        </div>
-        <div id="fixHomeworkList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
 
-    <!-- ==================== 06: SOLO & CLASS GAME (ROUTINE & -S RUSH) ==================== -->
-    <section data-stage="5" class="lesson-stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-cyan-400/15 pb-4">
+    <!-- ==================== 05: VOCABULARY — FREQUENCY & ROUTINE CUES (EXAMPLE + QUESTION ON EVERY CARD) ==================== -->
+    <section data-stage="4" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Stage 06 · Solo &amp; Class Challenge</span>
-          <h2 class="text-3xl font-extrabold uppercase tracking-tight text-[#002B5C] dark:text-white mt-1">Routine &amp; -S Rush</h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 05 · Frequency &amp; Routine Vocabulary</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Words &amp; Phrases for Routines</h2>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="psGameScore" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold">SCORE: 0 / 8</span>
-          <span id="psGameStreak" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 text-xs font-extrabold">STREAK: 0 🔥</span>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 self-start sm:self-auto">
+          <button id="btnPvSingle" type="button" onclick="setPvMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
+          <button id="btnPvGrid" type="button" onclick="setPvMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-2" id="psGameModeTabs">
-        <button type="button" id="psTabRoutines" onclick="switchPsGameMode('routines')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#002B5C] text-white transition">1. Daily Routine Decoder (4)</button>
-        <button type="button" id="psTabEndings" onclick="switchPsGameMode('endings')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 transition">-S / Does Traps (4)</button>
+      <div id="pvSingleBox" class="max-w-4xl mx-auto w-full"></div>
+      <div id="pvGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== 06: SPELLING LAB — THIRD-PERSON -S / -ES / -IES (12 VARIED ROUNDS) ==================== -->
+    <section data-stage="5" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 06 · Spelling Lab</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Spelling Challenge: He / She / It Verbs</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="psScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 12</span>
+          <button type="button" onclick="resetPsGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+            Play Again
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 shadow-lg">
-        <div id="psGamePhotoBox" class="lg:col-span-5 h-64 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
+        <div id="psGamePhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
 
-        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span id="psGameModeBadge" class="px-3 py-1 rounded-full bg-[#0089A7]/15 text-[#005A8D] dark:text-cyan-300 text-xs font-extrabold uppercase tracking-wider"></span>
-              <span id="psGameCardCounter" class="text-xs font-bold text-slate-400">Round 1 / 4</span>
+              <span id="psRoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 12</span>
+              <span id="psRoundType" class="text-xs font-bold text-sky-600 dark:text-sky-400"></span>
             </div>
 
-            <div class="flex items-start justify-between gap-3">
-              <h3 id="psGamePromptTitle" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-              <button type="button" onclick="speakPsGamePrompt()" class="p-2.5 rounded-xl bg-[#0089A7]/15 text-[#0089A7] hover:bg-[#0089A7]/25 shrink-0" title="Listen">
-                <i data-lucide="volume-2" class="w-4 h-4"></i>
-              </button>
-            </div>
-
-            <div id="psGameOptionsBox" class="space-y-2.5"></div>
-
-            <div id="psGameFeedbackBox" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
-
-            <!-- Hidden rule clue by default -->
-            <div class="space-y-2 pt-1">
-              <button type="button" onclick="togglePsGameClue()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#071627] hover:bg-slate-200/70 dark:hover:bg-[#132C4A] border border-slate-200 dark:border-cyan-400/20 text-xs font-bold transition">
-                <i data-lucide="eye" class="w-3.5 h-3.5 text-[#0089A7]"></i>
-                <span id="psGameClueBtnLabel">Show Rule Clue</span>
-              </button>
-              <div id="psGameClueBox" class="hidden text-xs font-semibold px-4 py-3 rounded-xl bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/30"></div>
-            </div>
+            <h3 id="psPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="psOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="psFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-cyan-400/15">
-            <button
-              type="button"
-              onclick="stepPsGameCard(-1)"
-              class="px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] text-xs font-bold transition"
-            >
-              ← Prev
-            </button>
-
-            <button
-              type="button"
-              onclick="restartPsGame()"
-              class="px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] text-xs font-bold transition"
-            >
-              Reset Score
-            </button>
-
-            <button
-              type="button"
-              onclick="stepPsGameCard(1)"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#002B5C] to-[#005A8D] hover:from-[#005A8D] hover:to-[#0089A7] text-white text-xs sm:text-sm font-bold transition"
-            >
-              <span>Next Round</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
+            <button type="button" onclick="nextPsRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
+              Next Spelling →
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 07: MULTI-MODE GAMIFIED ARCADE ==================== -->
-    <section data-stage="6" class="lesson-stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-cyan-400/15 pb-4">
+    <!-- ==================== 07: SPOKEN ROUTINE DILEMMAS ==================== -->
+    <section data-stage="6" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0089A7]">Stage 07 · Gamified Finale</span>
-          <h2 class="text-3xl font-extrabold uppercase tracking-tight text-[#002B5C] dark:text-white mt-1">Routine Arcade</h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · Speaking Dilemmas</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Daily Routines: Speak Your Pick</h2>
         </div>
-        <div class="flex items-center gap-3 text-xs font-extrabold">
-          <span id="arcadeScoreBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white">Score: 0</span>
-          <span id="arcadeStreakBadge" class="px-3 py-1 rounded-full bg-[#0089A7]/20 text-[#005A8D] dark:text-cyan-300">Streak: 0 🔥</span>
-        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Spoken Discussion</span>
       </div>
 
-      <!-- Arcade Game Switcher -->
-      <div class="flex flex-wrap gap-2">
-        <button id="arcTabRounds" type="button" onclick="switchArcadeGame('rounds')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#002B5C] text-white transition">
-          1. Verb Form Duel
-        </button>
-        <button id="arcTabCues" type="button" onclick="switchArcadeGame('cues')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 hover:border-[#0089A7] transition">
-          2. Third-Person Ending Sorter
-        </button>
-        <button id="arcTabStative" type="button" onclick="switchArcadeGame('stative')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 hover:border-[#0089A7] transition">
-          3. Error Trap Breaker
+      <div id="debateSingleBox" class="max-w-4xl mx-auto w-full"></div>
+
+      <div class="max-w-4xl mx-auto w-full p-5 rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+        <div class="space-y-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Speaking Prompts to Answer Out Loud</span>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"><strong>• In my routine, I usually...</strong> &nbsp;|&nbsp; <strong>• On busy days, I don't...</strong></p>
+        </div>
+        <button type="button" onclick="goStage(7)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold shrink-0 transition">
+          Next: Writing Studio →
         </button>
       </div>
+    </section>
 
-      <!-- Game 1: Verb Form Duel -->
-      <div id="arcadePanelRounds" class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 sm:p-8 space-y-6 shadow-lg max-w-3xl mx-auto w-full">
-        <div class="flex items-center justify-between gap-2">
-          <span id="arcadeRoundLabel" class="text-xs font-extrabold uppercase tracking-widest text-[#0089A7]">Round 1 / 8</span>
-          <button type="button" onclick="resetArcade()" class="text-xs font-bold px-3 py-1 rounded-lg border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A]">
-            Reset Score
-          </button>
+    <!-- ==================== 08: PRESENT SIMPLE WRITING STUDIO + INSTANT AI CHECK ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 08 · Writing Studio</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Write About Your Routine &amp; Habits</h2>
         </div>
-
-        <h3 id="arcadeSentence" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="arcadeOptions"></div>
-        <div id="arcadeFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-semibold"></div>
-
-        <div class="flex justify-end pt-2">
-          <button type="button" onclick="nextArcadeRound()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#005A8D] hover:bg-[#0089A7] text-white text-xs font-bold transition">
-            <span>Next Round</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Instant AI Check · Local Save</span>
       </div>
 
-      <!-- Game 2: Third-Person Ending Sorter -->
-      <div id="arcadePanelCues" class="hidden bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 sm:p-8 space-y-5 shadow-lg max-w-3xl mx-auto w-full">
-        <div class="flex items-center justify-between gap-2">
-          <span id="cueCounter" class="text-xs font-extrabold uppercase tracking-widest text-[#0089A7]">Verb 1 / 6</span>
-          <span class="text-xs text-slate-400">Which third-person rule applies for he / she / it?</span>
-        </div>
-        <div id="cuePhraseBox" class="text-2xl sm:text-3xl font-extrabold text-center py-6 rounded-2xl bg-slate-50 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/15 text-[#002B5C] dark:text-white"></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button type="button" onclick="answerCue('Add -es / -ies')" class="p-4 rounded-2xl bg-[#002B5C] hover:bg-[#005A8D] text-white text-sm font-extrabold transition">
-            Add -es / -ies
-          </button>
-          <button type="button" onclick="answerCue('Add -s only')" class="p-4 rounded-2xl bg-[#0089A7] hover:opacity-95 text-white text-sm font-extrabold transition">
-            Add -s only
-          </button>
-        </div>
-        <div id="cueFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-semibold"></div>
-        <div class="flex justify-end">
-          <button type="button" onclick="nextCue()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/20 text-xs font-bold hover:bg-slate-100 dark:hover:bg-[#132C4A]">
-            Next Verb →
-          </button>
-        </div>
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto w-full">
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            alt="Writing a short present simple routine paragraph"
+            class="h-36 w-full object-cover"
+          />
+          <div class="p-6 space-y-4">
+            <div class="space-y-1.5">
+              <label for="psPromptSelect" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
+                1. Choose a Writing Prompt
+              </label>
+              <select
+                id="psPromptSelect"
+                onchange="renderPsPromptCard()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/25 text-xs sm:text-sm font-bold outline-none focus:border-sky-400"
+              >
+                <option value="0">Prompt 1: My Typical Weekday Routine</option>
+                <option value="1">Prompt 2: Someone Else's Daily Habits (He / She)</option>
+                <option value="2">Prompt 3: What I Always, Usually &amp; Never Do</option>
+              </select>
+            </div>
 
-      <!-- Game 3: Error Trap Breaker -->
-      <div id="arcadePanelStative" class="hidden bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-3xl p-6 sm:p-8 space-y-5 shadow-lg max-w-3xl mx-auto w-full">
-        <div class="flex items-center justify-between gap-2">
-          <span id="statCounter" class="text-xs font-extrabold uppercase tracking-widest text-[#0089A7]">Trap 1 / 6</span>
-          <span class="text-xs text-slate-400">Is this Present Simple sentence natural or a trap?</span>
+            <div id="psPromptCard" class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 space-y-2 text-xs sm:text-sm"></div>
+          </div>
         </div>
-        <div id="statSentenceBox" class="text-xl sm:text-2xl font-extrabold text-center py-6 px-4 rounded-2xl bg-slate-50 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/15 text-[#002B5C] dark:text-white"></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button type="button" onclick="answerStative(true)" class="p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition">
-            Natural / Valid
-          </button>
-          <button type="button" onclick="answerStative(false)" class="p-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold transition">
-            Trap / Unnatural
-          </button>
-        </div>
-        <div id="statFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-semibold"></div>
-        <div class="flex justify-end">
-          <button type="button" onclick="nextStative()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/20 text-xs font-bold hover:bg-slate-100 dark:hover:bg-[#132C4A]">
-            Next Sentence →
-          </button>
+
+        <div class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">2. Write 3–5 Sentences</span>
+            <span id="psWordBadge" class="px-3 py-1 rounded-full bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 text-xs font-extrabold">0 WORDS</span>
+          </div>
+
+          <textarea
+            id="psDraftTextarea"
+            rows="6"
+            placeholder="I usually wake up at 7:30 and have breakfast. I don't drink coffee late in the evening..."
+            class="w-full p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/20 text-sm leading-relaxed outline-none focus:border-sky-400 resize-y"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btnCheckPsAi"
+              type="button"
+              onclick="checkPsDraftWithAi()"
+              class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="checkPsLabel">Check Writing</span>
+            </button>
+            <button
+              type="button"
+              onclick="downloadPsTxt()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+            >
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download .TXT</span>
+            </button>
+            <button
+              type="button"
+              onclick="copyPsText()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+            >
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <div id="psFeedbackBox" class="hidden space-y-2.5"></div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Editorial Bottom Stage Bar (7 Stages) -->
-  <footer class="border-t border-slate-200 dark:border-cyan-400/15 bg-white dark:bg-[#061322] py-4 px-4 sm:px-6">
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-sky-500/20 bg-white dark:bg-[#061322] py-4 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/20 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-30 text-xs font-bold transition">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-30 text-xs font-bold transition">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Previous</span>
       </button>
 
-      <span id="stageCounter" class="text-xs font-extrabold tracking-widest uppercase text-slate-500 dark:text-slate-400">
-        01 / 07
+      <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
+        01 / 08
       </span>
 
-      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#002B5C] hover:bg-[#005A8D] disabled:opacity-30 text-xs font-bold text-white transition">
-        <span>Next Stage</span>
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#005A8D] disabled:opacity-30 text-xs font-bold text-white transition">
+        <span>Next</span>
         <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
     </div>
   </footer>
 
   <script>
-    const DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwBcX7Z4aABKplkUkpYvM2wEnsBHhWCZzi7dFGDkeUarkXwv-RRI0JXAPDakjkrCrBc/exec";
+    const AI_COACH_URL = "https://script.google.com/macros/s/AKfycbxWQbXuStByDOvFa7iZz37bM7ILQ-KxysRZy8HKCpLZRNfW3juOI7FzlALYfRqCKIc/exec";
 
     const STAGES = [
-      "01 · Overview",
-      "02 · Routine Warm-Up",
-      "03 · Vocabulary",
-      "04 · Grammar & Check",
-      "05 · Practice & Chat",
-      "06 · Routine & -S Rush",
-      "07 · Routine Arcade"
+      "01 · BRIEFING",
+      "02 · SPEAKING + AI",
+      "03 · GRAMMAR",
+      "04 · READING",
+      "05 · VOCABULARY",
+      "06 · SPELLING GAME",
+      "07 · SPEAKING DILEMMAS",
+      "08 · WRITING + AI"
     ];
 
     let currentStage = 0;
-    const stageSections = document.querySelectorAll('.lesson-stage');
-    const stagePills = document.getElementById('stagePills');
-    const progressLine = document.getElementById('progressLine');
-    const headerStageLabel = document.getElementById('headerStageLabel');
-    const stageCounter = document.getElementById('stageCounter');
-    const btnPrev = document.getElementById('btnPrev');
-    const btnNext = document.getElementById('btnNext');
+    const stageSections = document.querySelectorAll('.stage');
+
+    function splitFeedbackBullets(text) {
+      if (!text) return [];
+      const parts = text
+        .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ])/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      return parts.length > 1 ? parts : [text.trim()];
+    }
+
+    function buildStructuredFeedbackCard({ title, level, transcript, feedback, improved, upgrade }) {
+      const points = splitFeedbackBullets(feedback);
+      const bestLine = improved || upgrade || '';
+      const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
+
+      return `
+        <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/25 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-sky-500/15">
+            <span class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-extrabold">${level}</span>
+          </div>
+          ${transcript ? `
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
+              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            </div>
+          ` : ''}
+          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-600 dark:text-sky-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          </ul>
+          ${bestLine ? `
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+              <span>${bestLine}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function fmtClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve((reader.result || '').toString().split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function countWords(str) {
+      const t = str.trim();
+      return t ? t.split(/\s+/).filter(Boolean).length : 0;
+    }
 
     function goStage(idx) {
       if (idx < 0 || idx >= stageSections.length) return;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       currentStage = idx;
-      stageSections.forEach((sec, i) => sec.classList.toggle('hidden', i !== currentStage));
-      headerStageLabel.textContent = STAGES[currentStage];
-      stageCounter.textContent = `${String(currentStage + 1).padStart(2, '0')} / ${String(stageSections.length).padStart(2, '0')}`;
-      progressLine.style.width = `${((currentStage + 1) / stageSections.length) * 100}%`;
-      btnPrev.disabled = currentStage === 0;
-      btnNext.disabled = currentStage === stageSections.length - 1;
+      stageSections.forEach((s, i) => s.classList.toggle('hidden', i !== currentStage));
+      document.getElementById('stageTitleHeader').textContent = STAGES[currentStage];
+      document.getElementById('stageCounter').textContent = `${String(currentStage + 1).padStart(2, '0')} / ${String(stageSections.length).padStart(2, '0')}`;
+      document.getElementById('stageProgress').style.width = `${((currentStage + 1) / stageSections.length) * 100}%`;
+      document.getElementById('btnPrev').disabled = currentStage === 0;
+      document.getElementById('btnNext').disabled = currentStage === stageSections.length - 1;
       renderStagePills();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
 
     function renderStagePills() {
-      stagePills.innerHTML = STAGES.map((_, i) => `
-        <button
-          type="button"
-          onclick="goStage(${i})"
-          class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-            i === currentStage
-              ? 'bg-white text-[#002B5C]'
-              : 'text-white/75 hover:text-white hover:bg-white/10'
-          }"
-        >${String(i + 1).padStart(2, '0')}</button>
+      document.getElementById('stagePills').innerHTML = STAGES.map((_, i) => `
+        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+          i === currentStage ? 'bg-sky-500 text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
+        }">${String(i + 1).padStart(2, '0')}</button>
       `).join('');
     }
 
-    // Theme Toggle
-    const themeToggle = document.getElementById('themeToggle');
+    const themeBtn = document.getElementById('themeBtn');
     const themeIcon = document.getElementById('themeIcon');
-    if (localStorage.getItem('provoSimpleNavyTheme') === 'light') {
+    if (localStorage.getItem('provoPresentSimpleTheme') === 'light') {
       document.documentElement.classList.remove('dark');
       themeIcon.setAttribute('data-lucide', 'moon');
     }
-    themeToggle.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('provoSimpleNavyTheme', isDark ? 'dark' : 'light');
-      themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    themeBtn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('provoPresentSimpleTheme', dark ? 'dark' : 'light');
+      themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
       lucide.createIcons();
     });
 
@@ -777,7 +718,7 @@
         img.addEventListener('error', () => {
           container.innerHTML = `
             <div class="w-full h-full flex flex-col items-center justify-center bg-[#002B5C] text-white p-6 text-center">
-              <i data-lucide="image" class="w-8 h-8 text-cyan-300 mb-2"></i>
+              <i data-lucide="calendar-check" class="w-8 h-8 text-sky-300 mb-2"></i>
               <span class="text-xs font-extrabold uppercase tracking-widest">${fallbackTitle}</span>
             </div>
           `;
@@ -786,1017 +727,772 @@
       }
     }
 
-    function pickNaturalEnglishVoice() {
+    function pickVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return null;
-
-      const preferredNames = [
-        "Google UK English Male",
-        "Google UK English Female",
-        "Google US English",
-        "Microsoft Ryan Online (Natural)",
-        "Microsoft Sonia Online (Natural)",
-        "Microsoft Guy Online (Natural)",
-        "Microsoft Jenny Online (Natural)",
-        "Daniel",
-        "Samantha"
-      ];
-
-      for (const name of preferredNames) {
-        const match = voices.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
-        if (match) return match;
-      }
-
-      return voices.find(v => /en[-_](GB|US)/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
+      return (
+        voices.find(v => /sonia/i.test(v.name)) ||
+        voices.find(v => /en[-_]GB/i.test(v.lang)) ||
+        voices.find(v => /^en/i.test(v.lang)) ||
+        null
+      );
     }
 
-    if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-      window.speechSynthesis.onvoiceschanged = () => pickNaturalEnglishVoice();
-    }
-
-    function speakPhrase(text) {
+    function speakText(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      const voice = pickNaturalEnglishVoice();
-      if (voice) {
-        u.voice = voice;
-        u.lang = voice.lang;
+      const v = pickVoice();
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang;
       } else {
-        u.lang = 'en-US';
+        u.lang = 'en-GB';
       }
-      u.rate = 0.94;
-      u.pitch = 1.0;
+      u.rate = 0.91;
+      u.pitch = 1.02;
       window.speechSynthesis.speak(u);
     }
 
-    // 02: 12 Routine Question Cards + Fullscreen Toggle
-    const WARMUP_CARDS = [
-      { tag: "Mornings", angle: "Wake-Up & Start", q: "What time do you usually wake up on weekdays, and what is the first thing you do?", follow: "Use Present Simple for your morning steps.", photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=950&q=80", starters: ["I usually wake up at... and then I...", "First, I have a glass of water / coffee."] },
-      { tag: "Work & Study", angle: "Daily Focus", q: "How do you get to work, school, or your study space every day?", follow: "Say how you travel and how long it takes.", photo: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=950&q=80", starters: ["I usually walk / take the train to...", "It takes me about... minutes."] },
-      { tag: "Meals", angle: "Eating Habits", q: "What do you normally eat for breakfast or lunch on a typical day?", follow: "Mention one food you always eat and one you rarely eat.", photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=950&q=80", starters: ["For breakfast I usually have...", "I rarely eat... in the morning."] },
-      { tag: "Breaks", angle: "Daily Reset", q: "What do you do when you need a short break during a busy day?", follow: "Use a frequency adverb like sometimes, often, or always.", photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=950&q=80", starters: ["When I need a break, I often...", "I sometimes step outside for ten minutes."] },
-      { tag: "Afternoons", angle: "Work & Errands", q: "What tasks or routines do you usually do in the late afternoon?", follow: "Include at least one negative sentence (don't / doesn't).", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=950&q=80", starters: ["In the afternoon, I usually...", "I don't check work messages after..."] },
-      { tag: "Evenings", angle: "Winding Down", q: "How do you relax in the evening after your main tasks are finished?", follow: "Describe two regular evening habits.", photo: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=950&q=80", starters: ["In the evening, I like to...", "I usually cook dinner and..."] },
-      { tag: "Weekends", angle: "Days Off", q: "How is your weekend routine different from your weekday routine?", follow: "Contrast weekdays with Saturdays or Sundays.", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=950&q=80", starters: ["On weekends, I don't set an alarm...", "On Sundays, I often meet..."] },
-      { tag: "House & Family", angle: "Third-Person -S", q: "What does a family member, roommate, or friend do every day?", follow: "Remember to add -s / -es / -ies for he, she, or it!", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=950&q=80", starters: ["My partner/friend goes to work at...", "She/He always makes..."] },
-      { tag: "Screen Habits", angle: "Digital Routine", q: "How often do you check your phone or messages, and when do you turn notifications off?", follow: "Use frequency expressions like once a day or before bed.", photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=950&q=80", starters: ["I check my messages...", "I always put my phone away when..."] },
-      { tag: "Exercise", angle: "Active Habits", q: "Do you exercise or walk regularly? When do you do it?", follow: "Say how often and where.", photo: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=950&q=80", starters: ["I walk / exercise ... times a week.", "I usually go out in the morning/evening."] },
-      { tag: "Bedtime", angle: "Night Routine", q: "What time do you usually go to bed, and do you have a sleep routine?", follow: "Use always, usually, or never.", photo: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=950&q=80", starters: ["I usually go to bed around...", "Before sleep, I never..."] },
-      { tag: "General Facts", angle: "True Statements", q: "Share two true general facts about your city, weather, or daily life.", follow: "Use Present Simple for facts that stay true.", photo: "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=950&q=80", starters: ["In my city, shops usually open at...", "Winter here doesn't get..."] }
+    // ==================== 02: SPEAKING CARDS + INSTANT AI CHECK ====================
+    const PS_CARDS = [
+      { tag: "Mornings", q: "What time do you usually wake up on weekdays, and what is the first thing you do?", follow: "Use Present Simple for your morning steps.", starters: ["• I usually wake up at... and then I...", "• First, I have tea or water."], photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
+      { tag: "Getting Around", q: "How do you get to work, school, or town on a normal day?", follow: "Say how you travel and how long it takes.", starters: ["• I usually walk or take the train...", "• I don't drive when traffic is heavy."], photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
+      { tag: "Meals", q: "What do you normally eat for breakfast or lunch?", follow: "Mention something you always eat and something you rarely eat.", starters: ["• For breakfast I usually have...", "• I rarely eat... in the morning."], photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
+      { tag: "Daily Breaks", q: "What do you do when you need a break during the day?", follow: "Use a frequency adverb like sometimes or often.", starters: ["• When I need a break, I often...", "• I sometimes step outside for a few minutes."], photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
+      { tag: "Afternoons", q: "What do you usually do in the late afternoon?", follow: "Include one negative sentence with don't or doesn't.", starters: ["• In the afternoon, I usually...", "• I don't check messages after..."], photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
+      { tag: "Evenings", q: "How do you relax in the evening?", follow: "Describe two regular evening habits.", starters: ["• In the evening, I usually...", "• I often listen to music or read."], photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
+      { tag: "Weekends", q: "How is your weekend routine different from weekdays?", follow: "Contrast weekdays with Saturdays or Sundays.", starters: ["• On weekends, I don't set an alarm...", "• On Sundays, I often..."], photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
+      { tag: "Someone Else", q: "What does a friend or family member do every day?", follow: "Remember -s / -es / -ies for he, she, or it.", starters: ["• My friend/partner usually...", "• She/He doesn't... on Mondays."], photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=950&amp;q=80" }
     ];
+    let psIdx = 0;
 
-    let qIdx = 0;
-    let isFullscreenCard = false;
+    window.setPsView = (mode) => {
+      document.getElementById('psSingleWrap').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('psAllGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnPsSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnPsAll').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderPsCards();
+    };
 
-    function renderWarmupCard(idx) {
-      qIdx = (idx + WARMUP_CARDS.length) % WARMUP_CARDS.length;
-      const card = WARMUP_CARDS[qIdx];
-      document.getElementById('qBadge').textContent = `Q${qIdx + 1} / ${WARMUP_CARDS.length}`;
-      document.getElementById('qTag').textContent = card.tag;
-      document.getElementById('qAngleBadge').textContent = card.angle;
-      document.getElementById('questionText').textContent = card.q;
-      document.getElementById('questionFollow').textContent = card.follow;
-      document.getElementById('startersList').innerHTML = card.starters.map(s => `<li>${s}</li>`).join('');
-      document.getElementById('startersBox').classList.add('hidden');
-      mountPhoto(document.getElementById('questionPhotoBox'), card.photo, card.tag, card.tag);
+    function renderPsCards() {
+      psIdx = ((psIdx % PS_CARDS.length) + PS_CARDS.length) % PS_CARDS.length;
+      const c = PS_CARDS[psIdx];
+      document.getElementById('psBadge').textContent = `CARD ${psIdx + 1} / ${PS_CARDS.length}`;
+      document.getElementById('psTag').textContent = c.tag;
+      document.getElementById('psQuestion').textContent = c.q;
+      document.getElementById('psFollow').textContent = c.follow;
+      document.getElementById('psStarters').innerHTML = c.starters.map(s => `<div>${s}</div>`).join('');
+      document.getElementById('psStarters').classList.add('hidden');
+      mountPhoto(document.getElementById('psPhotoBox'), c.photo, c.tag, c.tag);
 
-      document.getElementById('questionNumberPills').innerHTML = WARMUP_CARDS.map((_, i) => `
-        <button type="button" onclick="renderWarmupCard(${i})" class="w-8 h-8 rounded-lg text-xs font-extrabold transition ${
-          i === qIdx
-            ? 'bg-[#002B5C] text-white'
-            : 'bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/15 text-slate-600 dark:text-slate-300 hover:border-[#0089A7]'
+      document.getElementById('psDots').innerHTML = PS_CARDS.map((_, i) => `
+        <button type="button" onclick="psIdx=${i}; renderPsCards();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
+          i === psIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'
         }">${i + 1}</button>
       `).join('');
-    }
 
-    document.getElementById('toggleFullscreenCard').addEventListener('click', () => {
-      isFullscreenCard = !isFullscreenCard;
-      const cardCol = document.getElementById('warmupCardCol');
-      const recCol = document.getElementById('warmupRecorderCol');
-      const label = document.getElementById('fullscreenLabel');
-      const icon = document.getElementById('fullscreenIcon');
-
-      if (isFullscreenCard) {
-        cardCol.classList.remove('lg:col-span-7');
-        cardCol.classList.add('lg:col-span-12');
-        recCol.classList.add('hidden');
-        label.textContent = 'Exit Fullscreen';
-        icon.setAttribute('data-lucide', 'minimize-2');
-      } else {
-        cardCol.classList.remove('lg:col-span-12');
-        cardCol.classList.add('lg:col-span-7');
-        recCol.classList.remove('hidden');
-        label.textContent = 'Fullscreen Card';
-        icon.setAttribute('data-lucide', 'maximize-2');
-      }
-      lucide.createIcons();
-    });
-
-    document.getElementById('prevQ').addEventListener('click', () => renderWarmupCard(qIdx - 1));
-    document.getElementById('nextQ').addEventListener('click', () => renderWarmupCard(qIdx + 1));
-    document.getElementById('shuffleQ').addEventListener('click', () => {
-      let next = Math.floor(Math.random() * WARMUP_CARDS.length);
-      if (next === qIdx && WARMUP_CARDS.length > 1) next = (next + 1) % WARMUP_CARDS.length;
-      renderWarmupCard(next);
-    });
-    document.getElementById('toggleStarters').addEventListener('click', () => {
-      document.getElementById('startersBox').classList.toggle('hidden');
-    });
-
-    // 03: Complete Vocabulary Lab
-    const VOCAB_ITEMS = [
-      { id: 1, phrase: "every day / on weekdays", tag: "Routine Cue", def: "Happening regularly on normal days or Monday–Friday.", ex: "She walks to work on weekdays.", photo: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=75" },
-      { id: 2, phrase: "usually / normally", tag: "Frequency Adverb", def: "In most situations; what happens most often.", ex: "I usually have toast and fruit for breakfast.", photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=75" },
-      { id: 3, phrase: "sometimes / occasionally", tag: "Frequency Adverb", def: "Happening now and then, not every day.", ex: "We occasionally eat out on Friday nights.", photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=75" },
-      { id: 4, phrase: "hardly ever / rarely", tag: "Low Frequency", def: "Almost never; only a few times a year.", ex: "He rarely watches television on weekdays.", photo: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=75" },
-      { id: 5, phrase: "once or twice a week", tag: "Time Expression", def: "A specific weekly count of how often an action happens.", ex: "They play padel twice a week.", photo: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=75" },
-      { id: 6, phrase: "tidy up / run errands", tag: "Everyday Action", def: "Clean/organize rooms or do short daily tasks around town.", ex: "I run errands on Saturday mornings.", photo: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=75" }
-    ];
-
-    let vocabViewMode = 'grid';
-    let singleVocabIdx = 0;
-
-    function setVocabView(mode) {
-      vocabViewMode = mode;
-      const gridBtn = document.getElementById('vocabModeGridBtn');
-      const singleBtn = document.getElementById('vocabModeSingleBtn');
-      const gridView = document.getElementById('vocabGridView');
-      const singleView = document.getElementById('vocabSingleView');
-
-      if (mode === 'grid') {
-        gridBtn.className = 'px-3.5 py-1.5 rounded-lg bg-[#002B5C] text-white transition';
-        singleBtn.className = 'px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition';
-        gridView.classList.remove('hidden');
-        singleView.classList.add('hidden');
-      } else {
-        singleBtn.className = 'px-3.5 py-1.5 rounded-lg bg-[#002B5C] text-white transition';
-        gridBtn.className = 'px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition';
-        gridView.classList.add('hidden');
-        singleView.classList.remove('hidden');
-        renderSingleVocab();
-      }
-      lucide.createIcons();
-    }
-
-    function renderVocabGrid() {
-      const grid = document.getElementById('vocabGridView');
-      grid.innerHTML = VOCAB_ITEMS.map((v, i) => {
-        const safe = v.phrase.replace(/'/g, "\'");
-        return `
-          <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-2xl overflow-hidden shadow-sm flex flex-col">
-            <div id="vg-photo-${i}" class="h-32 bg-[#091726] relative overflow-hidden"></div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">${v.phrase}</h4>
-                  <button type="button" onclick="speakPhrase('${safe}')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-[#071627] text-[#005A8D] dark:text-cyan-300 hover:bg-[#0089A7] hover:text-white transition" title="Listen">
-                    <i data-lucide="volume-2" class="w-4 h-4"></i>
-                  </button>
-                </div>
-                <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#0089A7]/15 text-[#005A8D] dark:text-cyan-300">${v.tag}</span>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">${v.def}</p>
+      document.getElementById('psAllGrid').innerHTML = PS_CARDS.map((item, i) => `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
+          <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">C${i + 1} · ${item.tag}</span>
+                <button type="button" onclick="speakText('${(item.q + ' ' + item.follow).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
               </div>
-              <p class="text-xs italic text-[#005A8D] dark:text-cyan-300 border-t border-slate-100 dark:border-cyan-400/10 pt-2">“${v.ex}”</p>
+              <h4 class="text-sm font-extrabold text-[#002B5C] dark:text-white">${item.q}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${item.follow}</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-[11px] space-y-0.5">
+              ${item.starters.map(s => `<div>${s}</div>`).join('')}
             </div>
           </div>
-        `;
-      }).join('');
-
-      VOCAB_ITEMS.forEach((v, i) => {
-        mountPhoto(document.getElementById(`vg-photo-${i}`), v.photo, v.phrase, v.phrase);
-      });
-      lucide.createIcons();
-    }
-
-    function renderSingleVocab() {
-      const v = VOCAB_ITEMS[singleVocabIdx];
-      document.getElementById('vocabSingleCounter').textContent = `Expression ${singleVocabIdx + 1} / ${VOCAB_ITEMS.length}`;
-      document.getElementById('vocabSingleTag').textContent = v.tag;
-      document.getElementById('vocabSinglePhrase').textContent = v.phrase;
-      document.getElementById('vocabSingleDef').textContent = v.def;
-      document.getElementById('vocabSingleEx').textContent = `Example: “${v.ex}”`;
-      mountPhoto(document.getElementById('vocabSinglePhoto'), v.photo, v.phrase, v.phrase);
-      document.getElementById('vocabSingleAudioBtn').onclick = () => speakPhrase(v.phrase);
-
-      document.getElementById('vocabSingleDots').innerHTML = VOCAB_ITEMS.map((_, i) => `
-        <button type="button" onclick="singleVocabIdx=${i}; renderSingleVocab();" class="w-2.5 h-2.5 rounded-full transition ${i === singleVocabIdx ? 'bg-[#0089A7]' : 'bg-slate-300 dark:bg-slate-700'}"></button>
+        </div>
       `).join('');
       lucide.createIcons();
     }
+    window.stepPs = (d) => { psIdx += d; renderPsCards(); };
+    window.speakPsQ = () => speakText(`${PS_CARDS[psIdx].q} ${PS_CARDS[psIdx].follow}`);
 
-    window.stepSingleVocab = (delta) => {
-      singleVocabIdx = (singleVocabIdx + delta + VOCAB_ITEMS.length) % VOCAB_ITEMS.length;
-      renderSingleVocab();
-    };
-
-    const FREQ_SCALE = [
-      { label: "Always", pct: "100%", ex: "I always check my schedule in the morning.", ask: "What do you always do before work or class?" },
-      { label: "Usually", pct: "~80%", ex: "She usually leaves home at 8:15.", ask: "What time do you usually start your day?" },
-      { label: "Often", pct: "~65%", ex: "We often walk in the park on Sundays.", ask: "Where do you often go at the weekend?" },
-      { label: "Sometimes", pct: "~35%", ex: "He sometimes works from a café.", ask: "What do you sometimes do after dinner?" },
-      { label: "Rarely", pct: "~10%", ex: "They rarely eat fast food.", ask: "What food or habit do you rarely do?" },
-      { label: "Never", pct: "0%", ex: "I never drink coffee late at night.", ask: "What do you never do on a weekday?" }
-    ];
-    let activeFreqIdx = 0;
-
-    function renderFreqScale() {
-      document.getElementById('freqButtons').innerHTML = FREQ_SCALE.map((f, i) => `
-        <button type="button" onclick="selectFreq(${i})" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${
-          activeFreqIdx === i ? 'bg-[#005A8D] text-white border-[#005A8D]' : 'bg-slate-50 dark:bg-[#071627] border-slate-200 dark:border-cyan-400/20 hover:border-[#0089A7]'
-        }">${f.label}</button>
-      `).join('');
-      const item = FREQ_SCALE[activeFreqIdx];
-      document.getElementById('freqPercentBadge').textContent = `${item.pct} · ${item.label}`;
-      document.getElementById('freqDetailCard').innerHTML = `
-        <div class="text-sm font-bold text-[#002B5C] dark:text-white">Example: “${item.ex}”</div>
-        <div class="text-xs text-[#005A8D] dark:text-cyan-300 font-semibold">Class prompt: ${item.ask}</div>
-      `;
-    }
-    window.selectFreq = (i) => { activeFreqIdx = i; renderFreqScale(); };
-
-    let activeDef = null;
-    const doneMatches = new Set();
-
-    function renderVocabMatch() {
-      const defs = document.getElementById('vocabDefsCol');
-      const words = document.getElementById('vocabWordsCol');
-
-      defs.innerHTML = VOCAB_ITEMS.map(item => {
-        const matched = doneMatches.has(item.id);
-        const sel = activeDef === item.id;
-        return `
-          <button type="button" onclick="pickDef(${item.id})" ${matched ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border transition flex items-center justify-between gap-3 ${
-            matched ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-700 dark:text-emerald-300'
-              : sel ? 'bg-[#005A8D]/15 border-[#0089A7] text-[#002B5C] dark:text-white'
-              : 'bg-white dark:bg-[#0C1E33] border-slate-200 dark:border-cyan-400/15 hover:border-[#0089A7]/50'
-          }">
-            <span class="text-xs sm:text-sm"><strong class="text-[#0089A7] mr-2">${item.id}.</strong>${item.def}</span>
-            ${matched ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 shrink-0">${item.phrase}</span>` : ''}
-          </button>
-        `;
-      }).join('');
-
-      const sorted = [...VOCAB_ITEMS].sort((a, b) => a.phrase.localeCompare(b.phrase));
-      words.innerHTML = sorted.map(item => {
-        const matched = doneMatches.has(item.id);
-        const safe = item.phrase.replace(/'/g, "\'");
-        return `
-          <div class="inline-flex items-center rounded-xl border ${matched ? 'border-emerald-500/30 bg-emerald-500/10 opacity-50' : 'border-slate-200 dark:border-cyan-400/20 bg-slate-50 dark:bg-[#071627]'}">
-            <button type="button" onclick="pickPhrase(${item.id})" ${matched ? 'disabled' : ''} class="px-3.5 py-2 text-xs font-bold hover:text-[#0089A7] transition">${item.phrase}</button>
-            <button type="button" onclick="speakPhrase('${safe}')" class="pr-2.5 pl-1 py-2 text-slate-400 hover:text-[#0089A7] transition" title="Listen">
-              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    window.pickDef = (id) => { activeDef = id; document.getElementById('vocabMatchStatus').textContent = `Definition #${id} selected — tap its matching phrase`; renderVocabMatch(); };
-    window.pickPhrase = (id) => {
-      const status = document.getElementById('vocabMatchStatus');
-      const exBox = document.getElementById('vocabExampleBox');
-      if (activeDef === null) { status.textContent = "Select a numbered definition on the left first."; return; }
-      if (activeDef === id) {
-        doneMatches.add(id);
-        const item = VOCAB_ITEMS.find(x => x.id === id);
-        activeDef = null;
-        status.textContent = `Matched (${doneMatches.size} / ${VOCAB_ITEMS.length})`;
-        exBox.classList.remove('hidden');
-        exBox.innerHTML = `<span class="font-bold text-[#005A8D] dark:text-cyan-300">Example:</span> “${item.ex}”`;
-        renderVocabMatch();
-      } else {
-        status.textContent = "Not a match for that definition — try another phrase.";
-      }
-    };
-    window.resetVocabMatch = () => {
-      doneMatches.clear(); activeDef = null;
-      document.getElementById('vocabMatchStatus').textContent = "Pick a definition on the left, then tap its phrase";
-      document.getElementById('vocabExampleBox').classList.add('hidden');
-      renderVocabMatch();
-    };
-
-    const PRODUCTION_PROMPTS = [
-      { target: "usually", cue: "Write a true sentence about what you usually do on weekday mornings.", model: "Model: I usually drink tea and check my notes at 8:00 a.m." },
-      { target: "doesn't", cue: "Write what a friend or family member doesn't do every day.", model: "Model: My brother doesn't cook on weekdays." },
-      { target: "studies / goes", cue: "Write a third-person sentence with -ies or -es.", model: "Model: Sara studies English in the evening and goes to the gym." },
-      { target: "never", cue: "Write a true sentence with 'never' about a routine habit.", model: "Model: I never skip breakfast when I have a busy morning." }
-    ];
-    let showProdModels = false;
-
-    function renderProductionPrompts() {
-      document.getElementById('productionPromptsList').innerHTML = PRODUCTION_PROMPTS.map((p, i) => `
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/15 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#005A8D] dark:text-cyan-300">Use: “${p.target}”</span>
-            <span class="text-[11px] text-slate-400">#${i + 1}</span>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-300">${p.cue}</p>
-          <input type="text" placeholder="Write your sentence here..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 text-xs focus:outline-none focus:border-[#0089A7]" />
-          <p class="prod-model ${showProdModels ? '' : 'hidden'} text-xs italic text-[#0089A7] dark:text-cyan-300">${p.model}</p>
-        </div>
-      `).join('');
-    }
-    window.toggleProductionModels = () => { showProdModels = !showProdModels; renderProductionPrompts(); };
-
-    // 04: Grammar Form Inspector + Integrated Cloze
-    const SUBJECTS = [
-      { key: "i", label: "I / We / They", aff: "They <strong>walk</strong> to the station every morning.", neg: "They <strong>don't walk</strong> when it rains.", q: "<strong>Do</strong> they <u>walk</u> every morning?", rule: "With I, you, we, and they, use the base verb in positives and 'don't / Do' in negatives and questions." },
-      { key: "she", label: "She / He", aff: "She <strong>studies</strong> after dinner and <strong>watches</strong> a short show.", neg: "She <strong>doesn't study</strong> on Sundays.", q: "<strong>Does</strong> she <u>study</u> after dinner?", rule: "With he, she, and it, add -s/-es/-ies in positives and use 'doesn't / Does' + base verb." },
-      { key: "it", label: "It (Routine / Fact)", aff: "The train <strong>leaves</strong> at 7:15 a.m.", neg: "It <strong>doesn't stop</strong> at that station.", q: "<strong>Does</strong> it <u>leave</u> on time?", rule: "Singular 'it' takes third-person '-s' in positives and 'doesn't / Does' + base verb." }
-    ];
-    let currentSubj = "she";
-    let currentForm = "aff";
-
-    function renderInspector() {
-      document.getElementById('subjectSelector').innerHTML = SUBJECTS.map(s => `
-        <button type="button" onclick="setSubject('${s.key}')" class="px-4 py-1.5 rounded-xl text-xs font-extrabold border transition ${
-          currentSubj === s.key ? 'bg-[#005A8D] text-white border-[#005A8D]' : 'bg-slate-50 dark:bg-[#071627] border-slate-200 dark:border-cyan-400/20 hover:border-[#0089A7]'
-        }">${s.label}</button>
-      `).join('');
-      const subjObj = SUBJECTS.find(s => s.key === currentSubj);
-      document.getElementById('inspectorPreview').innerHTML = `
-        <div class="text-lg sm:text-xl font-bold text-[#002B5C] dark:text-white">${subjObj[currentForm]}</div>
-        <div class="text-xs text-slate-600 dark:text-slate-300">${subjObj.rule}</div>
-      `;
-    }
-    window.setSubject = (key) => { currentSubj = key; renderInspector(); };
-
-    document.querySelectorAll('.form-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentForm = btn.dataset.form;
-        document.querySelectorAll('.form-btn').forEach(b => {
-          b.className = b.dataset.form === currentForm
-            ? 'form-btn px-3.5 py-1.5 rounded-lg bg-[#002B5C] text-white transition'
-            : 'form-btn px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition';
-        });
-        renderInspector();
-      });
-    });
-
-    const CLOZE_BANK = ["routines", "-s", "doesn't", "base verb", "before"];
-    const CLOZE_KEY = ["routines", "-s", "doesn't", "base verb", "before"];
-    const CLOZE_STATE = ["", "", "", "", ""];
-    let activeSlot = 0;
-
-    function renderCloze() {
-      document.getElementById('clozeChips').innerHTML = CLOZE_BANK.map(w => `
-        <button type="button" onclick="putCloze('${w.replace(/'/g, "\'")}')" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/20 hover:border-[#0089A7] text-xs font-bold text-[#005A8D] dark:text-cyan-300 transition">${w}</button>
-      `).join('');
-      const segs = [
-        "We use the Present Simple for habits, facts, and daily ",
-        ". With <em>he, she,</em> and <em>it</em> in positive sentences, we usually add ",
-        ". For negatives with <em>he, she,</em> or <em>it</em>, we use ",
-        " + ",
-        ". Frequency adverbs like <em>usually</em> go ",
-        " most main verbs."
-      ];
-      let out = "";
-      for (let i = 0; i < segs.length; i++) {
-        out += segs[i];
-        if (i < 5) {
-          const val = CLOZE_STATE[i];
-          const sel = activeSlot === i;
-          out += `<button type="button" onclick="pickSlot(${i})" class="mx-1 px-3 py-0.5 rounded-lg border-b-2 font-bold text-xs sm:text-sm transition ${
-            sel ? 'border-[#0089A7] bg-[#0089A7]/15 text-[#002B5C] dark:text-white' : 'border-slate-400 bg-slate-100 dark:bg-[#071627] text-[#005A8D] dark:text-cyan-300'
-          }">${val || `(${i + 1})`}</button>`;
-        }
-      }
-      document.getElementById('clozeText').innerHTML = out;
-    }
-
-    window.pickSlot = (i) => { activeSlot = i; renderCloze(); };
-    window.putCloze = (w) => { CLOZE_STATE[activeSlot] = w; if (activeSlot < 4) activeSlot++; renderCloze(); };
-    window.checkCloze = () => {
-      let score = 0;
-      CLOZE_KEY.forEach((k, i) => { if (CLOZE_STATE[i] === k) score++; });
-      const msg = document.getElementById('clozeMsg');
-      msg.textContent = `${score} / ${CLOZE_KEY.length} correct`;
-      msg.className = score === 5 ? "text-xs font-bold text-emerald-600 dark:text-emerald-400" : "text-xs font-bold text-amber-600 dark:text-amber-300";
-    };
-    window.resetCloze = () => { for (let i = 0; i < CLOZE_STATE.length; i++) CLOZE_STATE[i] = ""; activeSlot = 0; document.getElementById('clozeMsg').textContent = ""; renderCloze(); };
-
-    // 05: Practice Pack + Mini-Chat Live
-    const PRACTICE_QS = [
-      { q: "1. David ___ coffee every morning.", opts: ["drink", "drinks"], ans: "drinks" },
-      { q: "2. She ___ meat; she is vegetarian.", opts: ["doesn't eat", "don't eat"], ans: "doesn't eat" },
-      { q: "3. ___ you ___ near the station?", opts: ["Do / live", "Does / live"], ans: "Do / live" },
-      { q: "4. ___ your sister ___ English?", opts: ["Does / teach", "Does / teaches"], ans: "Does / teach" },
-      { q: "5. They ___ to the gym on Tuesdays.", opts: ["goes", "go"], ans: "go" },
-      { q: "6. A good student ___ new words in a notebook.", opts: ["studies", "studys"], ans: "studies" },
-      { q: "7. We ___ late on Mondays.", opts: ["are rarely", "rarely are"], ans: "are rarely" },
-      { q: "8. My dad ___ dinner on Sundays.", opts: ["has", "haves"], ans: "has" }
-    ];
-    const practicePicked = {};
-
-    function renderPractice() {
-      document.getElementById('practiceGrid').innerHTML = PRACTICE_QS.map((item, i) => `
-        <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-2xl p-5 space-y-3 shadow-sm">
-          <p class="text-sm font-bold">${item.q}</p>
-          <div class="flex flex-wrap gap-2">
-            ${item.opts.map(o => `
-              <button type="button" onclick="choosePractice(${i}, '${o.replace(/'/g, "\'")}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
-                practicePicked[i] === o ? 'bg-[#002B5C] text-white border-[#002B5C]' : 'bg-slate-50 dark:bg-[#071627] border-slate-200 dark:border-cyan-400/20 hover:border-[#0089A7]'
-              }">${o}</button>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-    window.choosePractice = (i, o) => { practicePicked[i] = o; renderPractice(); };
-    window.checkPractice = () => {
-      let c = 0;
-      PRACTICE_QS.forEach((item, i) => { if (practicePicked[i] === item.ans) c++; });
-      document.getElementById('practiceResult').textContent = `Score: ${c} / ${PRACTICE_QS.length}`;
-    };
-
-    const SCRAMBLES = [
-      { label: "Sentence 1 / 4 · Daily Routine", tiles: ["usually", "i", "work", "at home", "on fridays"], target: "i usually work at home on fridays" },
-      { label: "Sentence 2 / 4 · Negative Third Person", tiles: ["doesn't", "he", "before eight", "wake up", "usually"], target: "he doesn't usually wake up before eight" },
-      { label: "Sentence 3 / 4 · Question Form", tiles: ["you", "do", "every day", "exercise", "how often"], target: "how often do you exercise every day" },
-      { label: "Sentence 4 / 4 · Habit & Time", tiles: ["at 9:00", "starts", "the class", "every morning"], target: "the class starts at 9:00 every morning" }
-    ];
-    let scrambleIdx = 0;
-    let placedOrder = [];
-
-    function renderScramble() {
-      const s = SCRAMBLES[scrambleIdx];
-      document.getElementById('scrambleTitle').textContent = s.label;
-      const tray = document.getElementById('scrambleTray');
-      const bank = document.getElementById('scrambleBank');
-      const fb = document.getElementById('scrambleFeedback');
-
-      tray.innerHTML = placedOrder.length
-        ? placedOrder.map((tIdx, pos) => `<button type="button" onclick="removeScrambleTile(${pos})" class="px-3 py-1.5 rounded-xl bg-[#005A8D] text-white text-xs font-bold shadow-sm hover:bg-rose-600 transition">${s.tiles[tIdx]} ✕</button>`).join('')
-        : `<span class="text-xs text-slate-400">Tap words below to build the sentence...</span>`;
-
-      bank.innerHTML = s.tiles.map((word, tIdx) => {
-        const used = placedOrder.includes(tIdx);
-        return `<button type="button" ${used ? 'disabled' : ''} onclick="addScrambleTile(${tIdx})" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold transition ${used ? 'opacity-30 border-slate-200 dark:border-cyan-400/10' : 'bg-slate-50 dark:bg-[#071627] border-slate-200 dark:border-cyan-400/20 hover:border-[#0089A7]'}">${word}</button>`;
-      }).join('');
-
-      if (placedOrder.length === s.tiles.length) {
-        const built = placedOrder.map(i => s.tiles[i]).join(' ').toLowerCase();
-        fb.className = built === s.target ? 'text-xs font-bold text-emerald-600 dark:text-emerald-400' : 'text-xs font-bold text-amber-600 dark:text-amber-300';
-        fb.textContent = built === s.target ? 'Nice job! Sentence order is spot on.' : `Try again — target: “${s.target}”.`;
-      } else {
-        fb.textContent = '';
-      }
-    }
-    window.addScrambleTile = (tIdx) => { if (!placedOrder.includes(tIdx)) { placedOrder.push(tIdx); renderScramble(); } };
-    window.removeScrambleTile = (pos) => { placedOrder.splice(pos, 1); renderScramble(); };
-    window.resetScramble = () => { placedOrder = []; renderScramble(); };
-    window.nextScramble = () => { scrambleIdx = (scrambleIdx + 1) % SCRAMBLES.length; placedOrder = []; renderScramble(); };
-
-    const ODD_ITEMS = [
-      { label: "Group 1 · Routine Cues", opts: ["every day", "on Mondays", "usually", "right now"], odd: "right now", note: "'Right now' belongs to Present Continuous, not routine Present Simple." },
-      { label: "Group 2 · Third-Person Spelling", opts: ["watches", "goes", "studies", "studys"], odd: "studys", note: "Consonant + y changes to -ies: 'studies'." },
-      { label: "Group 3 · Negative Form", opts: ["She doesn't drive.", "They don't drive.", "He doesn't drives.", "I don't drive."], odd: "He doesn't drives.", note: "After 'doesn't', use the base verb 'drive' without -s." },
-      { label: "Group 4 · Irregular & Verbs", opts: ["has", "plays", "works", "haves"], odd: "haves", note: "The third-person form of 'have' is 'has'." }
-    ];
-
-    function renderOdd() {
-      document.getElementById('oddGrid').innerHTML = ODD_ITEMS.map((g, gi) => `
-        <div class="bg-white dark:bg-[#0C1E33] border border-slate-200/90 dark:border-cyan-400/15 rounded-2xl p-5 space-y-2.5 shadow-sm">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-[#0089A7]">${g.label}</div>
-          <div class="space-y-1.5">
-            ${g.opts.map((o, oi) => `<button type="button" onclick="testOdd(${gi}, '${o.replace(/'/g, "\'")}')" class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/20 hover:border-[#0089A7] text-xs font-semibold transition"><strong class="text-[#0089A7] mr-2">${String.fromCharCode(65 + oi)}.</strong>${o}</button>`).join('')}
-          </div>
-          <div id="odd-note-${gi}" class="hidden text-xs p-2.5 rounded-xl font-semibold"></div>
-        </div>
-      `).join('');
-    }
-    window.testOdd = (gi, chosen) => {
-      const g = ODD_ITEMS[gi];
-      const box = document.getElementById(`odd-note-${gi}`);
-      box.classList.remove('hidden');
-      box.className = chosen === g.odd ? 'text-xs p-2.5 rounded-xl font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'text-xs p-2.5 rounded-xl font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-200';
-      box.textContent = chosen === g.odd ? `Correct! ${g.note}` : `Odd one out is '${g.odd}'. ${g.note}`;
-    };
-
-    const MINI_CHATS = [
-      { incoming: "“Do you live near the station?”", replies: ["Yes, I walk there in ten minutes.", "Yes, I walking there in ten minutes."], best: "Yes, I walk there in ten minutes." },
-      { incoming: "“What does your partner do in the mornings?”", replies: ["She usually makes coffee and checks her emails.", "She usually make coffee and check her emails."], best: "She usually makes coffee and checks her emails." }
-    ];
-
-    function renderMiniChat() {
-      document.getElementById('miniChatList').innerHTML = MINI_CHATS.map((c, ci) => `
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/15 space-y-3">
-          <div class="px-3.5 py-2 rounded-2xl bg-[#002B5C] text-white text-xs sm:text-sm font-bold inline-block">${c.incoming}</div>
-          <div class="space-y-1.5">
-            ${c.replies.map(r => `
-              <button type="button" onclick="checkChat(${ci}, '${r.replace(/'/g, "\'")}')" class="w-full text-left px-3.5 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 hover:border-[#0089A7] text-xs font-semibold transition">${r}</button>
-            `).join('')}
-          </div>
-          <div id="chat-fb-${ci}" class="hidden text-xs font-bold"></div>
-        </div>
-      `).join('');
-    }
-
-    window.checkChat = (ci, chosen) => {
-      const c = MINI_CHATS[ci];
-      const fb = document.getElementById(`chat-fb-${ci}`);
-      fb.classList.remove('hidden');
-      if (chosen === c.best) {
-        fb.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
-        fb.textContent = 'Natural live reply!';
-      } else {
-        fb.className = 'text-xs font-bold text-amber-600 dark:text-amber-300';
-        fb.textContent = `Better routine reply: ${c.best}`;
-      }
-    };
-
-    const FIX_HOMEWORK = [
-      { wrong: "He go to work by bus every day.", fix: "He goes to work by bus every day.", extra: "Homework: Write 1 sentence about a daily habit with 'he' or 'she'." },
-      { wrong: "She doesn't likes tea.", fix: "She doesn't like tea.", extra: "Homework: Write 1 negative sentence using 'doesn't'." },
-      { wrong: "Do she play tennis on Fridays?", fix: "Does she play tennis on Fridays?", extra: "Homework: Write 1 'Does...?' question about a routine." },
-      { wrong: "I am usually waking up at 7:00.", fix: "I usually wake up at 7:00.", extra: "Homework: Write 1 sentence with 'usually' and a time." }
-    ];
-    let showFixKey = false;
-
-    function renderFixHomework() {
-      document.getElementById('fixHomeworkList').innerHTML = FIX_HOMEWORK.map(item => `
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#071627] border border-slate-200 dark:border-cyan-400/15 space-y-2.5">
-          <div class="text-xs font-bold text-rose-600 dark:text-rose-400 line-through">${item.wrong}</div>
-          <input type="text" placeholder="Write the corrected sentence..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 text-xs focus:outline-none focus:border-[#0089A7]" />
-          <div class="fix-key ${showFixKey ? '' : 'hidden'} text-xs font-bold text-emerald-600 dark:text-emerald-400">Fix: ${item.fix}</div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400">${item.extra}</div>
-        </div>
-      `).join('');
-    }
-    window.toggleFixKey = () => { showFixKey = !showFixKey; renderFixHomework(); };
-
-    // 06: Solo & Class Game (Routine & -S Rush)
-    const PS_GAME_DECKS = {
-      routines: [
-        {
-          badge: "WEEKDAY HABIT",
-          prompt: "On workdays, Lucas sets his alarm for 6:45 a.m., makes coffee, and leaves home at 7:30.",
-          opts: ["A) Lucas usually leaves home at 7:30 on workdays.", "B) Lucas is leaving home right now at 7:30.", "C) Lucas leave home every day."],
-          ans: 0,
-          clue: "Regular workdays + 'Lucas' (he) -> base verb + '-s' ('leaves').",
-          why: "'Lucas usually leaves...' expresses a regular weekday routine with third-person -s.",
-          photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          badge: "NEGATIVE ROUTINE",
-          prompt: "Sara doesn't drink soda or energy drinks; she only drinks water and herbal tea.",
-          opts: ["A) Sara don't drink soda.", "B) Sara doesn't drink soda.", "C) Sara doesn't drinks soda."],
-          ans: 1,
-          clue: "Singular subject 'Sara' + negative 'doesn't' + base verb without '-s'.",
-          why: "'Sara doesn't drink...' uses 'doesn't' followed by the base verb 'drink'.",
-          photo: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          badge: "WEEKEND HABIT",
-          prompt: "Every Saturday morning, the local market opens at 8:00 a.m. and people buy fresh fruit.",
-          opts: ["A) People buy fresh fruit at the Saturday market.", "B) People buys fresh fruit at the Saturday market.", "C) People is buying fresh fruit."],
-          ans: 0,
-          clue: "Plural subject 'People' takes the base verb 'buy' without '-s'.",
-          why: "'People' is plural, so it takes 'buy' rather than 'buys'.",
-          photo: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          badge: "ROUTINE QUESTION",
-          prompt: "You want to ask a classmate how often they go running during the week.",
-          opts: ["A) How often does you go running?", "B) How often do you go running?", "C) How often are you go running?"],
-          ans: 1,
-          clue: "Questions with 'you' in Present Simple use 'do' + subject + base verb.",
-          why: "'How often do you go running?' is the natural Present Simple question.",
-          photo: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80"
-        }
-      ],
-      endings: [
-        {
-          badge: "CONSONANT + Y -> -IES",
-          prompt: "Choose the correct third-person form of 'study': 'She _____ every night.'",
-          opts: ["A) studys", "B) studies", "C) studyes"],
-          ans: 1,
-          clue: "When a verb ends in a consonant + 'y' (d + y), change 'y' to 'ies'.",
-          why: "'Study' becomes 'studies' after a consonant ('d').",
-          photo: "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          badge: "VOWEL + Y -> -S",
-          prompt: "Choose the correct third-person form of 'play': 'He _____ guitar on weekends.'",
-          opts: ["A) plaies", "B) plays", "C) playes"],
-          ans: 1,
-          clue: "When a vowel (a, e, i, o, u) comes before 'y', keep 'y' and add '-s'.",
-          why: "'Play' has vowel 'a' before 'y', so it simply becomes 'plays'.",
-          photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          badge: "-CH / -SH / -O -> -ES",
-          prompt: "Choose the right form for 'watch': 'Tom _____ a film every Friday.'",
-          opts: ["A) watchs", "B) watches", "C) watch"],
-          ans: 1,
-          clue: "Verbs ending in '-ch', '-sh', '-s', '-x', or '-o' take '-es' with he/she/it.",
-          why: "'Watch' ends in '-ch', so its third-person form is 'watches'.",
-          photo: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          badge: "NO DOUBLE -S AFTER DOESN'T",
-          prompt: "Which sentence has NO grammar mistake?",
-          opts: ["A) She doesn't likes coffee.", "B) She doesn't like coffee.", "C) She don't like coffee."],
-          ans: 1,
-          clue: "Once 'doesn't' carries the third-person singular marker, the main verb stays in base form.",
-          why: "'She doesn't like...' keeps 'like' without an extra '-s'.",
-          photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80"
-        }
-      ]
-    };
-
-    let psMode = 'routines';
-    let psIdx = 0;
-    let psScore = 0;
-    let psStreak = 0;
-    const psAnswered = new Set();
-
-    function renderPsGame() {
-      const deck = PS_GAME_DECKS[psMode];
-      psIdx = (psIdx + deck.length) % deck.length;
-      const item = deck[psIdx];
-
-      document.getElementById('psTabRoutines').className = psMode === 'routines'
-        ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-[#002B5C] text-white transition'
-        : 'px-4 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 transition';
-      document.getElementById('psTabEndings').className = psMode === 'endings'
-        ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-[#002B5C] text-white transition'
-        : 'px-4 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 transition';
-
-      document.getElementById('psGameModeBadge').textContent = item.badge;
-      document.getElementById('psGameCardCounter').textContent = `Round ${psIdx + 1} / ${deck.length}`;
-      document.getElementById('psGamePromptTitle').textContent = item.prompt;
-      mountPhoto(document.getElementById('psGamePhotoBox'), item.photo, item.badge, item.badge);
-      document.getElementById('psGameClueBox').textContent = item.clue;
-      document.getElementById('psGameClueBox').classList.add('hidden');
-      document.getElementById('psGameClueBtnLabel').textContent = 'Show Rule Clue';
-      document.getElementById('psGameFeedbackBox').classList.add('hidden');
-
-      document.getElementById('psGameOptionsBox').innerHTML = item.opts.map((op, i) => `
-        <button type="button" onclick="pickPsGameOption(${i})" class="w-full text-left px-4 py-3 rounded-2xl bg-slate-50 dark:bg-[#071627] hover:border-[#0089A7] border border-slate-200 dark:border-cyan-400/20 text-xs sm:text-sm font-bold transition">${op}</button>
-      `).join('');
-
-      document.getElementById('psGameScore').textContent = `SCORE: ${psScore} / 8`;
-      document.getElementById('psGameStreak').textContent = `STREAK: ${psStreak} 🔥`;
-      if (window.lucide) lucide.createIcons();
-    }
-
-    window.switchPsGameMode = (mode) => {
-      psMode = mode;
-      psIdx = 0;
-      renderPsGame();
-    };
-
-    window.stepPsGameCard = (d) => {
-      psIdx += d;
-      renderPsGame();
-    };
-
-    window.togglePsGameClue = () => {
-      const box = document.getElementById('psGameClueBox');
-      const hidden = box.classList.toggle('hidden');
-      document.getElementById('psGameClueBtnLabel').textContent = hidden ? 'Show Rule Clue' : 'Hide Rule Clue';
-    };
-
-    window.speakPsGamePrompt = () => {
-      speakPhrase(PS_GAME_DECKS[psMode][psIdx].prompt);
-    };
-
-    window.pickPsGameOption = (picked) => {
-      const item = PS_GAME_DECKS[psMode][psIdx];
-      const key = `${psMode}-${psIdx}`;
-      const fb = document.getElementById('psGameFeedbackBox');
-      fb.classList.remove('hidden');
-
-      if (picked === item.ans) {
-        if (!psAnswered.has(key)) {
-          psAnswered.add(key);
-          psScore++;
-        }
-        psStreak++;
-        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = `✓ Spot on! ${item.why}`;
-      } else {
-        psStreak = 0;
-        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = `✗ Not quite (${String.fromCharCode(65 + item.ans)}). ${item.why}`;
-      }
-      document.getElementById('psGameScore').textContent = `SCORE: ${psScore} / 8`;
-      document.getElementById('psGameStreak').textContent = `STREAK: ${psStreak} 🔥`;
-    };
-
-    window.restartPsGame = () => {
-      psScore = 0;
-      psStreak = 0;
-      psAnswered.clear();
-      psIdx = 0;
-      renderPsGame();
-    };
-
-    // 07: Multi-Mode Gamified Arcade
-    let arcadeScore = 0;
-    let arcadeStreak = 0;
-
-    function updateArcadeHeader() {
-      document.getElementById('arcadeScoreBadge').textContent = `Score: ${arcadeScore}`;
-      document.getElementById('arcadeStreakBadge').textContent = `Streak: ${arcadeStreak} 🔥`;
-    }
-
-    function rewardPoints(isRight) {
-      if (isRight) {
-        arcadeStreak++;
-        arcadeScore += 10 + (arcadeStreak > 1 ? (arcadeStreak - 1) * 5 : 0);
-      } else {
-        arcadeStreak = 0;
-      }
-      updateArcadeHeader();
-    }
-
-    window.switchArcadeGame = (tab) => {
-      const panels = {
-        rounds: document.getElementById('arcadePanelRounds'),
-        cues: document.getElementById('arcadePanelCues'),
-        stative: document.getElementById('arcadePanelStative')
-      };
-      const tabs = {
-        rounds: document.getElementById('arcTabRounds'),
-        cues: document.getElementById('arcTabCues'),
-        stative: document.getElementById('arcTabStative')
-      };
-
-      Object.keys(panels).forEach(k => {
-        panels[k].classList.toggle('hidden', k !== tab);
-        tabs[k].className = k === tab
-          ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-[#002B5C] text-white transition'
-          : 'px-4 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-cyan-400/20 hover:border-[#0089A7] transition';
-      });
-    };
-
-    const ARCADE_ROUNDS = [
-      { sentence: "“She ___ her emails every morning before work.”", opts: ["checks", "check"], ans: "checks", why: "Singular 'she' takes 'checks' in Present Simple." },
-      { sentence: "“We ___ late on weekdays.”", opts: ["don't arrive", "doesn't arrive"], ans: "don't arrive", why: "Plural 'we' uses 'don't arrive'." },
-      { sentence: "“___ he live in Manresa?”", opts: ["Does", "Do"], ans: "Does", why: "Third-person singular 'he' uses 'Does'." },
-      { sentence: "“They ___ dinner at 8:30 p.m.”", opts: ["have", "has"], ans: "have", why: "Plural 'they' takes 'have'." },
-      { sentence: "“My friend ___ English at the academy.”", opts: ["teaches", "teachs"], ans: "teaches", why: "Verbs ending in '-ch' add '-es': 'teaches'." },
-      { sentence: "“I ___ sugar in my tea.”", opts: ["never use", "use never"], ans: "never use", why: "Frequency adverbs like 'never' go before the main verb." },
-      { sentence: "“The train ___ at 7:45 a.m.”", opts: ["arrives", "arrive"], ans: "arrives", why: "Singular 'the train' takes 'arrives'." },
-      { sentence: "“___ you walk to school or work?”", opts: ["Do", "Does"], ans: "Do", why: "Questions with 'you' start with 'Do'." }
-    ];
-    let arcadeIdx = 0;
-    let arcadeAnswered = false;
-
-    function renderArcade() {
-      const r = ARCADE_ROUNDS[arcadeIdx % ARCADE_ROUNDS.length];
-      document.getElementById('arcadeRoundLabel').textContent = `Round ${(arcadeIdx % ARCADE_ROUNDS.length) + 1} / ${ARCADE_ROUNDS.length}`;
-      document.getElementById('arcadeSentence').textContent = r.sentence;
-      document.getElementById('arcadeFeedback').classList.add('hidden');
-      arcadeAnswered = false;
-
-      document.getElementById('arcadeOptions').innerHTML = r.opts.map(o => `
-        <button type="button" onclick="answerArcade('${o.replace(/'/g, "\'")}')" class="p-4 rounded-2xl border border-slate-200 dark:border-cyan-400/20 bg-slate-50 dark:bg-[#071627] hover:border-[#0089A7] text-sm font-extrabold text-[#002B5C] dark:text-white transition">${o}</button>
-      `).join('');
-    }
-
-    window.answerArcade = (choice) => {
-      if (arcadeAnswered) return;
-      arcadeAnswered = true;
-      const r = ARCADE_ROUNDS[arcadeIdx % ARCADE_ROUNDS.length];
-      const fb = document.getElementById('arcadeFeedback');
-      fb.classList.remove('hidden');
-      const ok = choice === r.ans;
-      rewardPoints(ok);
-      fb.className = ok
-        ? 'p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
-        : 'p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30';
-      fb.textContent = ok ? `Correct! ${r.why}` : `Best answer: ${r.ans}. ${r.why}`;
-    };
-
-    window.nextArcadeRound = () => { arcadeIdx = (arcadeIdx + 1) % ARCADE_ROUNDS.length; renderArcade(); };
-    window.resetArcade = () => { arcadeIdx = 0; arcadeScore = 0; arcadeStreak = 0; updateArcadeHeader(); renderArcade(); renderCue(); renderStative(); };
-
-    const ING_VERBS = [
-      { cue: "study → studies", rule: "Add -es / -ies", note: "Consonant + y changes 'y' to 'ies'." },
-      { cue: "play → plays", rule: "Add -s only", note: "Vowel + y keeps 'y' and adds '-s'." },
-      { cue: "watch → watches", rule: "Add -es / -ies", note: "Verbs ending in '-ch' add '-es'." },
-      { cue: "walk → walks", rule: "Add -s only", note: "Regular verb ending in 'k' adds '-s'." },
-      { cue: "go → goes", rule: "Add -es / -ies", note: "Verbs ending in '-o' take '-es' in third person." },
-      { cue: "read → reads", rule: "Add -s only", note: "Regular verb adds '-s'." }
-    ];
-    let cueIdx = 0;
-    let cueAnswered = false;
-
-    function renderCue() {
-      const c = ING_VERBS[cueIdx % ING_VERBS.length];
-      document.getElementById('cueCounter').textContent = `Verb ${(cueIdx % ING_VERBS.length) + 1} / ${ING_VERBS.length}`;
-      document.getElementById('cuePhraseBox').textContent = c.cue;
-      document.getElementById('cueFeedback').classList.add('hidden');
-      cueAnswered = false;
-    }
-
-    window.answerCue = (pickedRule) => {
-      if (cueAnswered) return;
-      cueAnswered = true;
-      const c = ING_VERBS[cueIdx % ING_VERBS.length];
-      const ok = pickedRule === c.rule;
-      rewardPoints(ok);
-      const fb = document.getElementById('cueFeedback');
-      fb.classList.remove('hidden');
-      fb.className = ok
-        ? 'p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
-        : 'p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30';
-      fb.textContent = ok ? `Spot on! ${c.note}` : `Rule: ${c.rule}. ${c.note}`;
-    };
-    window.nextCue = () => { cueIdx = (cueIdx + 1) % ING_VERBS.length; renderCue(); };
-
-    const STATIVE_ITEMS = [
-      { s: "“She usually leaves the house at 8:00 a.m.”", valid: true, why: "Natural! Third-person '-s' and adverb position are right." },
-      { s: "“He doesn't works on Saturdays.”", valid: false, why: "Trap! Use base verb after 'doesn't': 'He doesn't work on Saturdays.'." },
-      { s: "“They often play football after school.”", valid: true, why: "Natural! Clear routine sentence with 'often'." },
-      { s: "“She studys for her exams in the library.”", valid: false, why: "Trap! Change consonant + y to '-ies': 'She studies...'." },
-      { s: "“Do your friends come to class on Tuesdays?”", valid: true, why: "Natural! Proper 'Do + plural subject + base verb' question." },
-      { s: "“My brother haves lunch at 2:00 p.m.”", valid: false, why: "Trap! The third-person form of 'have' is 'has'." }
-    ];
-    let statIdx = 0;
-    let statAnswered = false;
-
-    function renderStative() {
-      const item = STATIVE_ITEMS[statIdx % STATIVE_ITEMS.length];
-      document.getElementById('statCounter').textContent = `Trap ${(statIdx % STATIVE_ITEMS.length) + 1} / ${STATIVE_ITEMS.length}`;
-      document.getElementById('statSentenceBox').textContent = item.s;
-      document.getElementById('statFeedback').classList.add('hidden');
-      statAnswered = false;
-    }
-
-    window.answerStative = (userSaysValid) => {
-      if (statAnswered) return;
-      statAnswered = true;
-      const item = STATIVE_ITEMS[statIdx % STATIVE_ITEMS.length];
-      const ok = userSaysValid === item.valid;
-      rewardPoints(ok);
-      const fb = document.getElementById('statFeedback');
-      fb.classList.remove('hidden');
-      fb.className = ok
-        ? 'p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
-        : 'p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30';
-      fb.textContent = ok ? `Nice catch! ${item.why}` : item.why;
-    };
-    window.nextStative = () => { statIdx = (statIdx + 1) % STATIVE_ITEMS.length; renderStative(); };
-
-    // Voice Note Recorder
-    const studentNameInput = document.getElementById('studentNameInput');
-    studentNameInput.value = localStorage.getItem('provoStudentName') || '';
-    studentNameInput.addEventListener('input', () => {
-      localStorage.setItem('provoStudentName', studentNameInput.value.trim());
-    });
+    // Voice Recorder + Instant AI Speaking Check + Local Save
+    const psNameEl = document.getElementById('psStudentName');
+    psNameEl.value = localStorage.getItem('provoStudentName') || '';
+    psNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', psNameEl.value.trim()));
 
     let mediaRecorder = null;
     let audioChunks = [];
     let audioBlob = null;
-    let selectedMime = 'audio/webm';
-    let recSec = 0;
+    let audioMime = 'audio/webm';
     let recTimerId = null;
+    let recSeconds = 0;
 
-    const btnRecord = document.getElementById('btnRecord');
-    const btnStop = document.getElementById('btnStop');
-    const btnClearAudio = document.getElementById('btnClearAudio');
-    const btnSendDrive = document.getElementById('btnSendDrive');
-    const btnDownloadAudio = document.getElementById('btnDownloadAudio');
-    const audioPreview = document.getElementById('audioPreview');
-    const recTimer = document.getElementById('recTimer');
-    const uploadFeedback = document.getElementById('uploadFeedback');
-
-    function showRecMsg(msg, ok = true) {
-      uploadFeedback.classList.remove('hidden');
-      uploadFeedback.className = ok
-        ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-        : 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300';
-      uploadFeedback.textContent = msg;
+    function renderAudioFeedbackHtml(data) {
+      const box = document.getElementById('audioFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = buildStructuredFeedbackCard({
+        title: 'Speaking Check',
+        level: data.levelEstimate || 'A1–A2',
+        transcript: data.transcript || '',
+        feedback: data.feedback || 'Feedback ready.',
+        upgrade: data.upgrade || ''
+      });
     }
 
-    btnRecord.addEventListener('click', async () => {
-      uploadFeedback.classList.add('hidden');
+    document.getElementById('btnRecord').addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return renderAudioFeedbackHtml({
+          levelEstimate: 'A1–A2',
+          feedback: 'Microphone recording is not supported in this browser.'
+        });
+      }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        if (MediaRecorder.isTypeSupported('audio/webm')) selectedMime = 'audio/webm';
-        else if (MediaRecorder.isTypeSupported('audio/mp4')) selectedMime = 'audio/mp4';
-        else selectedMime = '';
-
         audioChunks = [];
-        mediaRecorder = selectedMime ? new MediaRecorder(stream, { mimeType: selectedMime }) : new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+        audioBlob = null;
+        mediaRecorder = new MediaRecorder(stream);
+        audioMime = mediaRecorder.mimeType || 'audio/webm';
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
         mediaRecorder.onstop = () => {
           stream.getTracks().forEach(t => t.stop());
-          audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || selectedMime || 'audio/webm' });
-          audioPreview.src = URL.createObjectURL(audioBlob);
-          audioPreview.classList.remove('hidden');
-          btnSendDrive.disabled = false;
-          btnDownloadAudio.disabled = false;
-          btnClearAudio.disabled = false;
+          audioBlob = new Blob(audioChunks, { type: audioMime });
+          const preview = document.getElementById('audioPreview');
+          preview.src = URL.createObjectURL(audioBlob);
+          preview.classList.remove('hidden');
+          document.getElementById('btnCheckAudio').disabled = false;
+          document.getElementById('btnDownloadAudio').disabled = false;
+          document.getElementById('btnClearAudio').disabled = false;
+          renderAudioFeedbackHtml({
+            levelEstimate: 'A1–A2',
+            feedback: 'Audio recorded. Click Check AI for feedback or Save to download it.'
+          });
         };
 
         mediaRecorder.start();
-        recSec = 0;
-        recTimer.textContent = '00:00';
-        recTimerId = setInterval(() => {
-          recSec++;
-          recTimer.textContent = `${String(Math.floor(recSec / 60)).padStart(2, '0')}:${String(recSec % 60).padStart(2, '0')}`;
-        }, 1000);
+        recSeconds = 0;
+        document.getElementById('recTimer').textContent = '00:00';
+        document.getElementById('btnRecord').disabled = true;
+        document.getElementById('btnStop').disabled = false;
+        document.getElementById('btnCheckAudio').disabled = true;
+        document.getElementById('audioFeedbackBox').classList.add('hidden');
 
-        btnRecord.disabled = true;
-        btnStop.disabled = false;
-        btnClearAudio.disabled = true;
-        btnSendDrive.disabled = true;
+        recTimerId = setInterval(() => {
+          recSeconds++;
+          document.getElementById('recTimer').textContent = fmtClock(recSeconds);
+        }, 1000);
       } catch (err) {
-        showRecMsg('Microphone unavailable. Open via HTTPS and allow mic permissions.', false);
+        renderAudioFeedbackHtml({
+          levelEstimate: 'A1–A2',
+          feedback: 'Please allow microphone access to record your answer.'
+        });
       }
     });
 
-    btnStop.addEventListener('click', () => {
-      clearInterval(recTimerId);
+    document.getElementById('btnStop').addEventListener('click', () => {
       if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-      btnRecord.disabled = false;
-      btnStop.disabled = true;
+      clearInterval(recTimerId);
+      document.getElementById('btnRecord').disabled = false;
+      document.getElementById('btnStop').disabled = true;
     });
 
-    btnClearAudio.addEventListener('click', () => {
+    document.getElementById('btnClearAudio').addEventListener('click', () => {
       audioBlob = null;
-      audioPreview.classList.add('hidden');
-      btnSendDrive.disabled = true;
-      btnDownloadAudio.disabled = true;
-      btnClearAudio.disabled = true;
-      recTimer.textContent = '00:00';
-      uploadFeedback.classList.add('hidden');
+      audioChunks = [];
+      const preview = document.getElementById('audioPreview');
+      preview.src = '';
+      preview.classList.add('hidden');
+      document.getElementById('recTimer').textContent = '00:00';
+      document.getElementById('btnCheckAudio').disabled = true;
+      document.getElementById('btnDownloadAudio').disabled = true;
+      document.getElementById('btnClearAudio').disabled = true;
+      document.getElementById('audioFeedbackBox').classList.add('hidden');
     });
 
-    btnDownloadAudio.addEventListener('click', () => {
+    document.getElementById('btnDownloadAudio').addEventListener('click', () => {
       if (!audioBlob) return;
-      const name = (studentNameInput.value.trim() || 'Student').replace(/\s+/g, '_');
+      const student = (psNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const ext = audioMime.includes('mp4') ? 'm4a' : audioMime.includes('ogg') ? 'ogg' : 'webm';
       const a = document.createElement('a');
       a.href = URL.createObjectURL(audioBlob);
-      a.download = `PROVO-Present-Simple-Q${qIdx + 1}-${name}.webm`;
+      a.download = `PROVO-PresentSimple-${student}-C${psIdx + 1}.${ext}`;
       a.click();
     });
 
-    btnSendDrive.addEventListener('click', () => {
-      const studentName = studentNameInput.value.trim();
-      if (!studentName) {
-        showRecMsg('Enter your name before sending.', false);
-        studentNameInput.focus();
-        return;
-      }
+    document.getElementById('btnCheckAudio').addEventListener('click', async () => {
       if (!audioBlob) return;
-      btnSendDrive.disabled = true;
-      document.getElementById('sendLabel').textContent = 'Uploading...';
+      const btn = document.getElementById('btnCheckAudio');
+      const lbl = document.getElementById('checkAudioLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
 
-      const reader = new FileReader();
-      reader.onloadend = async () => {
+      const c = PS_CARDS[psIdx];
+      const b64 = await blobToBase64(audioBlob);
+
+      if (AI_COACH_URL) {
         try {
-          const base64Audio = String(reader.result).split(',')[1];
-          const res = await fetch(DRIVE_UPLOAD_URL, {
+          const res = await fetch(AI_COACH_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
-              studentName,
-              lessonTitle: 'Present-Simple',
-              questionNumber: qIdx + 1,
-              mimeType: audioBlob.type || 'audio/webm',
-              audioBase64: base64Audio
+              mode: 'audio_check',
+              lesson: 'Present Simple (A1–A2)',
+              level: 'A1–A2',
+              prompt: `${c.tag}: ${c.q}`,
+              durationSeconds: recSeconds,
+              mimeType: audioMime,
+              audioBase64: b64
             })
           });
           const data = await res.json();
-          if (data.status === 'ok') showRecMsg(`Sent to Drive as ${data.fileName}`, true);
-          else throw new Error(data.message || 'Upload error');
-        } catch (err) {
-          showRecMsg('Could not upload automatically. Use Backup to download the audio.', false);
-        } finally {
-          btnSendDrive.disabled = false;
-          document.getElementById('sendLabel').textContent = 'Send to Teacher';
+          if (data && data.feedback) {
+            renderAudioFeedbackHtml(data);
+            btn.disabled = false;
+            lbl.textContent = 'Check AI';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local summary
         }
-      };
-      reader.readAsDataURL(audioBlob);
+      }
+
+      renderAudioFeedbackHtml({
+        levelEstimate: 'A1–A2 · Local',
+        feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Check third-person -s and don't / doesn't + base verb.`,
+        upgrade: c.starters[0].replace(/^•\s*/, '')
+      });
+      btn.disabled = false;
+      lbl.textContent = 'Check AI';
     });
+
+    // ==================== 03: VISUAL GRAMMAR BUILDER ====================
+    const PS_VISUAL_RULES = [
+      {
+        tab: "+ Positive (He / She)",
+        lbl1: "SUBJECT", box1: "She",
+        lbl2: "VERB + -S/-ES", box2: "studies",
+        lbl3: "DETAIL", box3: "English",
+        lbl4: "TIME CUE", box4: "every day",
+        ex: "“She studies English every day.”",
+        note: "With he, she, or it in positive sentences, add -s, -es, or -ies."
+      },
+      {
+        tab: "– Negative (doesn't)",
+        lbl1: "SUBJECT", box1: "She",
+        lbl2: "DOESN'T + BASE", box2: "doesn't study",
+        lbl3: "DETAIL", box3: "on Sundays",
+        lbl4: "TIME CUE", box4: "usually",
+        ex: "“She doesn't usually study on Sundays.”",
+        note: "After doesn't (or don't), keep the main verb in base form (no -s)."
+      },
+      {
+        tab: "? Question (Do / Does)",
+        lbl1: "AUXILIARY", box1: "Does",
+        lbl2: "SUBJECT + BASE", box2: "he walk",
+        lbl3: "DETAIL", box3: "to work",
+        lbl4: "TIME CUE", box4: "every day?",
+        ex: "“Does he walk to work every day?” — “Yes, he does. / No, he doesn't.”",
+        note: "Use Do with I/you/we/they and Does with he/she/it + base verb."
+      }
+    ];
+    let psRuleIdx = 0;
+
+    function renderPsVisual() {
+      const r = PS_VISUAL_RULES[psRuleIdx];
+      document.getElementById('psRuleTabs').innerHTML = PS_VISUAL_RULES.map((item, i) => `
+        <button type="button" onclick="psRuleIdx=${i}; renderPsVisual();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          i === psRuleIdx ? 'bg-sky-600 text-white' : 'bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20'
+        }">${item.tab}</button>
+      `).join('');
+
+      document.getElementById('psSvgLbl1').textContent = r.lbl1;
+      document.getElementById('psSvgBox1').textContent = r.box1;
+      document.getElementById('psSvgLbl2').textContent = r.lbl2;
+      document.getElementById('psSvgBox2').textContent = r.box2;
+      document.getElementById('psSvgLbl3').textContent = r.lbl3;
+      document.getElementById('psSvgBox3').textContent = r.box3;
+      document.getElementById('psSvgLbl4').textContent = r.lbl4;
+      document.getElementById('psSvgBox4').textContent = r.box4;
+      document.getElementById('psExampleLine').textContent = r.ex;
+      document.getElementById('psRuleNote').textContent = r.note;
+    }
+    window.speakPsRuleExample = () => speakText(PS_VISUAL_RULES[psRuleIdx].ex.replace(/[“”]/g, ''));
+
+    // ==================== 04: READING & COMPREHENSION ====================
+    const READING_QS = [
+      { q: "1. What time does Daniel wake up on weekdays?", opts: ["At seven o'clock", "At eleven o'clock"], ans: 0 },
+      { q: "2. Why doesn't he rush in the morning?", opts: ["Because he lives close to the station", "Because he doesn't work in the morning"], ans: 0 },
+      { q: "3. What does he never drink late in the day?", opts: ["Strong coffee", "Herbal tea"], ans: 0 },
+      { q: "4. What does he do in the evening?", opts: ["He cooks a simple meal, listens to music, and goes to bed before eleven", "He works until midnight"], ans: 0 }
+    ];
+
+    function renderReadingQuiz() {
+      document.getElementById('readingQuizBox').innerHTML = READING_QS.map((item, qi) => `
+        <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+          <div class="grid grid-cols-1 gap-1.5">
+            ${item.opts.map((op, oi) => `
+              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/20 hover:border-sky-400 text-xs font-semibold transition">${op}</button>
+            `).join('')}
+          </div>
+          <div id="rqFb${qi}" class="hidden text-xs font-extrabold"></div>
+        </div>
+      `).join('');
+    }
+
+    window.checkReadQ = (qi, oi) => {
+      const fb = document.getElementById(`rqFb${qi}`);
+      fb.classList.remove('hidden');
+      if (oi === READING_QS[qi].ans) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
+        fb.textContent = '✓ Correct!';
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 dark:text-rose-400';
+        fb.textContent = '✗ Check the story again.';
+      }
+    };
+
+    window.speakReadingText = () => speakText(document.getElementById('psReadingBody').innerText);
+
+    // ==================== 05: VOCABULARY (EXAMPLE + QUESTION ON EVERY CARD) ====================
+    const PV_ITEMS = [
+      {
+        word: "always / usually",
+        tag: "High Frequency",
+        def: "Every time or in most situations in a routine.",
+        ex: "I usually check my messages before breakfast.",
+        q: "What is one thing you usually do every morning?",
+        photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        word: "sometimes / often",
+        tag: "Regular Frequency",
+        def: "Happening regularly or on some occasions.",
+        ex: "We often go for a walk after dinner.",
+        q: "What do you often do on weekends?",
+        photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        word: "rarely / never",
+        tag: "Low / Zero Frequency",
+        def: "Almost never or zero times.",
+        ex: "He never drinks coffee late at night.",
+        q: "What is something you never do on a weekday?",
+        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        word: "every day / on weekdays",
+        tag: "Routine Time Cue",
+        def: "Shows a repeated habit across days or workdays.",
+        ex: "She walks to the station on weekdays.",
+        q: "What do you do every day without exception?",
+        photo: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        word: "once or twice a week",
+        tag: "Weekly Count",
+        def: "Tells how many times a week an activity happens.",
+        ex: "They play padel twice a week.",
+        q: "How often do you exercise or do a hobby each week?",
+        photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      },
+      {
+        word: "get ready / tidy up",
+        tag: "Everyday Actions",
+        def: "Prepare yourself or organize a room.",
+        ex: "I tidy up my desk before I finish work.",
+        q: "What time do you get ready in the morning?",
+        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+      }
+    ];
+    let pvIdx = 0;
+
+    window.setPvMode = (mode) => {
+      document.getElementById('pvSingleBox').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('pvGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnPvSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnPvGrid').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderPvCards();
+    };
+
+    function renderPvCards() {
+      pvIdx = ((pvIdx % PV_ITEMS.length) + PV_ITEMS.length) % PV_ITEMS.length;
+      const w = PV_ITEMS[pvIdx];
+      const safeEx = w.ex.replace(/'/g, "\\'");
+
+      document.getElementById('pvSingleBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+          <div id="pvPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${pvIdx + 1} / ${PV_ITEMS.length}</span>
+                  <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${w.tag}</span>
+                </div>
+                <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
+                </button>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${w.word}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">${w.def}</p>
+
+              <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-sky-200">Example: “${w.ex}”</p>
+                <p class="text-xs sm:text-sm font-extrabold text-sky-700 dark:text-sky-300 pt-1 border-t border-sky-500/15">Question: ${w.q}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="pvIdx--; renderPvCards();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+              <div class="flex flex-wrap gap-1">
+                ${PV_ITEMS.map((_, i) => `<button type="button" onclick="pvIdx=${i}; renderPvCards();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === pvIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
+              </div>
+              <button type="button" onclick="pvIdx++; renderPvCards();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      mountPhoto(document.getElementById('pvPhotoBox'), w.photo, w.word, w.word.toUpperCase());
+
+      document.getElementById('pvGridBox').innerHTML = PV_ITEMS.map(item => `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
+                <button type="button" onclick="speakText('${item.ex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#081526] text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300">${item.tag}</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${item.def}</p>
+            </div>
+            <div class="border-t border-slate-100 dark:border-sky-400/15 pt-2 space-y-1">
+              <p class="text-xs italic text-[#002B5C] dark:text-sky-200">“${item.ex}”</p>
+              <p class="text-xs font-bold text-sky-700 dark:text-sky-300">Q: ${item.q}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== 06: SPELLING LAB — THIRD-PERSON -S / -ES / -IES (12 VARIED ROUNDS) ====================
+    const PS_ROUNDS = [
+      { type: "Consonant + y", prompt: "How do you spell 'study' with he / she / it?", opts: ["studys", "studies"], ans: 1, why: "Consonant ('d') + 'y' changes to '-ies' → studies.", photo: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "-Y TO -IES" },
+      { type: "Ending in -ch", prompt: "How do you spell 'watch' with he / she / it?", opts: ["watches", "watchs"], ans: 0, why: "Verbs ending in '-ch' take '-es' → watches.", photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "ENDING IN -CH" },
+      { type: "Vowel + y", prompt: "How do you spell 'play' with he / she / it?", opts: ["plaies", "plays"], ans: 1, why: "Vowel ('a') + 'y' keeps 'y' and adds '-s' → plays.", photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "VOWEL + -Y" },
+      { type: "Ending in -o", prompt: "How do you spell 'go' with he / she / it?", opts: ["goes", "gos"], ans: 0, why: "Verbs ending in '-o' take '-es' → goes.", photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "ENDING IN -O" },
+      { type: "Irregular Have", prompt: "How do you spell 'have' with he / she / it?", opts: ["haves", "has"], ans: 1, why: "'Have' has the irregular third-person form 'has'.", photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "IRREGULAR HAVE" },
+      { type: "Standard + -s", prompt: "How do you spell 'walk' with he / she / it?", opts: ["walks", "walkes"], ans: 0, why: "Most verbs simply add '-s' → walks.", photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "STANDARD + -S" },
+      { type: "Consonant + y", prompt: "How do you spell 'try' with he / she / it?", opts: ["tryes", "tries"], ans: 1, why: "Consonant ('r') + 'y' becomes '-ies' → tries.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "-Y TO -IES" },
+      { type: "Ending in -sh", prompt: "How do you spell 'wash' with he / she / it?", opts: ["washes", "washs"], ans: 0, why: "Verbs ending in '-sh' take '-es' → washes.", photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "ENDING IN -SH" },
+      { type: "After Doesn't", prompt: "Which negative form is spelled correctly?", opts: ["doesn't likes", "doesn't like"], ans: 1, why: "After 'doesn't', use the base verb without '-s' → doesn't like.", photo: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "AFTER DOESN'T" },
+      { type: "Ending in -x", prompt: "How do you spell 'fix' with he / she / it?", opts: ["fixes", "fixs"], ans: 0, why: "Verbs ending in '-x' take '-es' → fixes.", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "ENDING IN -X" },
+      { type: "Vowel + y", prompt: "How do you spell 'enjoy' with he / she / it?", opts: ["enjoies", "enjoys"], ans: 1, why: "Vowel ('o') + 'y' keeps 'y' and adds '-s' → enjoys.", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "VOWEL + -Y" },
+      { type: "Standard + -s", prompt: "How do you spell 'live' with he / she / it?", opts: ["lives", "livees"], ans: 0, why: "Verbs ending in '-e' add '-s' → lives.", photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "ENDING IN -E" }
+    ];
+    let psRoundIdx = 0;
+    let psScore = 0;
+    let psDone = false;
+
+    function renderPsRound() {
+      const idx = psRoundIdx % PS_ROUNDS.length;
+      const r = PS_ROUNDS[idx];
+      psDone = false;
+      document.getElementById('psRoundBadge').textContent = `ROUND ${idx + 1} / ${PS_ROUNDS.length}`;
+      document.getElementById('psRoundType').textContent = r.type;
+      document.getElementById('psPrompt').textContent = r.prompt;
+      document.getElementById('psFeedback').classList.add('hidden');
+      document.getElementById('psScoreBadge').textContent = `SCORE: ${psScore} / ${PS_ROUNDS.length}`;
+      mountPhoto(document.getElementById('psGamePhotoBox'), r.photo, r.tag, r.tag);
+      document.getElementById('psOptions').innerHTML = r.opts.map((op, i) => `
+        <button type="button" onclick="pickPsOpt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-sky-500/20 hover:border-sky-400 text-sm font-extrabold transition">${op}</button>
+      `).join('');
+    }
+
+    window.pickPsOpt = (picked) => {
+      if (psDone) return;
+      psDone = true;
+      const r = PS_ROUNDS[psRoundIdx % PS_ROUNDS.length];
+      const fb = document.getElementById('psFeedback');
+      fb.classList.remove('hidden');
+      if (picked === r.ans) {
+        psScore++;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.textContent = `✓ Correct spelling! (+1 pt) — ${r.why}`;
+      } else {
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.textContent = `✗ Check the spelling rule — ${r.why}`;
+      }
+      document.getElementById('psScoreBadge').textContent = `SCORE: ${psScore} / ${PS_ROUNDS.length}`;
+    };
+    window.nextPsRound = () => { psRoundIdx++; renderPsRound(); };
+    window.resetPsGame = () => {
+      psRoundIdx = 0;
+      psScore = 0;
+      document.getElementById('psScoreBadge').textContent = `SCORE: 0 / ${PS_ROUNDS.length}`;
+      renderPsRound();
+    };
+
+    // ==================== 07: SPOKEN ROUTINE DILEMMAS ====================
+    const DEBATES = [
+      {
+        topic: "Dilemma 1 · Morning Pace",
+        photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        q: "On a normal weekday morning, which habit sounds more like you?",
+        optA: "Option A: I wake up early, take my time, and never rush out the door.",
+        optB: "Option B: I wake up closer to the limit and keep my morning quick.",
+        picked: null
+      },
+      {
+        topic: "Dilemma 2 · After Work / Study",
+        photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        q: "When you finish your main tasks for the day, what do you usually do?",
+        optA: "Option A: I go outside for fresh air or exercise.",
+        optB: "Option B: I stay home, cook, and relax quietly.",
+        picked: null
+      },
+      {
+        topic: "Dilemma 3 · Weekdays vs. Weekends",
+        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+        q: "What do you usually not do on weekdays that you do on weekends?",
+        optA: "Option A: I don't set an early alarm on weekends.",
+        optB: "Option B: I don't do routine chores on weekdays.",
+        picked: null
+      }
+    ];
+    let debIdx = 0;
+
+    function renderDebateCard() {
+      debIdx = ((debIdx % DEBATES.length) + DEBATES.length) % DEBATES.length;
+      const d = DEBATES[debIdx];
+      const safeSpeech = `${d.q} ${d.optA} Or ${d.optB}`.replace(/'/g, "\\'");
+
+      document.getElementById('debateSingleBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+          <div id="debPhotoBox" class="lg:col-span-5 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">DILEMMA ${debIdx + 1} / ${DEBATES.length}</span>
+                  <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${d.topic}</span>
+                </div>
+                <button type="button" onclick="speakText('${safeSpeech}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>Listen</span>
+                </button>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white">${d.q}</h3>
+              <div class="space-y-2">
+                <button
+                  type="button"
+                  onclick="selectDebate(${debIdx}, 'A')"
+                  class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'A' ? 'border-sky-500 ring-2 ring-sky-500/40' : 'border-sky-500/20 hover:border-sky-400'} text-xs sm:text-sm font-bold transition"
+                >${d.optA}</button>
+                <button
+                  type="button"
+                  onclick="selectDebate(${debIdx}, 'B')"
+                  class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'B' ? 'border-sky-500 ring-2 ring-sky-500/40' : 'border-sky-500/20 hover:border-sky-400'} text-xs sm:text-sm font-bold transition"
+                >${d.optB}</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="debIdx--; renderDebateCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+              <div class="flex gap-1.5">
+                ${DEBATES.map((_, i) => `<button type="button" onclick="debIdx=${i}; renderDebateCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === debIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
+              </div>
+              <button type="button" onclick="debIdx++; renderDebateCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      mountPhoto(document.getElementById('debPhotoBox'), d.photo, d.topic, d.topic.toUpperCase());
+      lucide.createIcons();
+    }
+
+    window.selectDebate = (i, side) => {
+      DEBATES[i].picked = side;
+      debIdx = i;
+      renderDebateCard();
+    };
+
+    // ==================== 08: PRESENT SIMPLE WRITING STUDIO + INSTANT AI CHECK ====================
+    const PS_PROMPTS = [
+      {
+        title: "My Typical Weekday Routine",
+        guide: "Write 3–5 sentences about your normal weekday routine using frequency adverbs (usually, often, never) and at least one negative with don't."
+      },
+      {
+        title: "Someone Else's Daily Habits (He / She)",
+        guide: "Describe what a friend, partner, or family member does every day using third-person -s / -es / -ies and doesn't."
+      },
+      {
+        title: "What I Always, Usually & Never Do",
+        guide: "Write 3–5 sentences comparing habits at different times of the day or week."
+      }
+    ];
+
+    function renderPsPromptCard() {
+      const idx = Number(document.getElementById('psPromptSelect').value || 0);
+      const p = PS_PROMPTS[idx];
+      document.getElementById('psPromptCard').innerHTML = `
+        <div class="text-xs font-extrabold uppercase text-sky-600 dark:text-sky-400">${p.title}</div>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${p.guide}</p>
+      `;
+    }
+
+    const psTa = document.getElementById('psDraftTextarea');
+    if (localStorage.getItem('provoPsSimpleDraft')) {
+      psTa.value = localStorage.getItem('provoPsSimpleDraft');
+    }
+
+    function updatePsWords() {
+      const txt = psTa.value;
+      localStorage.setItem('provoPsSimpleDraft', txt);
+      const w = countWords(txt);
+      document.getElementById('psWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
+    }
+    psTa.addEventListener('input', updatePsWords);
+
+    function showPsCard(html) {
+      const box = document.getElementById('psFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    window.checkPsDraftWithAi = async () => {
+      const body = psTa.value.trim();
+      if (!body) {
+        return showPsCard(buildStructuredFeedbackCard({
+          title: 'Present Simple Check',
+          level: 'A1–A2',
+          feedback: 'Write your Present Simple sentences first before clicking Check Writing.'
+        }));
+      }
+
+      const btn = document.getElementById('btnCheckPsAi');
+      const lbl = document.getElementById('checkPsLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const idx = Number(document.getElementById('psPromptSelect').value || 0);
+      const p = PS_PROMPTS[idx];
+      const w = countWords(body);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'text_check',
+              lesson: 'Present Simple (A1–A2)',
+              level: 'A1–A2',
+              topic: `${p.title} (${w} words)`,
+              task: p.guide,
+              text: body
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showPsCard(buildStructuredFeedbackCard({
+              title: 'Present Simple Check',
+              level: data.levelEstimate || 'A1–A2',
+              feedback: data.feedback,
+              improved: data.improved || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check Writing';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local summary
+        }
+      }
+
+      showPsCard(buildStructuredFeedbackCard({
+        title: 'Present Simple Check',
+        level: 'A1–A2 · Local',
+        feedback: `You wrote ${w} words for "${p.title}". Check third-person -s and base verbs after don't / doesn't.`
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check Writing';
+    };
+
+    window.copyPsText = async () => {
+      if (!psTa.value.trim()) {
+        return showPsCard(buildStructuredFeedbackCard({
+          title: 'Present Simple Check',
+          level: 'A1–A2',
+          feedback: 'Write something first before copying.'
+        }));
+      }
+      try {
+        await navigator.clipboard.writeText(psTa.value.trim());
+        showPsCard(buildStructuredFeedbackCard({
+          title: 'Present Simple Check',
+          level: 'A1–A2',
+          feedback: 'Text copied to clipboard.'
+        }));
+      } catch (e) {
+        showPsCard(buildStructuredFeedbackCard({
+          title: 'Present Simple Check',
+          level: 'A1–A2',
+          feedback: 'Could not copy automatically.'
+        }));
+      }
+    };
+
+    window.downloadPsTxt = () => {
+      if (!psTa.value.trim()) {
+        return showPsCard(buildStructuredFeedbackCard({
+          title: 'Present Simple Check',
+          level: 'A1–A2',
+          feedback: 'Write something first before downloading.'
+        }));
+      }
+      const student = (psNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const idx = Number(document.getElementById('psPromptSelect').value || 0);
+      const p = PS_PROMPTS[idx];
+      const w = countWords(psTa.value);
+      const content = `PROVO · A1–A2 PRESENT SIMPLE (${p.title})\nWords: ${w}\n\n${psTa.value.trim()}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PROVO-A1A2-PresentSimple-${student}-W${idx + 1}-${w}w.txt`;
+      a.click();
+    };
 
     // Init
     goStage(0);
-    renderWarmupCard(0);
-    renderVocabGrid();
-    renderFreqScale();
-    renderVocabMatch();
-    renderProductionPrompts();
-    renderInspector();
-    renderCloze();
-    renderPractice();
-    renderScramble();
-    renderOdd();
-    renderMiniChat();
-    renderFixHomework();
-    renderPsGame();
-    renderArcade();
-    renderCue();
-    renderStative();
+    renderPsCards();
+    renderPsVisual();
+    renderReadingQuiz();
+    renderPvCards();
+    renderPsRound();
+    renderDebateCard();
+    renderPsPromptCard();
+    updatePsWords();
     lucide.createIcons();
   </script>
 </body>

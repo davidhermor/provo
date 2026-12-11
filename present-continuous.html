@@ -473,26 +473,45 @@
       </div>
     </section>
 
-    <!-- ==================== 07: SPOKEN DILEMMAS ==================== -->
+   <!-- ==================== 07: PRESENT CONTINUOUS GAMIFIED DRILLS ==================== -->
     <section data-stage="6" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · Speaking Dilemmas</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Right Now &amp; This Week: Speak Your Pick</h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · Gamified Practice</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Present Continuous Arcade</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Spoken Discussion</span>
+        <div class="flex items-center gap-2">
+          <span id="s7ScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 8</span>
+          <span id="s7StreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-sky-500/25 text-xs font-extrabold">STREAK: 0 🔥</span>
+        </div>
       </div>
 
-      <div id="debateSingleBox" class="max-w-4xl mx-auto w-full"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
+        <div id="s7PhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
 
-      <div class="max-w-4xl mx-auto w-full p-5 rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
-        <div class="space-y-1">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Speaking Prompts to Answer Out Loud</span>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"><strong>• Right now, I'm...</strong> &nbsp;|&nbsp; <strong>• This week, I'm trying to...</strong></p>
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="s7RoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 8</span>
+                <span id="s7FocusTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+              </div>
+              <button type="button" onclick="resetS7Game()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+                Play Again
+              </button>
+            </div>
+
+            <h3 id="s7Prompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="s7Options" class="grid grid-cols-1 gap-2.5"></div>
+            <div id="s7Feedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
+            <button type="button" onclick="nextS7Round()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
+              Next Challenge →
+            </button>
+          </div>
         </div>
-        <button type="button" onclick="goStage(7)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold shrink-0 transition">
-          Next: Writing Studio →
-        </button>
       </div>
     </section>
 
@@ -1252,88 +1271,130 @@
       renderPsRound();
     };
 
-    // ==================== 07: SPOKEN DILEMMAS ====================
-    const DEBATES = [
+   // ==================== 07: PRESENT CONTINUOUS GAMIFIED DRILLS ====================
+    const S7_ROUNDS = [
       {
-        topic: "Dilemma 1 · Right Now",
-        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        q: "How are you studying or practicing right now?",
-        optA: "Option A: I'm focusing quietly and taking notes as I go.",
-        optB: "Option B: I'm speaking out loud and testing ideas right away.",
-        picked: null
+        focus: "Affirmative · Right Now",
+        prompt: "“Look! She ________ a message on her phone right now.”",
+        opts: ["A) is writing", "B) writes"],
+        ans: 0,
+        why: "'Look!' and 'right now' point to an action in progress → is writing.",
+        photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80",
+        tag: "RIGHT NOW"
       },
       {
-        topic: "Dilemma 2 · This Week",
-        photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        q: "What kind of pace are you keeping this week?",
-        optA: "Option A: I'm taking things step by step and keeping days calm.",
-        optB: "Option B: I'm juggling lots of tasks and staying on the move.",
-        picked: null
+        focus: "Negative · At the Moment",
+        prompt: "“We ________ TV at the moment; we're listening to music.”",
+        opts: ["A) aren't watching", "B) don't watching"],
+        ans: 0,
+        why: "Plural 'we' in Present Continuous negative uses aren't + verb-ing.",
+        photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80",
+        tag: "NEGATIVE"
       },
       {
-        topic: "Dilemma 3 · This Evening",
-        photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        q: "What are you planning for later today or this evening?",
-        optA: "Option A: I'm meeting someone or going out for a bit.",
-        optB: "Option B: I'm staying in and winding down at home.",
-        picked: null
+        focus: "Question · Word Order",
+        prompt: "Which question is grammatically correct for right now?",
+        opts: ["A) What you are doing right now?", "B) What are you doing right now?"],
+        ans: 1,
+        why: "In questions, put 'are' before the subject 'you' + doing.",
+        photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+        tag: "QUESTION"
+      },
+      {
+        focus: "Temporary Period",
+        prompt: "“I usually walk to work, but this week I ________ by bike.”",
+        opts: ["A) am cycling", "B) cycle"],
+        ans: 0,
+        why: "Contrast 'usually walk' (habit) with 'this week' (temporary action) → am cycling.",
+        photo: "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=900&q=80",
+        tag: "THIS WEEK"
+      },
+      {
+        focus: "Subject + Be",
+        prompt: "“They ________ dinner together in the kitchen.”",
+        opts: ["A) are making", "B) is making"],
+        ans: 0,
+        why: "Plural subject 'They' takes 'are' + making.",
+        photo: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80",
+        tag: "PLURAL ARE"
+      },
+      {
+        focus: "Short Answer",
+        prompt: "Question: “Is Tom working today?” — Natural short answer:",
+        opts: ["A) Yes, he is working today.", "B) Yes, he is."],
+        ans: 1,
+        why: "Short answers use 'Yes, he is.' or 'No, he isn't.' without repeating the -ing verb.",
+        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80",
+        tag: "SHORT ANSWER"
+      },
+      {
+        focus: "Near-Future Plan",
+        prompt: "“We ________ our friends at seven o'clock tonight.”",
+        opts: ["A) 're meeting", "B) meet"],
+        ans: 0,
+        why: "Present Continuous ('re meeting) fits a set arrangement for tonight.",
+        photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+        tag: "TONIGHT'S PLAN"
+      },
+      {
+        focus: "Don't Drop Be",
+        prompt: "Spot the natural sentence:",
+        opts: ["A) I'm not sleeping right now.", "B) I not sleeping right now."],
+        ans: 0,
+        why: "Never drop 'am / 'm' before 'not' + verb-ing → I'm not sleeping.",
+        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=80",
+        tag: "ACCURACY"
       }
     ];
-    let debIdx = 0;
 
-    function renderDebateCard() {
-      debIdx = ((debIdx % DEBATES.length) + DEBATES.length) % DEBATES.length;
-      const d = DEBATES[debIdx];
-      const safeSpeech = `${d.q} ${d.optA} Or ${d.optB}`.replace(/'/g, "\\'");
+    let s7Idx = 0;
+    let s7Score = 0;
+    let s7Streak = 0;
+    let s7Answered = false;
 
-      document.getElementById('debateSingleBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
-          <div id="debPhotoBox" class="lg:col-span-5 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">DILEMMA ${debIdx + 1} / ${DEBATES.length}</span>
-                  <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${d.topic}</span>
-                </div>
-                <button type="button" onclick="speakText('${safeSpeech}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
-                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                  <span>Listen</span>
-                </button>
-              </div>
-              <h3 class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white">${d.q}</h3>
-              <div class="space-y-2">
-                <button
-                  type="button"
-                  onclick="selectDebate(${debIdx}, 'A')"
-                  class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'A' ? 'border-sky-500 ring-2 ring-sky-500/40' : 'border-sky-500/20 hover:border-sky-400'} text-xs sm:text-sm font-bold transition"
-                >${d.optA}</button>
-                <button
-                  type="button"
-                  onclick="selectDebate(${debIdx}, 'B')"
-                  class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'B' ? 'border-sky-500 ring-2 ring-sky-500/40' : 'border-sky-500/20 hover:border-sky-400'} text-xs sm:text-sm font-bold transition"
-                >${d.optB}</button>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-              <button type="button" onclick="debIdx--; renderDebateCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-              <div class="flex gap-1.5">
-                ${DEBATES.map((_, i) => `<button type="button" onclick="debIdx=${i}; renderDebateCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === debIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
-              </div>
-              <button type="button" onclick="debIdx++; renderDebateCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
-            </div>
-          </div>
-        </div>
-      `;
-      mountPhoto(document.getElementById('debPhotoBox'), d.photo, d.topic, d.topic.toUpperCase());
+    function renderS7Game() {
+      const idx = ((s7Idx % S7_ROUNDS.length) + S7_ROUNDS.length) % S7_ROUNDS.length;
+      const r = S7_ROUNDS[idx];
+      s7Answered = false;
+      document.getElementById('s7RoundBadge').textContent = `ROUND ${idx + 1} / ${S7_ROUNDS.length}`;
+      document.getElementById('s7FocusTag').textContent = r.focus;
+      document.getElementById('s7Prompt').textContent = r.prompt;
+      document.getElementById('s7Feedback').classList.add('hidden');
+      mountPhoto(document.getElementById('s7PhotoBox'), r.photo, r.tag, r.tag);
+      document.getElementById('s7Options').innerHTML = r.opts.map((op, i) => `
+        <button type="button" onclick="pickS7Opt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] hover:border-sky-400 border-[1.5px] border-sky-500/20 text-xs sm:text-sm font-extrabold transition">${op}</button>
+      `).join('');
       lucide.createIcons();
     }
 
-    window.selectDebate = (i, side) => {
-      DEBATES[i].picked = side;
-      debIdx = i;
-      renderDebateCard();
+    window.pickS7Opt = (picked) => {
+      if (s7Answered) return;
+      s7Answered = true;
+      const r = S7_ROUNDS[((s7Idx % S7_ROUNDS.length) + S7_ROUNDS.length) % S7_ROUNDS.length];
+      const fb = document.getElementById('s7Feedback');
+      fb.classList.remove('hidden');
+      if (picked === r.ans) {
+        s7Score++;
+        s7Streak++;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.textContent = `✓ Spot on! (+1 pt) — ${r.why}`;
+      } else {
+        s7Streak = 0;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.textContent = `✗ Not quite — ${r.why}`;
+      }
+      document.getElementById('s7ScoreBadge').textContent = `SCORE: ${s7Score} / ${S7_ROUNDS.length}`;
+      document.getElementById('s7StreakBadge').textContent = `STREAK: ${s7Streak} 🔥`;
+    };
+
+    window.nextS7Round = () => { s7Idx++; renderS7Game(); };
+    window.resetS7Game = () => {
+      s7Idx = 0;
+      s7Score = 0;
+      s7Streak = 0;
+      document.getElementById('s7ScoreBadge').textContent = `SCORE: 0 / ${S7_ROUNDS.length}`;
+      document.getElementById('s7StreakBadge').textContent = `STREAK: 0 🔥`;
+      renderS7Game();
     };
 
     // ==================== 08: PRESENT CONTINUOUS WRITING STUDIO + INSTANT AI CHECK ====================

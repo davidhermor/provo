@@ -473,26 +473,45 @@
       </div>
     </section>
 
-    <!-- ==================== 07: SPOKEN ROUTINE DILEMMAS ==================== -->
+   <!-- ==================== 07: PRESENT SIMPLE GAMIFIED DRILLS ==================== -->
     <section data-stage="6" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · Speaking Dilemmas</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Daily Routines: Speak Your Pick</h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · Gamified Practice</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Present Simple Arcade</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Spoken Discussion</span>
+        <div class="flex items-center gap-2">
+          <span id="s7ScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 8</span>
+          <span id="s7StreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-sky-500/25 text-xs font-extrabold">STREAK: 0 🔥</span>
+        </div>
       </div>
 
-      <div id="debateSingleBox" class="max-w-4xl mx-auto w-full"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
+        <div id="s7PhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
 
-      <div class="max-w-4xl mx-auto w-full p-5 rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
-        <div class="space-y-1">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Speaking Prompts to Answer Out Loud</span>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"><strong>• In my routine, I usually...</strong> &nbsp;|&nbsp; <strong>• On busy days, I don't...</strong></p>
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="s7RoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 8</span>
+                <span id="s7FocusTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+              </div>
+              <button type="button" onclick="resetS7Game()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+                Play Again
+              </button>
+            </div>
+
+            <h3 id="s7Prompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="s7Options" class="grid grid-cols-1 gap-2.5"></div>
+            <div id="s7Feedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
+            <button type="button" onclick="nextS7Round()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
+              Next Challenge →
+            </button>
+          </div>
         </div>
-        <button type="button" onclick="goStage(7)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold shrink-0 transition">
-          Next: Writing Studio →
-        </button>
       </div>
     </section>
 
@@ -1252,88 +1271,130 @@
       renderPsRound();
     };
 
-    // ==================== 07: SPOKEN ROUTINE DILEMMAS ====================
-    const DEBATES = [
+    // ==================== 07: PRESENT SIMPLE GAMIFIED DRILLS ====================
+    const S7_ROUNDS = [
       {
-        topic: "Dilemma 1 · Morning Pace",
-        photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        q: "On a normal weekday morning, which habit sounds more like you?",
-        optA: "Option A: I wake up early, take my time, and never rush out the door.",
-        optB: "Option B: I wake up closer to the limit and keep my morning quick.",
-        picked: null
+        focus: "Third Person · Habit",
+        prompt: "“Laura ________ herbal tea every morning before work.”",
+        opts: ["A) usually drinks", "B) usually drink"],
+        ans: 0,
+        why: "With 'Laura' (she) and a daily habit ('every morning'), use 'drinks'.",
+        photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+        tag: "HE / SHE / IT"
       },
       {
-        topic: "Dilemma 2 · After Work / Study",
-        photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        q: "When you finish your main tasks for the day, what do you usually do?",
-        optA: "Option A: I go outside for fresh air or exercise.",
-        optB: "Option B: I stay home, cook, and relax quietly.",
-        picked: null
+        focus: "Negative · Base Verb",
+        prompt: "“My brother ________ meat; he prefers vegetables and legumes.”",
+        opts: ["A) doesn't eats", "B) doesn't eat"],
+        ans: 1,
+        why: "After 'doesn't', always keep the main verb in base form ('eat', no -s).",
+        photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80",
+        tag: "DOESN'T + BASE"
       },
       {
-        topic: "Dilemma 3 · Weekdays vs. Weekends",
-        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        q: "What do you usually not do on weekdays that you do on weekends?",
-        optA: "Option A: I don't set an early alarm on weekends.",
-        optB: "Option B: I don't do routine chores on weekdays.",
-        picked: null
+        focus: "Question · Word Order",
+        prompt: "Which question is grammatically correct for a routine?",
+        opts: ["A) Does your sister live near here?", "B) Lives your sister near here?"],
+        ans: 0,
+        why: "Present Simple questions with 'your sister' (she) start with 'Does + subject + base verb'.",
+        photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+        tag: "DOES QUESTION"
+      },
+      {
+        focus: "Frequency Adverb Position",
+        prompt: "Where does 'rarely' go in this sentence?",
+        opts: ["A) They rarely arrive late on Mondays.", "B) They arrive rarely late on Mondays."],
+        ans: 0,
+        why: "Frequency adverbs go before the main verb ('rarely arrive').",
+        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=80",
+        tag: "ADVERB ORDER"
+      },
+      {
+        focus: "Routine vs. Right Now",
+        prompt: "“We ________ to the station on weekdays, not right now.”",
+        opts: ["A) walk", "B) are walking"],
+        ans: 0,
+        why: "'On weekdays' signals a regular routine, so Present Simple ('walk') is the natural choice.",
+        photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80",
+        tag: "ROUTINE CUE"
+      },
+      {
+        focus: "Short Answer",
+        prompt: "Question: “Do they work on Saturdays?” — Natural short answer:",
+        opts: ["A) No, they don't work.", "B) No, they don't."],
+        ans: 1,
+        why: "Short answers end after 'don't' or 'doesn't' without repeating the main verb.",
+        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
+        tag: "SHORT ANSWER"
+      },
+      {
+        focus: "Spelling · Consonant + y",
+        prompt: "“Daniel ________ English in the evening and goes for a walk.”",
+        opts: ["A) studies", "B) studys"],
+        ans: 0,
+        why: "Consonant ('d') + 'y' changes to '-ies' → 'studies'.",
+        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80",
+        tag: "-Y TO -IES"
+      },
+      {
+        focus: "Plural Subject",
+        prompt: "“Shops in this street ________ at nine o'clock on weekdays.”",
+        opts: ["A) opens", "B) open"],
+        ans: 1,
+        why: "'Shops' is plural, so it takes the base verb 'open' without '-s'.",
+        photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
+        tag: "PLURAL VERB"
       }
     ];
-    let debIdx = 0;
 
-    function renderDebateCard() {
-      debIdx = ((debIdx % DEBATES.length) + DEBATES.length) % DEBATES.length;
-      const d = DEBATES[debIdx];
-      const safeSpeech = `${d.q} ${d.optA} Or ${d.optB}`.replace(/'/g, "\\'");
+    let s7Idx = 0;
+    let s7Score = 0;
+    let s7Streak = 0;
+    let s7Answered = false;
 
-      document.getElementById('debateSingleBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
-          <div id="debPhotoBox" class="lg:col-span-5 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">DILEMMA ${debIdx + 1} / ${DEBATES.length}</span>
-                  <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${d.topic}</span>
-                </div>
-                <button type="button" onclick="speakText('${safeSpeech}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
-                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                  <span>Listen</span>
-                </button>
-              </div>
-              <h3 class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white">${d.q}</h3>
-              <div class="space-y-2">
-                <button
-                  type="button"
-                  onclick="selectDebate(${debIdx}, 'A')"
-                  class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'A' ? 'border-sky-500 ring-2 ring-sky-500/40' : 'border-sky-500/20 hover:border-sky-400'} text-xs sm:text-sm font-bold transition"
-                >${d.optA}</button>
-                <button
-                  type="button"
-                  onclick="selectDebate(${debIdx}, 'B')"
-                  class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'B' ? 'border-sky-500 ring-2 ring-sky-500/40' : 'border-sky-500/20 hover:border-sky-400'} text-xs sm:text-sm font-bold transition"
-                >${d.optB}</button>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-              <button type="button" onclick="debIdx--; renderDebateCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-              <div class="flex gap-1.5">
-                ${DEBATES.map((_, i) => `<button type="button" onclick="debIdx=${i}; renderDebateCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === debIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
-              </div>
-              <button type="button" onclick="debIdx++; renderDebateCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
-            </div>
-          </div>
-        </div>
-      `;
-      mountPhoto(document.getElementById('debPhotoBox'), d.photo, d.topic, d.topic.toUpperCase());
+    function renderS7Game() {
+      const idx = ((s7Idx % S7_ROUNDS.length) + S7_ROUNDS.length) % S7_ROUNDS.length;
+      const r = S7_ROUNDS[idx];
+      s7Answered = false;
+      document.getElementById('s7RoundBadge').textContent = `ROUND ${idx + 1} / ${S7_ROUNDS.length}`;
+      document.getElementById('s7FocusTag').textContent = r.focus;
+      document.getElementById('s7Prompt').textContent = r.prompt;
+      document.getElementById('s7Feedback').classList.add('hidden');
+      mountPhoto(document.getElementById('s7PhotoBox'), r.photo, r.tag, r.tag);
+      document.getElementById('s7Options').innerHTML = r.opts.map((op, i) => `
+        <button type="button" onclick="pickS7Opt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] hover:border-sky-400 border-[1.5px] border-sky-500/20 text-xs sm:text-sm font-extrabold transition">${op}</button>
+      `).join('');
       lucide.createIcons();
     }
 
-    window.selectDebate = (i, side) => {
-      DEBATES[i].picked = side;
-      debIdx = i;
-      renderDebateCard();
+    window.pickS7Opt = (picked) => {
+      if (s7Answered) return;
+      s7Answered = true;
+      const r = S7_ROUNDS[((s7Idx % S7_ROUNDS.length) + S7_ROUNDS.length) % S7_ROUNDS.length];
+      const fb = document.getElementById('s7Feedback');
+      fb.classList.remove('hidden');
+      if (picked === r.ans) {
+        s7Score++;
+        s7Streak++;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.textContent = `✓ Spot on! (+1 pt) — ${r.why}`;
+      } else {
+        s7Streak = 0;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.textContent = `✗ Not quite — ${r.why}`;
+      }
+      document.getElementById('s7ScoreBadge').textContent = `SCORE: ${s7Score} / ${S7_ROUNDS.length}`;
+      document.getElementById('s7StreakBadge').textContent = `STREAK: ${s7Streak} 🔥`;
+    };
+
+    window.nextS7Round = () => { s7Idx++; renderS7Game(); };
+    window.resetS7Game = () => {
+      s7Idx = 0;
+      s7Score = 0;
+      s7Streak = 0;
+      document.getElementById('s7ScoreBadge').textContent = `SCORE: 0 / ${S7_ROUNDS.length}`;
+      document.getElementById('s7StreakBadge').textContent = `STREAK: 0 🔥`;
+      renderS7Game();
     };
 
     // ==================== 08: PRESENT SIMPLE WRITING STUDIO + INSTANT AI CHECK ====================
@@ -1490,7 +1551,7 @@
     renderReadingQuiz();
     renderPvCards();
     renderPsRound();
-    renderDebateCard();
+    renderS7Game();
     renderPsPromptCard();
     updatePsWords();
     lucide.createIcons();

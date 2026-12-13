@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1–A2 · WORDS WITH PREPOSITIONS | PROVO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stage-anim { animation: stageIn 0.24s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#F2F7FA] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Row 1 Left: Logo + Topic Pill + A1/A2 Level Switcher -->
+      <div class="flex items-center gap-2 min-w-0 order-1">
+        <a href="index.html" class="flex items-center shrink-0" title="PROVO">
+          <img
+            src="./provo-lab.svg"
+            alt="PROVO Lab"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
+            onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
+          />
+          <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
+        </a>
+
+        <!-- Level Selector (A1 / A2) -->
+        <div class="inline-flex items-center rounded-full bg-black/25 p-0.5 border border-sky-300/35 shrink-0" role="group" aria-label="Select CEFR Level">
+          <button
+            id="btnLvlA1"
+            type="button"
+            onclick="setLevel('A1')"
+            class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-wider text-sky-200 hover:text-white transition"
+          >A1</button>
+          <button
+            id="btnLvlA2"
+            type="button"
+            onclick="setLevel('A2')"
+            class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-wider bg-sky-500 text-white transition"
+          >A2</button>
+        </div>
+
+        <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-sky-200">
+          01 · BRIEFING
+        </span>
+      </div>
+
+      <!-- Row 2 on mobile / Center on desktop: Stage Numbers -->
+      <div
+        id="stagePills"
+        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+      ></div>
+
+      <!-- Row 1 Right: Theme & Portal Buttons -->
+      <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
+        <button
+          id="themeBtn"
+          type="button"
+          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
+          title="Toggle Theme"
+        >
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">PORTAL</span>
+        </a>
+      </div>
+    </div>
+    <div class="w-full h-1.5 bg-black/25">
+      <div id="stageProgress" class="h-full bg-sky-400 transition-all duration-300" style="width: 12.5%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-1 flex flex-col justify-center">
+
+    <!-- ==================== 01: BRIEFING & WARM-UP ==================== -->
+    <section data-stage="0" class="stage stage-anim">
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+        <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
+            alt="Students collaborating and practising English vocabulary"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/25 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
+            <span id="heroEyebrow" class="text-xs font-bold tracking-widest text-sky-300 uppercase">PROVO · A2 Vocabulary Lab</span>
+            <p id="heroSubCaption" class="text-sm font-semibold text-slate-200">Adjectives + Prepositions · Verbs + Prepositions · -ing Forms</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-700 dark:text-sky-300 text-xs font-bold tracking-wider">
+              <i data-lucide="link-2" class="w-4 h-4"></i>
+              <span id="heroLevelBadge">A2 · VOCABULARY LAB</span>
+            </span>
+
+            <!-- Quick Level Switcher inside Briefing -->
+            <div class="inline-flex items-center gap-1.5 bg-[#EEF4F8] dark:bg-[#081526] p-1 rounded-xl border border-sky-500/20">
+              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 pl-2">Level:</span>
+              <button id="heroBtnA1" type="button" onclick="setLevel('A1')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition">A1 Basic</button>
+              <button id="heroBtnA2" type="button" onclick="setLevel('A2')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#002B5C] text-white transition">A2 Full</button>
+            </div>
+          </div>
+
+          <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
+            Words with Prepositions: <span class="text-sky-600 dark:text-sky-400">Adjectives &amp; Verbs</span>
+          </h1>
+
+          <p id="heroDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            In English, many common adjectives and verbs always partner with a specific preposition—like <strong>good at</strong>, <strong>interested in</strong>, <strong>listen to</strong>, and <strong>spend money on</strong>. When a verb comes after these prepositions, it always takes the <strong>-ing</strong> form (<em>good at cooking, excited about travelling</em>).
+          </p>
+
+          <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Warm-Up Prompt</div>
+            <p id="heroWarmupQ" class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">“What is something you are really good at, and what do you usually spend your free time or money on?”</p>
+            <p id="heroWarmupStarter" class="text-xs text-slate-600 dark:text-slate-300">Starter: “I'm quite good at cooking, and I usually spend my free time on reading or listening to music.”</p>
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onclick="goStage(1)"
+              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-sky-600 hover:opacity-95 text-white text-sm sm:text-base font-bold shadow-lg transition"
+            >
+              <span>Start Vocabulary Lab</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button
+              type="button"
+              onclick="goStage(7)"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-sky-500/35 text-sky-700 dark:text-sky-300 hover:bg-sky-500/10 text-xs font-bold transition"
+            >
+              <i data-lucide="pen-tool" class="w-4 h-4"></i>
+              <span>Jump to Writing</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02: SPEAKING CARDS + COMPACT AI VOICE CHECK ==================== -->
+    <section data-stage="1" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 02 · Speaking &amp; Instant AI Check</span>
+          <h2 id="stage02Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Talk About Your Skills, Interests &amp; Habits</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25">
+            <button id="btnSpSingle" type="button" onclick="setSpView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
+            <button id="btnSpAll" type="button" onclick="setSpView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Wide Question Card (8 cols) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="spSingleWrap" class="grid grid-cols-1 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+            <div class="grid grid-cols-1 md:grid-cols-12">
+              <div id="spPhotoBox" class="md:col-span-4 h-52 md:h-auto bg-[#091726] relative overflow-hidden"></div>
+
+              <div class="md:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span id="spBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
+                      <span id="spTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+                    </div>
+                    <button type="button" onclick="speakSpQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                      <span>Listen</span>
+                    </button>
+                  </div>
+
+                  <h3 id="spQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+                  <p id="spFollow" class="text-sm text-slate-600 dark:text-slate-300"></p>
+
+                  <div>
+                    <button type="button" onclick="document.getElementById('spStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300 hover:underline">
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                      <span>Helpful Preposition Starters</span>
+                    </button>
+                    <div id="spStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 text-xs space-y-1"></div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+                  <button type="button" onclick="stepSp(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+                  <div id="spDots" class="flex flex-wrap gap-1"></div>
+                  <button type="button" onclick="stepSp(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="spAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Compact Voice Check Card (4 cols) -->
+        <div class="lg:col-span-4 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-4 sm:p-5 shadow-lg space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Speaking Check · AI</span>
+            <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
+          </div>
+
+          <input
+            id="spStudentName"
+            type="text"
+            placeholder="Your name (optional)"
+            class="w-full px-3 py-2 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs outline-none focus:border-sky-400"
+          />
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="btnRecord" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+              <span>Record</span>
+            </button>
+            <button id="btnStop" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>
+              <span>Stop</span>
+            </button>
+            <button id="btnClearAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold" title="Discard">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <audio id="audioPreview" controls class="w-full hidden h-8 rounded-lg"></audio>
+
+          <div class="flex gap-1.5">
+            <button id="btnCheckAudio" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#002B5C] hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="checkAudioLabel">Check AI</span>
+            </button>
+            <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Save</span>
+            </button>
+          </div>
+
+          <div id="audioFeedbackBox" class="hidden space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03: SPACIOUS COLLOCATION & GRAMMAR GUIDE ==================== -->
+    <section data-stage="2" class="stage hidden stage-anim space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 03 · Collocation &amp; Grammar Guide</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">How Words &amp; Prepositions Connect</h2>
+        </div>
+        <span id="stage03LevelPill" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">A2 · Full Guide</span>
+      </div>
+
+      <!-- Part 1: Interactive SVG Pattern Switcher -->
+      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">PART 1 · SENTENCE BUILDER (SWITCH PATTERN)</span>
+          <div class="flex flex-wrap gap-1.5" id="prepRuleTabs"></div>
+        </div>
+
+        <div class="rounded-2xl bg-[#F2F7FA] dark:bg-[#071628] border border-sky-500/20 p-4 sm:p-5 overflow-x-auto">
+          <svg viewBox="0 0 820 140" class="w-full min-w-[620px] h-auto" role="img" aria-label="Words with prepositions sentence structure blocks">
+            <rect x="20" y="20" width="175" height="96" rx="16" fill="#002B5C" stroke="#38BDF8" stroke-width="2" />
+            <text id="prepSvgLbl1" x="107" y="44" fill="#7DD3FC" font-size="10" font-weight="800" text-anchor="middle">SUBJECT + BE</text>
+            <text id="prepSvgBox1" x="107" y="78" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">Clara is</text>
+
+            <rect x="215" y="20" width="215" height="96" rx="16" fill="#0369A1" stroke="#7DD3FC" stroke-width="2" />
+            <text id="prepSvgLbl2" x="322" y="44" fill="#BAE6FD" font-size="10" font-weight="800" text-anchor="middle">ADJECTIVE</text>
+            <text id="prepSvgBox2" x="322" y="78" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">interested</text>
+
+            <rect x="450" y="20" width="145" height="96" rx="16" fill="#0284C7" stroke="#BAE6FD" stroke-width="2" />
+            <text id="prepSvgLbl3" x="522" y="44" fill="#E0F2FE" font-size="10" font-weight="800" text-anchor="middle">PREPOSITION</text>
+            <text id="prepSvgBox3" x="522" y="78" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">in</text>
+
+            <rect x="615" y="20" width="185" height="96" rx="16" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
+            <text id="prepSvgLbl4" x="707" y="44" fill="#CBD5E1" font-size="10" font-weight="800" text-anchor="middle">NOUN / PRONOUN</text>
+            <text id="prepSvgBox4" x="707" y="78" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">photography</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-sky-500/10 border border-sky-500/25">
+          <div class="space-y-0.5">
+            <div id="prepExampleLine" class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white"></div>
+            <div id="prepRuleNote" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></div>
+          </div>
+          <button type="button" onclick="speakPrepRuleExample()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold shrink-0">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>Listen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Part 2: Spacious, Uncrowded Deep-Dive Explanations (Rendered per A1 / A2 level) -->
+      <div id="stage03DetailedGuide" class="space-y-8"></div>
+    </section>
+
+    <!-- ==================== 04: READING IN CONTEXT ==================== -->
+    <section data-stage="3" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 04 · Short Reading</span>
+          <h2 id="readingTitle" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">A Weekend Trip to Edinburgh</h2>
+        </div>
+        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold self-start sm:self-auto transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span>Listen to Story</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <article class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
+            alt="Historic streets of Edinburgh"
+            class="h-48 w-full object-cover"
+          />
+          <div id="prepReadingBody" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+        </article>
+
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            alt="Checking reading comprehension"
+            class="h-36 w-full object-cover"
+          />
+          <div class="p-6 space-y-4">
+            <span id="readingQuizHeader" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Comprehension Check (4 Questions)</span>
+            <div id="readingQuizBox" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05: CORE WORD + PREPOSITION PAIRS ==================== -->
+    <section data-stage="4" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 05 · Core Collocations</span>
+          <h2 id="stage05Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">10 High-Frequency Word + Preposition Pairs</h2>
+        </div>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 self-start sm:self-auto">
+          <button id="btnPvSingle" type="button" onclick="setPvMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
+          <button id="btnPvGrid" type="button" onclick="setPvMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        </div>
+      </div>
+
+      <div id="pvSingleBox" class="max-w-4xl mx-auto w-full"></div>
+      <div id="pvGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== 06: PREPOSITION LAB ==================== -->
+    <section data-stage="5" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 06 · Interactive Lab</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Preposition Match &amp; Contrast Challenge</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="prepScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 12</span>
+          <button type="button" onclick="resetPrepGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+            Play Again
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
+        <div id="prepGamePhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="prepRoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 12</span>
+              <span id="prepRoundType" class="text-xs font-bold text-sky-600 dark:text-sky-400"></span>
+            </div>
+
+            <h3 id="prepPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="prepOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="prepFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
+            <button type="button" onclick="nextPrepRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
+              Next Exercise →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07: SPOKEN DILEMMAS ==================== -->
+    <section data-stage="6" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · Speaking Dilemmas</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Choose &amp; Explain Your Preferences</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Spoken Discussion</span>
+      </div>
+
+      <div id="debateSingleBox" class="max-w-4xl mx-auto w-full"></div>
+
+      <div class="max-w-4xl mx-auto w-full p-5 rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+        <div class="space-y-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Speaking Prompts to Answer Out Loud</span>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"><strong>• I'm more interested in / good at...</strong> &nbsp;|&nbsp; <strong>• I prefer to spend my money/time on... because...</strong></p>
+        </div>
+        <button type="button" onclick="goStage(7)" class="px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold shrink-0 transition">
+          Next: Writing Studio →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 08: WRITING STUDIO + INSTANT AI CHECK ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 08 · Vocabulary Writing Studio</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Write Using Adjectives &amp; Verbs + Prepositions</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Instant AI Check · Local Save</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto w-full">
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            alt="Writing a short profile with prepositions"
+            class="h-36 w-full object-cover"
+          />
+          <div class="p-6 space-y-4">
+            <div class="space-y-1.5">
+              <label for="prepPromptSelect" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
+                1. Choose a Writing Prompt
+              </label>
+              <select
+                id="prepPromptSelect"
+                onchange="renderPrepPromptCard()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/25 text-xs sm:text-sm font-bold outline-none focus:border-sky-400"
+              ></select>
+            </div>
+
+            <div id="prepPromptCard" class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 space-y-2 text-xs sm:text-sm"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="writeInstructionLabel" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">2. Write 4–6 Sentences</span>
+            <span id="prepWordBadge" class="px-3 py-1 rounded-full bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 text-xs font-extrabold">0 WORDS</span>
+          </div>
+
+          <textarea
+            id="prepDraftTextarea"
+            rows="6"
+            placeholder="I am very interested in learning languages and good at working in a team. On weekends, I love listening to podcasts and spending time on outdoor sports. Next month, I am excited about travelling to Lisbon..."
+            class="w-full p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/20 text-sm leading-relaxed outline-none focus:border-sky-400 resize-y"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btnCheckPrepAi"
+              type="button"
+              onclick="checkPrepDraftWithAi()"
+              class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="checkPrepLabel">Check Writing</span>
+            </button>
+            <button
+              type="button"
+              onclick="downloadPrepTxt()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+            >
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download .TXT</span>
+            </button>
+            <button
+              type="button"
+              onclick="copyPrepText()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+            >
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <div id="prepFeedbackBox" class="hidden space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-sky-500/20 bg-white dark:bg-[#061322] py-4 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-30 text-xs font-bold transition">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Previous</span>
+      </button>
+
+      <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
+        01 / 08
+      </span>
+
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#005A8D] disabled:opacity-30 text-xs font-bold text-white transition">
+        <span>Next</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const AI_COACH_URL = "https://script.google.com/macros/s/AKfycbxWQbXuStByDOvFa7iZz37bM7ILQ-KxysRZy8HKCpLZRNfW3juOI7FzlALYfRqCKIc/exec";
+
+    const STAGES = [
+      "01 · BRIEFING",
+      "02 · SPEAKING + AI",
+      "03 · COLLOCATION GUIDE",
+      "04 · READING",
+      "05 · CORE PAIRS",
+      "06 · PREPOSITION LAB",
+      "07 · SPEAKING DILEMMAS",
+      "08 · WRITING + AI"
+    ];
+
+    let currentLevel = localStorage.getItem('provoWordsPrepLevel') || 'A2';
+    let currentStage = 0;
+    const stageSections = document.querySelectorAll('.stage');
+
+    // ==================== LEVEL DATA (A1 BASIC & SHORTER vs A2 FULL) ====================
+    const LESSON_DATA = {
+      A1: {
+        hero: {
+          eyebrow: "PROVO · A1 Vocabulary Lab",
+          subCaption: "Basic Adjectives + Prepositions · Common Verbs + Prepositions",
+          badge: "A1 · BASIC VOCABULARY",
+          titleHtml: 'Words with Prepositions: <span class="text-sky-600 dark:text-sky-400">Essential Pairs</span>',
+          desc: "Many common English adjectives and verbs always use one specific preposition—such as <strong>good at</strong>, <strong>interested in</strong>, <strong>afraid of</strong>, <strong>listen to</strong>, <strong>look at</strong>, and <strong>wait for</strong>. After a preposition, verbs always end in <strong>-ing</strong> (<em>good at cooking</em>).",
+          warmupQ: "“What is one thing you are good at, and what kind of music do you listen to?”",
+          warmupStarter: "Starter: “I'm good at football, and I listen to pop music every day.”"
+        },
+        stage02Heading: "Simple Questions About Your Likes & Habits",
+        // Note: All Stage 02 questions are completely distinct from Stage 05 questions!
+        speakingCards: [
+          {
+            tag: "good at",
+            q: "Can you name two activities you are good at?",
+            follow: "Do you do them every week?",
+            starters: ["• I'm good at swimming and cooking.", "• I'm also quite good at English!"],
+            photo: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "interested in",
+            q: "Are you interested in art, sport, or technology?",
+            follow: "Tell me why you like it.",
+            starters: ["• I'm very interested in sport, especially tennis.", "• I'm interested in technology and new apps."],
+            photo: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "listen to",
+            q: "When do you usually listen to music or the radio?",
+            follow: "Do you use headphones?",
+            starters: ["• I listen to music in the morning before work.", "• Yes, I always listen to songs on my phone."],
+            photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "afraid of",
+            q: "Do you know anyone who is afraid of dogs or spiders?",
+            follow: "What about you?",
+            starters: ["• My sister is afraid of big dogs.", "• I'm not afraid of spiders, but I don't like snakes."],
+            photo: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "wait for",
+            q: "Do you often wait for a bus or a train in the morning?",
+            follow: "How long do you usually wait?",
+            starters: ["• Yes, I wait for the bus at 8:00 every morning.", "• I usually wait for five or ten minutes."],
+            photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "excited about",
+            q: "What weekend plan are you excited about right now?",
+            follow: "Who are you going with?",
+            starters: ["• I'm excited about visiting my grandparents.", "• We're excited about watching a football match."],
+            photo: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          }
+        ],
+        visualRules: [
+          {
+            tab: "1. Adj + Prep + Noun",
+            lbl1: "SUBJECT + BE", box1: "Leo is",
+            lbl2: "ADJECTIVE", box2: "good",
+            lbl3: "PREPOSITION", box3: "at",
+            lbl4: "NOUN", box4: "tennis",
+            ex: "“Leo is good at tennis.”",
+            note: "Keep the adjective and its preposition together: good at, interested in, afraid of."
+          },
+          {
+            tab: "2. Prep + Verb-ing",
+            lbl1: "SUBJECT + BE", box1: "Maya is",
+            lbl2: "ADJECTIVE", box2: "good",
+            lbl3: "PREPOSITION", box3: "at",
+            lbl4: "VERB + -ING", box4: "cooking",
+            ex: "“Maya is good at cooking.”",
+            note: "When a verb comes after a preposition (at, in, about, of), add -ing."
+          },
+          {
+            tab: "3. Verb + Prep + Object",
+            lbl1: "SUBJECT", box1: "We",
+            lbl2: "VERB", box2: "listen",
+            lbl3: "PREPOSITION", box3: "to",
+            lbl4: "OBJECT", box4: "music",
+            ex: "“We listen to music every evening.”",
+            note: "Always put the preposition between the verb and the object: listen to music, look at photos, wait for the bus."
+          }
+        ],
+        stage03Html: `
+          <!-- Block 1: Core A1 Adjectives + Prepositions -->
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-500/15 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">PART 2 · ESSENTIAL ADJECTIVES + PREPOSITIONS</span>
+                <h3 class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-2">4 Everyday Feelings &amp; Skills to Master First</h3>
+              </div>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Always use <strong>am / is / are</strong> + adjective + preposition</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-base font-extrabold text-[#002B5C] dark:text-white">good at / bad at</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">AT</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Use <strong>at</strong> for skills, sports, and school subjects.</p>
+                <div class="pt-1 text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-sky-200 space-y-1">
+                  <div>• Sam is <strong>good at</strong> maths.</div>
+                  <div>• I'm <strong>bad at</strong> drawing.</div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-base font-extrabold text-[#002B5C] dark:text-white">interested in</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">IN</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Use <strong>in</strong> for hobbies and topics you like.</p>
+                <div class="pt-1 text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-sky-200 space-y-1">
+                  <div>• Are you <strong>interested in</strong> music?</div>
+                  <div>• She is <strong>interested in</strong> history.</div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-base font-extrabold text-[#002B5C] dark:text-white">afraid of / scared of</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">OF</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Use <strong>of</strong> for things that frighten you.</p>
+                <div class="pt-1 text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-sky-200 space-y-1">
+                  <div>• My cat is <strong>afraid of</strong> loud noises.</div>
+                  <div>• He is <strong>scared of</strong> spiders.</div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-base font-extrabold text-[#002B5C] dark:text-white">excited about</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">ABOUT</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Use <strong>about</strong> for happy future plans.</p>
+                <div class="pt-1 text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-sky-200 space-y-1">
+                  <div>• We are <strong>excited about</strong> our holiday!</div>
+                  <div>• I'm <strong>excited about</strong> starting my new class.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 2: Core A1 Verbs + Prepositions -->
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+            <div class="border-b border-sky-500/15 pb-4">
+              <span class="px-3 py-1 rounded-lg bg-sky-700 text-white text-xs font-extrabold">PART 3 · ESSENTIAL VERBS + PREPOSITIONS</span>
+              <h3 class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-2">4 Daily Action Verbs That Need a Preposition</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+                <div class="text-base font-extrabold text-[#002B5C] dark:text-white">1. listen to + music / someone</div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Never say <em>"listen music"</em>—always include <strong>to</strong>.</p>
+                <p class="text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-sky-200">✓ Please <strong>listen to</strong> the teacher.</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+                <div class="text-base font-extrabold text-[#002B5C] dark:text-white">2. look at + something</div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Use <strong>look at</strong> when you turn your eyes toward something.</p>
+                <p class="text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-sky-200">✓ <strong>Look at</strong> that blue bird in the tree!</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+                <div class="text-base font-extrabold text-[#002B5C] dark:text-white">3. wait for + bus / person</div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Use <strong>for</strong> with the person or transport you are waiting on.</p>
+                <p class="text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-sky-200">✓ I'm <strong>waiting for</strong> my friend outside.</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+                <div class="text-base font-extrabold text-[#002B5C] dark:text-white">4. talk to / speak to + person</div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Use <strong>to</strong> before the person you are speaking with.</p>
+                <p class="text-xs sm:text-sm font-semibold text-[#002B5C] dark:text-sky-200">✓ Can I <strong>talk to</strong> you for a minute?</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 3: Golden -ing Rule -->
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5">
+            <div>
+              <span class="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-extrabold">PART 4 · THE GOLDEN -ING RULE</span>
+              <h3 class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-2">Preposition + Verb-ing</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">When you put an action verb right after a preposition, always add <strong>-ing</strong>:</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-1.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">✓ Correct Form</span>
+                <div class="text-sm font-bold text-slate-800 dark:text-slate-100">• She is good at <strong>swimming</strong>.</div>
+                <div class="text-sm font-bold text-slate-800 dark:text-slate-100">• We are excited about <strong>visiting</strong> Paris.</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-1.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">✗ Common Mistake</span>
+                <div class="text-sm font-semibold text-slate-700 dark:text-slate-300 line-through">• She is good at swim.</div>
+                <div class="text-sm font-semibold text-slate-700 dark:text-slate-300 line-through">• We are excited about visit Paris.</div>
+              </div>
+            </div>
+          </div>
+        `,
+        reading: {
+          title: "Saturday Morning at the Park",
+          paragraphs: [
+            "Every Saturday morning, <strong>Lucas</strong> and his friend Mia meet at the park. Lucas is very <strong>good at</strong> playing football, and Mia is <strong>interested in</strong> taking nature photos.",
+            "While Lucas plays with his team, Mia <strong>listens to</strong> music and <strong>looks at</strong> the birds near the lake. At twelve o'clock, they <strong>wait for</strong> the bus together and talk about their weekend plans."
+          ],
+          quizHeader: "Comprehension Check (3 Questions)",
+          questions: [
+            { q: "1. What is Lucas good at?", opts: ["Playing football", "Taking nature photos"], ans: 0 },
+            { q: "2. What does Mia listen to at the park?", opts: ["Music", "The radio news"], ans: 0 },
+            { q: "3. What do they wait for at twelve o'clock?", opts: ["The bus", "A taxi"], ans: 0 }
+          ]
+        },
+        stage05Heading: "6 Core A1 Word + Preposition Pairs",
+        // Note: Every question in Stage 05 is completely distinct from Stage 02!
+        corePairs: [
+          {
+            word: "good at / bad at",
+            tag: "Adjective + Preposition",
+            def: "Able (or not able) to do a sport, subject, or activity well.",
+            ex: "Ben is good at maths, but he is bad at singing.",
+            q: "Which school subject were you good at—maths, art, or languages?",
+            photo: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "interested in",
+            tag: "Adjective + Preposition",
+            def: "Wanting to learn or read more about a topic.",
+            ex: "Are you interested in history or science?",
+            q: "Are you interested in learning another language after English?",
+            photo: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "afraid of",
+            tag: "Adjective + Preposition",
+            def: "Feeling scared or frightened of something.",
+            ex: "Many small children are afraid of the dark.",
+            q: "Were you afraid of the dark when you were a child?",
+            photo: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "listen to",
+            tag: "Verb + Preposition",
+            def: "Pay attention to a sound, song, or person speaking.",
+            ex: "Please listen to the audio carefully.",
+            q: "Do you prefer to listen to songs in English or in your own language?",
+            photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "look at",
+            tag: "Verb + Preposition",
+            def: "Turn your eyes toward a picture, screen, or object.",
+            ex: "Look at page ten in your book.",
+            q: "How many hours a day do you look at a computer or phone screen?",
+            photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "wait for",
+            tag: "Verb + Preposition",
+            def: "Stay in one place until someone or something arrives.",
+            ex: "We are waiting for the train at platform two.",
+            q: "What is the longest time you waited for a friend who was late?",
+            photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          }
+        ],
+        gameRounds: [
+          {
+            type: "Adjective + Preposition",
+            prompt: "“My brother is very good ________ swimming.”",
+            opts: ["at", "in"],
+            ans: 0,
+            why: "Skills and sports use 'good at'.",
+            photo: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "GOOD AT"
+          },
+          {
+            type: "Verb + Preposition",
+            prompt: "“I always listen ________ music on my phone.”",
+            opts: ["to", "at"],
+            ans: 0,
+            why: "'Listen' always takes 'to' before an object ('listen to music').",
+            photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "LISTEN TO"
+          },
+          {
+            type: "Adjective + Preposition",
+            prompt: "“Anna is interested ________ photography and art.”",
+            opts: ["in", "on"],
+            ans: 0,
+            why: "We say 'interested in' a topic or hobby.",
+            photo: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "INTERESTED IN"
+          },
+          {
+            type: "Verb + Preposition",
+            prompt: "“________ that big dog over there!”",
+            opts: ["Look at", "Look in"],
+            ans: 0,
+            why: "Use 'look at' to direct your eyes toward something.",
+            photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "LOOK AT"
+          },
+          {
+            type: "Adjective + Preposition",
+            prompt: "“Tim is afraid ________ big spiders.”",
+            opts: ["of", "from"],
+            ans: 0,
+            why: "Use 'afraid of' or 'scared of'.",
+            photo: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "AFRAID OF"
+          },
+          {
+            type: "Verb + Preposition",
+            prompt: "“She is waiting ________ the bus at the corner.”",
+            opts: ["for", "to"],
+            ans: 0,
+            why: "Use 'wait for' a bus, train, or person.",
+            photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "WAIT FOR"
+          },
+          {
+            type: "Preposition + -ing",
+            prompt: "“We are excited ________ on holiday tomorrow!”",
+            opts: ["about going", "for go"],
+            ans: 0,
+            why: "Use 'excited about', and add -ing to the verb ('going').",
+            photo: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "EXCITED ABOUT"
+          },
+          {
+            type: "Verb + Preposition",
+            prompt: "“Can I speak ________ Maria, please?”",
+            opts: ["to", "at"],
+            ans: 0,
+            why: "Use 'speak to' or 'talk to' a person.",
+            photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "SPEAK TO"
+          }
+        ],
+        debates: [
+          {
+            topic: "Dilemma 1 · Free Time",
+            photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            q: "On Sunday afternoon, what do you prefer?",
+            optA: "Option A: Listening to music or watching a film at home.",
+            optB: "Option B: Playing a sport I'm good at in the park.",
+            picked: null
+          },
+          {
+            topic: "Dilemma 2 · Travel",
+            photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            q: "How do you like to travel to another city?",
+            optA: "Option A: By plane—I'm not afraid of flying!",
+            optB: "Option B: By train—I like looking at the countryside.",
+            picked: null
+          }
+        ],
+        writeInstruction: "2. Write 3–4 Simple Sentences",
+        writePlaceholder: "I am good at cooking and interested in music. Every day I listen to pop songs. This weekend I am excited about seeing my friends...",
+        prompts: [
+          {
+            title: "About Me (3–4 Sentences)",
+            guide: "Write 3–4 simple sentences using: good at, interested in, listen to, and excited about."
+          },
+          {
+            title: "My Morning Routine (3–4 Sentences)",
+            guide: "Write 3–4 sentences using: listen to, look at, wait for, and talk to."
+          }
+        ]
+      },
+
+      A2: {
+        hero: {
+          eyebrow: "PROVO · A2 Vocabulary Lab",
+          subCaption: "Adjectives + Prepositions · Verbs + Prepositions · -ing Forms",
+          badge: "A2 · VOCABULARY LAB",
+          titleHtml: 'Words with Prepositions: <span class="text-sky-600 dark:text-sky-400">Adjectives &amp; Verbs</span>',
+          desc: "In English, many common adjectives and verbs always partner with a specific preposition—like <strong>good at</strong>, <strong>interested in</strong>, <strong>listen to</strong>, and <strong>spend money on</strong>. When a verb comes after these prepositions, it always takes the <strong>-ing</strong> form (<em>good at cooking, excited about travelling</em>).",
+          warmupQ: "“What is something you are really good at, and what do you usually spend your free time or money on?”",
+          warmupStarter: "Starter: “I'm quite good at cooking, and I usually spend my free time on reading or listening to music.”"
+        },
+        stage02Heading: "Talk About Your Skills, Interests & Habits",
+        // Note: Every single question in Stage 02 is completely distinct from Stage 05!
+        speakingCards: [
+          {
+            tag: "good at / bad at",
+            q: "What are you really good at, and what is a skill you're bad at?",
+            follow: "Give an example of something you enjoy doing or find difficult.",
+            starters: ["• I'm quite good at cooking / solving problems.", "• Honestly, I'm terrible at singing / drawing!"],
+            photo: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "interested in",
+            q: "What hobbies or world news topics are you interested in right now?",
+            follow: "Why do you find those topics fascinating?",
+            starters: ["• I'm really interested in travel and photography.", "• Lately, I've been interested in learning how to cook Thai food."],
+            photo: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "afraid of / scared of",
+            q: "Is there anything you are afraid of or nervous about?",
+            follow: "For example: heights, flying, or speaking in public.",
+            starters: ["• I'm a bit afraid of flying on long journeys.", "• I'm not scared of heights, but I hate speaking in front of huge crowds!"],
+            photo: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "listen to",
+            q: "What kind of music or podcasts do you usually listen to?",
+            follow: "When do you normally listen to them?",
+            starters: ["• I usually listen to indie music while I work.", "• On the train, I love listening to English podcasts."],
+            photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "spend money / time on",
+            q: "What do you enjoy spending your extra money on?",
+            follow: "Is there anything you never spend money on?",
+            starters: ["• I love spending money on good food and weekend trips.", "• I never spend money on expensive designer clothes."],
+            photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "excited about",
+            q: "What upcoming plan or trip are you excited about?",
+            follow: "Who are you going with, and what are you going to do?",
+            starters: ["• I'm really excited about going on holiday next month.", "• We're excited about seeing our friends this weekend."],
+            photo: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "wait for / arrive at",
+            q: "Do you hate waiting for public transport or delayed flights?",
+            follow: "How do you pass the time while you wait?",
+            starters: ["• I really dislike waiting for delayed trains.", "• While I wait for the bus, I usually read the news on my phone."],
+            photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          },
+          {
+            tag: "proud of / worried about",
+            q: "What is one achievement you are proud of, and is there anything you're worried about?",
+            follow: "Think about studies, work, sport, or family.",
+            starters: ["• I'm very proud of passing my driving test.", "• Sometimes I'm worried about having enough free time."],
+            photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
+          }
+        ],
+        visualRules: [
+          {
+            tab: "1. Adj + Prep + Noun",
+            lbl1: "SUBJECT + BE", box1: "Clara is",
+            lbl2: "ADJECTIVE", box2: "interested",
+            lbl3: "PREPOSITION", box3: "in",
+            lbl4: "NOUN", box4: "photography",
+            ex: "“Clara is interested in photography.”",
+            note: "Pair each adjective with its fixed preposition: interested in, good at, afraid of, proud of, disappointed with."
+          },
+          {
+            tab: "2. Prep + Verb-ing",
+            lbl1: "SUBJECT + BE", box1: "We are",
+            lbl2: "ADJECTIVE", box2: "excited",
+            lbl3: "PREPOSITION", box3: "about",
+            lbl4: "VERB + -ING", box4: "travelling",
+            ex: "“We are excited about travelling to Scotland.”",
+            note: "Golden rule: when a verb follows ANY preposition (at, in, about, of, on, for), use the -ing form!"
+          },
+          {
+            tab: "3. Verb + Prep + Object",
+            lbl1: "SUBJECT", box1: "David",
+            lbl2: "VERB", box2: "spends",
+            lbl3: "OBJECT + PREP", box3: "money on",
+            lbl4: "COMPLEMENT", box4: "books",
+            ex: "“David spends a lot of money on books.”",
+            note: "Common verb combinations: listen to, look at, look for, wait for, ask for, speak to, spend on."
+          },
+          {
+            tab: "4. Arrive IN vs AT",
+            lbl1: "SUBJECT", box1: "The train",
+            lbl2: "VERB", box2: "arrived",
+            lbl3: "IN / AT", box3: "at / in",
+            lbl4: "PLACE", box4: "the station / Rome",
+            ex: "“We arrived at the airport at 9:00 and arrived in Rome at noon.”",
+            note: "Use arrive IN for cities and countries (in Spain, in London), and arrive AT for buildings/places (at the station, at school)."
+          }
+        ],
+        stage03Html: `
+          <!-- Block 1: Adjectives + Prepositions Grouped Clearly by Preposition -->
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-500/15 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">PART 2 · ADJECTIVES + PREPOSITIONS</span>
+                <h3 class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-2">Grouped by Preposition Partner</h3>
+              </div>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Structure: <strong>be + adjective + preposition</strong></span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <!-- AT -->
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">AT</span>
+                <div class="text-sm font-extrabold text-[#002B5C] dark:text-white">good at · bad at · surprised at</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Used for abilities, skills, and sudden reactions.</p>
+                <p class="text-xs italic font-semibold text-[#002B5C] dark:text-sky-200 pt-1 border-t border-sky-500/15">“She's <strong>good at</strong> languages, and I was <strong>surprised at</strong> her accent.”</p>
+              </div>
+
+              <!-- IN -->
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">IN</span>
+                <div class="text-sm font-extrabold text-[#002B5C] dark:text-white">interested in</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Used when you enjoy or want to know more about something.</p>
+                <p class="text-xs italic font-semibold text-[#002B5C] dark:text-sky-200 pt-1 border-t border-sky-500/15">“Are you <strong>interested in</strong> modern art or cinema?”</p>
+              </div>
+
+              <!-- ABOUT -->
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">ABOUT</span>
+                <div class="text-sm font-extrabold text-[#002B5C] dark:text-white">excited about · worried about</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Used for strong feelings about events, plans, or problems.</p>
+                <p class="text-xs italic font-semibold text-[#002B5C] dark:text-sky-200 pt-1 border-t border-sky-500/15">“He's <strong>excited about</strong> the trip, but <strong>worried about</strong> the weather.”</p>
+              </div>
+
+              <!-- OF -->
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">OF</span>
+                <div class="text-sm font-extrabold text-[#002B5C] dark:text-white">afraid of · scared of · proud of</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Used for fears and for feeling pleased about achievements.</p>
+                <p class="text-xs italic font-semibold text-[#002B5C] dark:text-sky-200 pt-1 border-t border-sky-500/15">“I'm <strong>afraid of</strong> flying, yet very <strong>proud of</strong> taking this flight.”</p>
+              </div>
+
+              <!-- WITH -->
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">WITH</span>
+                <div class="text-sm font-extrabold text-[#002B5C] dark:text-white">disappointed with · angry with</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Used when you feel unhappy or annoyed with a person or result.</p>
+                <p class="text-xs italic font-semibold text-[#002B5C] dark:text-sky-200 pt-1 border-t border-sky-500/15">“They were <strong>disappointed with</strong> the service at the café.”</p>
+              </div>
+
+              <!-- TO / FROM / FOR -->
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">TO · FROM · FOR</span>
+                <div class="text-sm font-extrabold text-[#002B5C] dark:text-white">similar to · different from · famous for</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Used for comparing things and describing what a place is known for.</p>
+                <p class="text-xs italic font-semibold text-[#002B5C] dark:text-sky-200 pt-1 border-t border-sky-500/15">“Rome is <strong>famous for</strong> its history and <strong>different from</strong> London.”</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 2: Verbs + Prepositions (Generous 2-Column Layout with Contrasts) -->
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-500/15 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-lg bg-sky-700 text-white text-xs font-extrabold">PART 3 · VERBS + PREPOSITIONS</span>
+                <h3 class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-2">Key Action Verbs &amp; Important Contrasts</h3>
+              </div>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Never drop the preposition before an object</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Contrast 1: look at vs look for -->
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-base font-extrabold text-[#002B5C] dark:text-white">look at vs. look for</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold">CONTRAST</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <strong>Look at</strong> = direct your eyes toward something.<br />
+                  <strong>Look for</strong> = try to find something that is lost.
+                </p>
+                <p class="text-xs italic font-semibold text-[#002B5C] dark:text-sky-200 pt-1 border-t border-sky-500/15">
+                  “<strong>Look at</strong> this map while I <strong>look for</strong> my keys.”
+                </p>
+              </div>
+
+              <!-- Contrast 2: arrive in vs arrive at -->
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-base font-extrabold text-[#002B5C] dark:text-white">arrive in vs. arrive at</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold">CONTRAST</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <strong>Arrive in</strong> + city or country (<em>in Spain, in Tokyo</em>).<br />
+                  <strong>Arrive at</strong> + building, station, or airport (<em>at the hotel</em>).
+                </p>
+                <p class="text-xs italic font-semibold text-[#002B5C] dark:text-sky-200 pt-1 border-t border-sky-500/15">
+                  “We <strong>arrived in</strong> Paris and <strong>arrived at</strong> our hotel at 8 p.m.”
+                </p>
+              </div>
+
+              <!-- Communication: listen to / speak to / talk to -->
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2.5">
+                <div class="text-base font-extrabold text-[#002B5C] dark:text-white">listen to · speak to · talk to</div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Always use <strong>to</strong> before the sound, song, or person you communicate with.
+                </p>
+                <p class="text-xs italic font-semibold text-[#002B5C] dark:text-sky-200 pt-1 border-t border-sky-500/15">
+                  “I <strong>listened to</strong> the voicemail and then <strong>spoke to</strong> Ana.”
+                </p>
+              </div>
+
+              <!-- Everyday actions: wait for / ask for / spend on / depend on -->
+              <div class="p-5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2.5">
+                <div class="text-base font-extrabold text-[#002B5C] dark:text-white">wait for · ask for · spend on · depend on</div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Notice the fixed partners: <strong>wait for</strong> (a bus), <strong>ask (someone) for</strong> (help), <strong>spend money/time on</strong>, and <strong>depend on</strong>.
+                </p>
+                <p class="text-xs italic font-semibold text-[#002B5C] dark:text-sky-200 pt-1 border-t border-sky-500/15">
+                  “Our picnic <strong>depends on</strong> the weather, so let's <strong>wait for</strong> the forecast.”
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 3: Golden -ing Rule & Common Mistakes -->
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5">
+            <div>
+              <span class="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-extrabold">PART 4 · GRAMMAR CHECK &amp; COMMON MISTAKES</span>
+              <h3 class="text-xl font-extrabold text-[#002B5C] dark:text-white mt-2">Preposition + Verb-ing &amp; Zero-Preposition Exceptions</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                1) Any verb directly after a preposition must end in <strong>-ing</strong>. &nbsp;|&nbsp; 2) Say <strong>arrive home</strong> (no preposition) and <strong>arrive on time</strong>.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">✓ Natural &amp; Accurate</span>
+                <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">• I'm excited about <strong>starting</strong> my new job.</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">• She spends hours <strong>listening to</strong> podcasts.</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">• What time did you <strong>arrive home</strong> last night?</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">✗ Avoid These Mistakes</span>
+                <div class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 line-through">• I'm excited about start my new job.</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 line-through">• She spends hours listening podcasts.</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 line-through">• What time did you arrive at home last night?</div>
+              </div>
+            </div>
+          </div>
+        `,
+        reading: {
+          title: "A Weekend Trip to Edinburgh",
+          paragraphs: [
+            "Last month, <strong>Hannah</strong> and her brother Tom were really <strong>excited about</strong> visiting Edinburgh for the first time. They <strong>arrived at</strong> the airport early on Friday morning and <strong>arrived in</strong> the city centre just before lunch.",
+            "Hannah is very <strong>interested in</strong> history and photography, and she is also <strong>good at</strong> reading maps. While they <strong>looked at</strong> the old castle walls, Tom <strong>waited for</strong> a tour guide and <strong>asked him for</strong> a map of the Old Town.",
+            "Neither of them was <strong>disappointed with</strong> the trip. They <strong>spent</strong> most of their money <strong>on</strong> local food and museum tickets, <strong>listened to</strong> traditional street musicians, and walked up Arthur's Seat—even though Tom is slightly <strong>afraid of</strong> heights!"
+          ],
+          quizHeader: "Comprehension Check (4 Questions)",
+          questions: [
+            { q: "1. Which preposition follows 'arrived' before 'the airport' vs 'the city centre'?", opts: ["arrived at the airport / arrived in the city", "arrived in the airport / arrived at the city"], ans: 0 },
+            { q: "2. What is Hannah good at?", opts: ["Reading maps", "Playing traditional music"], ans: 0 },
+            { q: "3. What did Tom ask the tour guide for?", opts: ["A map of the Old Town", "Tickets for the castle"], ans: 0 },
+            { q: "4. How did they feel about the trip?", opts: ["They weren't disappointed with it", "They were worried about the food"], ans: 0 }
+          ]
+        },
+        stage05Heading: "10 High-Frequency Word + Preposition Pairs",
+        // Note: Every single question in Stage 05 is completely distinct from Stage 02!
+        corePairs: [
+          {
+            word: "good at / bad at",
+            tag: "Adjective + Preposition",
+            def: "Able (or not able) to do an activity well. Always followed by a noun or verb-ing.",
+            ex: "Maya is really good at painting, but she is terrible at remembering dates.",
+            q: "Which school subject or sport were you best at when you were younger?",
+            photo: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "interested in",
+            tag: "Adjective + Preposition",
+            def: "Wanting to know more about something or enjoying learning about it.",
+            ex: "Are you interested in science, or do you prefer art and literature?",
+            q: "Would you be interested in taking a photography or cooking course?",
+            photo: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "excited about",
+            tag: "Adjective + Preposition",
+            def: "Feeling very happy and enthusiastic about something that is going to happen.",
+            ex: "The students are excited about going on a school trip next Friday.",
+            q: "What kind of celebration or holiday makes you feel most excited about the future?",
+            photo: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "disappointed with",
+            tag: "Adjective + Preposition",
+            def: "Sad or unhappy because something was not as good as you expected.",
+            ex: "We were disappointed with the hotel because the room was tiny.",
+            q: "Have you ever been disappointed with a film, book, or restaurant meal?",
+            photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "afraid of / scared of",
+            tag: "Adjective + Preposition",
+            def: "Feeling fear or worry about something or someone.",
+            ex: "My little brother is afraid of the dark, so he sleeps with a small light on.",
+            q: "Which animals are most people in your country scared of?",
+            photo: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "similar to / different from",
+            tag: "Adjective + Preposition",
+            def: "Almost the same as something else (similar to) or not the same (different from).",
+            ex: "Your new jacket is very similar to mine, but the colour is different from it.",
+            q: "Are you similar to or different from your parents in personality?",
+            photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "listen to",
+            tag: "Verb + Preposition",
+            def: "Pay attention to a sound, song, podcast, or person speaking. Never omit 'to' before an object!",
+            ex: "I always listen to the radio while I make breakfast in the morning.",
+            q: "Do you find it easy to study while you listen to music, or do you need silence?",
+            photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "look at vs look for",
+            tag: "Verb + Preposition",
+            def: "'Look at' = direct your eyes toward something. 'Look for' = try to find something lost.",
+            ex: "Look at that view! Wait a second—I'm looking for my sunglasses in my bag.",
+            q: "What was the last thing you lost at home and had to look for?",
+            photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "spend (money / time) on",
+            tag: "Verb + Preposition",
+            def: "Use money to buy something, or use time doing an activity.",
+            ex: "Teenagers often spend too much time on their phones and money on snacks.",
+            q: "How many hours a week do you spend on sport or exercise?",
+            photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          },
+          {
+            word: "arrive in vs arrive at",
+            tag: "Verb + Preposition",
+            def: "'Arrive in' + city or country. 'Arrive at' + building, station, airport, or party.",
+            ex: "They arrived at the station at 6:15 and arrived in Paris three hours later.",
+            q: "What time do you usually arrive at work, university, or class in the morning?",
+            photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          }
+        ],
+        gameRounds: [
+          {
+            type: "Adjective + Preposition",
+            prompt: "“My sister is very interested ________ modern architecture.”",
+            opts: ["in", "on"],
+            ans: 0,
+            why: "The correct collocation is 'interested in' (NOT 'interested on').",
+            photo: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "INTERESTED IN"
+          },
+          {
+            type: "Preposition + -ing",
+            prompt: "“We are really excited ________ to Italy next summer!”",
+            opts: ["about going", "for go"],
+            ans: 0,
+            why: "Use 'excited about', and remember: any verb after a preposition takes -ing ('going').",
+            photo: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "EXCITED ABOUT + -ING"
+          },
+          {
+            type: "Adjective + Preposition",
+            prompt: "“The fans were disappointed ________ the team's performance.”",
+            opts: ["with", "to"],
+            ans: 0,
+            why: "We say 'disappointed with' (or 'disappointed in') someone or something.",
+            photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "DISAPPOINTED WITH"
+          },
+          {
+            type: "Verb + Preposition",
+            prompt: "“Could I speak ________ the manager for a moment, please?”",
+            opts: ["to", "at"],
+            ans: 0,
+            why: "Use 'speak to' or 'talk to' a person.",
+            photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "SPEAK TO"
+          },
+          {
+            type: "Adjective + Preposition",
+            prompt: "“Don't worry—our dog is friendly. You don't need to be afraid ________ him.”",
+            opts: ["of", "from"],
+            ans: 0,
+            why: "Both 'afraid' and 'scared' take 'of' ('afraid of' / 'scared of').",
+            photo: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "AFRAID OF"
+          },
+          {
+            type: "Verb + Preposition",
+            prompt: "“I love listening ________ podcasts when I walk to work.”",
+            opts: ["to", "— (no preposition)"],
+            ans: 0,
+            why: "'Listen' always needs 'to' before an object ('listen to podcasts').",
+            photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "LISTEN TO"
+          },
+          {
+            type: "Adjective + Preposition",
+            prompt: "“Your handwriting is very similar ________ your father's.”",
+            opts: ["to", "with"],
+            ans: 0,
+            why: "Use 'similar to' (and 'different from').",
+            photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "SIMILAR TO"
+          },
+          {
+            type: "Look at vs Look for",
+            prompt: "“________ that rainbow over the mountains! It's huge!”",
+            opts: ["Look at", "Look for"],
+            ans: 0,
+            why: "'Look at' means direct your eyes toward something; 'look for' means try to find something lost.",
+            photo: "https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "LOOK AT VS LOOK FOR"
+          },
+          {
+            type: "Verb + Preposition",
+            prompt: "“What are you thinking ________? You look very serious.”",
+            opts: ["about", "in"],
+            ans: 0,
+            why: "Use 'think about' when something is on your mind.",
+            photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "THINK ABOUT"
+          },
+          {
+            type: "Adjective + Preposition",
+            prompt: "“I'm terrible ________ chess—I always lose in ten moves!”",
+            opts: ["at", "in"],
+            ans: 0,
+            why: "Skills and abilities take 'at': 'good at', 'bad at', 'terrible at'.",
+            photo: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "GOOD / BAD AT"
+          },
+          {
+            type: "Arrive in vs Arrive at",
+            prompt: "“Our flight arrived ________ Madrid at 10 p.m., and we arrived ________ the hotel at 11.”",
+            opts: ["in / at", "at / in"],
+            ans: 0,
+            why: "Use 'arrive in' for cities/countries (Madrid) and 'arrive at' for buildings/places (the hotel).",
+            photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "ARRIVE IN VS AT"
+          },
+          {
+            type: "Verb + Preposition",
+            prompt: "“She doesn't spend much money ________ clothes; she prefers travelling.”",
+            opts: ["on", "for"],
+            ans: 0,
+            why: "We 'spend money on' or 'spend time on' something.",
+            photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            tag: "SPEND MONEY ON"
+          }
+        ],
+        debates: [
+          {
+            topic: "Dilemma 1 · Free Time & Hobbies",
+            photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            q: "How do you prefer to spend a free Sunday afternoon?",
+            optA: "Option A: I'm interested in relaxing at home—listening to music or reading.",
+            optB: "Option B: I'm good at staying active—I prefer spending time on outdoor sports.",
+            picked: null
+          },
+          {
+            topic: "Dilemma 2 · Travel & Transport",
+            photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            q: "When you travel to another city, which transport do you prefer?",
+            optA: "Option A: Flying—I'm not afraid of planes and I love arriving in a new country fast.",
+            optB: "Option B: Trains—I hate waiting for airport security and arriving at the airport hours early.",
+            picked: null
+          },
+          {
+            topic: "Dilemma 3 · Spending Money",
+            photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+            q: "If you have extra money this month, what are you more excited about?",
+            optA: "Option A: I'm excited about spending money on a concert, trip, or restaurant.",
+            optB: "Option B: I prefer spending money on things I can keep, like tech, books, or clothes.",
+            picked: null
+          }
+        ],
+        writeInstruction: "2. Write 4–6 Sentences",
+        writePlaceholder: "I am very interested in learning languages and good at working in a team. On weekends, I love listening to podcasts and spending time on outdoor sports. Next month, I am excited about travelling to Lisbon...",
+        prompts: [
+          {
+            title: "My Skills, Interests & Free Time",
+            guide: "Write 4–6 sentences using at least 4 combinations: good/bad at, interested in, listen to, spend time/money on, excited about."
+          },
+          {
+            title: "A Memorable Trip or Event",
+            guide: "Describe a trip or event using arrive at / arrive in, excited about, disappointed with, look at, and spend money on."
+          },
+          {
+            title: "Comparing Myself with a Friend",
+            guide: "Write 4–6 sentences comparing your personality and hobbies with a friend using similar to, different from, good at, and afraid of."
+          }
+        ]
+      }
+    };
+
+    function splitFeedbackBullets(text) {
+      if (!text) return [];
+      const parts = text
+        .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ])/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      return parts.length > 1 ? parts : [text.trim()];
+    }
+
+    function buildStructuredFeedbackCard({ title, level, transcript, feedback, improved, upgrade }) {
+      const points = splitFeedbackBullets(feedback);
+      const bestLine = improved || upgrade || '';
+      const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
+
+      return `
+        <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/25 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-sky-500/15">
+            <span class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-extrabold">${level}</span>
+          </div>
+          ${transcript ? `
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
+              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            </div>
+          ` : ''}
+          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-600 dark:text-sky-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          </ul>
+          ${bestLine ? `
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+              <span>${bestLine}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function fmtClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve((reader.result || '').toString().split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function countWords(str) {
+      const t = str.trim();
+      return t ? t.split(/\s+/).filter(Boolean).length : 0;
+    }
+
+    function goStage(idx) {
+      if (idx < 0 || idx >= stageSections.length) return;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      currentStage = idx;
+      stageSections.forEach((s, i) => s.classList.toggle('hidden', i !== currentStage));
+      document.getElementById('stageTitleHeader').textContent = STAGES[currentStage];
+      document.getElementById('stageCounter').textContent = `${String(currentStage + 1).padStart(2, '0')} / ${String(stageSections.length).padStart(2, '0')}`;
+      document.getElementById('stageProgress').style.width = `${((currentStage + 1) / stageSections.length) * 100}%`;
+      document.getElementById('btnPrev').disabled = currentStage === 0;
+      document.getElementById('btnNext').disabled = currentStage === stageSections.length - 1;
+      renderStagePills();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderStagePills() {
+      document.getElementById('stagePills').innerHTML = STAGES.map((_, i) => `
+        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+          i === currentStage ? 'bg-sky-500 text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
+        }">${String(i + 1).padStart(2, '0')}</button>
+      `).join('');
+    }
+
+    // ==================== THEME TOGGLE (LIGHT MODE BY DEFAULT) ====================
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    if (localStorage.getItem('provoWordsPrepTheme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      themeIcon.setAttribute('data-lucide', 'sun');
+    } else {
+      document.documentElement.classList.remove('dark');
+      themeIcon.setAttribute('data-lucide', 'moon');
+    }
+    themeBtn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('provoWordsPrepTheme', dark ? 'dark' : 'light');
+      themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+      lucide.createIcons();
+    });
+
+    function mountPhoto(container, url, altText, fallbackTitle) {
+      container.innerHTML = `<img src="${url}" alt="${altText}" class="w-full h-full object-cover" loading="lazy" />`;
+      const img = container.querySelector('img');
+      if (img) {
+        img.addEventListener('error', () => {
+          container.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center bg-[#002B5C] text-white p-6 text-center">
+              <i data-lucide="link-2" class="w-8 h-8 text-sky-300 mb-2"></i>
+              <span class="text-xs font-extrabold uppercase tracking-widest">${fallbackTitle}</span>
+            </div>
+          `;
+          lucide.createIcons();
+        }, { once: true });
+      }
+    }
+
+    function pickVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      return (
+        voices.find(v => /sonia/i.test(v.name)) ||
+        voices.find(v => /en[-_]GB/i.test(v.lang)) ||
+        voices.find(v => /^en/i.test(v.lang)) ||
+        null
+      );
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice();
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang;
+      } else {
+        u.lang = 'en-GB';
+      }
+      u.rate = 0.91;
+      u.pitch = 1.02;
+      window.speechSynthesis.speak(u);
+    }
+
+    // ==================== LEVEL SWITCHER (A1 vs A2) ====================
+    let spIdx = 0;
+    let prepRuleIdx = 0;
+    let pvIdx = 0;
+    let prepRoundIdx = 0;
+    let prepScore = 0;
+    let prepDone = false;
+    let debIdx = 0;
+
+    window.setLevel = (lvl) => {
+      currentLevel = (lvl === 'A1') ? 'A1' : 'A2';
+      localStorage.setItem('provoWordsPrepLevel', currentLevel);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      // Update header toggle buttons
+      document.getElementById('btnLvlA1').className = currentLevel === 'A1'
+        ? 'px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-wider bg-sky-500 text-white transition'
+        : 'px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-wider text-sky-200 hover:text-white transition';
+      document.getElementById('btnLvlA2').className = currentLevel === 'A2'
+        ? 'px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-wider bg-sky-500 text-white transition'
+        : 'px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-wider text-sky-200 hover:text-white transition';
+
+      // Update Stage 01 hero toggle buttons
+      document.getElementById('heroBtnA1').className = currentLevel === 'A1'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#002B5C] text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('heroBtnA2').className = currentLevel === 'A2'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#002B5C] text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition';
+
+      const d = LESSON_DATA[currentLevel];
+
+      // Stage 01 Briefing
+      document.getElementById('heroEyebrow').textContent = d.hero.eyebrow;
+      document.getElementById('heroSubCaption').textContent = d.hero.subCaption;
+      document.getElementById('heroLevelBadge').textContent = d.hero.badge;
+      document.getElementById('heroTitle').innerHTML = d.hero.titleHtml;
+      document.getElementById('heroDesc').innerHTML = d.hero.desc;
+      document.getElementById('heroWarmupQ').textContent = d.hero.warmupQ;
+      document.getElementById('heroWarmupStarter').textContent = d.hero.warmupStarter;
+
+      // Stage 02 Speaking
+      document.getElementById('stage02Heading').textContent = d.stage02Heading;
+      spIdx = 0;
+      renderSpCards();
+
+      // Stage 03 Grammar Guide
+      document.getElementById('stage03LevelPill').textContent = currentLevel === 'A1' ? 'A1 · Essential Guide' : 'A2 · Full Guide';
+      prepRuleIdx = 0;
+      renderPrepVisual();
+      document.getElementById('stage03DetailedGuide').innerHTML = d.stage03Html;
+
+      // Stage 04 Reading
+      document.getElementById('readingTitle').textContent = d.reading.title;
+      document.getElementById('prepReadingBody').innerHTML = d.reading.paragraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('readingQuizHeader').textContent = d.reading.quizHeader;
+      renderReadingQuiz();
+
+      // Stage 05 Core Pairs
+      document.getElementById('stage05Heading').textContent = d.stage05Heading;
+      pvIdx = 0;
+      renderPvCards();
+
+      // Stage 06 Preposition Lab
+      resetPrepGame();
+
+      // Stage 07 Speaking Dilemmas
+      debIdx = 0;
+      renderDebateCard();
+
+      // Stage 08 Writing Studio
+      document.getElementById('writeInstructionLabel').textContent = d.writeInstruction;
+      document.getElementById('prepDraftTextarea').placeholder = d.writePlaceholder;
+      document.getElementById('prepPromptSelect').innerHTML = d.prompts.map((p, i) => `
+        <option value="${i}">Prompt ${i + 1}: ${p.title}</option>
+      `).join('');
+      renderPrepPromptCard();
+
+      lucide.createIcons();
+    };
+
+    // ==================== 02: SPEAKING CARDS + INSTANT AI CHECK ====================
+    window.setSpView = (mode) => {
+      document.getElementById('spSingleWrap').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('spAllGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnSpSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnSpAll').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderSpCards();
+    };
+
+    function renderSpCards() {
+      const cards = LESSON_DATA[currentLevel].speakingCards;
+      spIdx = ((spIdx % cards.length) + cards.length) % cards.length;
+      const c = cards[spIdx];
+      document.getElementById('spBadge').textContent = `CARD ${spIdx + 1} / ${cards.length}`;
+      document.getElementById('spTag').textContent = c.tag;
+      document.getElementById('spQuestion').textContent = c.q;
+      document.getElementById('spFollow').textContent = c.follow;
+      document.getElementById('spStarters').innerHTML = c.starters.map(s => `<div>${s}</div>`).join('');
+      document.getElementById('spStarters').classList.add('hidden');
+      mountPhoto(document.getElementById('spPhotoBox'), c.photo, c.tag, c.tag);
+
+      document.getElementById('spDots').innerHTML = cards.map((_, i) => `
+        <button type="button" onclick="spIdx=${i}; renderSpCards();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
+          i === spIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'
+        }">${i + 1}</button>
+      `).join('');
+
+      document.getElementById('spAllGrid').innerHTML = cards.map((item, i) => `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
+          <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">C${i + 1} · ${item.tag}</span>
+                <button type="button" onclick="speakText('${(item.q + ' ' + item.follow).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <h4 class="text-sm font-extrabold text-[#002B5C] dark:text-white">${item.q}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${item.follow}</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-[11px] space-y-0.5">
+              ${item.starters.map(s => `<div>${s}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+    window.stepSp = (d) => { spIdx += d; renderSpCards(); };
+    window.speakSpQ = () => {
+      const c = LESSON_DATA[currentLevel].speakingCards[spIdx];
+      speakText(`${c.q} ${c.follow}`);
+    };
+
+    // Voice Recorder + Instant AI Speaking Check + Local Save
+    const spNameEl = document.getElementById('spStudentName');
+    spNameEl.value = localStorage.getItem('provoStudentName') || '';
+    spNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', spNameEl.value.trim()));
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioBlob = null;
+    let audioMime = 'audio/webm';
+    let recTimerId = null;
+    let recSeconds = 0;
+
+    function showAudioCard(html) {
+      const box = document.getElementById('audioFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    document.getElementById('btnRecord').addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return showAudioCard(buildStructuredFeedbackCard({
+          title: 'Speaking Check',
+          level: currentLevel,
+          feedback: 'Microphone recording is not supported in this browser.'
+        }));
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        audioBlob = null;
+        mediaRecorder = new MediaRecorder(stream);
+        audioMime = mediaRecorder.mimeType || 'audio/webm';
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          audioBlob = new Blob(audioChunks, { type: audioMime });
+          const preview = document.getElementById('audioPreview');
+          preview.src = URL.createObjectURL(audioBlob);
+          preview.classList.remove('hidden');
+          document.getElementById('btnCheckAudio').disabled = false;
+          document.getElementById('btnDownloadAudio').disabled = false;
+          document.getElementById('btnClearAudio').disabled = false;
+          showAudioCard(buildStructuredFeedbackCard({
+            title: 'Speaking Check',
+            level: currentLevel,
+            feedback: 'Audio recorded. Click Check AI for feedback or Save to download it.'
+          }));
+        };
+
+        mediaRecorder.start();
+        recSeconds = 0;
+        document.getElementById('recTimer').textContent = '00:00';
+        document.getElementById('btnRecord').disabled = true;
+        document.getElementById('btnStop').disabled = false;
+        document.getElementById('btnCheckAudio').disabled = true;
+        document.getElementById('audioFeedbackBox').classList.add('hidden');
+
+        recTimerId = setInterval(() => {
+          recSeconds++;
+          document.getElementById('recTimer').textContent = fmtClock(recSeconds);
+        }, 1000);
+      } catch (err) {
+        showAudioCard(buildStructuredFeedbackCard({
+          title: 'Speaking Check',
+          level: currentLevel,
+          feedback: 'Please allow microphone access to record your answer.'
+        }));
+      }
+    });
+
+    document.getElementById('btnStop').addEventListener('click', () => {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      clearInterval(recTimerId);
+      document.getElementById('btnRecord').disabled = false;
+      document.getElementById('btnStop').disabled = true;
+    });
+
+    document.getElementById('btnClearAudio').addEventListener('click', () => {
+      audioBlob = null;
+      audioChunks = [];
+      const preview = document.getElementById('audioPreview');
+      preview.src = '';
+      preview.classList.add('hidden');
+      document.getElementById('recTimer').textContent = '00:00';
+      document.getElementById('btnCheckAudio').disabled = true;
+      document.getElementById('btnDownloadAudio').disabled = true;
+      document.getElementById('btnClearAudio').disabled = true;
+      document.getElementById('audioFeedbackBox').classList.add('hidden');
+    });
+
+    document.getElementById('btnDownloadAudio').addEventListener('click', () => {
+      if (!audioBlob) return;
+      const student = (spNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const ext = audioMime.includes('mp4') ? 'm4a' : audioMime.includes('ogg') ? 'ogg' : 'webm';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(audioBlob);
+      a.download = `PROVO-${currentLevel}-WordsPrepositions-${student}-C${spIdx + 1}.${ext}`;
+      a.click();
+    });
+
+    document.getElementById('btnCheckAudio').addEventListener('click', async () => {
+      if (!audioBlob) return;
+      const btn = document.getElementById('btnCheckAudio');
+      const lbl = document.getElementById('checkAudioLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const c = LESSON_DATA[currentLevel].speakingCards[spIdx];
+      const b64 = await blobToBase64(audioBlob);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'audio_check',
+              lesson: 'Words with Prepositions (Adjectives & Verbs)',
+              level: currentLevel,
+              prompt: `${c.tag}: ${c.q}`,
+              durationSeconds: recSeconds,
+              mimeType: audioMime,
+              audioBase64: b64
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showAudioCard(buildStructuredFeedbackCard({
+              title: 'Speaking Check',
+              level: data.levelEstimate || currentLevel,
+              transcript: data.transcript || '',
+              feedback: data.feedback,
+              upgrade: data.upgrade || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check AI';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local summary
+        }
+      }
+
+      showAudioCard(buildStructuredFeedbackCard({
+        title: 'Speaking Check',
+        level: `${currentLevel} · Local`,
+        feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Make sure you paired the adjective/verb with its exact preposition and used -ing after any verb.`,
+        upgrade: c.starters[0].replace(/^•\s*/, '')
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check AI';
+    });
+
+    // ==================== 03: VISUAL COLLOCATION BUILDER ====================
+    function renderPrepVisual() {
+      const rules = LESSON_DATA[currentLevel].visualRules;
+      prepRuleIdx = ((prepRuleIdx % rules.length) + rules.length) % rules.length;
+      const r = rules[prepRuleIdx];
+      document.getElementById('prepRuleTabs').innerHTML = rules.map((item, i) => `
+        <button type="button" onclick="prepRuleIdx=${i}; renderPrepVisual();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          i === prepRuleIdx ? 'bg-sky-600 text-white' : 'bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20'
+        }">${item.tab}</button>
+      `).join('');
+
+      document.getElementById('prepSvgLbl1').textContent = r.lbl1;
+      document.getElementById('prepSvgBox1').textContent = r.box1;
+      document.getElementById('prepSvgLbl2').textContent = r.lbl2;
+      document.getElementById('prepSvgBox2').textContent = r.box2;
+      document.getElementById('prepSvgLbl3').textContent = r.lbl3;
+      document.getElementById('prepSvgBox3').textContent = r.box3;
+      document.getElementById('prepSvgLbl4').textContent = r.lbl4;
+      document.getElementById('prepSvgBox4').textContent = r.box4;
+      document.getElementById('prepExampleLine').textContent = r.ex;
+      document.getElementById('prepRuleNote').textContent = r.note;
+    }
+    window.speakPrepRuleExample = () => speakText(LESSON_DATA[currentLevel].visualRules[prepRuleIdx].ex.replace(/[“”]/g, ''));
+
+    // ==================== 04: READING & COMPREHENSION ====================
+    function renderReadingQuiz() {
+      const qs = LESSON_DATA[currentLevel].reading.questions;
+      document.getElementById('readingQuizBox').innerHTML = qs.map((item, qi) => `
+        <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+          <div class="grid grid-cols-1 gap-1.5">
+            ${item.opts.map((op, oi) => `
+              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/20 hover:border-sky-400 text-xs font-semibold transition">${op}</button>
+            `).join('')}
+          </div>
+          <div id="rqFb${qi}" class="hidden text-xs font-extrabold"></div>
+        </div>
+      `).join('');
+    }
+
+    window.checkReadQ = (qi, oi) => {
+      const qs = LESSON_DATA[currentLevel].reading.questions;
+      const fb = document.getElementById(`rqFb${qi}`);
+      fb.classList.remove('hidden');
+      if (oi === qs[qi].ans) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
+        fb.textContent = '✓ Spot on!';
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 dark:text-rose-400';
+        fb.textContent = '✗ Re-read the story and check the prepositions.';
+      }
+    };
+
+    window.speakReadingText = () => speakText(document.getElementById('prepReadingBody').innerText);
+
+    // ==================== 05: CORE WORD + PREPOSITION PAIRS ====================
+    window.setPvMode = (mode) => {
+      document.getElementById('pvSingleBox').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('pvGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnPvSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnPvGrid').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderPvCards();
+    };
+
+    function renderPvCards() {
+      const items = LESSON_DATA[currentLevel].corePairs;
+      pvIdx = ((pvIdx % items.length) + items.length) % items.length;
+      const w = items[pvIdx];
+      const safeEx = w.ex.replace(/'/g, "\\'");
+
+      document.getElementById('pvSingleBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+          <div id="pvPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${pvIdx + 1} / ${items.length}</span>
+                  <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${w.tag}</span>
+                </div>
+                <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
+                </button>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${w.word}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">${w.def}</p>
+
+              <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-sky-200">Example: “${w.ex}”</p>
+                <p class="text-xs sm:text-sm font-extrabold text-sky-700 dark:text-sky-300 pt-1 border-t border-sky-500/15">Quick Question: ${w.q}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="pvIdx--; renderPvCards();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+              <div class="flex flex-wrap gap-1">
+                ${items.map((_, i) => `<button type="button" onclick="pvIdx=${i}; renderPvCards();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === pvIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
+              </div>
+              <button type="button" onclick="pvIdx++; renderPvCards();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      mountPhoto(document.getElementById('pvPhotoBox'), w.photo, w.word, w.word.toUpperCase());
+
+      document.getElementById('pvGridBox').innerHTML = items.map(item => `
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
+                <button type="button" onclick="speakText('${item.ex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#081526] text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300">${item.tag}</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${item.def}</p>
+            </div>
+            <div class="border-t border-slate-100 dark:border-sky-400/15 pt-2 space-y-1">
+              <p class="text-xs italic text-[#002B5C] dark:text-sky-200">“${item.ex}”</p>
+              <p class="text-xs font-bold text-sky-700 dark:text-sky-300">Q: ${item.q}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== 06: PREPOSITION LAB ====================
+    function renderPrepRound() {
+      const rounds = LESSON_DATA[currentLevel].gameRounds;
+      const idx = prepRoundIdx % rounds.length;
+      const r = rounds[idx];
+      prepDone = false;
+      document.getElementById('prepRoundBadge').textContent = `ROUND ${idx + 1} / ${rounds.length}`;
+      document.getElementById('prepRoundType').textContent = r.type;
+      document.getElementById('prepPrompt').textContent = r.prompt;
+      document.getElementById('prepFeedback').classList.add('hidden');
+      document.getElementById('prepScoreBadge').textContent = `SCORE: ${prepScore} / ${rounds.length}`;
+      mountPhoto(document.getElementById('prepGamePhotoBox'), r.photo, r.tag, r.tag);
+      document.getElementById('prepOptions').innerHTML = r.opts.map((op, i) => `
+        <button type="button" onclick="pickPrepOpt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-sky-500/20 hover:border-sky-400 text-sm font-extrabold transition">${op}</button>
+      `).join('');
+    }
+
+    window.pickPrepOpt = (picked) => {
+      if (prepDone) return;
+      prepDone = true;
+      const rounds = LESSON_DATA[currentLevel].gameRounds;
+      const r = rounds[prepRoundIdx % rounds.length];
+      const fb = document.getElementById('prepFeedback');
+      fb.classList.remove('hidden');
+      if (picked === r.ans) {
+        prepScore++;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.textContent = `✓ Spot on! (+1 pt) — ${r.why}`;
+      } else {
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.textContent = `✗ Check the collocation — ${r.why}`;
+      }
+      document.getElementById('prepScoreBadge').textContent = `SCORE: ${prepScore} / ${rounds.length}`;
+    };
+    window.nextPrepRound = () => { prepRoundIdx++; renderPrepRound(); };
+    window.resetPrepGame = () => {
+      const rounds = LESSON_DATA[currentLevel].gameRounds;
+      prepRoundIdx = 0;
+      prepScore = 0;
+      document.getElementById('prepScoreBadge').textContent = `SCORE: 0 / ${rounds.length}`;
+      renderPrepRound();
+    };
+
+    // ==================== 07: SPOKEN DILEMMAS ====================
+    function renderDebateCard() {
+      const debates = LESSON_DATA[currentLevel].debates;
+      debIdx = ((debIdx % debates.length) + debates.length) % debates.length;
+      const d = debates[debIdx];
+      const safeSpeech = `${d.q} ${d.optA} Or ${d.optB}`.replace(/'/g, "\\'");
+
+      document.getElementById('debateSingleBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+          <div id="debPhotoBox" class="lg:col-span-5 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">DILEMMA ${debIdx + 1} / ${debates.length}</span>
+                  <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${d.topic}</span>
+                </div>
+                <button type="button" onclick="speakText('${safeSpeech}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>Listen</span>
+                </button>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white">${d.q}</h3>
+              <div class="space-y-2">
+                <button
+                  type="button"
+                  onclick="selectDebate(${debIdx}, 'A')"
+                  class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'A' ? 'border-sky-500 ring-2 ring-sky-500/40' : 'border-sky-500/20 hover:border-sky-400'} text-xs sm:text-sm font-bold transition"
+                >${d.optA}</button>
+                <button
+                  type="button"
+                  onclick="selectDebate(${debIdx}, 'B')"
+                  class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] ${d.picked === 'B' ? 'border-sky-500 ring-2 ring-sky-500/40' : 'border-sky-500/20 hover:border-sky-400'} text-xs sm:text-sm font-bold transition"
+                >${d.optB}</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="debIdx--; renderDebateCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+              <div class="flex gap-1.5">
+                ${debates.map((_, i) => `<button type="button" onclick="debIdx=${i}; renderDebateCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === debIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
+              </div>
+              <button type="button" onclick="debIdx++; renderDebateCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      mountPhoto(document.getElementById('debPhotoBox'), d.photo, d.topic, d.topic.toUpperCase());
+      lucide.createIcons();
+    }
+
+    window.selectDebate = (i, side) => {
+      LESSON_DATA[currentLevel].debates[i].picked = side;
+      debIdx = i;
+      renderDebateCard();
+    };
+
+    // ==================== 08: WRITING STUDIO + INSTANT AI CHECK ====================
+    function renderPrepPromptCard() {
+      const prompts = LESSON_DATA[currentLevel].prompts;
+      const idx = Number(document.getElementById('prepPromptSelect').value || 0);
+      const p = prompts[idx] || prompts[0];
+      document.getElementById('prepPromptCard').innerHTML = `
+        <div class="text-xs font-extrabold uppercase text-sky-600 dark:text-sky-400">${p.title}</div>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${p.guide}</p>
+      `;
+    }
+
+    const prepTa = document.getElementById('prepDraftTextarea');
+    if (localStorage.getItem('provoWordsPrepWriteDraft')) {
+      prepTa.value = localStorage.getItem('provoWordsPrepWriteDraft');
+    }
+
+    function updatePrepWords() {
+      const txt = prepTa.value;
+      localStorage.setItem('provoWordsPrepWriteDraft', txt);
+      const w = countWords(txt);
+      document.getElementById('prepWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
+    }
+    prepTa.addEventListener('input', updatePrepWords);
+
+    function showPrepCard(html) {
+      const box = document.getElementById('prepFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    window.checkPrepDraftWithAi = async () => {
+      const body = prepTa.value.trim();
+      if (!body) {
+        return showPrepCard(buildStructuredFeedbackCard({
+          title: 'Words with Prepositions Check',
+          level: currentLevel,
+          feedback: 'Write your sentences first before clicking Check Writing.'
+        }));
+      }
+
+      const btn = document.getElementById('btnCheckPrepAi');
+      const lbl = document.getElementById('checkPrepLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const prompts = LESSON_DATA[currentLevel].prompts;
+      const idx = Number(document.getElementById('prepPromptSelect').value || 0);
+      const p = prompts[idx] || prompts[0];
+      const w = countWords(body);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'text_check',
+              lesson: 'Words with Prepositions (Adjectives & Verbs)',
+              level: currentLevel,
+              topic: `${p.title} (${w} words)`,
+              task: p.guide,
+              text: body
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showPrepCard(buildStructuredFeedbackCard({
+              title: 'Words with Prepositions Check',
+              level: data.levelEstimate || currentLevel,
+              feedback: data.feedback,
+              improved: data.improved || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check Writing';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local summary
+        }
+      }
+
+      showPrepCard(buildStructuredFeedbackCard({
+        title: 'Words with Prepositions Check',
+        level: `${currentLevel} · Local`,
+        feedback: `You wrote ${w} words for "${p.title}". Check that every adjective and verb uses its exact preposition and that verbs after prepositions end in -ing.`
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check Writing';
+    };
+
+    window.copyPrepText = async () => {
+      if (!prepTa.value.trim()) {
+        return showPrepCard(buildStructuredFeedbackCard({
+          title: 'Words with Prepositions Check',
+          level: currentLevel,
+          feedback: 'Write something first before copying.'
+        }));
+      }
+      try {
+        await navigator.clipboard.writeText(prepTa.value.trim());
+        showPrepCard(buildStructuredFeedbackCard({
+          title: 'Words with Prepositions Check',
+          level: currentLevel,
+          feedback: 'Text copied to clipboard.'
+        }));
+      } catch (e) {
+        showPrepCard(buildStructuredFeedbackCard({
+          title: 'Words with Prepositions Check',
+          level: currentLevel,
+          feedback: 'Could not copy automatically.'
+        }));
+      }
+    };
+
+    window.downloadPrepTxt = () => {
+      if (!prepTa.value.trim()) {
+        return showPrepCard(buildStructuredFeedbackCard({
+          title: 'Words with Prepositions Check',
+          level: currentLevel,
+          feedback: 'Write something first before downloading.'
+        }));
+      }
+      const student = (spNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const prompts = LESSON_DATA[currentLevel].prompts;
+      const idx = Number(document.getElementById('prepPromptSelect').value || 0);
+      const p = prompts[idx] || prompts[0];
+      const w = countWords(prepTa.value);
+      const content = `PROVO · ${currentLevel} WORDS WITH PREPOSITIONS (${p.title})\nWords: ${w}\n\n${prepTa.value.trim()}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PROVO-${currentLevel}-WordsPrepositions-${student}-W${idx + 1}-${w}w.txt`;
+      a.click();
+    };
+
+    // Init
+    goStage(0);
+    setLevel(currentLevel);
+    updatePrepWords();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,2042 +1,336 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PROVO Lab | Interactive English Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preparando el corazón para la Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #002B5C;
-      --ocean: #005A8D;
-      --teal: #0089A7;
-      --ice: #EBF4F9;
-      --bg: #EEF4F8;
-      --text: #0F172A;
-      --muted: #52637A;
-      --surface: #FFFFFF;
-      --surface-alt: #F7FAFC;
-      --border: #D7E3EE;
+      --granate-oscuro: #180308;
+      --granate: #460c19;
+      --granate-medio: #631325;
+      --oro: #cfa23e;
+      --oro-claro: #f0d58c;
+      --oro-suave: #fbf0cf;
+      --marfil: #fdfaf4;
+      --tarjeta-clara: #fffdf9;
+      --tarjeta-crema: #f7efe0;
+      --texto: #231317;
+      --borde: rgba(207, 162, 62, 0.45);
     }
 
-    html.dark {
-      --bg: #051120;
-      --text: #F1F5F9;
-      --muted: #94A3B8;
-      --surface: #0B1B30;
-      --surface-alt: #081526;
-      --border: rgba(56, 189, 248, 0.22);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      overflow-x: hidden;
-      max-width: 100%;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(240, 213, 140, 0.16), transparent 56%),
+        linear-gradient(170deg, var(--granate-oscuro) 0%, var(--granate) 45%, #26060e 100%);
+      color: var(--marfil);
       display: flex;
       flex-direction: column;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    /* Firebase Auth Gate + PROVO Lab Showcase */
-    #authGate {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: linear-gradient(135deg, #001A38 0%, var(--navy) 55%, var(--ocean) 100%);
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: 1.5rem 5% 3rem;
-    }
-
-    #authGate.hidden { display: none; }
-
-    .gate-shell {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      min-width: 0;
-    }
-
-    .gate-top-bar {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-width: 0;
+      padding: 2.6rem 1.25rem 3.8rem;
     }
 
-    .gate-logo {
-      max-height: 36px;
-      width: auto;
-      display: block;
+    .cabecera {
+      text-align: center;
+      max-width: 740px;
+      margin-bottom: 2.4rem;
     }
 
-    .gate-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      min-width: 0;
+    .estrella-adorno {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 0.7rem;
+      color: var(--oro-claro);
+      filter: drop-shadow(0 0 12px rgba(240, 213, 140, 0.45));
     }
 
-    .lang-switch {
-      display: inline-flex;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 0.2rem;
-      flex-shrink: 0;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: rgba(255, 255, 255, 0.8);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 0.3rem 0.62rem;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.16s ease;
-    }
-
-    .lang-btn.active {
-      background: #FFFFFF;
-      color: var(--navy);
-    }
-
-    .gate-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #A5F3FC;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .gate-hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 1.75rem;
-      align-items: start;
-      min-width: 0;
-    }
-
-    .pitch-box {
-      color: #FFFFFF;
-      padding: 0.5rem 0;
-      min-width: 0;
-    }
-
-    .pitch-box h1 {
-      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.85rem;
-      overflow-wrap: break-word;
-    }
-
-    .pitch-box h1 span { color: #A5F3FC; }
-
-    .pitch-box p {
-      font-size: 0.96rem;
-      color: #E0F2FE;
-      max-width: 580px;
-      margin-bottom: 1.25rem;
-      overflow-wrap: break-word;
-    }
-
-    .pitch-perks {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .perk-chip {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 16px;
-      padding: 0.85rem 1rem;
-      color: #FFFFFF;
-      min-width: 0;
-    }
-
-    .perk-chip strong {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #A5F3FC;
-      margin-bottom: 0.15rem;
-    }
-
-    .perk-chip span {
-      font-size: 0.78rem;
-      color: #E0F2FE;
-    }
-
-    .auth-card {
-      background: var(--surface);
-      color: var(--text);
-      width: 100%;
-      border-radius: 24px;
-      padding: 1.75rem 1.5rem;
-      box-shadow: 0 26px 64px rgba(0, 10, 25, 0.5);
-      border: 1px solid var(--border);
-      min-width: 0;
-    }
-
-    .auth-badge {
-      display: inline-block;
-      background: rgba(0, 137, 167, 0.15);
-      color: var(--teal);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: #fffdf9;
       margin-bottom: 0.65rem;
     }
 
-    .auth-card h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 0.3rem;
+    .subtitulo {
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+      color: var(--oro-suave);
+      line-height: 1.55;
+      font-weight: 400;
     }
 
-    .auth-card .auth-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 1.15rem;
-    }
-
-    .auth-input-wrap {
-      position: relative;
-      margin-bottom: 0.8rem;
-    }
-
-    .auth-input {
+    /* Cuadrícula de 6 columnas x 3 filas (18 celdas exactas, sin huecos y en orden cronológico) */
+    .mosaico-adviento {
       width: 100%;
-      padding: 0.85rem 0.95rem;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .auth-input.has-eye { padding-right: 3.4rem; }
-    .auth-input:focus { border-color: var(--teal); }
-
-    .auth-eye {
-      position: absolute;
-      right: 0.85rem;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .auth-btn {
-      width: 100%;
-      padding: 0.88rem 1.2rem;
-      border: none;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--navy), var(--teal));
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: opacity 0.18s ease;
-    }
-
-    .auth-btn:disabled { opacity: 0.65; cursor: wait; }
-
-    .auth-error {
-      color: #E11D48;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-top: 0.65rem;
-      min-height: 1.1rem;
-    }
-
-    /* Sample Lessons Showcase inside Gate */
-    .showcase-panel {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 26px;
-      padding: 1.5rem;
-      color: #FFFFFF;
-      min-width: 0;
-    }
-
-    .showcase-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .showcase-header h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
-
-    .showcase-header p {
-      font-size: 0.88rem;
-      color: #E0F2FE;
-      max-width: 620px;
-    }
-
-    .sample-grid {
+      max-width: 1020px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: minmax(120px, auto);
       gap: 1rem;
     }
 
-    .sample-card {
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1.5px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0;
-      min-width: 0;
-    }
-
-    .sample-thumb {
-      width: 100%;
-      height: 104px;
-      object-fit: cover;
-      display: block;
-      background: #091726;
-    }
-
-    .sample-body {
-      padding: 0.95rem 1.05rem 1.05rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex: 1;
-    }
-
-    .sample-card.cta-sample {
-      background: linear-gradient(135deg, var(--navy), var(--teal));
-      color: #FFFFFF;
-      border-color: rgba(165, 243, 252, 0.45);
-    }
-
-    .sample-card.cta-sample p { color: #E0F2FE; }
-
-    .sample-cat {
-      display: inline-block;
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.2rem 0.55rem;
-      border-radius: 7px;
-      background: var(--ice);
-      color: var(--ocean);
-      margin-bottom: 0.35rem;
-    }
-
-    .sample-cat.kids { background: #FEF3C7; color: #B45309; }
-    .sample-cat.b1-b2 { background: #FFE4E6; color: #BE123C; }
-    .sample-cat.ote { background: #E0F2FE; color: #0369A1; }
-    .sample-cat.teens { background: #D1FAE5; color: #065F46; }
-    .sample-cat.business { background: #E0E7FF; color: #3730A3; }
-    .sample-cat.travel { background: #FFEDD5; color: #C2410C; }
-    .sample-cat.cta-badge { background: rgba(255, 255, 255, 0.18); color: #A5F3FC; }
-
-    .sample-card h3 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 0.2rem;
-    }
-
-    .sample-card p {
-      font-size: 0.76rem;
-      line-height: 1.4;
-      color: var(--muted);
-    }
-
-    .sample-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .casilla {
+      background: linear-gradient(160deg, var(--tarjeta-clara) 0%, var(--tarjeta-crema) 100%);
+      color: var(--texto);
       text-decoration: none;
-      background: linear-gradient(135deg, var(--navy), var(--ocean));
-      color: #FFFFFF;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 0.55rem 0.85rem;
-      border-radius: 10px;
-      transition: opacity 0.16s ease;
-    }
-
-    .sample-link:hover { opacity: 0.92; }
-    .sample-card.cta-sample .sample-link {
-      background: #FFFFFF;
-      color: var(--navy);
-    }
-
-    /* Top Bar */
-    header {
-      background: var(--navy);
-      padding: 0.8rem 5%;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
-      box-shadow: 0 6px 20px rgba(0, 24, 54, 0.22);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.65rem;
-      overflow-x: clip;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-
-    .brand img {
-      height: 32px;
-      width: auto;
-      display: block;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-      min-width: 0;
-    }
-
-    .user-chip {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #A5F3FC;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 0.34rem 0.7rem;
-      max-width: 170px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .ctrl-btn {
-      background: rgba(255, 255, 255, 0.11);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 0.36rem 0.75rem;
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 0.18s ease;
-    }
-
-    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.22); }
-
-    /* Asymmetric Editorial Hero */
-    .hero-wrap {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--ocean) 55%, var(--teal) 100%);
-      color: #FFFFFF;
-      padding: 2.5rem 5% 4rem;
-      overflow-x: clip;
-    }
-
-    .hero-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 1.75rem;
-      align-items: center;
-      min-width: 0;
-    }
-
-    .hero-grid > div { min-width: 0; }
-
-    .hero-wrap h1,
-    .hero h1 {
-      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.85rem;
-      overflow-wrap: break-word;
-    }
-
-    .hero-wrap h1 span,
-    .hero h1 span { color: #A5F3FC; }
-
-    .hero-copy {
-      font-size: 0.96rem;
-      color: #F0F9FF;
-      max-width: 560px;
-      margin-bottom: 1.35rem;
-      overflow-wrap: break-word;
-    }
-
-    .search-box {
-      position: relative;
-      max-width: 520px;
-      width: 100%;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 0.88rem 1.1rem 0.88rem 2.75rem;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.96);
-      color: #0F172A;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      outline: none;
-      box-shadow: 0 14px 30px rgba(0, 14, 34, 0.25);
-    }
-
-    html.dark .search-box input {
-      background: #0A192D;
-      color: #F8FAFC;
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 0.9rem;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 18px;
-      height: 18px;
-      color: #64748B;
-    }
-
-    .spotlight-panel {
-      background: rgba(255, 255, 255, 0.11);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 24px;
-      padding: 1.25rem;
+      border: 1.5px solid var(--borde);
+      border-radius: 20px;
+      padding: 1.15rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
-      min-width: 0;
-    }
-
-    .spotlight-label {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #A5F3FC;
-    }
-
-    .quick-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      padding: 0.7rem 0.85rem;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      text-decoration: none;
-      color: #FFFFFF;
-      min-width: 0;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .quick-item > div { min-width: 0; }
-
-    .quick-item:hover {
-      transform: translateX(3px);
-      background: rgba(255, 255, 255, 0.16);
-      border-color: #E0F2FE;
-    }
-
-    .quick-item strong {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 800;
-      overflow-wrap: break-word;
-    }
-
-    .quick-item small {
-      display: block;
-      font-size: 0.72rem;
-      color: #E0F2FE;
-      overflow-wrap: break-word;
-    }
-
-    .quick-arrow {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #E0F2FE;
-      flex-shrink: 0;
-    }
-
-    /* Main Workspace */
-    main {
-      max-width: 1180px;
-      width: 92%;
-      margin: -2.25rem auto 3.75rem;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 0.85rem 1rem;
-      box-shadow: 0 10px 28px rgba(0, 43, 92, 0.08);
-      margin-bottom: 1.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-width: 0;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      min-width: 0;
-    }
-
-    .filter-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.48rem 0.9rem;
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.82rem;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text);
-      border-color: var(--teal);
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(135deg, var(--navy), var(--teal));
-      color: #FFFFFF;
-      border-color: transparent;
-    }
-
-    .counter-pill {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--teal);
-      background: rgba(0, 137, 167, 0.12);
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1.5px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      min-width: 0;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(0, 43, 92, 0.11);
-      border-color: var(--teal);
-    }
-
-    .card[data-category="a1-a2"]:hover { border-color: #0089A7; }
-    .card[data-category="b1-b2"]:hover { border-color: #F43F5E; }
-    .card[data-category="kids"]:hover { border-color: #F59E0B; }
-    .card[data-category="ote"]:hover { border-color: #0EA5E9; }
-    .card[data-category="teens"]:hover { border-color: #10B981; }
-    .card[data-category="business"]:hover { border-color: #6366F1; }
-    .card[data-category="travel"]:hover { border-color: #F97316; }
-
-    .card-thumb {
-      width: 100%;
-      height: 114px;
-      object-fit: cover;
-      display: block;
-      background: #091726;
-    }
-
-    .card-body {
-      padding: 1.15rem 1.25rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-    }
-
-    .card-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.45rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.24rem 0.62rem;
-      border-radius: 8px;
-      background: var(--ice);
-      color: var(--ocean);
-    }
-
-    html.dark .tag {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7DD3FC;
-    }
-
-    .tag.kids { background: #FEF3C7; color: #B45309; }
-    .tag.ote { background: #E0F2FE; color: #0369A1; }
-    .tag.teens { background: #D1FAE5; color: #065F46; }
-    .tag.business { background: #E0E7FF; color: #3730A3; }
-    .tag.b1-b2 { background: #FFE4E6; color: #BE123C; }
-    .tag.travel { background: #FFEDD5; color: #C2410C; }
-
-    html.dark .tag.travel {
-      background: rgba(249, 115, 22, 0.18);
-      color: #FDBA74;
-    }
-
-    .status {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--teal);
-      white-space: nowrap;
-    }
-
-    .card h2 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      margin-bottom: 0.4rem;
-      overflow-wrap: break-word;
-    }
-
-    .card p {
-      font-size: 0.85rem;
-      line-height: 1.45;
-      color: var(--muted);
-      margin-bottom: 1.15rem;
-      overflow-wrap: break-word;
-    }
-
-    .card-btn {
-      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      width: 100%;
-      padding: 0.72rem 1rem;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--navy), var(--ocean));
-      color: #FFFFFF;
-      text-decoration: none;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+        0 14px 28px rgba(10, 2, 4, 0.36);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease,
+                  background 0.25s ease,
+                  color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .casilla::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(207, 162, 62, 0.24);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .tam-ancho {
+      grid-column: span 2;
+      flex-direction: row;
+      gap: 0.85rem;
+    }
+
+    /* En escritorio: el 25 ocupa las columnas 5-6 y filas 2-3 (bloque grande 2x2) */
+    .tam-grande {
+      grid-column: 5 / span 2;
+      grid-row: 2 / span 2;
+    }
+
+    .acento-granate {
+      background: linear-gradient(155deg, var(--granate-medio) 0%, var(--granate-oscuro) 100%);
+      color: #fffdf9;
+      border: 1.5px solid rgba(240, 213, 140, 0.75);
+      box-shadow:
+        inset 0 0 0 1px rgba(240, 213, 140, 0.25),
+        0 18px 36px rgba(10, 2, 4, 0.48);
+    }
+
+    .acento-granate::before {
+      border-color: rgba(240, 213, 140, 0.4);
+    }
+
+    .acento-granate .icono {
+      color: var(--oro-claro);
+      filter: drop-shadow(0 0 10px rgba(240, 213, 140, 0.45));
+    }
+
+    .casilla:hover,
+    .casilla:focus-visible {
+      transform: translateY(-4px) scale(1.015);
+      border-color: var(--oro-claro);
+      background: linear-gradient(155deg, var(--granate-medio) 0%, var(--granate-oscuro) 100%);
+      color: #fffdf9;
+      box-shadow:
+        0 20px 38px rgba(10, 2, 4, 0.52),
+        0 0 18px rgba(240, 213, 140, 0.24);
+      outline: none;
+    }
+
+    .casilla:hover .icono,
+    .casilla:focus-visible .icono {
+      color: var(--oro-claro);
+      transform: scale(1.08);
+    }
+
+    .icono {
+      width: 32px;
+      height: 32px;
+      color: var(--oro);
+      flex-shrink: 0;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .tam-grande .icono {
+      width: 52px;
+      height: 52px;
+    }
+
+    .fecha {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
       font-weight: 700;
-      font-size: 0.88rem;
-      transition: opacity 0.2s ease;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
     }
 
-    .card-btn:hover { opacity: 0.92; }
-
-    .empty-state {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: var(--muted);
-      font-weight: 700;
-      display: none;
+    .tam-grande .fecha {
+      font-size: 2.35rem;
     }
 
-    footer {
-      text-align: center;
-      padding: 1.6rem 5%;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--muted);
+    .casilla.completado::after {
+      content: "✦";
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.85rem;
+      color: var(--oro);
     }
 
-    @media (max-width: 900px) {
-      .gate-hero-grid { grid-template-columns: 1fr; }
+    .casilla.completado:hover::after,
+    .acento-granate.completado::after {
+      color: var(--oro-claro);
     }
 
+    /* Tablet: 3 columnas, orden cronológico natural y el 25 en grande abajo */
     @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
+      .mosaico-adviento {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: minmax(114px, auto);
+      }
+      .tam-ancho {
+        grid-column: span 1;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .tam-grande {
+        grid-column: 1 / -1;
+        grid-row: span 2;
+        min-height: 170px;
+      }
     }
 
-    @media (max-width: 640px) {
-      .user-chip {
-        max-width: 115px;
-        font-size: 0.7rem;
-        padding: 0.3rem 0.55rem;
+    /* Móvil: 2 columnas, del 14 al 24 en parejas y el 25 en grande ocupando todo el ancho al final */
+    @media (max-width: 520px) {
+      .mosaico-adviento {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: minmax(104px, auto);
+        gap: 0.85rem;
       }
-      .ctrl-btn {
-        font-size: 0.72rem;
-        padding: 0.34rem 0.6rem;
+      .tam-ancho {
+        grid-column: span 2;
+        flex-direction: row;
+        gap: 0.85rem;
       }
-      .lang-btn {
-        font-size: 0.7rem;
-        padding: 0.28rem 0.5rem;
+      .tam-grande {
+        grid-column: 1 / -1;
+        grid-row: span 2;
+        min-height: 175px;
       }
-      .gate-pill {
-        font-size: 0.68rem;
-        padding: 0.3rem 0.65rem;
+      .tam-grande .icono {
+        width: 54px;
+        height: 54px;
+      }
+      .tam-grande .fecha {
+        font-size: 2.45rem;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- PROVO Lab Showcase + Student Login Gate -->
-  <div id="authGate">
-    <div class="gate-shell">
-      <div class="gate-top-bar">
-        <a href="index.html" style="display: flex; align-items: center; text-decoration: none; flex-shrink: 0;">
-          <img
-            src="./provo-lab.svg"
-            alt="PROVO Lab"
-            class="gate-logo"
-            onerror="this.style.display='none';"
-          >
-        </a>
-
-        <div class="gate-controls">
-          <div class="lang-switch" role="group" aria-label="Language selector">
-            <button type="button" class="lang-btn active" data-lang="en">ENG</button>
-            <button type="button" class="lang-btn" data-lang="ca">CAT</button>
-            <button type="button" class="lang-btn" data-lang="es">ESP</button>
-          </div>
-          <span class="gate-pill" data-i18n="gate_pill">PROVO Lab · Interactive Self-Study</span>
-        </div>
-      </div>
-
-      <div class="gate-hero-grid">
-        <div class="pitch-box">
-          <h1 data-i18n-html="pitch_title">Interactive English Practice That <span>Actually Gets You Speaking</span></h1>
-          <p data-i18n="pitch_desc">
-            PROVO Lab is our interactive English study platform—available as a standalone subscription or alongside your classes. Explore guided stage labs, audio prompts, games, and multilevel travel modules at your own pace.
-          </p>
-          <div class="pitch-perks">
-            <div class="perk-chip">
-              <strong data-i18n="perk_1_t">Guided Stage Labs</strong>
-              <span data-i18n="perk_1_d">Step-by-step speaking, vocabulary, reading, and interactive games.</span>
-            </div>
-            <div class="perk-chip">
-              <strong data-i18n="perk_2_t">Multilevel &amp; Exam Ready</strong>
-              <span data-i18n="perk_2_d">From Kids and A1–A2 basics to B1–B2 grammar, OTE prep, and Travel English.</span>
-            </div>
-            <div class="perk-chip">
-              <strong data-i18n="perk_3_t">Audio &amp; Voice Practice</strong>
-              <span data-i18n="perk_3_d">Listen to prompts, practice out loud, and record voice responses.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="auth-card">
-          <span class="auth-badge" data-i18n="auth_badge">PROVO Lab Access</span>
-          <h2 data-i18n="auth_title">Member Sign In</h2>
-          <p class="auth-sub" data-i18n="auth_sub">Sign in with your PROVO Lab email and password to unlock the full library.</p>
-
-          <form id="authForm">
-            <div class="auth-input-wrap">
-              <input
-                type="email"
-                id="portalEmailInput"
-                class="auth-input"
-                data-i18n-ph="ph_email"
-                placeholder="Email address..."
-                autocomplete="email"
-                required
-              >
-            </div>
-            <div class="auth-input-wrap">
-              <input
-                type="password"
-                id="portalPassInput"
-                class="auth-input has-eye"
-                data-i18n-ph="ph_pass"
-                placeholder="Password..."
-                autocomplete="current-password"
-                required
-              >
-              <button type="button" id="togglePassEye" class="auth-eye" data-i18n="btn_show">Show</button>
-            </div>
-            <button type="submit" id="authSubmitBtn" class="auth-btn" data-i18n="auth_btn">Sign In to PROVO Lab →</button>
-          </form>
-          <div id="authError" class="auth-error"></div>
-        </div>
-      </div>
-
-      <!-- Sample Lesson Per Category (8 cards = clean 2x4 grid on desktop) -->
-      <section class="showcase-panel">
-        <div class="showcase-header">
-          <div>
-            <span style="display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #A5F3FC; margin-bottom: 0.25rem;" data-i18n="samples_eyebrow">
-              Free Sample Lessons by Category
-            </span>
-            <h2 data-i18n="samples_heading">Try One Lesson From Every Category</h2>
-          </div>
-          <p data-i18n="samples_sub">
-            Test how PROVO Lab works before signing up—one sample lesson per category open to explore right away.
-          </p>
-        </div>
-
-        <div class="sample-grid">
-          <article class="sample-card">
-            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80" alt="Days of the Week sample lesson" class="sample-thumb" loading="lazy">
-            <div class="sample-body">
-              <div>
-                <span class="sample-cat kids">Kids</span>
-                <h3>Days of the Week</h3>
-                <p data-i18n="s1_desc">Playful song, number matching, chant train, and speaking for young learners.</p>
-              </div>
-              <a href="kids-days-of-the-week.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
-            </div>
-          </article>
-
-          <article class="sample-card">
-            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80" alt="Feelings and Moods sample lesson" class="sample-thumb" loading="lazy">
-            <div class="sample-body">
-              <div>
-                <span class="sample-cat">A1–A2</span>
-                <h3>Feelings &amp; Moods</h3>
-                <p data-i18n="s2_desc">Everyday emotions, mood shifts, and natural expressions for talking about how you feel.</p>
-              </div>
-              <a href="a1-a2-feelings-moods.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
-            </div>
-          </article>
-
-          <article class="sample-card">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" alt="Mastering The Passive sample lesson" class="sample-thumb" loading="lazy">
-            <div class="sample-body">
-              <div>
-                <span class="sample-cat b1-b2">B1 / B2</span>
-                <h3>The Passive</h3>
-                <p data-i18n="s3_desc">Shift focus to actions, processes, and natural B1–B2 structures in context.</p>
-              </div>
-              <a href="b1-b2-passive-voice.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
-            </div>
-          </article>
-
-          <article class="sample-card">
-            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80" alt="Mastering the OTE Essay sample lesson" class="sample-thumb" loading="lazy">
-            <div class="sample-body">
-              <div>
-                <span class="sample-cat ote">OTE Prep</span>
-                <h3>Mastering the OTE Essay</h3>
-                <p data-i18n="s4_desc">Structure clear arguments, organize paragraphs, and write effectively for the exam.</p>
-              </div>
-              <a href="ote-writing-essay.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
-            </div>
-          </article>
-
-                    <article class="sample-card">
-            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=80" alt="Smartphone and social media feed" class="sample-thumb" loading="lazy">
-            <div class="sample-body">
-              <div>
-                <span class="sample-cat teens">Teens</span>
-                <h3>Social Media &amp; Your Feed</h3>
-                <p data-i18n="s5_desc">Relatable conversation prompts about feeds, trends, algorithms, and online habits.</p>
-              </div>
-              <a href="teens-social-media.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
-            </div>
-          </article>
-
-          <article class="sample-card">
-            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80" alt="Writing and Replying to Emails sample lesson" class="sample-thumb" loading="lazy">
-            <div class="sample-body">
-              <div>
-                <span class="sample-cat business">Business English</span>
-                <h3>Writing &amp; Replying to Emails</h3>
-                <p data-i18n="s6_desc">Clear workplace emails, polite tone adjustments, and practical follow-ups.</p>
-              </div>
-              <a href="business-emails.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
-            </div>
-          </article>
-
-          <article class="sample-card">
-            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=700&q=80" alt="Airport and Flights sample lesson" class="sample-thumb" loading="lazy">
-            <div class="sample-body">
-              <div>
-                <span class="sample-cat travel">Travel English</span>
-                <h3>Airport &amp; Flights: Smooth Takeoff</h3>
-                <p data-i18n="s7_desc">Multilevel check-in, security, gates, and delays with A1–A2 and B1–B2 switching.</p>
-              </div>
-              <a href="travel-airport-flights.html" class="sample-link" data-i18n="try_sample">Try Sample →</a>
-            </div>
-          </article>
-
-          <article class="sample-card cta-sample">
-            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="Unlock full PROVO Lab access" class="sample-thumb" loading="lazy">
-            <div class="sample-body">
-              <div>
-                <span class="sample-cat cta-badge">Full Access</span>
-                <h3>Unlock PROVO Lab</h3>
-                <p data-i18n="s8_desc">Want access to all 25+ interactive lessons, audio exercises, and new weekly releases?</p>
-              </div>
-              <a href="https://provo.cat/#contact" class="sample-link" data-i18n="s8_btn">Request Access →</a>
-            </div>
-          </article>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <!-- Top Bar -->
-  <header>
-    <a href="index.html" class="brand" title="PROVO Lab">
-      <img
-        src="./provo-lab.svg"
-        alt="PROVO Lab"
-        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
-      >
-      <span style="display: none;">PROVO Lab</span>
-    </a>
-
-    <div class="header-actions">
-      <span id="signedUserChip" class="user-chip" style="display: none;"></span>
-      <button id="portalThemeBtn" type="button" class="ctrl-btn" title="Toggle Dark Mode">🌙 Dark</button>
-      <button id="portalLogoutBtn" type="button" class="ctrl-btn" title="Sign Out">Sign Out</button>
-    </div>
+  <header class="cabecera">
+    <svg class="estrella-adorno" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M32 3L36.4 24.6L58 29L36.4 33.4L32 55L27.6 33.4L6 29L27.6 24.6L32 3Z" fill="currentColor" />
+      <circle cx="32" cy="29" r="5" fill="#180308" />
+    </svg>
+    <h1>Preparando el corazón para la Navidad</h1>
+    <p class="subtitulo">Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento.</p>
   </header>
 
-  <!-- Asymmetric Editorial Hero -->
-  <section class="hero-wrap">
-    <div class="hero-grid">
-      <div>
-        <h1>Speak, Practice &amp; Level Up at Your <span>Own Pace</span></h1>
-        <p class="hero-copy">
-          Guided interactive sessions designed to help students build confidence, express ideas naturally, and prepare for real communication and exams.
-        </p>
-        <div class="search-box">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input type="text" id="searchInput" placeholder="Search by topic, level, or skill...">
-        </div>
-      </div>
+  <main class="mosaico-adviento" aria-label="Calendario de Adviento de 12 días">
+    <a class="casilla tam-ancho" href="dia-14.html" data-dia="14" aria-label="14 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg>
+      <span class="fecha">14 dic.</span>
+    </a>
 
-      <aside class="spotlight-panel">
-        <div class="spotlight-label" id="spotlightLabel">Most Visited</div>
-        <div id="mostVisitedList" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
-      </aside>
-    </div>
-  </section>
+    <a class="casilla" href="dia-15.html" data-dia="15" aria-label="15 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="fecha">15 dic.</span>
+    </a>
 
-  <!-- Main Workspace -->
-  <main>
-    <div class="toolbar">
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="a1-a2">A1–A2</button>
-        <button class="filter-btn" data-filter="b1-b2">B1 / B2</button>
-        <button class="filter-btn" data-filter="kids">Kids</button>
-        <button class="filter-btn" data-filter="ote">OTE Prep (B1 / B2)</button>
-        <button class="filter-btn" data-filter="teens">Teens</button>
-        <button class="filter-btn" data-filter="business">Business English</button>
-        <button class="filter-btn" data-filter="travel">Travel English</button>
-      </div>
-      <span id="visibleCountLabel" class="counter-pill">25 lessons</span>
-    </div>
+    <a class="casilla" href="dia-16.html" data-dia="16" aria-label="16 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 18h20"/><path d="M4 15l2-9 6 5 6-5 2 9H4z"/></svg>
+      <span class="fecha">16 dic.</span>
+    </a>
 
-    <div class="grid" id="lessonGrid">
+    <a class="casilla" href="dia-17.html" data-dia="17" aria-label="17 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12 2 14.5 8.5 21 11 14.5 13.5 12 20 9.5 13.5 3 11 9.5 8.5 12 2"/></svg>
+      <span class="fecha">17 dic.</span>
+    </a>
 
-<!-- B1/B2 DECEMBER AT YOUR OWN PACE -->
-<article class="card" data-category="b1-b2">
-  <img src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Quiet winter evening window with warm lights" class="card-thumb" loading="lazy">
-  <div class="card-body">
-    <div>
-      <div class="card-top">
-        <span class="tag b1-b2">B1 / B2 · Conversation Class</span>
-        <span class="status">● Available</span>
-      </div>
-      <h2>December at Your Own Pace: Quiet Winter vs. Forced Cheer</h2>
-      <p>A grounded look at social batteries, low-key winter routines, and setting polite boundaries during the busy holiday season—with B1/B2 switching, contrast linkers, and AI feedback.</p>
-    </div>
-    <a href="b1_b2_december_at_your_own_pace.html" class="card-btn">Start Lesson →</a>
-  </div>
-</article>
-      
-      <!-- TRAVEL: DIRECTIONS & CITY TRANSPORT -->
-      <article class="card" data-category="travel">
-        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=700&q=80" alt="City transit and directions" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag travel">Travel English · Multilevel</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Directions &amp; Transit: Finding Your Way</h2>
-            <p>Multilevel English for street directions, metro and bus tickets, transfers, and station alerts—with instant switching between A1–A2 and B1–B2.</p>
-          </div>
-          <a href="travel-directions-transport.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
+    <a class="casilla" href="dia-18.html" data-dia="18" aria-label="18 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+      <span class="fecha">18 dic.</span>
+    </a>
 
-      <!-- A2 PAST SIMPLE (PART 1) -->
-<article class="card" data-category="a1-a2">
-  <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Past Simple (Part 1)" class="card-thumb" loading="lazy">
-  <div class="card-body">
-    <div>
-      <div class="card-top">
-        <span class="tag tag-a1a2">A2 · Grammar (Part 1)</span>
-        <span class="status">● Available</span>
-      </div>
-      <h2>Past Simple: Finished Past &amp; -ed Verbs</h2>
-      <p>Completed past actions, time markers, spelling rules, and -ed endings in a clear A2 foundation before irregular verbs in Part 2.</p>
-    </div>
-    <a href="a2-past-simple-part1.html" class="card-btn">Start Lesson →</a>
-  </div>
-</article>
+    <a class="casilla" href="dia-19.html" data-dia="19" aria-label="19 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.4-9.3-8.6C.8 9 3.1 5 6.8 5c2.1 0 3.9 1.1 5.2 2.8C13.3 6.1 15.1 5 17.2 5c3.7 0 6 4 4.1 7.4C19 16.6 12 21 12 21z"/></svg>
+      <span class="fecha">19 dic.</span>
+    </a>
 
-      <!-- KIDS MONTHS OF THE YEAR -->
-<article class="card" data-category="kids">
-  <img src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=700&q=80" alt="Calendar and months of the year" class="card-thumb" loading="lazy">
-  <div class="card-body">
-    <div>
-      <div class="card-top">
-        <span class="tag kids">Kids</span>
-        <span class="status">● Available</span>
-      </div>
-      <h2>Months of the Year</h2>
-      <p>A colorful, interactive session for young learners to explore the 12 months, the 4 seasons, birthday questions, songs, and games.</p>
-    </div>
-    <a href="kids-months-of-the-year.html" class="card-btn">Start Lesson →</a>
-  </div>
-</article>
+    <a class="casilla" href="dia-20.html" data-dia="20" aria-label="20 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22V10"/><path d="M12 10c-3 0-6-2.5-6-6 3 0 6 2.5 6 6Z"/><path d="M12 10c3 0 6-2.5 6-6-3 0-6 2.5-6 6Z"/></svg>
+      <span class="fecha">20 dic.</span>
+    </a>
 
-      <!-- TRAVEL: RESTAURANTS & DINING -->
-      <article class="card" data-category="travel">
-        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Restaurant dining table" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag travel">Travel English · Multilevel</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Restaurants &amp; Dining: Table for Two</h2>
-            <p>Multilevel English for getting a table, ordering meals and drinks, checking dietary options, and splitting the bill—with instant switching between A1–A2 and B1–B2.</p>
-          </div>
-          <a href="travel-restaurants-food.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
+    <a class="casilla" href="dia-21.html" data-dia="21" aria-label="21 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><circle cx="12" cy="14" r="2.2"/></svg>
+      <span class="fecha">21 dic.</span>
+    </a>
 
-      <!-- B1/B2 THIRD SPACES -->
-<article class="card" data-category="b1-b2">
-  <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Community gathering in a shared public space" class="card-thumb" loading="lazy">
-  <div class="card-body">
-    <div>
-      <div class="card-top">
-        <span class="tag b1-b2">B1 / B2 · Social &amp; Urban Life</span>
-        <span class="status">● Available</span>
-      </div>
-      <h2>Third Spaces: Where Community Happens</h2>
-      <p>Explore everyday hangouts beyond home and work—from parks and gyms to libraries—with B1/B2 level switching, visual grammar, concept decoding, and AI writing feedback.</p>
-    </div>
-    <a href="b1-b2-third-spaces.html" class="card-btn">Start Lesson →</a>
-  </div>
-</article>
+    <a class="casilla" href="dia-22.html" data-dia="22" aria-label="22 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+      <span class="fecha">22 dic.</span>
+    </a>
 
-      <!-- TRAVEL: HOTELS & ACCOMMODATION -->
-      <article class="card" data-category="travel">
-        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80" alt="Hotel lobby and check-in" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag travel">Travel English · Multilevel</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Hotels &amp; Stays: Smooth Check-In</h2>
-            <p>Multilevel English for hotel reception, check-in, room requests, Wi-Fi, luggage storage, and late check-out—with instant switching between A1–A2 and B1–B2.</p>
-          </div>
-          <a href="travel-hotels-accommodation.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
+    <a class="casilla tam-ancho" href="dia-23.html" data-dia="23" aria-label="23 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12 2 15 9 22 9.5 16.5 14.5 18 21.5 12 17.8 6 21.5 7.5 14.5 2 9.5 9 9 12 2"/></svg>
+      <span class="fecha">23 dic.</span>
+    </a>
 
- <!-- A1-A2 VOCABULARY: WORDS WITH PREPOSITIONS -->
-  <article class="card" data-category="a1-a2">
-    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="Words with Prepositions (A1–A2)" class="card-thumb" loading="lazy" />
-    <div class="card-body">
-      <div>
-        <div class="card-top">
-          <span class="tag">A1–A2 VOCABULARY</span>
-          <span class="status">• Available</span>
-        </div>
-        <h2>Words with Prepositions</h2>
-        <p>Essential adjective and verb + preposition combinations (<em>good at, interested in, listen to, spend on</em>) with interactive A1/A2 practice, audio, and instant feedback.</p>
-      </div>
-      <a href="a1_a2_words_with_prepositions.html" class="card-btn">Start Lesson →</a>
-    </div>
-  </article>
+    <a class="casilla tam-ancho" href="dia-24.html" data-dia="24" aria-label="24 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span class="fecha">24 dic.</span>
+    </a>
 
-      <!-- TRAVEL: AIRPORT & FLIGHTS -->
-      <article class="card" data-category="travel">
-        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=700&q=80" alt="Airport terminal and flights" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag travel">Travel English · Multilevel</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Airport &amp; Flights: Smooth Takeoff</h2>
-            <p>Practical, multilevel English for check-in, security, boarding gates, flight delays, and baggage claims—with instant switching between A1–A2 survival lines and B1–B2 polite expressions.</p>
-          </div>
-          <a href="travel-airport-flights.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- KIDS SCHOOL MATERIAL -->
-      <article class="card" data-category="kids">
-        <img src="https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?auto=format&fit=crop&w=700&q=80" alt="School supplies and notebooks" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag kids">Kids</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>School Material &amp; What's This?</h2>
-            <p>Fun classroom speaking with school items, what's this / this is a, sounds A B C D, and the What's This? song.</p>
-          </div>
-          <a href="kids-school-material.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- B1/B2 ELECTION DAY -->
-      <article class="card" data-category="b1-b2">
-        <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=700&q=80" alt="Ballot box on election day" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag b1-b2">B1 / B2 · Conversation Class</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Election Day: Behind the Scenes</h2>
-            <p>A practical, neutral look at how an election day runs from morning setup to the evening count, with civic vocabulary, process passive, and logistics dilemmas.</p>
-          </div>
-          <a href="b1-b2-election-day.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- A1-A2 BLACK FRIDAY -->
-      <article class="card" data-category="a1-a2">
-        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Shopping bags and sales" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag">A1–A2 · Conversation &amp; Grammar</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Black Friday &amp; Big Sales</h2>
-            <p>Simple, friendly English for talking about November sales, discounts, comparing prices with comparatives, shopping online or in stores, and smart everyday buys.</p>
-          </div>
-          <a href="a1-a2-black-friday.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- KIDS HOBBIES & LIKE + -ING -->
-<article class="card" data-category="kids">
-  <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?auto=format&fit=crop&w=700&q=80" alt="Kids hobbies, reading, chess, and outdoor activities" class="card-thumb" loading="lazy">
-  <div class="card-body">
-    <div>
-      <div class="card-top">
-        <span class="tag kids">Kids</span>
-        <span class="status">● Available</span>
-      </div>
-      <h2>Hobbies: Like, Don't Like &amp; -ing</h2>
-      <p>Interactive activities for ages 8–9 on hobbies and grammar: like / don't like, doesn't like, and Do / Does questions with -ing verbs.</p>
-    </div>
-    <a href="kids-hobbies-like-ing.html" class="card-btn">Start Lesson →</a>
-  </div>
-</article>
-
-      <!-- A1-A2 FEELINGS & MOODS -->
-      <article class="card" data-category="a1-a2">
-        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80" alt="Expressive smile and everyday moods" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag">A1–A2 · Moods &amp; Speaking</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Feelings &amp; Moods</h2>
-            <p>A friendly session on talking about everyday emotions, how moods shift through the day, and how to sound more expressive when someone asks how you're doing.</p>
-          </div>
-          <a href="a1-a2-feelings-moods.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- B1/B2 BLACK FRIDAY -->
-      <article class="card" data-category="b1-b2">
-        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=700&q=80" alt="Sale tags and consumer shopping" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag b1-b2">B1 / B2 · Conversation Class</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Black Friday &amp; Consumer Traps</h2>
-            <p>A lively look at sales culture, impulse buying, and clever marketing tricks, plus how to talk about smart shopping habits and consumer choices.</p>
-          </div>
-          <a href="b1-b2-black-friday.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- KIDS DAYS OF THE WEEK -->
-      <article class="card" data-category="kids">
-        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80" alt="Learning days of the week in class" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag kids">Kids</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Days of the Week</h2>
-            <p>A fun, upbeat session for young learners to recognize, hear, and say the seven days of the week in English through songs, routines, and games.</p>
-          </div>
-          <a href="kids-days-of-the-week.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- B1/B2 PASSIVE VOICE -->
-      <article class="card" data-category="b1-b2">
-        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" alt="Grammar and structured notes" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag b1-b2">B1 / B2 · Grammar Lab</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Mastering The Passive</h2>
-            <p>A clear guide to shifting focus from who does an action to what happens—ideal for news stories, inventions, processes, and more natural B2 phrasing.</p>
-          </div>
-          <a href="b1-b2-passive-voice.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- OTE WRITING ESSAY -->
-      <article class="card" data-category="ote">
-        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80" alt="Writing an essay with pen and paper" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag ote">OTE Prep (B1 / B2)</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Mastering the OTE Essay</h2>
-            <p>Practical preparation for writing well-organized essays under exam conditions, building clear arguments, and polishing tone and accuracy.</p>
-          </div>
-          <a href="ote-writing-essay.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- PRESENT CONTINUOUS -->
-      <article class="card" data-category="a1-a2">
-        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Actions happening right now" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag">A1–A2 Grammar</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Present Continuous</h2>
-            <p>A clear, approachable look at what is happening right now, temporary plans around us, and how to form -ing verbs without getting tripped up.</p>
-          </div>
-          <a href="present-continuous.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- BUSINESS EMAILS -->
-      <article class="card" data-category="business">
-        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80" alt="Workplace communication and emails" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag business">Business English</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Writing &amp; Replying to Emails</h2>
-            <p>Practical workplace English for structuring clear emails, adjusting tone, handling follow-ups politely, and replying with confidence.</p>
-          </div>
-          <a href="business-emails.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- TIME FILLERS -->
-      <article class="card" data-category="ote">
-        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80" alt="Speaking practice and fluency" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag ote">OTE Prep (B1 / B2)</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Speaking Warm-Ups &amp; Time Fillers</h2>
-            <p>Helpful ways to buy thinking time smoothly while speaking so you never freeze when a question catches you off guard.</p>
-          </div>
-          <a href="time-fillers.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- PRESENT SIMPLE VS CONTINUOUS -->
-      <article class="card" data-category="a1-a2">
-        <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=700&q=80" alt="Routines versus ongoing actions" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag">A1–A2 Grammar</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Present Simple vs. Present Continuous</h2>
-            <p>Side-by-side practice to help you tell routines and general truths apart from actions taking place right now or temporarily.</p>
-          </div>
-          <a href="present-simple-vs-continuous.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-   <!-- A2 PAST SIMPLE (PART 2) -->
-<article class="card" data-category="a1-a2">
-  <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Past Simple (Part 2)" class="card-thumb" loading="lazy">
-  <div class="card-body">
-    <div>
-      <div class="card-top">
-        <span class="tag tag-a1a2">A2 · Grammar (Part 2)</span>
-        <span class="status">● Available</span>
-      </div>
-      <h2>Past Simple: Irregulars, Negatives &amp; Questions</h2>
-      <p>High-frequency irregular verbs, negatives with didn't, and past questions with Did...? in real everyday A2 contexts.</p>
-    </div>
-    <a href="a2-past-simple-part2.html" class="card-btn">Start Lesson →</a>
-  </div>
-</article>
-
-      <!-- PRESENT SIMPLE -->
-      <article class="card" data-category="a1-a2">
-        <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=80" alt="Daily habits and routines" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag">A1–A2 Grammar</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Present Simple</h2>
-            <p>Everyday routines, habits, and facts in English, with friendly examples to help you talk about your week smoothly.</p>
-          </div>
-          <a href="present-simple.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- POSSESSIVE ADJECTIVES -->
-      <article class="card" data-category="a1-a2">
-        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="People and everyday belongings" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag">A1–A2 Grammar</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Possessive Adjectives</h2>
-            <p>Simple, everyday practice with <em>my, your, his, her, its, our,</em> and <em>their</em> so talking about people and things feels effortless.</p>
-          </div>
-          <a href="possessive-adjectives.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- KIDS COLORS -->
-      <article class="card" data-category="kids">
-        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" alt="Bright colors and art supplies" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag kids">Kids</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Colors</h2>
-            <p>A playful, colorful session for young learners to recognize, hear, and say colors around them in English.</p>
-          </div>
-          <a href="kids-colors.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- TEENS DAILY ROUTINE -->
-      <article class="card" data-category="teens">
-        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=80" alt="Daily study and morning routine" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag teens">Teens</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>My Daily Routine</h2>
-            <p>Relatable prompts and everyday English for talking about mornings, school, free time, and how your typical day really looks.</p>
-          </div>
-          <a href="teens-daily-routine.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-            <!-- TEENS SOCIAL MEDIA -->
-      <article class="card" data-category="teens">
-        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=80" alt="Smartphone and social media feed" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag teens">Teens · Conversation Class</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Social Media &amp; Your Feed</h2>
-            <p>An open, relatable conversation space about algorithms, group chats, highlight reels, and how people actually use their feeds.</p>
-          </div>
-          <a href="teens-social-media.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-            <!-- BUSINESS CALLS -->
-      <article class="card" data-category="business">
-        <img src="https://images.unsplash.com/photo-1520923642038-b4259acecbd7?auto=format&fit=crop&w=700&q=80" alt="Business phone call at desk" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag business">Business English</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Making &amp; Receiving Calls</h2>
-            <p>Practical phone English for handling calls politely, clarifying names or numbers, and sounding clear and assured on the line.</p>
-          </div>
-          <a href="business-phone-calls.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- A1-A2 EATING OUT -->
-      <article class="card" data-category="a1-a2">
-        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80" alt="Eating out and sharing food" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag">A1–A2 · Conversation Class</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Eating Out</h2>
-            <p>A warm conversation class about restaurants, favorite dishes, flavors, and sharing food experiences in English.</p>
-          </div>
-          <a href="a1-a2-eating-out.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- A1-A2 SHOPPING & CLOTHES -->
-      <article class="card" data-category="a1-a2">
-        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80" alt="Clothing store and shopping" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag">A1–A2 · Conversation Class</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Shopping &amp; Clothes</h2>
-            <p>Everyday talk about style, shopping habits, finding the right fit, and sharing opinions on clothes and trends.</p>
-          </div>
-          <a href="a1-a2-shopping-clothes.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-      <!-- OTE READING STRATEGY -->
-      <article class="card" data-category="ote">
-        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80" alt="Reading comprehension and exam strategy" class="card-thumb" loading="lazy">
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="tag ote">OTE Prep (B1 / B2)</span>
-              <span class="status">● Available</span>
-            </div>
-            <h2>Reading Strategy &amp; Exam Execution</h2>
-            <p>Smart habits for reading exam texts calmly, spotting tricky wording, and managing time without second-guessing every line.</p>
-          </div>
-          <a href="ote-reading-strategy.html" class="card-btn">Start Lesson →</a>
-        </div>
-      </article>
-
-<!-- OTE SPEAKING PACING & STRONG CLOSINGS -->
-<article class="card" data-category="ote">
-  <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="OTE Speaking Pacing &amp; Strong Closings" class="card-thumb" loading="lazy">
-  <div class="card-body">
-    <div>
-      <div class="card-top">
-        <span class="tag tag-ote">OTE · Speaking Prep</span>
-        <span class="status">● Available</span>
-      </div>
-      <h2>Speaking Pacing &amp; Strong Closings</h2>
-      <p>Extend answers naturally and land cleanly before the clock runs out in OTE Speaking Parts 1 and 4.</p>
-    </div>
-    <a href="ote-speaking-pacing.html" class="card-btn">Start Lesson →</a>
-  </div>
-</article>
-      
-    </div>
-
-    <div class="empty-state" id="emptyState">
-      No lessons match your search. Try another keyword or select "All".
-    </div>
+    <a class="casilla tam-grande acento-granate" href="dia-25.html" data-dia="25" aria-label="25 de diciembre">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="12" cy="12" r="9"/>
+        <ellipse cx="12" cy="12" rx="4" ry="9"/>
+        <path d="M3 12h18"/>
+        <path d="M4.8 7.5h14.4"/>
+        <path d="M4.8 16.5h14.4"/>
+      </svg>
+      <span class="fecha">25 dic.</span>
+    </a>
   </main>
 
-  <footer>
-    <strong>PROVO Lab</strong> · Interactive Classroom &amp; Self-Study Portal
-  </footer>
-
-  <!-- Gate Language Switcher (ENG first; keeps sample titles & categories in English) -->
   <script>
-    const GATE_I18N = {
-      en: {
-        gate_pill: "PROVO Lab · Interactive Self-Study",
-        pitch_title: "Interactive English Practice That <span>Actually Gets You Speaking</span>",
-        pitch_desc: "PROVO Lab is our interactive English study platform—available as a standalone subscription or alongside your classes. Explore guided stage labs, audio prompts, games, and multilevel travel modules at your own pace.",
-        perk_1_t: "Guided Stage Labs",
-        perk_1_d: "Step-by-step speaking, vocabulary, reading, and interactive games.",
-        perk_2_t: "Multilevel & Exam Ready",
-        perk_2_d: "From Kids and A1–A2 basics to B1–B2 grammar, OTE prep, and Travel English.",
-        perk_3_t: "Audio & Voice Practice",
-        perk_3_d: "Listen to prompts, practice out loud, and record voice responses.",
-        auth_badge: "PROVO Lab Access",
-        auth_title: "Member Sign In",
-        auth_sub: "Sign in with your PROVO Lab email and password to unlock the full library.",
-        ph_email: "Email address...",
-        ph_pass: "Password...",
-        btn_show: "Show",
-        btn_hide: "Hide",
-        auth_btn: "Sign In to PROVO Lab →",
-        samples_eyebrow: "Free Sample Lessons by Category",
-        samples_heading: "Try One Lesson From Every Category",
-        samples_sub: "Test how PROVO Lab works before signing up—one sample lesson per category open to explore right away.",
-        s1_desc: "Playful song, number matching, chant train, and speaking for young learners.",
-        s2_desc: "Everyday emotions, mood shifts, and natural expressions for talking about how you feel.",
-        s3_desc: "Shift focus to actions, processes, and natural B1–B2 structures in context.",
-        s4_desc: "Structure clear arguments, organize paragraphs, and write effectively for the exam.",
-        s5_desc: "Relatable conversation prompts about feeds, trends, algorithms, and online habits.",
-        s6_desc: "Clear workplace emails, polite tone adjustments, and practical follow-ups.",
-        s7_desc: "Multilevel check-in, security, gates, and delays with A1–A2 and B1–B2 switching.",
-        s8_desc: "Want access to all 25+ interactive lessons, audio exercises, and new weekly releases?",
-        s8_btn: "Request Access →",
-        try_sample: "Try Sample →"
-      },
-      ca: {
-        gate_pill: "PROVO Lab · Autoaprenentatge Interactiu",
-        pitch_title: "Pràctica Interactiva d'Anglès Que <span>Et Fa Parlar de Veritat</span>",
-        pitch_desc: "PROVO Lab és la nostra plataforma interactiva d'estudi d'anglès—disponible per subscripció independent o juntament amb les classes. Explora etapes guiades, àudios, jocs i mòduls de viatge multinivell al teu ritme.",
-        perk_1_t: "Etapes Guiades",
-        perk_1_d: "Speaking pas a pas, vocabulari, lectura i jocs interactius.",
-        perk_2_t: "Multinivell i Exàmens",
-        perk_2_d: "Des de Kids i A1–A2 fins a gramàtica B1–B2, preparació OTE i Travel English.",
-        perk_3_t: "Àudio i Pràctica Oral",
-        perk_3_d: "Escolta frases, parla en veu alta i enregistra respostes de veu.",
-        auth_badge: "Accés PROVO Lab",
-        auth_title: "Inici de Sessió",
-        auth_sub: "Entra amb el teu correu i contrasenya de PROVO Lab per desbloquejar tot el catàleg.",
-        ph_email: "Correu electrònic...",
-        ph_pass: "Contrasenya...",
-        btn_show: "Mostra",
-        btn_hide: "Amaga",
-        auth_btn: "Entrar a PROVO Lab →",
-        samples_eyebrow: "Mostres Gratuïtes per Categoria",
-        samples_heading: "Prova una Lliçó de Cada Categoria",
-        samples_sub: "Comprova com funciona PROVO Lab abans de sol·licitar accés—una lliçó de mostra oberta per categoria.",
-        s1_desc: "Cançó divertida, associació de números, tren dels dies i pràctica oral per als més petits.",
-        s2_desc: "Emocions quotidianes, canvis d'estat d'ànim i expressions naturals per explicar com et sents.",
-        s3_desc: "Canvia el focus cap a l'acció, processos i estructures B1–B2 en context.",
-        s4_desc: "Estructura arguments clars, organitza paràgrafs i redacta amb soltesa per a l'examen.",
-        s5_desc: "Preguntes properes sobre el feed, tendències, algorismes i hàbits digitals.",
-        s6_desc: "Correus professionals clars, ajust de to cortès i seguiments pràctics.",
-        s7_desc: "Facturació, seguretat, portes d'embarcament i retards amb canvi de nivell A1–A2 i B1–B2.",
-        s8_desc: "Vols accés a més de 25 lliçons interactives, àudios i novetats setmanals?",
-        s8_btn: "Demanar Accés →",
-        try_sample: "Prova la Mostra →"
-      },
-      es: {
-        gate_pill: "PROVO Lab · Autoaprendizaje Interactivo",
-        pitch_title: "Práctica Interactiva de Inglés Que <span>Te Hace Hablar de Verdad</span>",
-        pitch_desc: "PROVO Lab es nuestra plataforma interactiva de estudio de inglés—disponible como suscripción independiente o junto a tus clases. Explora etapas guiadas, audios, juegos y módulos de viaje multinivel a tu ritmo.",
-        perk_1_t: "Etapas Guiadas",
-        perk_1_d: "Speaking paso a paso, vocabulario, lectura y juegos interactivos.",
-        perk_2_t: "Multinivel y Exámenes",
-        perk_2_d: "Desde Kids y A1–A2 hasta gramática B1–B2, preparación OTE y Travel English.",
-        perk_3_t: "Audio y Práctica Oral",
-        perk_3_d: "Escucha frases, habla en voz alta y graba respuestas de voz.",
-        auth_badge: "Acceso PROVO Lab",
-        auth_title: "Iniciar Sesión",
-        auth_sub: "Inicia sesión con tu correo y contraseña de PROVO Lab para desbloquear todo el catálogo.",
-        ph_email: "Correo electrónico...",
-        ph_pass: "Contraseña...",
-        btn_show: "Mostrar",
-        btn_hide: "Ocultar",
-        auth_btn: "Entrar a PROVO Lab →",
-        samples_eyebrow: "Muestras Gratuitas por Categoría",
-        samples_heading: "Prueba una Lección de Cada Categoría",
-        samples_sub: "Comprueba cómo funciona PROVO Lab antes de pedir acceso—una lección de muestra abierta por categoría.",
-        s1_desc: "Canción dinámica, asociación con números, tren de la semana y práctica oral para peques.",
-        s2_desc: "Emociones cotidianas, cambios de ánimo y expresiones naturales para contar cómo estás.",
-        s3_desc: "Cambia el foco hacia la acción, procesos y estructuras B1–B2 en contexto.",
-        s4_desc: "Estructura argumentos claros, organiza párrafos y redacta con soltura para el examen.",
-        s5_desc: "Preguntas cercanas sobre el feed, tendencias, algoritmos y hábitos en redes.",
-        s6_desc: "Correos laborales claros, ajuste de tono educado y seguimientos prácticos.",
-        s7_desc: "Facturación, seguridad, puertas de embarque y retrasos con selector A1–A2 y B1–B2.",
-        s8_desc: "¿Quieres acceso a más de 25 lecciones interactivas, audios y novedades semanales?",
-        s8_btn: "Solicitar Acceso →",
-        try_sample: "Probar Muestra →"
-      }
-    };
-
-    (function () {
-      let currentGateLang = localStorage.getItem('provoGateLang') || 'en';
-      const eyeBtn = document.getElementById('togglePassEye');
-      const passInput = document.getElementById('portalPassInput');
-
-      function applyGateLang(lang) {
-        currentGateLang = GATE_I18N[lang] ? lang : 'en';
-        localStorage.setItem('provoGateLang', currentGateLang);
-        const dict = GATE_I18N[currentGateLang];
-
-        document.querySelectorAll('#authGate [data-i18n]').forEach(el => {
-          const k = el.getAttribute('data-i18n');
-          if (dict[k]) el.textContent = dict[k];
-        });
-        document.querySelectorAll('#authGate [data-i18n-html]').forEach(el => {
-          const k = el.getAttribute('data-i18n-html');
-          if (dict[k]) el.innerHTML = dict[k];
-        });
-        document.querySelectorAll('#authGate [data-i18n-ph]').forEach(el => {
-          const k = el.getAttribute('data-i18n-ph');
-          if (dict[k]) el.setAttribute('placeholder', dict[k]);
-        });
-
-        if (passInput && eyeBtn) {
-          eyeBtn.textContent = passInput.type === 'password' ? dict.btn_show : dict.btn_hide;
-        }
-
-        document.querySelectorAll('#authGate .lang-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.getAttribute('data-lang') === currentGateLang);
-        });
-      }
-
-      document.querySelectorAll('#authGate .lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => applyGateLang(btn.getAttribute('data-lang')));
-      });
-
-      applyGateLang(currentGateLang);
-    })();
-  </script>
-
-  <!-- Firebase Authentication Module -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCBgI_8VFgMjt0cz7inOr5tZR3VE6JnuBY",
-      authDomain: "provo-portal.firebaseapp.com",
-      projectId: "provo-portal",
-      storageBucket: "provo-portal.firebasestorage.app",
-      messagingSenderId: "839121194319",
-      appId: "1:839121194319:web:6307dc9fc798298d05093a",
-      measurementId: "G-Q8K3L9JVCK"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-
-    const gate = document.getElementById('authGate');
-    const form = document.getElementById('authForm');
-    const emailInput = document.getElementById('portalEmailInput');
-    const passInput = document.getElementById('portalPassInput');
-    const submitBtn = document.getElementById('authSubmitBtn');
-    const errorBox = document.getElementById('authError');
-    const eyeBtn = document.getElementById('togglePassEye');
-    const logoutBtn = document.getElementById('portalLogoutBtn');
-    const userChip = document.getElementById('signedUserChip');
-
-    eyeBtn.addEventListener('click', () => {
-      const lang = localStorage.getItem('provoGateLang') || 'en';
-      const dict = GATE_I18N[lang] || GATE_I18N.en;
-      const isPass = passInput.type === 'password';
-      passInput.type = isPass ? 'text' : 'password';
-      eyeBtn.textContent = isPass ? dict.btn_hide : dict.btn_show;
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        gate.classList.add('hidden');
-        errorBox.textContent = '';
-        userChip.textContent = user.email;
-        userChip.style.display = 'inline-block';
-      } else {
-        gate.classList.remove('hidden');
-        userChip.style.display = 'none';
+    const completados = new Set(JSON.parse(localStorage.getItem("adviento12_completados_v1") || "[]"));
+    document.querySelectorAll(".casilla[data-dia]").forEach((enlace) => {
+      if (completados.has(Number(enlace.dataset.dia))) {
+        enlace.classList.add("completado");
       }
     });
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = emailInput.value.trim();
-      const password = passInput.value;
-      errorBox.textContent = '';
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Signing in...';
-
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        passInput.value = '';
-      } catch (err) {
-        const code = err && err.code ? err.code : '';
-        if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-          errorBox.textContent = 'Invalid email or password. Please check your credentials.';
-        } else if (code === 'auth/too-many-requests') {
-          errorBox.textContent = 'Too many failed attempts. Please wait a moment and try again.';
-        } else if (code === 'auth/operation-not-allowed') {
-          errorBox.textContent = 'Email/Password sign-in is not enabled yet in Firebase Authentication.';
-        } else {
-          errorBox.textContent = 'Could not sign in. Please try again.';
-        }
-        passInput.focus();
-      } finally {
-        submitBtn.disabled = false;
-        const lang = localStorage.getItem('provoGateLang') || 'en';
-        submitBtn.textContent = (GATE_I18N[lang] || GATE_I18N.en).auth_btn;
-      }
-    });
-
-    logoutBtn.addEventListener('click', async () => {
-      await signOut(auth);
-    });
-  </script>
-
-  <script>
-    // Filters, Search & Live Counter
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
-    const searchInput = document.getElementById('searchInput');
-    const emptyState = document.getElementById('emptyState');
-    const countLabel = document.getElementById('visibleCountLabel');
-
-    let currentFilter = 'all';
-
-    function filterLessons() {
-      const term = searchInput.value.toLowerCase().trim();
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        const text = card.innerText.toLowerCase();
-        const matchesCategory = currentFilter === 'all' || category === currentFilter;
-        const matchesSearch = text.includes(term);
-
-        if (matchesCategory && matchesSearch) {
-          card.style.display = 'flex';
-          visibleCount++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      countLabel.textContent = `${visibleCount} ${visibleCount === 1 ? 'lesson' : 'lessons'}`;
-      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.getAttribute('data-filter');
-        filterLessons();
-      });
-    });
-
-    searchInput.addEventListener('input', filterLessons);
-    filterLessons();
-  </script>
-
-  <script>
-    // Light by default; Dark only if explicitly saved
-    (function () {
-      const btn = document.getElementById('portalThemeBtn');
-      const root = document.documentElement;
-      const saved = localStorage.getItem('provoPortalTheme');
-
-      if (saved === 'dark') {
-        root.classList.add('dark');
-        btn.textContent = '☀️ Light';
-      } else {
-        root.classList.remove('dark');
-        btn.textContent = '🌙 Dark';
-      }
-
-      btn.addEventListener('click', () => {
-        const isDark = root.classList.toggle('dark');
-        localStorage.setItem('provoPortalTheme', isDark ? 'dark' : 'light');
-        btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
-      });
-    })();
-  </script>
-
-  <script>
-    // Automatic Most Visited Tracker (cumulative in localStorage, clean tag only)
-    (function () {
-      const VISITS_KEY = 'provoLessonVisits';
-      const DEFAULTS = [
-        'travel-airport-flights.html',
-        'b1-b2-passive-voice.html',
-        'a1-a2-feelings-moods.html',
-        'ote-writing-essay.html'
-      ];
-
-      function getVisits() {
-        try {
-          return JSON.parse(localStorage.getItem(VISITS_KEY) || '{}');
-        } catch (e) {
-          return {};
-        }
-      }
-
-      function saveVisit(href) {
-        if (!href) return;
-        const visits = getVisits();
-        visits[href] = (visits[href] || 0) + 1;
-        localStorage.setItem(VISITS_KEY, JSON.stringify(visits));
-      }
-
-      function renderMostVisited() {
-        const container = document.getElementById('mostVisitedList');
-        if (!container) return;
-
-        const visits = getVisits();
-        const catalog = {};
-
-        document.querySelectorAll('#lessonGrid .card').forEach(card => {
-          const link = card.querySelector('a.card-btn');
-          const title = card.querySelector('h2');
-          const tag = card.querySelector('.tag');
-          if (link && title) {
-            const href = link.getAttribute('href');
-            catalog[href] = {
-              href,
-              title: title.textContent.trim(),
-              tag: tag ? tag.textContent.trim() : '',
-              count: visits[href] || 0
-            };
-          }
-        });
-
-        const sorted = Object.values(catalog).sort((a, b) => {
-          if (b.count !== a.count) return b.count - a.count;
-          const idxA = DEFAULTS.indexOf(a.href);
-          const idxB = DEFAULTS.indexOf(b.href);
-          if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-          if (idxA !== -1) return -1;
-          if (idxB !== -1) return 1;
-          return 0;
-        });
-
-        const top4 = sorted.slice(0, 4);
-
-        container.innerHTML = top4.map(item => `
-          <a href="${item.href}" class="quick-item" data-track-href="${item.href}">
-            <div>
-              <strong>${item.title}</strong>
-              <small>${item.tag}</small>
-            </div>
-            <span class="quick-arrow">→</span>
-          </a>
-        `).join('');
-      }
-
-      document.addEventListener('click', (e) => {
-        const btn = e.target.closest('a.card-btn, a.quick-item');
-        if (btn) {
-          saveVisit(btn.getAttribute('href'));
-        }
-      });
-
-      renderMostVisited();
-    })();
   </script>
 </body>
 </html>

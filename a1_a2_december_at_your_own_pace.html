@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1–A2 · DECEMBER AT YOUR OWN PACE | PROVO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Configure Tailwind class-based dark mode and Plus Jakarta Sans font
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stage-anim { animation: stageIn 0.24s ease-out forwards; }
+    .rsvp-card {
+      touch-action: pan-y;
+      user-select: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    .rsvp-card.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="bg-[#F2F7FA] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Row 1 Left: Logo + Level Pill + Stage Title -->
+      <div class="flex items-center gap-2.5 min-w-0 order-1">
+        <a href="index.html" class="flex items-center shrink-0" title="PROVO Lab">
+          <img
+            src="./provo-lab.svg"
+            alt="PROVO Lab"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
+            onerror="this.style.display='none'; document.getElementById('provoFallbackSvg').classList.remove('hidden');"
+          />
+          <svg id="provoFallbackSvg" class="hidden h-7 sm:h-8 w-auto" viewBox="0 0 185 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PROVO Lab">
+            <text x="2" y="29" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">provo</text>
+            <rect x="86" y="7" width="54" height="27" rx="13.5" fill="#7DD3FC" fill-opacity="0.32" stroke="#38BDF8" stroke-width="1.8"/>
+            <text x="113" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" text-anchor="middle">lab</text>
+          </svg>
+        </a>
+        <span id="headerLevelTag" class="px-2.5 py-0.5 rounded-full bg-sky-500/25 border border-sky-300/45 text-sky-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
+          A1 · WINTER PACE
+        </span>
+        <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-sky-200">
+          01 · BRIEFING
+        </span>
+      </div>
+
+      <!-- Row 2 Mobile / Center Desktop: Stage Pills -->
+      <div
+        id="stagePills"
+        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+      ></div>
+
+      <!-- Row 1 Right: A1/A2 Level Selector + Theme + Portal -->
+      <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
+        <div class="inline-flex items-center rounded-xl p-0.5 bg-[#061830] border border-white/15" role="group" aria-label="Select CEFR level">
+          <button
+            id="btnLvlA1"
+            type="button"
+            onclick="setLevel('A1')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider bg-sky-600 text-white transition"
+          >A1</button>
+          <button
+            id="btnLvlA2"
+            type="button"
+            onclick="setLevel('A2')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider text-white/75 hover:text-white transition"
+          >A2</button>
+        </div>
+
+        <button
+          id="themeBtn"
+          type="button"
+          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
+          title="Toggle Theme"
+        >
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">PORTAL</span>
+        </a>
+      </div>
+    </div>
+    <div class="w-full h-1.5 bg-black/25">
+      <div id="stageProgress" class="h-full bg-sky-400 transition-all duration-300" style="width: 12.5%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-1 flex flex-col justify-center">
+
+    <!-- ==================== 01: BRIEFING & WARM-UP ==================== -->
+    <section data-stage="0" class="stage stage-anim">
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+        <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=1050&q=80"
+            alt="Quiet winter evening window with warm lights"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/25 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
+            <span id="heroEyebrow" class="text-xs font-bold tracking-widest text-sky-300 uppercase">PROVO · A1 Beginner Conversation</span>
+            <p class="text-sm font-semibold text-slate-200">Quiet Time · Simple Plans · Polite Choices</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
+          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-700 dark:text-sky-300 text-xs font-bold tracking-wider">
+            <i data-lucide="coffee" class="w-4 h-4"></i>
+            <span id="heroBadgeText">A1 · CALM &amp; SIMPLE</span>
+          </span>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
+            December at Your Own Pace: <span class="text-sky-600 dark:text-sky-400">Quiet Winter vs. Busy Plans</span>
+          </h1>
+
+          <p id="heroIntroText" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+          <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Warm-Up Prompt</div>
+            <p id="heroWarmupQ" class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white"></p>
+            <p id="heroWarmupStarter" class="text-xs text-slate-600 dark:text-slate-300"></p>
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onclick="goStage(1)"
+              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-sky-600 hover:opacity-95 text-white text-sm sm:text-base font-bold shadow-lg transition"
+            >
+              <span>Start Conversation Lab</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button
+              type="button"
+              onclick="goStage(7)"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-sky-500/35 text-sky-700 dark:text-sky-300 hover:bg-sky-500/10 text-xs font-bold transition"
+            >
+              <i data-lucide="pen-tool" class="w-4 h-4"></i>
+              <span>Jump to Writing Studio</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02: 10 CASUAL SPEAKING CARDS + INSTANT AI VOICE CHECK ==================== -->
+    <section data-stage="1" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 02 · Warm-Up Chat &amp; Instant AI Check</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">10 Questions About December Energy &amp; Rest</h2>
+        </div>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 self-start lg:self-auto">
+          <button id="btnDpSingle" type="button" onclick="setDpView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
+          <button id="btnDpAll" type="button" onclick="setDpView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Wide Question Card (8 cols) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="dpSingleWrap" class="grid grid-cols-1 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+            <div class="grid grid-cols-1 md:grid-cols-12">
+              <div id="dpPhotoBox" class="md:col-span-4 h-52 md:h-auto bg-[#091726] relative overflow-hidden"></div>
+
+              <div class="md:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span id="dpBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 10</span>
+                      <span id="dpTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+                    </div>
+                    <button type="button" onclick="speakDpQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                      <span>Listen</span>
+                    </button>
+                  </div>
+
+                  <h3 id="dpQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+                  <p id="dpFollow" class="text-sm text-slate-600 dark:text-slate-300"></p>
+
+                  <div>
+                    <button type="button" onclick="document.getElementById('dpStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300 hover:underline">
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                      <span id="dpStarterLabel">Helpful A1 Starters</span>
+                    </button>
+                    <div id="dpStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 text-xs space-y-1"></div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+                  <button type="button" onclick="stepDp(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+                  <div id="dpDots" class="flex flex-wrap gap-1"></div>
+                  <button type="button" onclick="stepDp(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="dpAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Compact Voice Check Card (4 cols) -->
+        <div class="lg:col-span-4 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-4 sm:p-5 shadow-lg space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Speaking Check · AI</span>
+            <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
+          </div>
+
+          <input
+            id="dpStudentName"
+            type="text"
+            placeholder="Your name (optional)"
+            class="w-full px-3 py-2 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs outline-none focus:border-sky-400"
+          />
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="btnRecord" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+              <span>Record</span>
+            </button>
+            <button id="btnStop" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>
+              <span>Stop</span>
+            </button>
+            <button id="btnClearAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold" title="Discard">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <audio id="audioPreview" controls class="w-full hidden h-8 rounded-lg"></audio>
+
+          <div class="flex gap-1.5">
+            <button id="btnCheckAudio" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#002B5C] hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="checkAudioLabel">Check AI</span>
+            </button>
+            <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Save</span>
+            </button>
+          </div>
+
+          <div id="audioFeedbackBox" class="hidden space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03: 12 VOCABULARY CARDS ==================== -->
+    <section data-stage="2" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 03 · Everyday Winter Vocabulary</span>
+          <h2 id="vocabStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">12 Simple Words for Calm Winter Days</h2>
+        </div>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 self-start sm:self-auto">
+          <button id="btnDvSingle" type="button" onclick="setDvMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
+          <button id="btnDvGrid" type="button" onclick="setDvMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All 12 Terms</button>
+        </div>
+      </div>
+
+      <div id="dvSingleBox" class="max-w-4xl mx-auto w-full"></div>
+      <div id="dvGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== 04: READING & COMPREHENSION ==================== -->
+    <section data-stage="3" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 04 · Short Reading</span>
+          <h2 id="readingStageTitle" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">A Calm December at Home</h2>
+        </div>
+        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold self-start sm:self-auto transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span>Listen to Story</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <article class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1050&q=80"
+            alt="Calm morning coffee and book in winter"
+            class="h-48 w-full object-cover"
+          />
+          <div id="dpReadingBody" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+        </article>
+
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Comprehension Check (4 Questions)</span>
+          <div id="readingQuizBox" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05: VISUAL GRAMMAR + CARD-BY-CARD DRILLS ==================== -->
+    <section data-stage="4" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 05 · Visual Grammar &amp; Card Drill</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Simple Connectors &amp; Everyday Winter Habits</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">but · because · when · usually</span>
+      </div>
+
+      <!-- Interactive Visual Formula Builder -->
+      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">VISUAL SENTENCE BUILDER · TAP A PATTERN</span>
+          <div class="flex flex-wrap gap-1.5" id="dpRuleTabs"></div>
+        </div>
+
+        <div class="rounded-2xl bg-[#EEF4F8] dark:bg-[#071628] border border-sky-500/20 p-4 sm:p-5 overflow-x-auto">
+          <svg viewBox="0 0 820 140" class="w-full min-w-[620px] h-auto" role="img" aria-label="A1 A2 connectors and habits visual blueprint">
+            <rect x="20" y="20" width="175" height="96" rx="16" fill="#0284C7" stroke="#7DD3FC" stroke-width="2" />
+            <text id="dpSvgLbl1" x="107" y="44" fill="#E0F2FE" font-size="10" font-weight="800" text-anchor="middle">PART 1</text>
+            <text id="dpSvgBox1" x="107" y="78" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">I like lights,</text>
+
+            <rect x="215" y="20" width="225" height="96" rx="16" fill="#002B5C" stroke="#38BDF8" stroke-width="2" />
+            <text id="dpSvgLbl2" x="327" y="44" fill="#7DD3FC" font-size="10" font-weight="800" text-anchor="middle">CONNECTOR</text>
+            <text id="dpSvgBox2" x="327" y="78" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">but</text>
+
+            <rect x="460" y="20" width="185" height="96" rx="16" fill="#0369A1" stroke="#BAE6FD" stroke-width="2" />
+            <text id="dpSvgLbl3" x="552" y="44" fill="#E0F2FE" font-size="10" font-weight="800" text-anchor="middle">PART 2</text>
+            <text id="dpSvgBox3" x="552" y="78" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">I hate crowds</text>
+
+            <rect x="665" y="20" width="135" height="96" rx="16" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
+            <text id="dpSvgLbl4" x="732" y="44" fill="#CBD5E1" font-size="10" font-weight="800" text-anchor="middle">RESULT</text>
+            <text id="dpSvgBox4" x="732" y="78" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">in winter</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-sky-500/10 border border-sky-500/25">
+          <div class="space-y-0.5">
+            <div id="dpExampleLine" class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white"></div>
+            <div id="dpRuleNote" class="text-xs text-slate-600 dark:text-slate-300"></div>
+          </div>
+          <button type="button" onclick="speakDpRuleExample()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold shrink-0">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>Listen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Clear A1/A2 Grammar Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Quiet home vs busy street" class="h-28 w-full object-cover" />
+          <div class="p-5 space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">1. CONTRAST &amp; REASON</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">but &amp; because</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Use <strong>but</strong> to join two different ideas, and <strong>because</strong> to give a reason.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
+              <div>• I like dinner with friends, <strong>but</strong> two dinners in a week is a lot.</div>
+              <div>• I stay home tonight <strong>because</strong> I am tired.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=800&q=80" alt="Winter evening walk" class="h-28 w-full object-cover" />
+          <div class="p-5 space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-700 text-white text-xs font-extrabold">2. TIME CLAUSE</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">when it gets dark early</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Use <strong>when</strong> to talk about what you do at a winter time or moment.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
+              <div>• <strong>When it gets dark early</strong>, I make hot tea.</div>
+              <div>• We go for a walk <strong>when</strong> the sun is out.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80" alt="Calm winter tea and downtime" class="h-28 w-full object-cover" />
+          <div class="p-5 space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-extrabold">3. DAILY HABITS</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">I usually... / I don't usually...</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Use <strong>usually</strong> and <strong>don't usually</strong> with present simple verbs for normal habits.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
+              <div>• I <strong>usually</strong> have a quiet Sunday morning.</div>
+              <div>• I <strong>don't usually</strong> stay out late on weekdays.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card-by-Card Grammar Practice (8 cards) -->
+      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl max-w-4xl mx-auto w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="gramCardBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
+            <span id="gramCardTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+          </div>
+          <span id="gramScorePill" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">SOLVED: 0 / 8</span>
+        </div>
+
+        <h3 id="gramCardPrompt" class="text-lg sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+        <div id="gramCardOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="gramCardFb" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+          <button type="button" onclick="stepGramCard(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+          <div id="gramCardDots" class="flex flex-wrap gap-1"></div>
+          <button type="button" onclick="stepGramCard(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06: VISUAL CHALLENGE — "PACE DECODER" (8 ROUNDS) ==================== -->
+    <section data-stage="5" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 06 · Vocabulary Challenge</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Pace Decoder: Pick the Right Winter Phrase (8 Rounds)</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="dpScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 8</span>
+          <button type="button" onclick="resetDpGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+            Restart
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
+        <div id="dpGamePhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="dpRoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 8</span>
+              <span id="dpRoundTag" class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Winter Life</span>
+            </div>
+
+            <h3 id="dpPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="dpOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="dpFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
+            <button type="button" onclick="nextDpRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
+              Next Scenario →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07: DECEMBER RSVP SWIPER ==================== -->
+    <section data-stage="6" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · Interactive December RSVP</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">December RSVP Swiper: Join or Pass &amp; Say Why</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="rsvpLevelPill" class="px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">SWIPE OR TAP · A1</span>
+          <button type="button" onclick="resetRsvpDeck()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+            Reset Deck
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto w-full">
+        <!-- Left: Swipeable Invitation Card Stack (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="rsvpDeckViewport" class="relative min-h-[430px] flex items-center justify-center"></div>
+
+          <!-- Action Buttons: Pass / Undo / Join -->
+          <div id="rsvpControls" class="flex items-center justify-center gap-4 pt-1">
+            <button
+              type="button"
+              onclick="triggerRsvpSwipe('pass')"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-[#0C1E33] border-2 border-rose-500/40 hover:border-rose-500 hover:bg-rose-500/10 text-rose-600 dark:text-rose-300 text-sm font-extrabold shadow-md transition"
+              title="Pass on this plan"
+            >
+              <span class="text-base leading-none">✕</span>
+              <span>PASS</span>
+            </button>
+
+            <button
+              id="btnRsvpUndo"
+              type="button"
+              onclick="undoRsvpSwipe()"
+              disabled
+              class="p-3.5 rounded-2xl bg-white dark:bg-[#0C1E33] border border-slate-300 dark:border-sky-400/25 disabled:opacity-35 text-slate-600 dark:text-slate-300 hover:border-sky-400 transition"
+              title="Undo last swipe"
+            >
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+
+            <button
+              type="button"
+              onclick="triggerRsvpSwipe('join')"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white text-sm font-extrabold shadow-md transition"
+              title="Accept this plan"
+            >
+              <span class="text-base leading-none">♥</span>
+              <span>COUNT ME IN</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Spoken Reason Coach + Live RSVP Tally (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div id="rsvpCoachBox" class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 shadow-lg space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Say Your Reason Out Loud</span>
+              <span id="rsvpProgressPill" class="px-2.5 py-0.5 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold">0 / 8</span>
+            </div>
+            <p id="rsvpCoachPrompt" class="text-sm font-bold text-[#002B5C] dark:text-white leading-snug">
+              Swipe right (♥) to join or left (✕) to pass on each December plan, then say one simple sentence out loud!
+            </p>
+            <div id="rsvpCoachFrames" class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 text-xs text-slate-700 dark:text-slate-200 space-y-1.5">
+              <div><strong>• Join:</strong> “I want to go because...”</div>
+              <div><strong>• Pass:</strong> “No thanks, I'm tired because...”</div>
+            </div>
+            <button
+              id="btnSpeakRsvpSample"
+              type="button"
+              onclick="speakRsvpCoachSample()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Listen to Example</span>
+            </button>
+          </div>
+
+          <!-- Live Accepted vs Passed Summary -->
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#002B5C] dark:text-sky-300">Your December List</span>
+              <span id="rsvpBalanceTag" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">0 Accepted · 0 Passed</span>
+            </div>
+            <div id="rsvpMiniLists" class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
+                <div class="font-extrabold text-emerald-700 dark:text-emerald-300">♥ Accepted</div>
+                <ul id="rsvpAcceptedList" class="space-y-1 text-[11px] text-slate-700 dark:text-slate-200">
+                  <li class="text-slate-400 italic">None yet</li>
+                </ul>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 space-y-1">
+                <div class="font-extrabold text-rose-700 dark:text-rose-300">✕ Passed</div>
+                <ul id="rsvpPassedList" class="space-y-1 text-[11px] text-slate-700 dark:text-slate-200">
+                  <li class="text-slate-400 italic">None yet</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="goStage(7)" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold transition">
+              Next: Write About Your December →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08: WRITING STUDIO — YOUR CALM DECEMBER ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 08 · Winter Writing Studio</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Write About Your December Plans &amp; Rest</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Instant AI Check · Local Save</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto w-full">
+        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80"
+            alt="Notebook and warm winter writing"
+            class="h-36 w-full object-cover"
+          />
+          <div class="p-6 space-y-4">
+            <div class="space-y-1.5">
+              <label for="dpPromptSelect" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
+                1. Choose a Writing Prompt
+              </label>
+              <select
+                id="dpPromptSelect"
+                onchange="renderDpPromptCard()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#071324] border-[1.5px] border-sky-500/25 text-xs sm:text-sm font-bold outline-none focus:border-sky-400"
+              >
+                <option value="0">Prompt 1: My Calm December Days</option>
+                <option value="1">Prompt 2: A Polite Message to a Friend</option>
+                <option value="2">Prompt 3: Cozy Things I Like in Winter</option>
+              </select>
+            </div>
+
+            <div id="dpPromptCard" class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/25 space-y-2 text-xs sm:text-sm"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="writingTargetLabel" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">2. Write 40–65 Words (A1)</span>
+            <span id="dpWordBadge" class="px-3 py-1 rounded-full bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20 text-xs font-extrabold">0 WORDS</span>
+          </div>
+
+          <textarea
+            id="dpDraftTextarea"
+            rows="6"
+            placeholder="In December, I like quiet evenings at home. When it gets dark early, I make hot tea and read a book. I don't usually go to noisy parties..."
+            class="w-full p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border-[1.5px] border-sky-500/20 text-sm leading-relaxed outline-none focus:border-sky-400 resize-y"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btnCheckDpAi"
+              type="button"
+              onclick="checkDpDraftWithAi()"
+              class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="checkDpLabel">Check Writing</span>
+            </button>
+            <button
+              type="button"
+              onclick="downloadDpTxt()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+            >
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download .TXT</span>
+            </button>
+            <button
+              type="button"
+              onclick="copyDpText()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
+            >
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <div id="dpFeedbackBox" class="hidden space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-sky-500/20 bg-white dark:bg-[#061322] py-4 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-30 text-xs font-bold transition">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Previous</span>
+      </button>
+
+      <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
+        01 / 08
+      </span>
+
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-700 disabled:opacity-30 text-xs font-bold text-white transition">
+        <span>Next</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const AI_COACH_URL = "https://script.google.com/macros/s/AKfycbxWQbXuStByDOvFa7iZz37bM7ILQ-KxysRZy8HKCpLZRNfW3juOI7FzlALYfRqCKIc/exec";
+
+    const STAGES = [
+      "01 · BRIEFING",
+      "02 · SPEAKING + AI",
+      "03 · 12 TERMS",
+      "04 · READING",
+      "05 · VISUAL GRAMMAR",
+      "06 · PACE DECODER",
+      "07 · DECEMBER RSVP",
+      "08 · WRITING + AI"
+    ];
+
+    // Verified, unique Unsplash photo URLs across cards and stages
+    const PHOTOS = {
+      c1: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=950&q=80",
+      c2: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=950&q=80",
+      c3: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=950&q=80",
+      c4: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=950&q=80",
+      c5: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=950&q=80",
+      c6: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=950&q=80",
+      c7: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=950&q=80",
+      c8: "https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=950&q=80",
+      c9: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=950&q=80",
+      c10: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=950&q=80",
+      v1: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80",
+      v2: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80",
+      v3: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80",
+      v4: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80",
+      v5: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
+      v6: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+      v7: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
+      v8: "https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=800&q=80",
+      v9: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+      v10: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+      v11: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80",
+      v12: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+    };
+
+    let currentLevel = localStorage.getItem('provoDecemberPaceA1A2Level') === 'A2' ? 'A2' : 'A1';
+    let currentStage = 0;
+    const stageSections = document.querySelectorAll('.stage');
+
+    /**
+     * Switches between A1 and A2 CEFR levels across all stages.
+     */
+    function setLevel(lvl) {
+      currentLevel = lvl === 'A2' ? 'A2' : 'A1';
+      localStorage.setItem('provoDecemberPaceA1A2Level', currentLevel);
+
+      document.getElementById('btnLvlA1').className = currentLevel === 'A1'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider bg-sky-600 text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider text-white/75 hover:text-white transition';
+      document.getElementById('btnLvlA2').className = currentLevel === 'A2'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider bg-sky-600 text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider text-white/75 hover:text-white transition';
+
+      document.getElementById('headerLevelTag').textContent = `${currentLevel} · WINTER PACE`;
+      document.getElementById('heroEyebrow').textContent = currentLevel === 'A1'
+        ? 'PROVO · A1 Beginner Conversation'
+        : 'PROVO · A2 Pre-Intermediate Conversation';
+      document.getElementById('heroBadgeText').textContent = currentLevel === 'A1'
+        ? 'A1 · CALM & SIMPLE'
+        : 'A2 · EASY & RELAXED';
+
+      document.getElementById('heroIntroText').innerHTML = currentLevel === 'A1'
+        ? 'In December, many streets and schedules are very busy. In this lesson, we learn simple words to talk about <strong>quiet time</strong>, <strong>easy plans</strong>, and <strong>resting</strong> when you feel tired.'
+        : 'December often brings lots of dinners, shopping, and busy days. In this lesson, we practice talking about <strong>taking a break</strong>, <strong>saying no politely</strong>, and enjoying <strong>simple, calm plans</strong> at your own speed.';
+
+      document.getElementById('heroWarmupQ').textContent = currentLevel === 'A1'
+        ? '“In December, do you like quiet nights at home or busy parties?”'
+        : '“Do you usually feel relaxed in December, or do you get tired from too many plans?”';
+
+      document.getElementById('heroWarmupStarter').innerHTML = currentLevel === 'A1'
+        ? 'Starter: <em>“I like quiet nights at home because I feel calm.”</em>'
+        : 'Starter: <em>“I like some plans with friends, but I also need quiet evenings at home.”</em>';
+
+      document.getElementById('dpStarterLabel').textContent = currentLevel === 'A1'
+        ? 'Helpful A1 Starters'
+        : 'Helpful A2 Starters';
+
+      document.getElementById('vocabStageHeading').textContent = currentLevel === 'A1'
+        ? '12 Simple Words for Calm Winter Days'
+        : '12 Everyday Phrases for a Calm December';
+
+      document.getElementById('readingStageTitle').textContent = currentLevel === 'A1'
+        ? 'A Calm December at Home'
+        : 'Taking December Slow: Simple Plans & Rest';
+
+      document.getElementById('rsvpLevelPill').textContent = `SWIPE OR TAP · ${currentLevel}`;
+      document.getElementById('writingTargetLabel').textContent = currentLevel === 'A1'
+        ? '2. Write 40–65 Words (A1)'
+        : '2. Write 70–100 Words (A2)';
+
+      renderDpCards();
+      renderDpVocab();
+      renderReadingStage();
+      renderDpVisualGrammar();
+      renderGramCard();
+      renderDpRound();
+      renderRsvpDeck();
+      renderDpPromptCard();
+      lucide.createIcons();
+    }
+
+    function splitFeedbackBullets(text) {
+      if (!text) return [];
+      const parts = text
+        .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ])/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      return parts.length > 1 ? parts : [text.trim()];
+    }
+
+    function buildStructuredFeedbackCard({ title, level, transcript, feedback, improved, upgrade }) {
+      const points = splitFeedbackBullets(feedback);
+      const bestLine = improved || upgrade || '';
+      const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
+
+      return `
+        <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/25 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-sky-500/15">
+            <span class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-extrabold">${level}</span>
+          </div>
+          ${transcript ? `
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
+              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            </div>
+          ` : ''}
+          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-600 dark:text-sky-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          </ul>
+          ${bestLine ? `
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+              <span>${bestLine}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function fmtClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve((reader.result || '').toString().split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function countWords(str) {
+      const t = str.trim();
+      return t ? t.split(/\s+/).filter(Boolean).length : 0;
+    }
+
+    /**
+     * Navigates between lesson stages (0..7) and updates header/progress state.
+     */
+    function goStage(idx) {
+      if (idx < 0 || idx >= stageSections.length) return;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      currentStage = idx;
+      stageSections.forEach((s, i) => s.classList.toggle('hidden', i !== currentStage));
+      document.getElementById('stageTitleHeader').textContent = STAGES[currentStage];
+      document.getElementById('stageCounter').textContent = `${String(currentStage + 1).padStart(2, '0')} / ${String(stageSections.length).padStart(2, '0')}`;
+      document.getElementById('stageProgress').style.width = `${((currentStage + 1) / stageSections.length) * 100}%`;
+      document.getElementById('btnPrev').disabled = currentStage === 0;
+      document.getElementById('btnNext').disabled = currentStage === stageSections.length - 1;
+      renderStagePills();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderStagePills() {
+      document.getElementById('stagePills').innerHTML = STAGES.map((_, i) => `
+        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+          i === currentStage ? 'bg-sky-500 text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
+        }">${String(i + 1).padStart(2, '0')}</button>
+      `).join('');
+    }
+
+    // Default: LIGHT mode; optional toggle to DARK mode
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    if (localStorage.getItem('provoDecemberPaceA1A2Theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      themeIcon.setAttribute('data-lucide', 'sun');
+    } else {
+      document.documentElement.classList.remove('dark');
+      themeIcon.setAttribute('data-lucide', 'moon');
+    }
+    themeBtn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('provoDecemberPaceA1A2Theme', dark ? 'dark' : 'light');
+      themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+      lucide.createIcons();
+    });
+
+    function mountPhoto(container, url, altText, fallbackTitle) {
+      container.innerHTML = `<img src="${url}" alt="${altText}" class="w-full h-full object-cover" loading="lazy" />`;
+      const img = container.querySelector('img');
+      if (img) {
+        img.addEventListener('error', () => {
+          container.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center bg-[#002B5C] text-white p-6 text-center">
+              <i data-lucide="coffee" class="w-8 h-8 text-sky-300 mb-2"></i>
+              <span class="text-xs font-extrabold uppercase tracking-widest">${fallbackTitle}</span>
+            </div>
+          `;
+          lucide.createIcons();
+        }, { once: true });
+      }
+    }
+
+    function pickVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      return (
+        voices.find(v => /sonia/i.test(v.name)) ||
+        voices.find(v => /en[-_]GB/i.test(v.lang)) ||
+        voices.find(v => /^en/i.test(v.lang)) ||
+        null
+      );
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice();
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang;
+      } else {
+        u.lang = 'en-GB';
+      }
+      u.rate = 0.9;
+      u.pitch = 1.02;
+      window.speechSynthesis.speak(u);
+    }
+
+    // ==================== 02: 10 CASUAL SPEAKING CARDS ====================
+    const DP_CARDS = [
+      {
+        tag: "Busy or Calm",
+        photo: PHOTOS.c1,
+        qA1: "Is December busy or quiet for you?",
+        followA1: "Do you work or study a lot in December?",
+        startersA1: ["• December is busy for me.", "• December is quiet and nice."],
+        qA2: "Does December usually feel busy or calm for you?",
+        followA2: "Which days of the week are the busiest?",
+        startersA2: ["• December is busy on Saturdays, but calm on Sundays.", "• I have lots of work in December, so I need quiet evenings."]
+      },
+      {
+        tag: "Tired or Happy",
+        photo: PHOTOS.c2,
+        qA1: "Do you feel tired after many plans?",
+        followA1: "What do you do when you are tired?",
+        startersA1: ["• Yes, I feel tired after two parties.", "• When I'm tired, I sleep or watch TV."],
+        qA2: "Do you feel tired when you have too many plans in one week?",
+        followA2: "What helps you feel better when you're tired?",
+        startersA2: ["• Yes, I get tired when I go out every night.", "• A quiet evening at home helps me rest."]
+      },
+      {
+        tag: "Crowded Streets",
+        photo: PHOTOS.c3,
+        qA1: "Do you like busy shops in December?",
+        followA1: "Do you like winter lights?",
+        startersA1: ["• I like lights, but I don't like crowds.", "• I go to the shops in the morning."],
+        qA2: "Do you like crowded shopping streets in December, or do you prefer quiet places?",
+        followA2: "When do you like looking at Christmas lights?",
+        startersA2: ["• I like looking at the lights, but big crowds are stressful.", "• I usually walk in the town center early in the evening."]
+      },
+      {
+        tag: "At Home",
+        photo: PHOTOS.c4,
+        qA1: "What do you do at home on a cold night?",
+        followA1: "Do you drink tea or hot chocolate?",
+        startersA1: ["• I drink tea and read a book.", "• I stay warm at home with my family."],
+        qA2: "What do you usually do at home when it gets dark early in winter?",
+        followA2: "Do you prefer a film, music, or a good book?",
+        startersA2: ["• When it gets dark early, I make hot tea and watch a film.", "• I love staying warm at home and listening to music."]
+      },
+      {
+        tag: "Saying No",
+        photo: PHOTOS.c5,
+        qA1: "Do you say 'no' when you are tired?",
+        followA1: "What do you say to a friend?",
+        startersA1: ["• Sometimes I say 'no, I'm tired today.'", "• I say 'see you next week!'"],
+        qA2: "Is it easy for you to say 'no' to a plan when you feel tired?",
+        followA2: "How do you say 'no' politely to a friend?",
+        startersA2: ["• I usually say, 'Sorry, I'm really tired tonight. Can we meet next week?'", "• It's sometimes difficult, but I try to be honest."]
+      },
+      {
+        tag: "Winter Walks",
+        photo: PHOTOS.c6,
+        qA1: "Do you like walking in winter?",
+        followA1: "Where do you walk?",
+        startersA1: ["• Yes, I like a slow walk in the park.", "• I wear a warm coat and a scarf."],
+        qA2: "Do you enjoy a quiet walk outside in December?",
+        followA2: "Do you walk alone or with someone?",
+        startersA2: ["• Yes, a slow walk in the morning feels very calm.", "• I sometimes walk with a friend and talk."]
+      },
+      {
+        tag: "Small or Big",
+        photo: PHOTOS.c7,
+        qA1: "Do you like small groups or big parties?",
+        followA1: "Why do you like them?",
+        startersA1: ["• I like small groups with two or three friends.", "• Big parties are too loud for me."],
+        qA2: "Do you prefer a small dinner with two or three friends or a big party?",
+        followA2: "Why do you prefer that?",
+        startersA2: ["• I prefer a small group because it's easy to talk.", "• Big parties are fun sometimes, but a small plan is more relaxing."]
+      },
+      {
+        tag: "Simple Days",
+        photo: PHOTOS.c8,
+        qA1: "Is a simple day good in December?",
+        followA1: "What is a simple day for you?",
+        startersA1: ["• Yes! A simple day is very nice.", "• Good food and quiet time at home."],
+        qA2: "Do you think a simple, calm December is better than a very busy one?",
+        followA2: "Why or why not?",
+        startersA2: ["• I think a simple December is better because there is less stress.", "• A mix of a few fun plans and quiet days is great."]
+      },
+      {
+        tag: "Work & School",
+        photo: PHOTOS.c9,
+        qA1: "Are work or classes busy before the holidays?",
+        followA1: "Are you happy when holidays start?",
+        startersA1: ["• Yes, we have lots of work before the break.", "• Yes, I am very happy when holidays start!"],
+        qA2: "Is your work or study schedule busy before the winter holidays?",
+        followA2: "How do you feel on the last day before a break?",
+        startersA2: ["• The last week is busy, because we finish tasks before the break.", "• On the last day, I feel happy and relaxed."]
+      },
+      {
+        tag: "New Year",
+        photo: PHOTOS.c10,
+        qA1: "What do you do on New Year's Eve?",
+        followA1: "Do you go to bed early or late?",
+        startersA1: ["• I have a nice dinner with family.", "• Sometimes I go to bed early."],
+        qA2: "What do you usually do on New Year's Eve and New Year's Day?",
+        followA2: "Do you prefer a quiet night or a party?",
+        startersA2: ["• I usually have a quiet night and rest on January 1st.", "• We have a simple dinner at home with people I like."]
+      }
+    ];
+    let dpIdx = 0;
+
+    window.setDpView = (mode) => {
+      document.getElementById('dpSingleWrap').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('dpAllGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnDpSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnDpAll').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderDpCards();
+    };
+
+    function renderDpCards() {
+      dpIdx = ((dpIdx % DP_CARDS.length) + DP_CARDS.length) % DP_CARDS.length;
+      const c = DP_CARDS[dpIdx];
+      const q = currentLevel === 'A1' ? c.qA1 : c.qA2;
+      const follow = currentLevel === 'A1' ? c.followA1 : c.followA2;
+      const starters = currentLevel === 'A1' ? c.startersA1 : c.startersA2;
+
+      document.getElementById('dpBadge').textContent = `CARD ${dpIdx + 1} / ${DP_CARDS.length}`;
+      document.getElementById('dpTag').textContent = c.tag;
+      document.getElementById('dpQuestion').textContent = q;
+      document.getElementById('dpFollow').textContent = follow;
+      document.getElementById('dpStarters').innerHTML = starters.map(s => `<div>${s}</div>`).join('');
+      document.getElementById('dpStarters').classList.add('hidden');
+      mountPhoto(document.getElementById('dpPhotoBox'), c.photo, c.tag, c.tag);
+
+      document.getElementById('dpDots').innerHTML = DP_CARDS.map((_, i) => `
+        <button type="button" onclick="dpIdx=${i}; renderDpCards();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
+          i === dpIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'
+        }">${i + 1}</button>
+      `).join('');
+
+      document.getElementById('dpAllGrid').innerHTML = DP_CARDS.map((item, i) => {
+        const iq = currentLevel === 'A1' ? item.qA1 : item.qA2;
+        const ifollow = currentLevel === 'A1' ? item.followA1 : item.followA2;
+        const istarters = currentLevel === 'A1' ? item.startersA1 : item.startersA2;
+        return `
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+            <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
+            <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">C${i + 1} · ${item.tag}</span>
+                  <button type="button" onclick="speakText('${(iq + ' ' + ifollow).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                </div>
+                <h4 class="text-sm font-extrabold text-[#002B5C] dark:text-white">${iq}</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${ifollow}</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-[11px] space-y-0.5">
+                ${istarters.map(s => `<div>${s}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+    window.stepDp = (d) => { dpIdx += d; renderDpCards(); };
+    window.speakDpQ = () => {
+      const c = DP_CARDS[dpIdx];
+      speakText(currentLevel === 'A1' ? `${c.qA1} ${c.followA1}` : `${c.qA2} ${c.followA2}`);
+    };
+
+    // Voice Recorder + Instant AI Speaking Check + Local Save
+    const dpNameEl = document.getElementById('dpStudentName');
+    dpNameEl.value = localStorage.getItem('provoStudentName') || '';
+    dpNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', dpNameEl.value.trim()));
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioBlob = null;
+    let audioMime = 'audio/webm';
+    let recTimerId = null;
+    let recSeconds = 0;
+
+    function showAudioCard(html) {
+      const box = document.getElementById('audioFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    document.getElementById('btnRecord').addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return showAudioCard(buildStructuredFeedbackCard({
+          title: 'Speaking Check',
+          level: currentLevel,
+          feedback: 'Microphone recording is not supported in this browser.'
+        }));
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        audioBlob = null;
+        mediaRecorder = new MediaRecorder(stream);
+        audioMime = mediaRecorder.mimeType || 'audio/webm';
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          audioBlob = new Blob(audioChunks, { type: audioMime });
+          const preview = document.getElementById('audioPreview');
+          preview.src = URL.createObjectURL(audioBlob);
+          preview.classList.remove('hidden');
+          document.getElementById('btnCheckAudio').disabled = false;
+          document.getElementById('btnDownloadAudio').disabled = false;
+          document.getElementById('btnClearAudio').disabled = false;
+          showAudioCard(buildStructuredFeedbackCard({
+            title: 'Speaking Check',
+            level: currentLevel,
+            feedback: 'Audio recorded. Click Check AI for instant feedback or Save to download it.'
+          }));
+        };
+
+        mediaRecorder.start();
+        recSeconds = 0;
+        document.getElementById('recTimer').textContent = '00:00';
+        document.getElementById('btnRecord').disabled = true;
+        document.getElementById('btnStop').disabled = false;
+        document.getElementById('btnCheckAudio').disabled = true;
+        document.getElementById('audioFeedbackBox').classList.add('hidden');
+
+        recTimerId = setInterval(() => {
+          recSeconds++;
+          document.getElementById('recTimer').textContent = fmtClock(recSeconds);
+        }, 1000);
+      } catch (err) {
+        showAudioCard(buildStructuredFeedbackCard({
+          title: 'Speaking Check',
+          level: currentLevel,
+          feedback: 'Please allow microphone access to record your answer.'
+        }));
+      }
+    });
+
+    document.getElementById('btnStop').addEventListener('click', () => {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      clearInterval(recTimerId);
+      document.getElementById('btnRecord').disabled = false;
+      document.getElementById('btnStop').disabled = true;
+    });
+
+    document.getElementById('btnClearAudio').addEventListener('click', () => {
+      audioBlob = null;
+      audioChunks = [];
+      const preview = document.getElementById('audioPreview');
+      preview.src = '';
+      preview.classList.add('hidden');
+      document.getElementById('recTimer').textContent = '00:00';
+      document.getElementById('btnCheckAudio').disabled = true;
+      document.getElementById('btnDownloadAudio').disabled = true;
+      document.getElementById('btnClearAudio').disabled = true;
+      document.getElementById('audioFeedbackBox').classList.add('hidden');
+    });
+
+    document.getElementById('btnDownloadAudio').addEventListener('click', () => {
+      if (!audioBlob) return;
+      const student = (dpNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const ext = audioMime.includes('mp4') ? 'm4a' : audioMime.includes('ogg') ? 'ogg' : 'webm';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(audioBlob);
+      a.download = `PROVO-${currentLevel}-DecemberOwnPace-${student}-C${dpIdx + 1}.${ext}`;
+      a.click();
+    });
+
+    document.getElementById('btnCheckAudio').addEventListener('click', async () => {
+      if (!audioBlob) return;
+      const btn = document.getElementById('btnCheckAudio');
+      const lbl = document.getElementById('checkAudioLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const c = DP_CARDS[dpIdx];
+      const activeQ = currentLevel === 'A1' ? c.qA1 : c.qA2;
+      const activeStarter = (currentLevel === 'A1' ? c.startersA1[0] : c.startersA2[0]).replace(/^•\s*/, '');
+      const b64 = await blobToBase64(audioBlob);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'audio_check',
+              lesson: 'December at Your Own Pace: Quiet Winter vs. Busy Plans',
+              level: currentLevel,
+              prompt: `${c.tag}: ${activeQ}`,
+              durationSeconds: recSeconds,
+              mimeType: audioMime,
+              audioBase64: b64
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showAudioCard(buildStructuredFeedbackCard({
+              title: 'Speaking Check',
+              level: data.levelEstimate || currentLevel,
+              transcript: data.transcript || '',
+              feedback: data.feedback,
+              upgrade: data.upgrade || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check AI';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local summary
+        }
+      }
+
+      showAudioCard(buildStructuredFeedbackCard({
+        title: 'Speaking Check',
+        level: `${currentLevel} · Local`,
+        feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Try adding a reason with 'because' or a contrast with 'but'.`,
+        upgrade: activeStarter
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check AI';
+    });
+
+    // ==================== 03: 12 VOCABULARY CARDS (A1 / A2 ADAPTED) ====================
+    const DP_VOCAB = [
+      {
+        word: "quiet time",
+        pos: "noun phrase",
+        photo: PHOTOS.v1,
+        defA1: "Calm time alone or with one friend, with no loud noise.",
+        exA1: "I like quiet time in the evening.",
+        defA2: "Calm, peaceful time to rest and relax away from noise or rush.",
+        exA2: "I need some quiet time after a busy day at work."
+      },
+      {
+        word: "simple plan",
+        pos: "noun phrase",
+        photo: PHOTOS.v2,
+        defA1: "An easy, small plan—like dinner at home or a short walk.",
+        exA1: "Let's make a simple plan for Friday.",
+        defA2: "An easy, relaxed plan without big crowds or complicated steps.",
+        exA2: "A simple plan with two friends is nice in December."
+      },
+      {
+        word: "take a break",
+        pos: "verb phrase",
+        photo: PHOTOS.v3,
+        defA1: "Stop working or walking and rest for a short time.",
+        exA1: "Let's take a break and have tea.",
+        defA2: "Stop working or doing plans for a little while to rest.",
+        exA2: "I take a break for twenty minutes every afternoon."
+      },
+      {
+        word: "stay warm",
+        pos: "verb phrase",
+        photo: PHOTOS.v4,
+        defA1: "Keep your body not cold—with a coat, blanket, or hot drink.",
+        exA1: "Wear a warm coat to stay warm.",
+        defA2: "Keep comfortable and not cold during cold winter weather.",
+        exA2: "I stay warm at home with a blanket and hot soup."
+      },
+      {
+        word: "crowded streets",
+        pos: "noun phrase",
+        photo: PHOTOS.v5,
+        defA1: "Streets with lots and lots of people.",
+        exA1: "There are crowded streets in December.",
+        defA2: "Streets full of many people walking or shopping at the same time.",
+        exA2: "I don't usually go to crowded streets on Saturday afternoon."
+      },
+      {
+        word: "say no politely",
+        pos: "verb phrase",
+        photo: PHOTOS.v6,
+        defA1: "Say 'no' in a nice, kind way.",
+        exA1: "I say no politely when I am tired.",
+        defA2: "Refuse an invitation in a friendly, respectful way.",
+        exA2: "It's okay to say no politely when you have too many plans."
+      },
+      {
+        word: "a slow walk",
+        pos: "noun phrase",
+        photo: PHOTOS.v7,
+        defA1: "Walk not fast—take your time.",
+        exA1: "We go for a slow walk in the park.",
+        defA2: "A calm, unhurried walk where you don't rush.",
+        exA2: "I enjoy a slow walk in the morning when the air is fresh."
+      },
+      {
+        word: "early evening",
+        pos: "noun phrase",
+        photo: PHOTOS.v8,
+        defA1: "The first part of the evening, around five or six o'clock.",
+        exA1: "It gets dark in the early evening.",
+        defA2: "The time around 5:00 to 7:00 p.m., especially when it is already dark in winter.",
+        exA2: "In the early evening, I like to stay in and cook dinner."
+      },
+      {
+        word: "small group",
+        pos: "noun phrase",
+        photo: PHOTOS.v9,
+        defA1: "A group of two, three, or four people.",
+        exA1: "I like dinner with a small group.",
+        defA2: "A small number of people, making it easy to chat and relax.",
+        exA2: "I prefer a small group of friends instead of a big party."
+      },
+      {
+        word: "too much noise",
+        pos: "noun phrase",
+        photo: PHOTOS.v10,
+        defA1: "Very loud sounds that make you tired.",
+        exA1: "There is too much noise in that café.",
+        defA2: "Loud sounds or music that feel tiring or uncomfortable.",
+        exA2: "Some winter events have too much noise for me."
+      },
+      {
+        word: "feel calm",
+        pos: "verb phrase",
+        photo: PHOTOS.v11,
+        defA1: "Feel quiet, happy, and not stressed.",
+        exA1: "Music helps me feel calm.",
+        defA2: "Feel relaxed, peaceful, and not worried.",
+        exA2: "A quiet morning helps me feel calm before work."
+      },
+      {
+        word: "my own pace",
+        pos: "noun phrase",
+        photo: PHOTOS.v12,
+        defA1: "My own speed—not fast, not slow, just right for me.",
+        exA1: "I walk at my own pace.",
+        defA2: "Your own comfortable speed in daily life without rushing for others.",
+        exA2: "In December, I try to do things at my own pace."
+      }
+    ];
+    let dvIdx = 0;
+
+    window.setDvMode = (mode) => {
+      document.getElementById('dvSingleBox').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('dvGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnDvSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnDvGrid').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderDpVocab();
+    };
+
+    function renderDpVocab() {
+      dvIdx = ((dvIdx % DP_VOCAB.length) + DP_VOCAB.length) % DP_VOCAB.length;
+      const w = DP_VOCAB[dvIdx];
+      const def = currentLevel === 'A1' ? w.defA1 : w.defA2;
+      const ex = currentLevel === 'A1' ? w.exA1 : w.exA2;
+      const safeEx = ex.replace(/'/g, "\\'");
+
+      document.getElementById('dvSingleBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
+          <div id="dvPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">TERM ${dvIdx + 1} / ${DP_VOCAB.length}</span>
+                  <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${w.pos}</span>
+                </div>
+                <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
+                </button>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${w.word}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">${def}</p>
+              <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20">
+                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-sky-200">“${ex}”</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="dvIdx--; renderDpVocab();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+              <div class="flex flex-wrap gap-1">
+                ${DP_VOCAB.map((_, i) => `<button type="button" onclick="dvIdx=${i}; renderDpVocab();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === dvIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
+              </div>
+              <button type="button" onclick="dvIdx++; renderDpVocab();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      mountPhoto(document.getElementById('dvPhotoBox'), w.photo, w.word, w.word.toUpperCase());
+
+      document.getElementById('dvGridBox').innerHTML = DP_VOCAB.map(item => {
+        const idef = currentLevel === 'A1' ? item.defA1 : item.defA2;
+        const iex = currentLevel === 'A1' ? item.exA1 : item.exA2;
+        return `
+          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+            <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
+                  <button type="button" onclick="speakText('${iex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#081526] text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                </div>
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300">${item.pos}</span>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${idef}</p>
+              </div>
+              <p class="text-xs italic text-[#002B5C] dark:text-sky-200 border-t border-slate-100 dark:border-sky-400/15 pt-2">“${iex}”</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== 04: READING & COMPREHENSION (A1 / A2 ADAPTED) ====================
+    const READING_CONTENT = {
+      A1: {
+        paragraphs: [
+          "In December, the city has many lights and shops. Many people walk fast and have busy plans. Laura likes the lights, but she does not like <strong>crowded streets</strong>.",
+          "<strong>When it gets dark early</strong>, Laura goes home and makes hot tea. She likes <strong>quiet time</strong> with a book or a film.",
+          "On Sunday morning, she goes for <strong>a slow walk</strong> in the park with one friend. She feels calm and happy at <strong>her own pace</strong>."
+        ],
+        qs: [
+          { q: "1. What does Laura not like in December?", opts: ["Crowded streets", "Hot tea"], ans: 0 },
+          { q: "2. What does Laura do when it gets dark early?", opts: ["She goes home and makes hot tea", "She goes to a big party"], ans: 0 },
+          { q: "3. Who does Laura walk with on Sunday morning?", opts: ["One friend", "Twenty people"], ans: 0 },
+          { q: "4. How does Laura feel?", opts: ["Calm and happy", "Very angry"], ans: 0 }
+        ]
+      },
+      A2: {
+        paragraphs: [
+          "In December, many people have lots of dinners, shopping, and work before the holidays. Sam likes seeing friends, <strong>but</strong> too many plans make him tired.",
+          "He usually has one <strong>simple plan</strong> on the weekend, like a <strong>small group</strong> dinner or <strong>a slow walk</strong> in the park. <strong>When it gets dark early</strong>, he likes to <strong>stay warm</strong> at home and <strong>take a break</strong>.",
+          "When Sam is tired, he can <strong>say no politely</strong> to extra plans. Doing things at <strong>his own pace</strong> helps him <strong>feel calm</strong> in winter."
+        ],
+        qs: [
+          { q: "1. Why does Sam get tired in December?", opts: ["Because too many plans make him tired", "Because he never sees his friends"], ans: 0 },
+          { q: "2. What does Sam usually do on the weekend?", opts: ["He has one simple plan, like a small dinner or a slow walk", "He goes to big parties every night"], ans: 0 },
+          { q: "3. What does Sam do when he is tired?", opts: ["He says no politely to extra plans", "He works until midnight"], ans: 0 },
+          { q: "4. How does moving at his own pace help Sam?", opts: ["It helps him feel calm in winter", "It makes him late for work"], ans: 0 }
+        ]
+      }
+    };
+
+    function renderReadingStage() {
+      const data = READING_CONTENT[currentLevel];
+      document.getElementById('dpReadingBody').innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('readingQuizBox').innerHTML = data.qs.map((item, qi) => `
+        <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
+          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+          <div class="grid grid-cols-1 gap-1.5">
+            ${item.opts.map((op, oi) => `
+              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/20 hover:border-sky-400 text-xs font-semibold transition">${op}</button>
+            `).join('')}
+          </div>
+          <div id="rqFb${qi}" class="hidden text-xs font-extrabold"></div>
+        </div>
+      `).join('');
+    }
+
+    window.checkReadQ = (qi, oi) => {
+      const fb = document.getElementById(`rqFb${qi}`);
+      fb.classList.remove('hidden');
+      if (oi === READING_CONTENT[currentLevel].qs[qi].ans) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
+        fb.textContent = '✓ Spot on!';
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 dark:text-rose-400';
+        fb.textContent = '✗ Read the story again and check.';
+      }
+    };
+
+    window.speakReadingText = () => speakText(document.getElementById('dpReadingBody').innerText);
+
+    // ==================== 05: VISUAL GRAMMAR BUILDER + CARD-BY-CARD DRILLS (A1 / A2) ====================
+    const DP_VISUAL_RULES = [
+      {
+        tab: "but (contrast)",
+        lbl1: "IDEA 1", box1: "I like lights,",
+        lbl2: "CONNECTOR", box2: "but",
+        lbl3: "IDEA 2", box3: "I hate crowds",
+        lbl4: "SEASON", box4: "in winter",
+        ex: "“I like lights, but I hate crowds in winter.”",
+        note: "Use 'but' to connect two different or opposite ideas in one sentence."
+      },
+      {
+        tab: "because (reason)",
+        lbl1: "ACTION", box1: "I stay home",
+        lbl2: "CONNECTOR", box2: "because",
+        lbl3: "REASON", box3: "I am tired",
+        lbl4: "TIME", box4: "tonight",
+        ex: "“I stay home because I am tired tonight.”",
+        note: "Use 'because' before a reason to answer 'Why?'."
+      },
+      {
+        tab: "when it gets dark early",
+        lbl1: "TIME PHRASE", box1: "When it gets",
+        lbl2: "CONDITION", box2: "dark early,",
+        lbl3: "HABIT", box3: "I make tea",
+        lbl4: "PLACE", box4: "at home",
+        ex: "“When it gets dark early, I make tea at home.”",
+        note: "Use 'when it gets dark early' to talk about what happens at the start of winter evenings."
+      },
+      {
+        tab: "usually / don't usually",
+        lbl1: "SUBJECT", box1: "I",
+        lbl2: "FREQUENCY", box2: "don't usually",
+        lbl3: "VERB", box3: "go out late",
+        lbl4: "DAY", box4: "on weekdays",
+        ex: "“I don't usually go out late on weekdays.”",
+        note: "Use 'usually' or 'don't usually' before the main verb for normal routines."
+      }
+    ];
+    let dpRuleIdx = 0;
+
+    function renderDpVisualGrammar() {
+      const r = DP_VISUAL_RULES[dpRuleIdx];
+      document.getElementById('dpRuleTabs').innerHTML = DP_VISUAL_RULES.map((item, i) => `
+        <button type="button" onclick="dpRuleIdx=${i}; renderDpVisualGrammar();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          i === dpRuleIdx ? 'bg-sky-600 text-white' : 'bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20'
+        }">${item.tab}</button>
+      `).join('');
+
+      document.getElementById('dpSvgLbl1').textContent = r.lbl1;
+      document.getElementById('dpSvgBox1').textContent = r.box1;
+      document.getElementById('dpSvgLbl2').textContent = r.lbl2;
+      document.getElementById('dpSvgBox2').textContent = r.box2;
+      document.getElementById('dpSvgLbl3').textContent = r.lbl3;
+      document.getElementById('dpSvgBox3').textContent = r.box3;
+      document.getElementById('dpSvgLbl4').textContent = r.lbl4;
+      document.getElementById('dpSvgBox4').textContent = r.box4;
+      document.getElementById('dpExampleLine').textContent = r.ex;
+      document.getElementById('dpRuleNote').textContent = r.note;
+    }
+    window.speakDpRuleExample = () => speakText(DP_VISUAL_RULES[dpRuleIdx].ex.replace(/[“”]/g, ''));
+
+    // Card-by-card Grammar Practice (8 cards · A1/A2)
+    const GRAM_CARDS = [
+      { tag: "but vs. because", prompt: "I like Christmas music, ________ I don't like loud shops.", opts: ["but", "because"], ans: 0, why: "'But' joins two different ideas: liking music and not liking loud shops." },
+      { tag: "because (reason)", prompt: "I am staying home tonight ________ I am very tired.", opts: ["because", "but"], ans: 0, why: "'Because' gives the reason why you are staying home." },
+      { tag: "when it gets dark early", prompt: "________ it gets dark early, I light a candle and read.", opts: ["When", "But"], ans: 0, why: "Use 'When' to talk about a time or moment: 'When it gets dark early...'." },
+      { tag: "don't usually", prompt: "I ________ go to big parties on Sunday nights.", opts: ["don't usually", "no usually"], ans: 0, why: "In English, use 'don't usually + verb' for negative habits." },
+      { tag: "but (contrast)", prompt: "The train is slow, ________ it is warm and quiet.", opts: ["but", "because"], ans: 0, why: "'But' shows a contrast between 'slow' and 'warm and quiet'." },
+      { tag: "because (reason)", prompt: "We go for a walk in the morning ________ it is sunny then.", opts: ["because", "but"], ans: 0, why: "'Because' explains the reason for walking in the morning." },
+      { tag: "usually + verb", prompt: "She ________ has hot chocolate after a cold walk.", opts: ["usually", "usually is"], ans: 0, why: "Put 'usually' directly before the main verb 'has'." },
+      { tag: "when + clause", prompt: "I make soup ________ I feel cold in winter.", opts: ["when", "but"], ans: 0, why: "'When' connects the action ('I make soup') with the time/situation ('I feel cold')." }
+    ];
+    let gramIdx = 0;
+    const gramSolved = {};
+
+    function renderGramCard() {
+      gramIdx = ((gramIdx % GRAM_CARDS.length) + GRAM_CARDS.length) % GRAM_CARDS.length;
+      const g = GRAM_CARDS[gramIdx];
+      document.getElementById('gramCardBadge').textContent = `CARD ${gramIdx + 1} / ${GRAM_CARDS.length}`;
+      document.getElementById('gramCardTag').textContent = g.tag;
+      document.getElementById('gramCardPrompt').textContent = g.prompt;
+      document.getElementById('gramScorePill').textContent = `SOLVED: ${Object.keys(gramSolved).length} / ${GRAM_CARDS.length}`;
+
+      const fb = document.getElementById('gramCardFb');
+      fb.classList.add('hidden');
+
+      document.getElementById('gramCardOpts').innerHTML = g.opts.map((op, oi) => `
+        <button type="button" onclick="pickGramCard(${oi})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-sky-500/20 hover:border-sky-400 text-sm font-extrabold transition">${op}</button>
+      `).join('');
+
+      document.getElementById('gramCardDots').innerHTML = GRAM_CARDS.map((_, i) => `
+        <button type="button" onclick="gramIdx=${i}; renderGramCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${
+          i === gramIdx
+            ? 'bg-[#002B5C] text-white'
+            : gramSolved[i]
+              ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+              : 'bg-slate-100 dark:bg-[#081526]'
+        }">${i + 1}</button>
+      `).join('');
+    }
+
+    window.pickGramCard = (oi) => {
+      const g = GRAM_CARDS[gramIdx];
+      const fb = document.getElementById('gramCardFb');
+      fb.classList.remove('hidden');
+      if (oi === g.ans) {
+        gramSolved[gramIdx] = true;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.textContent = `✓ Great! — ${g.why}`;
+      } else {
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.textContent = `✗ Try again — ${g.why}`;
+      }
+      document.getElementById('gramScorePill').textContent = `SOLVED: ${Object.keys(gramSolved).length} / ${GRAM_CARDS.length}`;
+    };
+    window.stepGramCard = (d) => { gramIdx += d; renderGramCard(); };
+
+    // ==================== 06: VISUAL CHALLENGE — "PACE DECODER" (8 ROUNDS · A1/A2) ====================
+    const DP_ROUNDS = [
+      { prompt: "You have three dinners in one week and feel very tired. What do you need?", opts: ["Quiet time", "Crowded streets"], ans: 0, why: "Quiet time helps you rest when you have many plans.", photo: PHOTOS.v1, tag: "REST & QUIET" },
+      { prompt: "Instead of a big party, you meet one friend for coffee. That is a...", opts: ["simple plan", "too much noise"], ans: 0, why: "A simple plan is easy and relaxed.", photo: PHOTOS.v2, tag: "EASY PLANS" },
+      { prompt: "You sit down for 15 minutes and drink tea during a busy day. You...", opts: ["take a break", "crowded streets"], ans: 0, why: "'Take a break' means stop and rest for a short time.", photo: PHOTOS.v3, tag: "DAILY ROUTINE" },
+      { prompt: "It is cold outside, so you put on a warm sweater and make hot soup to...", opts: ["stay warm", "too much noise"], ans: 0, why: "'Stay warm' means keep comfortable and not cold.", photo: PHOTOS.v4, tag: "WINTER COMFORT" },
+      { prompt: "Everyone is shopping at the same time and the street is full of people. Those are...", opts: ["crowded streets", "a slow walk"], ans: 0, why: "Crowded streets have lots of people around.", photo: PHOTOS.v5, tag: "CITY STREETS" },
+      { prompt: "A friend asks you out, and you say 'No thanks, I'm tired today' in a kind way. You...", opts: ["say no politely", "too much noise"], ans: 0, why: "'Say no politely' means say no in a nice, friendly way.", photo: PHOTOS.v6, tag: "POLITE ANSWERS" },
+      { prompt: "You walk slowly in the park and look at the trees without rushing. That is...", opts: ["a slow walk", "crowded streets"], ans: 0, why: "A slow walk is calm and not fast.", photo: PHOTOS.v7, tag: "WINTER WALKS" },
+      { prompt: "You do things at your speed—not too fast, not stressed. You move at...", opts: ["your own pace", "too much noise"], ans: 0, why: "'Your own pace' means your own comfortable speed.", photo: PHOTOS.v12, tag: "OWN SPEED" }
+    ];
+    let dpRoundIdx = 0;
+    let dpScore = 0;
+    let dpDone = false;
+
+    function renderDpRound() {
+      const idx = dpRoundIdx % DP_ROUNDS.length;
+      const r = DP_ROUNDS[idx];
+      dpDone = false;
+      document.getElementById('dpRoundBadge').textContent = `ROUND ${idx + 1} / ${DP_ROUNDS.length}`;
+      document.getElementById('dpRoundTag').textContent = r.tag;
+      document.getElementById('dpPrompt').textContent = r.prompt;
+      document.getElementById('dpFeedback').classList.add('hidden');
+      mountPhoto(document.getElementById('dpGamePhotoBox'), r.photo, r.tag, r.tag);
+      document.getElementById('dpOptions').innerHTML = r.opts.map((op, i) => `
+        <button type="button" onclick="pickDpOpt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-sky-500/20 hover:border-sky-400 text-sm font-extrabold transition">${op}</button>
+      `).join('');
+    }
+
+    window.pickDpOpt = (picked) => {
+      if (dpDone) return;
+      dpDone = true;
+      const r = DP_ROUNDS[dpRoundIdx % DP_ROUNDS.length];
+      const fb = document.getElementById('dpFeedback');
+      fb.classList.remove('hidden');
+      if (picked === r.ans) {
+        dpScore++;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.textContent = `✓ Good job! (+1 pt) — ${r.why}`;
+      } else {
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.textContent = `✗ Not quite — ${r.why}`;
+      }
+      document.getElementById('dpScoreBadge').textContent = `SCORE: ${dpScore} / ${DP_ROUNDS.length}`;
+    };
+    window.nextDpRound = () => { dpRoundIdx++; renderDpRound(); };
+    window.resetDpGame = () => {
+      dpRoundIdx = 0;
+      dpScore = 0;
+      document.getElementById('dpScoreBadge').textContent = `SCORE: 0 / ${DP_ROUNDS.length}`;
+      renderDpRound();
+    };
+
+    // ==================== 07: DECEMBER RSVP SWIPER (A1 / A2 ADAPTED) ====================
+    const RSVP_PLANS = [
+      {
+        id: 1,
+        title: "Christmas Lights Walk",
+        when: "Friday · 6:00 PM · Town Street",
+        vibe: "Lights & Winter",
+        paceNote: "Easy or Busy",
+        photo: PHOTOS.c3,
+        descA1: "Walk and see the Christmas lights with a friend.",
+        descA2: "Walk down the street to see the Christmas lights and have a hot drink.",
+        joinA1: "I want to go because I like Christmas lights.",
+        passA1: "No thanks, I want to stay warm at home.",
+        joinA2: "I'd like to go because the lights look nice, but I don't want to stay late.",
+        passA2: "I'm going to pass because the street is usually too busy for me."
+      },
+      {
+        id: 2,
+        title: "Big Work Party",
+        when: "Thursday · 9:00 PM · City Bar",
+        vibe: "Loud & Late",
+        paceNote: "Late Night",
+        photo: PHOTOS.c9,
+        descA1: "A big, loud party with thirty people late at night.",
+        descA2: "A big, noisy party with many people on a Thursday night.",
+        joinA1: "I want to go because it is fun with friends.",
+        passA1: "No thanks, it is too late and too loud.",
+        joinA2: "I can go for one hour, but I don't usually stay out late on Thursdays.",
+        passA2: "I'll say no politely because I have work on Friday morning."
+      },
+      {
+        id: 3,
+        title: "Tea & Board Games at Home",
+        when: "Saturday · 7:00 PM · Friend's House",
+        vibe: "Calm & Cozy",
+        paceNote: "Small Group",
+        photo: PHOTOS.c4,
+        descA1: "Drink hot tea and play games with two friends.",
+        descA2: "Have a simple dinner, hot tea, and board games with two or three friends.",
+        joinA1: "Yes! I like quiet time with two friends.",
+        passA1: "Not today, I want to sleep early.",
+        joinA2: "Count me in! I like a small group and a simple plan at home.",
+        passA2: "It sounds nice, but I'm really tired this week and need quiet time alone."
+      },
+      {
+        id: 4,
+        title: "Small Gift Game",
+        when: "Wednesday · 1:00 PM · Lunch Break",
+        vibe: "Quick & Fun",
+        paceNote: "Short Plan",
+        photo: PHOTOS.v5,
+        descA1: "A small €10 gift game at lunchtime.",
+        descA2: "A quick €10 gift game with friends during lunch.",
+        joinA1: "Yes, a small gift is fun!",
+        passA1: "No thanks, I don't want to buy a gift.",
+        joinA2: "I'd like to join because it's short and fun at lunchtime.",
+        passA2: "I'm going to pass because I don't have time to shop this week."
+      },
+      {
+        id: 5,
+        title: "Sunday Park Walk",
+        when: "Sunday · 10:30 AM · Green Park",
+        vibe: "Fresh Air",
+        paceNote: "Slow Walk",
+        photo: PHOTOS.c6,
+        descA1: "Go for a slow walk in the park in the morning.",
+        descA2: "Go for a slow walk in the park when the morning sun is out.",
+        joinA1: "Yes! A slow walk in the park is nice.",
+        passA1: "No thanks, I stay in bed on Sunday.",
+        joinA2: "Count me in because a slow walk helps me feel calm.",
+        passA2: "I prefer to stay warm at home on cold Sunday mornings."
+      },
+      {
+        id: 6,
+        title: "Busy Market Square",
+        when: "Saturday · 5:00 PM · Main Square",
+        vibe: "Lots of People",
+        paceNote: "Crowded",
+        photo: PHOTOS.v1,
+        descA1: "Visit a busy market with lots of people and music.",
+        descA2: "Visit a busy market with many shops, loud music, and crowded streets.",
+        joinA1: "I want to go and see the market.",
+        passA1: "No thanks, there are too many people.",
+        joinA2: "I can go for thirty minutes, but there is often too much noise there.",
+        passA2: "I'm going to pass because I don't like crowded streets."
+      },
+      {
+        id: 7,
+        title: "Quiet New Year Dinner",
+        when: "Dec 31 · 8:30 PM · Home",
+        vibe: "Relaxed",
+        paceNote: "Own Pace",
+        photo: PHOTOS.c10,
+        descA1: "Have a nice dinner at home with family.",
+        descA2: "Have a calm dinner at home at your own pace for New Year.",
+        joinA1: "Yes! Dinner at home is very nice.",
+        passA1: "No, I want to go out with friends.",
+        joinA2: "I'd love that because a calm dinner at home feels very relaxing.",
+        passA2: "I usually go out with friends on New Year's Eve, so I'll pass."
+      },
+      {
+        id: 8,
+        title: "Coffee in January",
+        when: "January 10 · 11:00 AM · Café",
+        vibe: "Easy & Calm",
+        paceNote: "After Rush",
+        photo: PHOTOS.c2,
+        descA1: "Meet for coffee in January when things are calm.",
+        descA2: "Meet for coffee in January when December is finished and days are calm.",
+        joinA1: "Yes! Coffee in January is good.",
+        passA1: "No, I want to meet this week.",
+        joinA2: "Yes! Meeting in January is great because December is very busy.",
+        passA2: "I like coffee in January, but I also want to see them in December."
+      }
+    ];
+
+    let rsvpHistory = [];
+    let currentRsvpSample = "I want to go because it is a simple plan.";
+
+    function getRemainingRsvpPlans() {
+      const doneIds = new Set(rsvpHistory.map(h => h.id));
+      return RSVP_PLANS.filter(p => !doneIds.has(p.id));
+    }
+
+    function renderRsvpDeck() {
+      const remaining = getRemainingRsvpPlans();
+      const viewport = document.getElementById('rsvpDeckViewport');
+      const controls = document.getElementById('rsvpControls');
+      const undoBtn = document.getElementById('btnRsvpUndo');
+
+      undoBtn.disabled = rsvpHistory.length === 0;
+      document.getElementById('rsvpProgressPill').textContent = `${rsvpHistory.length} / ${RSVP_PLANS.length}`;
+
+      const accepted = rsvpHistory.filter(h => h.decision === 'join');
+      const passed = rsvpHistory.filter(h => h.decision === 'pass');
+      document.getElementById('rsvpBalanceTag').textContent = `${accepted.length} Accepted · ${passed.length} Passed`;
+
+      document.getElementById('rsvpAcceptedList').innerHTML = accepted.length
+        ? accepted.map(a => `<li class="font-semibold">• ${a.title}</li>`).join('')
+        : '<li class="text-slate-400 italic">None yet</li>';
+
+      document.getElementById('rsvpPassedList').innerHTML = passed.length
+        ? passed.map(p => `<li class="font-semibold">• ${p.title}</li>`).join('')
+        : '<li class="text-slate-400 italic">None yet</li>';
+
+      if (!remaining.length) {
+        controls.classList.add('hidden');
+        viewport.innerHTML = `
+          <div class="w-full rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 p-8 text-center space-y-4 shadow-xl">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-300 mx-auto">
+              <i data-lucide="calendar-check" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-[#002B5C] dark:text-white">All 8 Plans Answered!</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+              You accepted <strong>${accepted.length}</strong> ${accepted.length === 1 ? 'plan' : 'plans'} and passed on <strong>${passed.length}</strong>. Say your favorite plan out loud!
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="resetRsvpDeck()" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+                Swipe Again
+              </button>
+              <button type="button" onclick="goStage(7)" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
+                Write About Your December →
+              </button>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      controls.classList.remove('hidden');
+      const top = remaining[0];
+      const next = remaining[1];
+      const desc = currentLevel === 'A1' ? top.descA1 : top.descA2;
+
+      viewport.innerHTML = `
+        ${next ? `
+          <div class="absolute inset-x-4 top-3 bottom-0 rounded-3xl bg-white/70 dark:bg-[#0C1E33]/70 border border-sky-500/15 scale-[0.96] pointer-events-none"></div>
+        ` : ''}
+        <div
+          id="activeRsvpCard"
+          class="rsvp-card relative w-full rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/30 shadow-xl cursor-grab"
+        >
+          <div class="relative h-56 sm:h-64 bg-[#091726] overflow-hidden">
+            <img src="${top.photo}" alt="${top.title}" class="w-full h-full object-cover pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/20 to-transparent"></div>
+
+            <!-- Swipe Stamps -->
+            <div id="stampJoin" class="opacity-0 absolute top-5 left-5 px-4 py-1.5 rounded-xl border-4 border-emerald-400 text-emerald-300 font-extrabold text-xl tracking-widest -rotate-12 pointer-events-none">
+              COUNT ME IN
+            </div>
+            <div id="stampPass" class="opacity-0 absolute top-5 right-5 px-4 py-1.5 rounded-xl border-4 border-rose-500 text-rose-400 font-extrabold text-xl tracking-widest rotate-12 pointer-events-none">
+              PASS
+            </div>
+
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+              <span class="px-3 py-1 rounded-full bg-[#002B5C]/90 text-white text-[11px] font-extrabold">
+                PLAN ${rsvpHistory.length + 1} / ${RSVP_PLANS.length}
+              </span>
+              <span class="px-3 py-1 rounded-full bg-black/60 text-sky-200 text-[11px] font-bold">
+                ${top.paceNote}
+              </span>
+            </div>
+
+            <div class="absolute bottom-4 left-5 right-5 text-white pointer-events-none">
+              <div class="text-xs font-bold text-sky-300 uppercase tracking-wider">${top.when}</div>
+              <h3 class="text-xl sm:text-2xl font-extrabold leading-tight mt-0.5">${top.title}</h3>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${top.vibe}</span>
+              <span class="text-[11px] font-semibold text-slate-400">← Swipe left to Pass · Swipe right to Join →</span>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${desc}</p>
+          </div>
+        </div>
+      `;
+
+      attachRsvpDrag(document.getElementById('activeRsvpCard'));
+    }
+
+    function attachRsvpDrag(card) {
+      if (!card) return;
+      let startX = 0;
+      let currentX = 0;
+      let isDragging = false;
+      const stampJoin = document.getElementById('stampJoin');
+      const stampPass = document.getElementById('stampPass');
+
+      const onDown = (e) => {
+        isDragging = true;
+        startX = e.clientX ?? (e.touches && e.touches[0].clientX) ?? 0;
+        currentX = 0;
+        card.classList.add('dragging');
+      };
+
+      const onMove = (e) => {
+        if (!isDragging) return;
+        const x = e.clientX ?? (e.touches && e.touches[0].clientX) ?? startX;
+        currentX = x - startX;
+        const rotate = currentX * 0.05;
+        card.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
+
+        const ratio = Math.min(Math.abs(currentX) / 95, 1);
+        if (currentX > 12) {
+          stampJoin.style.opacity = ratio;
+          stampPass.style.opacity = 0;
+        } else if (currentX < -12) {
+          stampPass.style.opacity = ratio;
+          stampJoin.style.opacity = 0;
+        } else {
+          stampJoin.style.opacity = 0;
+          stampPass.style.opacity = 0;
+        }
+      };
+
+      const onUp = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        card.classList.remove('dragging');
+        if (currentX > 90) {
+          triggerRsvpSwipe('join');
+        } else if (currentX < -90) {
+          triggerRsvpSwipe('pass');
+        } else {
+          card.style.transform = '';
+          stampJoin.style.opacity = 0;
+          stampPass.style.opacity = 0;
+        }
+      };
+
+      card.addEventListener('pointerdown', onDown);
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp, { once: true });
+    }
+
+    window.triggerRsvpSwipe = (decision) => {
+      const remaining = getRemainingRsvpPlans();
+      if (!remaining.length) return;
+      const plan = remaining[0];
+      const card = document.getElementById('activeRsvpCard');
+      const stampJoin = document.getElementById('stampJoin');
+      const stampPass = document.getElementById('stampPass');
+
+      if (card) {
+        if (decision === 'join' && stampJoin) stampJoin.style.opacity = 1;
+        if (decision === 'pass' && stampPass) stampPass.style.opacity = 1;
+        card.style.transform = decision === 'join'
+          ? 'translateX(420px) rotate(18deg)'
+          : 'translateX(-420px) rotate(-18deg)';
+        card.style.opacity = '0';
+      }
+
+      const sampleLine = decision === 'join'
+        ? (currentLevel === 'A1' ? plan.joinA1 : plan.joinA2)
+        : (currentLevel === 'A1' ? plan.passA1 : plan.passA2);
+      currentRsvpSample = sampleLine;
+
+      document.getElementById('rsvpCoachPrompt').innerHTML = decision === 'join'
+        ? `You <span class="text-emerald-600 dark:text-emerald-400">ACCEPTED</span> “${plan.title}” — say why out loud!`
+        : `You <span class="text-rose-600 dark:text-rose-400">PASSED</span> on “${plan.title}” — say why out loud!`;
+
+      document.getElementById('rsvpCoachFrames').innerHTML = `
+        <div class="font-semibold text-[#002B5C] dark:text-sky-200">Example ${currentLevel} answer:</div>
+        <div class="italic">“${sampleLine}”</div>
+      `;
+
+      setTimeout(() => {
+        rsvpHistory.push({ id: plan.id, title: plan.title, decision });
+        renderRsvpDeck();
+      }, 220);
+    };
+
+    window.undoRsvpSwipe = () => {
+      if (!rsvpHistory.length) return;
+      rsvpHistory.pop();
+      renderRsvpDeck();
+    };
+
+    window.resetRsvpDeck = () => {
+      rsvpHistory = [];
+      currentRsvpSample = "I want to go because it is a simple plan.";
+      document.getElementById('rsvpCoachPrompt').textContent =
+        "Swipe right (♥) to join or left (✕) to pass on each December plan, then say one simple sentence out loud!";
+      document.getElementById('rsvpCoachFrames').innerHTML = `
+        <div><strong>• Join:</strong> “I want to go because...”</div>
+        <div><strong>• Pass:</strong> “No thanks, I'm tired because...”</div>
+      `;
+      renderRsvpDeck();
+    };
+
+    window.speakRsvpCoachSample = () => speakText(currentRsvpSample);
+
+    // ==================== 08: WRITING STUDIO — YOUR CALM DECEMBER (A1 / A2) ====================
+    const DP_WRITING_PROMPTS = [
+      {
+        title: "My Calm December Days",
+        guideA1: "Write 3–4 simple sentences about what you do in December when you want a calm day.",
+        guideA2: "Write 5–6 sentences about your December plans and rest. Use 'but' or 'because' and 'usually'."
+      },
+      {
+        title: "A Polite Message to a Friend",
+        guideA1: "Write 3–4 short sentences to a friend saying 'yes' to a quiet plan or 'no' because you are tired.",
+        guideA2: "Write a short, friendly message to a friend about meeting for a simple plan or quiet coffee."
+      },
+      {
+        title: "Cozy Things I Like in Winter",
+        guideA1: "Write 3–4 simple sentences about what you like doing at home when it is cold outside.",
+        guideA2: "Write 5–6 sentences about what you do when it gets dark early and how you stay warm and calm."
+      }
+    ];
+
+    function renderDpPromptCard() {
+      const idx = Number(document.getElementById('dpPromptSelect').value || 0);
+      const p = DP_WRITING_PROMPTS[idx];
+      const guide = currentLevel === 'A1' ? p.guideA1 : p.guideA2;
+      document.getElementById('dpPromptCard').innerHTML = `
+        <div class="text-xs font-extrabold uppercase text-sky-600 dark:text-sky-400">${p.title}</div>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${guide}</p>
+        <div class="pt-2 border-t border-sky-500/15 text-[11px] text-slate-500 dark:text-slate-400">
+          <strong>Helpful words:</strong> <em>quiet time, simple plan, take a break, stay warm, usually, but, because</em>
+        </div>
+      `;
+    }
+
+    const dpTa = document.getElementById('dpDraftTextarea');
+    if (localStorage.getItem('provoDecemberPaceA1A2Draft')) {
+      dpTa.value = localStorage.getItem('provoDecemberPaceA1A2Draft');
+    }
+
+    function updateDpWords() {
+      const txt = dpTa.value;
+      localStorage.setItem('provoDecemberPaceA1A2Draft', txt);
+      const w = countWords(txt);
+      document.getElementById('dpWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
+    }
+    dpTa.addEventListener('input', updateDpWords);
+
+    function showDpWriteCard(html) {
+      const box = document.getElementById('dpFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    window.checkDpDraftWithAi = async () => {
+      const body = dpTa.value.trim();
+      if (!body) {
+        return showDpWriteCard(buildStructuredFeedbackCard({
+          title: 'December Pace Writing Check',
+          level: currentLevel,
+          feedback: 'Write your sentences first before clicking Check Writing.'
+        }));
+      }
+
+      const btn = document.getElementById('btnCheckDpAi');
+      const lbl = document.getElementById('checkDpLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Checking...';
+
+      const idx = Number(document.getElementById('dpPromptSelect').value || 0);
+      const p = DP_WRITING_PROMPTS[idx];
+      const guide = currentLevel === 'A1' ? p.guideA1 : p.guideA2;
+      const w = countWords(body);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              mode: 'text_check',
+              lesson: 'December at Your Own Pace: Quiet Winter vs. Busy Plans',
+              level: currentLevel,
+              topic: `${p.title} (${w} words)`,
+              task: guide,
+              text: body
+            })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showDpWriteCard(buildStructuredFeedbackCard({
+              title: 'December Pace Writing Check',
+              level: data.levelEstimate || currentLevel,
+              feedback: data.feedback,
+              improved: data.improved || ''
+            }));
+            btn.disabled = false;
+            lbl.textContent = 'Check Writing';
+            return;
+          }
+        } catch (e) {
+          // Fall through to local summary
+        }
+      }
+
+      showDpWriteCard(buildStructuredFeedbackCard({
+        title: 'December Pace Writing Check',
+        level: `${currentLevel} · Local`,
+        feedback: `You wrote ${w} words for "${p.title}". Check your verbs and try using 'but', 'because', or 'usually'.`
+      }));
+      btn.disabled = false;
+      lbl.textContent = 'Check Writing';
+    };
+
+    window.copyDpText = async () => {
+      if (!dpTa.value.trim()) {
+        return showDpWriteCard(buildStructuredFeedbackCard({
+          title: 'December Pace Writing Check',
+          level: currentLevel,
+          feedback: 'Write something first before copying.'
+        }));
+      }
+      try {
+        await navigator.clipboard.writeText(dpTa.value.trim());
+        showDpWriteCard(buildStructuredFeedbackCard({
+          title: 'December Pace Writing Check',
+          level: currentLevel,
+          feedback: 'Text copied to clipboard.'
+        }));
+      } catch (e) {
+        showDpWriteCard(buildStructuredFeedbackCard({
+          title: 'December Pace Writing Check',
+          level: currentLevel,
+          feedback: 'Could not copy automatically.'
+        }));
+      }
+    };
+
+    window.downloadDpTxt = () => {
+      if (!dpTa.value.trim()) {
+        return showDpWriteCard(buildStructuredFeedbackCard({
+          title: 'December Pace Writing Check',
+          level: currentLevel,
+          feedback: 'Write something first before downloading.'
+        }));
+      }
+      const student = (dpNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const idx = Number(document.getElementById('dpPromptSelect').value || 0);
+      const p = DP_WRITING_PROMPTS[idx];
+      const w = countWords(dpTa.value);
+      const content = `PROVO · ${currentLevel} DECEMBER AT YOUR OWN PACE (${p.title})\nWords: ${w}\n\n${dpTa.value.trim()}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PROVO-${currentLevel}-DecemberOwnPace-${student}-W${idx + 1}-${w}w.txt`;
+      a.click();
+    };
+
+    // Init
+    goStage(0);
+    setDpView('single');
+    setDvMode('single');
+    setLevel(currentLevel);
+    updateDpWords();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

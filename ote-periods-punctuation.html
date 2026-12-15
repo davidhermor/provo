@@ -25,6 +25,15 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .stage-anim { animation: stageIn 0.24s ease-out forwards; }
+    .rsvp-card {
+      touch-action: pan-y;
+      user-select: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    .rsvp-card.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
   </style>
 </head>
 <body class="bg-[#F2F7FB] text-slate-900 dark:bg-[#061120] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
@@ -32,45 +41,61 @@
   <!-- Sticky Top Bar -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Fila 1 izquierda: Logo + Píldora del tema -->
+      <!-- Row 1 Left: Logo + Level Pill + Stage Title -->
       <div class="flex items-center gap-2.5 min-w-0 order-1">
-        <a href="index.html" class="flex items-center shrink-0" title="PROVO">
+        <a href="index.html" class="flex items-center shrink-0" title="PROVO Lab">
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
             class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
-            onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
+            onerror="this.style.display='none'; document.getElementById('provoFallbackSvg').classList.remove('hidden');"
           />
-          <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
+          <svg id="provoFallbackSvg" class="hidden h-7 sm:h-8 w-auto" viewBox="0 0 185 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PROVO Lab">
+            <text x="2" y="29" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">provo</text>
+            <rect x="86" y="7" width="54" height="27" rx="13.5" fill="#7DD3FC" fill-opacity="0.32" stroke="#38BDF8" stroke-width="1.8"/>
+            <text x="113" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" text-anchor="middle">lab</text>
+          </svg>
         </a>
-        <span id="headerLevelBadge" class="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/45 text-sky-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
+        <span id="headerLevelTag" class="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/45 text-sky-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
           OTE · B1
         </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-sky-200">
-          01 · EXAM BRIEFING
+          01 · BRIEFING
         </span>
       </div>
 
-      <!-- Fila 2 en móvil / Centro en escritorio: Números de los stages -->
+      <!-- Row 2 Mobile / Center Desktop: Stage Pills -->
       <div
         id="stagePills"
-        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
       ></div>
 
-      <!-- Fila 1 derecha: Selector B1/B2 + Tema + Portal -->
+      <!-- Row 1 Right: B1/B2 Level Selector + Theme + Portal -->
       <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
-        <div class="inline-flex rounded-xl p-0.5 bg-white/10 border border-sky-300/30 text-[11px] font-extrabold">
-          <button id="btnLevelB1" type="button" onclick="setLevel('B1')" class="px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 transition">B1</button>
-          <button id="btnLevelB2" type="button" onclick="setLevel('B2')" class="px-2.5 py-1 rounded-lg text-sky-100 hover:text-white transition">B2</button>
+        <div class="inline-flex items-center rounded-xl p-0.5 bg-[#061830] border border-sky-300/30" role="group" aria-label="Select CEFR level">
+          <button
+            id="btnLvlB1"
+            type="button"
+            onclick="setLevel('B1')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider bg-sky-400 text-slate-950 transition"
+          >B1</button>
+          <button
+            id="btnLvlB2"
+            type="button"
+            onclick="setLevel('B2')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition"
+          >B2</button>
         </div>
+
         <button
           id="themeBtn"
           type="button"
           class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
           title="Toggle Theme"
         >
-          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
+
         <a
           href="index.html"
           class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
@@ -88,51 +113,38 @@
   <!-- Main Content -->
   <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-1 flex flex-col justify-center">
 
-    <!-- ==================== 01: EXAM BRIEFING ==================== -->
+    <!-- ==================== 01: BRIEFING & WARM-UP ==================== -->
     <section data-stage="0" class="stage stage-anim">
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl">
         <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
           <img
-            src="https://images.pexels.com/photos/30530404/pexels-photo-30530404.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1050"
-            alt="Writing and editing punctuation carefully on a desk"
+            src="https://images.pexels.com/photos/29508770/pexels-photo-29508770.jpeg?auto=compress&cs=tinysrgb&w=1050"
+            alt="Cozy desk with coffee, notebook, and books"
             class="w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#061120]/90 via-[#061120]/25 to-transparent"></div>
           <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span class="text-xs font-bold tracking-widest text-sky-300 uppercase">PROVO · OTE Writing &amp; Editing Lab</span>
-            <p class="text-sm font-semibold text-slate-200">Periods · Indirect Questions · Quotes, Parentheses &amp; Spacing</p>
+            <span id="heroEyebrow" class="text-xs font-bold tracking-widest text-sky-300 uppercase">PROVO · OTE B1 Prep</span>
+            <p class="text-sm font-semibold text-slate-200">Curiosity &amp; Decisions · Period Grammar · Games &amp; Writing</p>
           </div>
         </div>
 
         <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
-          <span id="briefLevelPill" class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-700 dark:text-sky-300 text-xs font-bold tracking-wider">
-            <i data-lucide="file-check-2" class="w-4 h-4"></i>
-            <span>OTE PREP · B1 EDITION</span>
+          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-700 dark:text-sky-300 text-xs font-bold tracking-wider">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span id="heroBadgeText">OTE PREP · B1 EDITION</span>
           </span>
 
-          <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
-            Mastering <span class="text-sky-600 dark:text-sky-400">Periods</span> in OTE Writing
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
+            Periods &amp; Closings: <span class="text-sky-600 dark:text-sky-400">Clear Ideas, Clean Endings</span>
           </h1>
 
-          <p id="heroDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          <p id="heroIntroText" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
-            <div class="p-3 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20">
-              <div class="font-extrabold text-sky-600 dark:text-sky-400">ENDINGS</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">No Double Marks</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20">
-              <div class="font-extrabold text-sky-600 dark:text-sky-400">INDIRECT Qs</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Period, Not ?</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20">
-              <div class="font-extrabold text-sky-600 dark:text-sky-400">QUOTES &amp; ( )</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Inside vs. Outside</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20">
-              <div class="font-extrabold text-sky-600 dark:text-sky-400">SPACING</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Single Space Only</div>
-            </div>
+          <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Warm-Up Prompt</div>
+            <p id="heroWarmupQ" class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white"></p>
+            <p id="heroWarmupStarter" class="text-xs text-slate-600 dark:text-slate-300"></p>
           </div>
 
           <div class="pt-1 flex flex-wrap items-center gap-4">
@@ -150,63 +162,67 @@
               class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-sky-500/35 text-sky-700 dark:text-sky-300 hover:bg-sky-500/10 text-xs font-bold transition"
             >
               <i data-lucide="pen-tool" class="w-4 h-4"></i>
-              <span>Jump to Writing Check</span>
+              <span>Jump to Writing Studio</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 02: WARM-UP & SPEAKING VIBE + AI CHECK ==================== -->
+    <!-- ==================== 02: 10 TOPIC SPEAKING CARDS + INSTANT AI VOICE CHECK ==================== -->
     <section data-stage="1" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 02 · Warm-Up &amp; Speaking Check</span>
-          <h2 id="s2Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 02 · Warm-Up Chat &amp; Instant AI Check</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">10 Real-Life Questions on Curiosity, Habits &amp; Plans</h2>
         </div>
         <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 self-start lg:self-auto">
-          <button id="btnWarmSingle" type="button" onclick="setWarmView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
-          <button id="btnWarmAll" type="button" onclick="setWarmView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+          <button id="btnDpSingle" type="button" onclick="setDpView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
+          <button id="btnDpAll" type="button" onclick="setDpView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-8 space-y-4">
-          <div id="warmSingleWrap" class="grid grid-cols-1 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl">
+          <div id="dpSingleWrap" class="grid grid-cols-1 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl">
             <div class="grid grid-cols-1 md:grid-cols-12">
-              <div id="warmPhotoBox" class="md:col-span-4 h-52 md:h-auto bg-[#091726] relative overflow-hidden"></div>
+              <div id="dpPhotoBox" class="md:col-span-4 h-52 md:h-auto bg-[#091726] relative overflow-hidden"></div>
+
               <div class="md:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
                 <div class="space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
-                      <span id="warmBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 6</span>
-                      <span id="warmTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+                      <span id="dpBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 10</span>
+                      <span id="dpTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
                     </div>
-                    <button type="button" onclick="speakWarmQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                    <button type="button" onclick="speakDpQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
                       <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                       <span>Listen</span>
                     </button>
                   </div>
 
-                  <h3 id="warmQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-                  <p id="warmFollow" class="text-sm text-slate-600 dark:text-slate-300"></p>
+                  <h3 id="dpQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+                  <p id="dpFollow" class="text-sm text-slate-600 dark:text-slate-300"></p>
 
-                  <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20 text-xs space-y-1">
-                    <div class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Model Answer</div>
-                    <p id="warmModel" class="text-slate-700 dark:text-slate-200 font-medium"></p>
+                  <div>
+                    <button type="button" onclick="document.getElementById('dpStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300 hover:underline">
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                      <span id="dpStarterLabel">Helpful Starters</span>
+                    </button>
+                    <div id="dpStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20 text-xs space-y-1"></div>
                   </div>
                 </div>
 
                 <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-                  <button type="button" onclick="stepWarm(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-                  <div id="warmDots" class="flex flex-wrap gap-1"></div>
-                  <button type="button" onclick="stepWarm(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+                  <button type="button" onclick="stepDp(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+                  <div id="dpDots" class="flex flex-wrap gap-1"></div>
+                  <button type="button" onclick="stepDp(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <div id="warmAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          <div id="dpAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
         </div>
 
         <!-- Compact Voice Check Card (4 cols) -->
@@ -217,7 +233,7 @@
           </div>
 
           <input
-            id="oteStudentName"
+            id="dpStudentName"
             type="text"
             placeholder="Your name (optional)"
             class="w-full px-3 py-2 rounded-xl bg-[#EEF4F8] dark:bg-[#071324] border border-slate-200 dark:border-sky-400/25 text-xs outline-none focus:border-sky-400"
@@ -256,178 +272,373 @@
       </div>
     </section>
 
-    <!-- ==================== 03: PERIOD RULES PLAYBOOK (4 MOVES) ==================== -->
+    <!-- ==================== 03: 12 WRITING & PUNCTUATION TOOLKIT CARDS ==================== -->
     <section data-stage="2" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 03 · Punctuation Playbook</span>
-          <h2 id="s3Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 03 · Editing &amp; Ending Toolkit</span>
+          <h2 id="vocabStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">12 Key Terms for Clean Endings</h2>
         </div>
-        <span id="s3Badge" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold"></span>
+        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 self-start sm:self-auto">
+          <button id="btnDvSingle" type="button" onclick="setDvMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
+          <button id="btnDvGrid" type="button" onclick="setDvMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All 12 Terms</button>
+        </div>
       </div>
 
-      <div id="periodMovesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="dvSingleBox" class="max-w-4xl mx-auto w-full"></div>
+      <div id="dvGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== 04: BEFORE & AFTER (DIRECT VS. INDIRECT / PARENTHESES & QUOTES) ==================== -->
+    <!-- ==================== 04: READING & COMPREHENSION ==================== -->
     <section data-stage="3" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 04 · Before &amp; After</span>
-          <h2 id="s4Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 04 · Reading &amp; Craft</span>
+          <h2 id="readingStageTitle" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Why Small Periods Carry Big Clarity</h2>
         </div>
-        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 self-start sm:self-auto">
-          <button id="btnBaIndirect" type="button" onclick="setBaMode('indirect')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">Indirect Qs &amp; Endings</button>
-          <button id="btnBaQuotes" type="button" onclick="setBaMode('quotes')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">Quotes, ( ) &amp; Spaces</button>
-        </div>
+        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold self-start sm:self-auto transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span>Listen to Article</span>
+        </button>
       </div>
 
-      <div id="beforeAfterBox" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <article class="lg:col-span-7 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
+          <img
+            src="https://images.pexels.com/photos/20852093/pexels-photo-20852093.jpeg?auto=compress&cs=tinysrgb&w=1050"
+            alt="Fountain pen resting on open book pages"
+            class="h-48 w-full object-cover"
+          />
+          <div id="dpReadingBody" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+        </article>
+
+        <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Comprehension Check (4 Questions)</span>
+          <div id="readingQuizBox" class="space-y-4"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== 05: GAMIFIED DRILL 1 — PERIOD ACCURACY CHALLENGE ==================== -->
+    <!-- ==================== 05: VISUAL GRAMMAR + CARD-BY-CARD DRILLS ==================== -->
     <section data-stage="4" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 05 · Gamified Practice</span>
-          <h2 id="s5Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 05 · Visual Grammar &amp; Card Drill</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Indirect Questions, Quotations &amp; Parentheses</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">I wonder whether... · “...” · ( ... )</span>
+      </div>
+
+      <!-- Interactive Visual Formula Builder -->
+      <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">VISUAL STRUCTURE BUILDER · TAP A PATTERN</span>
+          <div class="flex flex-wrap gap-1.5" id="dpRuleTabs"></div>
+        </div>
+
+        <div class="rounded-2xl bg-[#EEF4F8] dark:bg-[#071628] border border-sky-500/20 p-4 sm:p-5 overflow-x-auto">
+          <svg viewBox="0 0 820 140" class="w-full min-w-[620px] h-auto" role="img" aria-label="Period grammar visual structure">
+            <rect x="20" y="20" width="175" height="96" rx="16" fill="#002B5C" stroke="#38BDF8" stroke-width="2" />
+            <text id="dpSvgLbl1" x="107" y="44" fill="#7DD3FC" font-size="10" font-weight="800" text-anchor="middle">FRAME</text>
+            <text id="dpSvgBox1" x="107" y="78" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">I wonder whether</text>
+
+            <rect x="215" y="20" width="225" height="96" rx="16" fill="#0369A1" stroke="#7DD3FC" stroke-width="2" />
+            <text id="dpSvgLbl2" x="327" y="44" fill="#BAE6FD" font-size="10" font-weight="800" text-anchor="middle">CLAUSE</text>
+            <text id="dpSvgBox2" x="327" y="78" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">she is coming</text>
+
+            <rect x="460" y="20" width="185" height="96" rx="16" fill="#0284C7" stroke="#BAE6FD" stroke-width="2" />
+            <text id="dpSvgLbl3" x="552" y="44" fill="#E0F2FE" font-size="10" font-weight="800" text-anchor="middle">END MARK</text>
+            <text id="dpSvgBox3" x="552" y="78" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">period (.)</text>
+
+            <rect x="665" y="20" width="135" height="96" rx="16" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
+            <text id="dpSvgLbl4" x="732" y="44" fill="#CBD5E1" font-size="10" font-weight="800" text-anchor="middle">SPACING</text>
+            <text id="dpSvgBox4" x="732" y="78" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">1 space after</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-sky-500/10 border border-sky-500/25">
+          <div class="space-y-0.5">
+            <div id="dpExampleLine" class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white"></div>
+            <div id="dpRuleNote" class="text-xs text-slate-600 dark:text-slate-300"></div>
+          </div>
+          <button type="button" onclick="speakDpRuleExample()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold shrink-0">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>Listen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Visual Rule Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
+          <img src="https://images.pexels.com/photos/30530404/pexels-photo-30530404.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Indirect questions and statements" class="h-28 w-full object-cover" />
+          <div class="p-5 space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">1. INDIRECT QUESTIONS</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Statement, Not ?</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Indirect questions are statements, so they end with a period rather than a question mark.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#071324] text-xs font-semibold space-y-1">
+              <div>• <strong>I wonder</strong> what she's doing tonight.</div>
+              <div>• <strong>The question was</strong> whether anyone agreed.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
+          <img src="https://images.pexels.com/photos/20852093/pexels-photo-20852093.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Quotations and end marks" class="h-28 w-full object-cover" />
+          <div class="p-5 space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-700 text-white text-xs font-extrabold">2. QUOTATIONS &amp; NO DOUBLES</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">One End Mark Only</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Never stack a period onto a question mark, exclamation point, or ending abbreviation.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#071324] text-xs font-semibold space-y-1">
+              <div>• He used to work at Yahoo!</div>
+              <div>• Yesterday he asked, “Why is it so cold on Mars?”</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
+          <img src="https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Parentheses and single spacing" class="h-28 w-full object-cover" />
+          <div class="p-5 space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-extrabold">3. PARENTHESES &amp; SPACING</span>
+            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Inside vs. Outside</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Full sentences inside parentheses take a period inside; use one space after a period.</p>
+            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#071324] text-xs font-semibold space-y-1">
+              <div>• Their house was large. (It was also old.)</div>
+              <div>• They met at 8:00 a.m. Then they left.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card-by-Card Grammar Practice (8 cards) -->
+      <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl max-w-4xl mx-auto w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="gramCardBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
+            <span id="gramCardTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+          </div>
+          <span id="gramScorePill" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">SOLVED: 0 / 8</span>
+        </div>
+
+        <h3 id="gramCardPrompt" class="text-lg sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+        <div id="gramCardOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="gramCardFb" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+          <button type="button" onclick="stepGramCard(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+          <div id="gramCardDots" class="flex flex-wrap gap-1"></div>
+          <button type="button" onclick="stepGramCard(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06: GAMIFIED CHALLENGE — "PACE & PRECISION DECODER" (8 ROUNDS) ==================== -->
+    <section data-stage="5" class="stage hidden stage-anim space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 06 · Gamified Challenge</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Precision Decoder (8 Rounds)</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="g1ScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 8</span>
-          <span id="g1StreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0B1B32] border border-sky-500/25 text-xs font-extrabold">STREAK: 0 🔥</span>
+          <span id="dpScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 8</span>
+          <button type="button" onclick="resetDpGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+            Restart
+          </button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
-        <div id="g1PhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+        <div id="dpGamePhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+
         <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span id="g1RoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 8</span>
-                <span id="g1RuleTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
-              </div>
-              <button type="button" onclick="resetGame1()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">Play Again</button>
+            <div class="flex items-center justify-between gap-2">
+              <span id="dpRoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 8</span>
+              <span id="dpRoundTag" class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"></span>
             </div>
 
-            <h3 id="g1Prompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-            <div id="g1Options" class="grid grid-cols-1 gap-2.5"></div>
-            <div id="g1Feedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+            <h3 id="dpPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
+            <div id="dpOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="dpFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
           </div>
 
           <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="nextGame1()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
-              Next Round →
+            <button type="button" onclick="nextDpRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
+              Next Scenario →
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 06: GAMIFIED DRILL 2 — TRAP & QUOTATION SPOTTER ==================== -->
-    <section data-stage="5" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
-        <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 06 · Spot-the-Trap Challenge</span>
-          <h2 id="s6Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="g2ScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 6</span>
-          <span id="g2StreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0B1B32] border border-sky-500/25 text-xs font-extrabold">STREAK: 0 🔥</span>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto w-full space-y-5 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="g2RoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">TRAP 1 / 6</span>
-          <button type="button" onclick="resetGame2()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">Play Again</button>
-        </div>
-
-        <h3 id="g2Prompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-        <div id="g2Options" class="grid grid-cols-1 gap-2.5"></div>
-        <div id="g2Feedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
-
-        <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
-          <button type="button" onclick="nextGame2()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
-            Next Trap →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 07: OTE VOCABULARY & PUNCTUATION TOOLKIT ==================== -->
+    <!-- ==================== 07: INTERACTIVE EDITING SWIPER (ACCEPT / PASS) ==================== -->
     <section data-stage="6" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · OTE Toolkit</span>
-          <h2 id="s7Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · Interactive Draft Swiper</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Keep or Flag: Swipe Through Draft Lines</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Reference Grid</span>
+        <div class="flex items-center gap-2">
+          <span id="rsvpLevelPill" class="px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">SWIPE OR TAP · B1</span>
+          <button type="button" onclick="resetRsvpDeck()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+            Reset Deck
+          </button>
+        </div>
       </div>
 
-      <div id="toolkitGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto w-full">
+        <div class="lg:col-span-7 space-y-4">
+          <div id="rsvpDeckViewport" class="relative min-h-[410px] flex items-center justify-center"></div>
+
+          <div id="rsvpControls" class="flex items-center justify-center gap-4 pt-1">
+            <button
+              type="button"
+              onclick="triggerRsvpSwipe('pass')"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-[#0B1B32] border-2 border-rose-500/40 hover:border-rose-500 hover:bg-rose-500/10 text-rose-600 dark:text-rose-300 text-sm font-extrabold shadow-md transition"
+            >
+              <span class="text-base leading-none">✕</span>
+              <span>FLAG / FIX</span>
+            </button>
+
+            <button
+              id="btnRsvpUndo"
+              type="button"
+              onclick="undoRsvpSwipe()"
+              disabled
+              class="p-3.5 rounded-2xl bg-white dark:bg-[#0B1B32] border border-slate-300 dark:border-sky-400/25 disabled:opacity-35 text-slate-600 dark:text-slate-300 hover:border-sky-400 transition"
+              title="Undo last swipe"
+            >
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+
+            <button
+              type="button"
+              onclick="triggerRsvpSwipe('join')"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white text-sm font-extrabold shadow-md transition"
+            >
+              <span class="text-base leading-none">✓</span>
+              <span>READY AS IS</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div id="rsvpCoachBox" class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 shadow-lg space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Why It Works or Needs an Edit</span>
+              <span id="rsvpProgressPill" class="px-2.5 py-0.5 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold">0 / 6</span>
+            </div>
+            <p id="rsvpCoachPrompt" class="text-sm font-bold text-[#002B5C] dark:text-white leading-snug">
+              Swipe right (✓) if the ending is clean or left (✕) to flag a punctuation clash.
+            </p>
+            <div id="rsvpCoachFrames" class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20 text-xs text-slate-700 dark:text-slate-200 space-y-1.5">
+              <div><strong>• Ready as is:</strong> Clean ending with one matching mark.</div>
+              <div><strong>• Flag / Fix:</strong> Watch for indirect question marks, double marks, or parentheses placement.</div>
+            </div>
+            <button
+              id="btnSpeakRsvpSample"
+              type="button"
+              onclick="speakRsvpCoachSample()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition"
+            >
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Listen to Clean Version</span>
+            </button>
+          </div>
+
+          <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#002B5C] dark:text-sky-300">Review Log</span>
+              <span id="rsvpBalanceTag" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">0 Ready · 0 Flagged</span>
+            </div>
+            <div id="rsvpMiniLists" class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
+                <div class="font-extrabold text-emerald-700 dark:text-emerald-300">✓ Ready</div>
+                <ul id="rsvpAcceptedList" class="space-y-1 text-[11px] text-slate-700 dark:text-slate-200">
+                  <li class="text-slate-400 italic">None yet</li>
+                </ul>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 space-y-1">
+                <div class="font-extrabold text-rose-700 dark:text-rose-300">✕ Flagged</div>
+                <ul id="rsvpPassedList" class="space-y-1 text-[11px] text-slate-700 dark:text-slate-200">
+                  <li class="text-slate-400 italic">None yet</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="goStage(7)" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold transition">
+              Next: Writing Studio →
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== 08: OTE WRITING & EDITING STUDIO + AI CHECK ==================== -->
+    <!-- ==================== 08: WRITING STUDIO + INSTANT AI CHECK ==================== -->
     <section data-stage="7" class="stage hidden stage-anim space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div>
           <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 08 · OTE Writing Studio</span>
-          <h2 id="s8Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Write &amp; Polish Your Response</h2>
         </div>
-        <span class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">Instant AI Check · Local Save</span>
+        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Instant AI Check · Local Save</span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto w-full">
         <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
-          <div class="h-36 bg-[#091726] overflow-hidden">
-            <img src="https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Writing and proofreading on a desk" class="w-full h-full object-cover" loading="lazy" />
-          </div>
+          <img
+            src="https://images.pexels.com/photos/29508770/pexels-photo-29508770.jpeg?auto=compress&cs=tinysrgb&w=900"
+            alt="Study desk with notebook and coffee"
+            class="h-36 w-full object-cover"
+          />
           <div class="p-6 space-y-4">
             <div class="space-y-1.5">
-              <label for="otePromptSelect" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
-                1. Choose an OTE Task
+              <label for="dpPromptSelect" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
+                1. Choose a Writing Prompt
               </label>
               <select
-                id="otePromptSelect"
-                onchange="renderOtePromptCard()"
+                id="dpPromptSelect"
+                onchange="renderDpPromptCard()"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/25 text-xs sm:text-sm font-bold outline-none focus:border-sky-400"
               >
-                <option value="0">Task 1: Indirect Questions &amp; Clear Statements</option>
-                <option value="1">Task 2: Quotations, Parentheses &amp; Abbreviations</option>
+                <option value="0">Prompt 1: A Choice You Made About Your Routine</option>
+                <option value="1">Prompt 2: Something You Wonder About &amp; Why</option>
+                <option value="2">Prompt 3: Advice for Staying Focused Without Rush</option>
               </select>
             </div>
 
-            <div id="otePromptCard" class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 space-y-2 text-xs sm:text-sm"></div>
+            <div id="dpPromptCard" class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 space-y-2 text-xs sm:text-sm"></div>
           </div>
         </div>
 
         <div class="lg:col-span-7 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">2. Write &amp; Proofread Your Draft</span>
-            <span id="oteWordBadge" class="px-3 py-1 rounded-full bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 text-xs font-extrabold">0 WORDS</span>
+            <span id="writingTargetLabel" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">2. Write 90–130 Words (B1)</span>
+            <span id="dpWordBadge" class="px-3 py-1 rounded-full bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 text-xs font-extrabold">0 WORDS</span>
           </div>
 
           <textarea
-            id="oteDraftTextarea"
+            id="dpDraftTextarea"
             rows="6"
-            placeholder="I wonder whether the exam starts at 9:00 a.m. Please check the schedule before Friday (it is updated online)."
+            placeholder="I wonder whether changing my morning schedule makes a real difference. Even though busy weeks can feel rushed, I prefer..."
             class="w-full p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/20 text-sm leading-relaxed outline-none focus:border-sky-400 resize-y"
           ></textarea>
 
           <div class="flex flex-wrap items-center gap-2">
             <button
-              id="btnCheckOteAi"
+              id="btnCheckDpAi"
               type="button"
-              onclick="checkOteDraftWithAi()"
+              onclick="checkDpDraftWithAi()"
               class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold transition"
             >
               <i data-lucide="sparkles" class="w-4 h-4"></i>
-              <span id="checkOteLabel">Check Writing</span>
+              <span id="checkDpLabel">Check Writing</span>
             </button>
             <button
               type="button"
-              onclick="downloadOteTxt()"
+              onclick="downloadDpTxt()"
               class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
             >
               <i data-lucide="download" class="w-4 h-4"></i>
@@ -435,7 +646,7 @@
             </button>
             <button
               type="button"
-              onclick="copyOteText()"
+              onclick="copyDpText()"
               class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
             >
               <i data-lucide="copy" class="w-4 h-4"></i>
@@ -443,7 +654,7 @@
             </button>
           </div>
 
-          <div id="oteFeedbackBox" class="hidden space-y-2.5"></div>
+          <div id="dpFeedbackBox" class="hidden space-y-2.5"></div>
         </div>
       </div>
     </section>
@@ -473,162 +684,141 @@
     const AI_COACH_URL = "https://script.google.com/macros/s/AKfycbxWQbXuStByDOvFa7iZz37bM7ILQ-KxysRZy8HKCpLZRNfW3juOI7FzlALYfRqCKIc/exec";
 
     const STAGES = [
-      "01 · EXAM BRIEFING",
-      "02 · WARM-UP + AI",
-      "03 · PERIOD RULES",
-      "04 · BEFORE & AFTER",
-      "05 · PERIOD GAME",
-      "06 · TRAP SPOTTER",
-      "07 · OTE TOOLKIT",
+      "01 · BRIEFING",
+      "02 · SPEAKING + AI",
+      "03 · 12 TERMS",
+      "04 · READING",
+      "05 · VISUAL GRAMMAR",
+      "06 · PRECISION GAME",
+      "07 · DRAFT SWIPER",
       "08 · WRITING + AI"
     ];
 
-    let currentLevel = 'B1';
+    const PHOTOS = {
+      p1: "https://images.pexels.com/photos/29508770/pexels-photo-29508770.jpeg?auto=compress&cs=tinysrgb&w=950",
+      p2: "https://images.pexels.com/photos/20852093/pexels-photo-20852093.jpeg?auto=compress&cs=tinysrgb&w=950",
+      p3: "https://images.pexels.com/photos/30530404/pexels-photo-30530404.jpeg?auto=compress&cs=tinysrgb&w=950",
+      p4: "https://images.pexels.com/photos/1268477/pexels-photo-1268477.jpeg?auto=compress&cs=tinysrgb&w=950",
+      p5: "https://images.pexels.com/photos/297836/pexels-photo-297836.jpeg?auto=compress&cs=tinysrgb&w=950",
+      p6: "https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=950",
+      p7: "https://images.pexels.com/photos/30133443/pexels-photo-30133443.jpeg?auto=compress&cs=tinysrgb&w=950",
+      p8: "https://images.pexels.com/photos/21937218/pexels-photo-21937218.jpeg?auto=compress&cs=tinysrgb&w=950"
+    };
+
+    let currentLevel = localStorage.getItem('provoOtePeriodLabLevel') === 'B2' ? 'B2' : 'B1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
-    const LEVEL_COPY = {
-      B1: {
-        badge: "OTE · B1",
-        briefPill: "OTE PREP · B1 EDITION",
-        heroDesc: "Master clear sentence endings with periods in OTE writing: declarative and imperative statements, indirect questions, single-space discipline, and avoiding double punctuation.",
-        s2Heading: "How Do You Edit & Punctuate Under Time Pressure?",
-        s3Heading: "Core Period Rules for OTE Writing",
-        s3Badge: "4 ESSENTIAL RULES",
-        s4Heading: "Fix Clunky Endings & Punctuation Clashes",
-        s5Heading: "Period Accuracy Arcade",
-        s6Heading: "Spot the Punctuation Trap",
-        s7Heading: "Key Punctuation & Editing Terms",
-        s8Heading: "Write & Proofread for OTE"
-      },
-      B2: {
-        badge: "OTE · B2",
-        briefPill: "OTE PREP · B2 EDITION",
-        heroDesc: "Refine higher-band OTE editing accuracy: indirect questions embedded in complex clauses, quotation marks, full-sentence parentheses, and consistent abbreviation style.",
-        s2Heading: "Precision Editing & Nuanced Sentence Endings",
-        s3Heading: "Higher-Band Period Rules: Quotes, Parentheses & Style",
-        s3Badge: "B2 PRECISION",
-        s4Heading: "Before & After: Indirect Questions, Quotes & Parentheses",
-        s5Heading: "B2 Period & Clause Accuracy Arcade",
-        s6Heading: "Spot the Subtle Punctuation Trap",
-        s7Heading: "B2 Editing & Punctuation Toolkit",
-        s8Heading: "Draft & Polish a B2 Response"
-      }
-    };
+    function setLevel(lvl) {
+      currentLevel = lvl === 'B2' ? 'B2' : 'B1';
+      localStorage.setItem('provoOtePeriodLabLevel', currentLevel);
 
-    const WARMUP_CARDS = {
-      B1: [
-        { tag: "Proofreading", q: "Do you usually check your punctuation before submitting a short writing task?", follow: "Say what you check first.", model: "I usually read my text once to check periods and capitals before finishing.", photo: "https://images.pexels.com/photos/30530404/pexels-photo-30530404.jpeg?auto=compress&cs=tinysrgb&w=800" },
-        { tag: "Indirect Questions", q: "How do you turn a direct question like 'Where is the room?' into an indirect statement?", follow: "Give an example ending with a period.", model: "I wonder where the room is.", photo: "https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=800" },
-        { tag: "Instructions", q: "When you write instructions for a classmate, how do you end each step?", follow: "Compare a calm period with an exclamation mark.", model: "Most steps end with a period unless the instruction is urgent.", photo: "https://images.pexels.com/photos/1268477/pexels-photo-1268477.jpeg?auto=compress&cs=tinysrgb&w=800" },
-        { tag: "Abbreviations", q: "Have you ever written two periods at the end of a sentence after an abbreviation?", follow: "Say how you fix it.", model: "Yes, sometimes after 'etc.', so I remove the extra dot and keep just one.", photo: "https://images.pexels.com/photos/297836/pexels-photo-297836.jpeg?auto=compress&cs=tinysrgb&w=800" },
-        { tag: "Typing Habits", q: "Do you type one space or two spaces after a period on a keyboard?", follow: "Explain what works best today.", model: "I type one space after a period because modern screens only need a single space.", photo: "https://images.pexels.com/photos/30133443/pexels-photo-30133443.jpeg?auto=compress&cs=tinysrgb&w=800" },
-        { tag: "Exam Calm", q: "What is one small editing habit that helps you avoid careless mistakes in an exam?", follow: "Share a realistic tip.", model: "Slowing down for thirty seconds at the end saves easy points.", photo: "https://images.pexels.com/photos/21937218/pexels-photo-21937218.jpeg?auto=compress&cs=tinysrgb&w=800" }
-      ],
-      B2: [
-        { tag: "Indirect Clauses", q: "Why do writers mistakenly add a question mark to 'I wonder whether the train is late'?", follow: "Explain the grammatical reason.", model: "Because the embedded clause contains a question idea, even though the main clause is a statement.", photo: "https://images.pexels.com/photos/30530404/pexels-photo-30530404.jpeg?auto=compress&cs=tinysrgb&w=800" },
-        { tag: "Quotation Marks", q: "When a quoted sentence already ends with a question mark or exclamation point, what happens to the period?", follow: "Give a clear example.", model: "The period is omitted so you do not stack a period onto a question mark or exclamation point.", photo: "https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=800" },
-        { tag: "Parentheses", q: "How do you decide whether a period goes inside or outside closing parentheses?", follow: "State the rule clearly.", model: "If the whole sentence is inside parentheses, the period goes inside; if it is part of a larger sentence, the period goes outside.", photo: "https://images.pexels.com/photos/1268477/pexels-photo-1268477.jpeg?auto=compress&cs=tinysrgb&w=800" },
-        { tag: "Consistency", q: "Why is consistency in abbreviations so important in formal or exam writing?", follow: "Mention style consistency.", model: "Mixing styles in the same paragraph looks careless, so picking one convention and sticking to it is key.", photo: "https://images.pexels.com/photos/297836/pexels-photo-297836.jpeg?auto=compress&cs=tinysrgb&w=800" },
-        { tag: "Spacing", q: "Why is one space after a period preferred over two spaces in digital writing?", follow: "Give a practical reason.", model: "Digital typography handles spacing automatically, so one space keeps text clean and uniform.", photo: "https://images.pexels.com/photos/30133443/pexels-photo-30133443.jpeg?auto=compress&cs=tinysrgb&w=800" },
-        { tag: "Self-Correction", q: "How do you spot subtle punctuation errors during a final two-minute review?", follow: "Describe your review focus.", model: "I check every sentence ending, every indirect question, and every set of quotation marks or parentheses.", photo: "https://images.pexels.com/photos/21937218/pexels-photo-21937218.jpeg?auto=compress&cs=tinysrgb&w=800" }
-      ]
-    };
+      document.getElementById('btnLvlB1').className = currentLevel === 'B1'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider bg-sky-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
+      document.getElementById('btnLvlB2').className = currentLevel === 'B2'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider bg-sky-400 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
 
-    const PERIOD_MOVES = {
-      B1: [
-        { title: "1. Declarative & Imperative Endings", badge: "CORE USE", desc: "End statements and calm commands or instructions with a single period.", ex: "Please submit the form by Friday." },
-        { title: "2. Indirect Questions Take a Period", badge: "TRICKY RULE", desc: "An indirect question is a statement, not a direct question, so it ends with a period.", ex: "I wonder what she is doing tonight." },
-        { title: "3. No Double End Punctuation", badge: "NO STACKING", desc: "If a sentence already ends with a question mark or exclamation point, omit the period.", ex: "He used to work at Yahoo!" },
-        { title: "4. Single Space After a Period", badge: "CLEAN LAYOUT", desc: "Use one space—not two—after a period when typing on a computer.", ex: "We arrived early. The room was quiet." }
-      ],
-      B2: [
-        { title: "1. Indirect vs. Direct Questions", badge: "CLAUSE TYPE", desc: "Whether a sentence is a statement or a question—not its topic—determines the end mark.", ex: "The question was whether anyone supported the plan." },
-        { title: "2. Periods & Quotation Marks", badge: "QUOTATIONS", desc: "Never combine a period with a final ? or ! inside a quotation, and avoid stacking extra periods.", ex: "Yesterday he asked, “Why is it so cold on Mars?”" },
-        { title: "3. Periods & Parentheses", badge: "PARENTHETICALS", desc: "Place the period inside closing parentheses only when the entire sentence is enclosed there.", ex: "Their house was the largest on the block. (It was also the oldest.)" },
-        { title: "4. Abbreviations & Consistency", badge: "STYLE CHECK", desc: "If a sentence ends with an abbreviation that has a period, that period also ends the sentence.", ex: "He works for a company in Washington, D.C." }
-      ]
-    };
+      document.getElementById('headerLevelTag').textContent = `OTE · ${currentLevel}`;
+      document.getElementById('heroEyebrow').textContent = currentLevel === 'B1'
+        ? 'PROVO · OTE B1 Preparation'
+        : 'PROVO · OTE B2 Precision & Style';
+      document.getElementById('heroBadgeText').textContent = currentLevel === 'B1'
+        ? 'OTE PREP · B1 EDITION'
+        : 'OTE PREP · B2 EDITION';
 
-    const BEFORE_AFTER = {
-      indirect: [
-        { label: "Indirect Question", bad: "I wonder what she's doing tonight?", good: "I wonder what she's doing tonight.", note: "An indirect question ends with a period, not a question mark." },
-        { label: "Reported Question", bad: "The question was whether anyone agreed?", good: "The question was whether anyone agreed.", note: "Statement word order + statement ending = period." },
-        { label: "Exclamation Ending", bad: "He used to work at Yahoo!.", good: "He used to work at Yahoo!", note: "Do not add a period after an exclamation point." },
-        { label: "Direct Question Quote", bad: "Yesterday he asked, “Why is it so cold on Mars?”.", good: "Yesterday he asked, “Why is it so cold on Mars?”", note: "Keep the question mark and omit an extra period." }
-      ],
-      quotes: [
-        { label: "Sentence Inside ( )", bad: "The room was empty (It looked very cold.)", good: "The room was empty. (It looked very cold.)", note: "A full sentence in parentheses has its period inside before closing." },
-        { label: "Phrase Inside ( )", bad: "Rooms are scarce in August (the peak season.).", good: "Rooms are scarce in August (the peak season).", note: "When parentheses are part of a larger sentence, the period goes outside." },
-        { label: "Ending Abbreviation", bad: "We met at 8:00 a.m..", good: "We met at 8:00 a.m.", note: "One period serves both the abbreviation and the end of the sentence." },
-        { label: "Spacing After Period", bad: "I finished early.  Then I left.", good: "I finished early. Then I left.", note: "Use a single space after a period in computer typing." }
-      ]
-    };
+      document.getElementById('heroIntroText').innerHTML = currentLevel === 'B1'
+        ? 'Build clear ideas on real-life topics while mastering how <strong>periods</strong> shape clean sentences in OTE writing—from everyday statements and indirect questions to avoiding extra marks at the end of a line.'
+        : 'Sharpen higher-band OTE editing accuracy on real topics: indirect questions embedded in complex clauses, quotation marks, full-sentence parentheses, and consistent abbreviation conventions.';
 
-    const GAME1_ROUNDS = [
-      { focus: "Indirect Question", prompt: "Choose the natural sentence ending:", opts: ["A) I wonder what she is doing tonight.", "B) I wonder what she is doing tonight?"], ans: 0, why: "Indirect questions end with a period, not a question mark.", photo: "https://images.pexels.com/photos/30530404/pexels-photo-30530404.jpeg?auto=compress&cs=tinysrgb&w=800", tag: "INDIRECT Q" },
-      { focus: "No Double Mark", prompt: "Which ending is correct after an exclamation?", opts: ["A) He used to work at Yahoo!.", "B) He used to work at Yahoo!"], ans: 1, why: "Do not add a period when the sentence already ends with an exclamation point.", photo: "https://images.pexels.com/photos/30133443/pexels-photo-30133443.jpeg?auto=compress&cs=tinysrgb&w=800", tag: "NO DOUBLE MARK" },
-      { focus: "Declarative Statement", prompt: "How should a normal statement end?", opts: ["A) With a period (.)", "B) With a question mark (?)"], ans: 0, why: "Declarative sentences end with a period.", photo: "https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=800", tag: "STATEMENT" },
-      { focus: "Parentheses Rule", prompt: "When a complete sentence is inside parentheses:", opts: ["A) The period goes inside: (It was quiet.)", "B) The period goes outside: (It was quiet)."], ans: 0, why: "A standalone sentence inside parentheses takes its period before the closing parenthesis.", photo: "https://images.pexels.com/photos/1268477/pexels-photo-1268477.jpeg?auto=compress&cs=tinysrgb&w=800", tag: "PARENTHESES" },
-      { focus: "Quoted Question", prompt: "Yesterday he asked, “Why is it so cold on Mars?”", opts: ["A) Keep ? and omit the period", "B) Add a period after the quote"], ans: 0, why: "When a quotation ends with a question mark, do not add a period after it.", photo: "https://images.pexels.com/photos/297836/pexels-photo-297836.jpeg?auto=compress&cs=tinysrgb&w=800", tag: "QUOTATIONS" },
-      { focus: "Abbreviation Ending", prompt: "If a sentence ends with an abbreviation that already has a period:", opts: ["A) Use one period total", "B) Type two periods in a row"], ans: 0, why: "The period on the abbreviation also serves as the sentence-ending period.", photo: "https://images.pexels.com/photos/21937218/pexels-photo-21937218.jpeg?auto=compress&cs=tinysrgb&w=800", tag: "ABBREVIATIONS" },
-      { focus: "Typing Spacing", prompt: "When typing on a computer, how many spaces belong after a period?", opts: ["A) Two spaces always", "B) One space"], ans: 1, why: "One space after a period is standard practice when typing on a computer.", photo: "https://images.pexels.com/photos/30530404/pexels-photo-30530404.jpeg?auto=compress&cs=tinysrgb&w=800", tag: "SPACING" },
-      { focus: "Indirect Clause", prompt: "“The question was whether anyone agreed.”", opts: ["A) Period is right (indirect question)", "B) Needs a question mark at the end"], ans: 0, why: "Even when 'question' is mentioned, an indirect question statement ends with a period.", photo: "https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=800", tag: "INDIRECT Q" }
-    ];
+      document.getElementById('heroWarmupQ').textContent = currentLevel === 'B1'
+        ? '“When you learn something new, do you prefer short daily practice or longer weekend sessions?”'
+        : '“How do you decide whether to take on a new project right away or hold off until your schedule clears?”';
 
-    const GAME2_TRAPS = [
-      { prompt: "Trap 1: “I wonder whether she is coming today?”", opts: ["A) Trap: use a period (.)", "B) Valid: keep the question mark (?)"], ans: 0, why: "Indirect questions end with a period, not a question mark." },
-      { prompt: "Trap 2: “She finished the task!.”", opts: ["A) Trap: remove the extra period", "B) Valid: keep both ! and ."], ans: 0, why: "Do not stack a period onto an exclamation point." },
-      { prompt: "Trap 3: “They left early.  We stayed.” (double space)", opts: ["A) Trap: use a single space", "B) Valid: two spaces are required"], ans: 0, why: "Use one space after a period when typing on a computer." },
-      { prompt: "Trap 4: “He said, ‘Why did they leave?’.”", opts: ["A) Trap: no extra period after ?’", "B) Valid: add a period at the end"], ans: 0, why: "The question mark inside the quote already ends the sentence." },
-      { prompt: "Trap 5: “They arrived late (the train was delayed.).”", opts: ["A) Trap: period goes outside ( )", "B) Valid: period inside is needed"], ans: 0, why: "A non-sentence parenthetical inside a larger sentence puts the period outside." },
-      { prompt: "Trap 6: Mixing two different abbreviation styles in one text", opts: ["A) Trap: stay consistent", "B) Valid: mix styles freely"], ans: 0, why: "Consistency in abbreviations is essential for clean, reliable writing." }
-    ];
+      document.getElementById('heroWarmupStarter').innerHTML = currentLevel === 'B1'
+        ? 'Starter: <em>“I usually prefer short sessions, whereas on weekends I sometimes...”</em>'
+        : 'Discourse frame: <em>“Even though I enjoy tackling new ideas, I tend to check my current workload first...”</em>';
 
-    const TOOLKIT_ITEMS = [
-      { term: "Declarative Sentence", tag: "Statement", def: "States a fact or idea and ends with a period.", ex: "The report is ready." },
-      { term: "Imperative Sentence", tag: "Command / Tip", def: "Gives a direction or instruction; ends with a period in calm tone.", ex: "Check your answers carefully." },
-      { term: "Indirect Question", tag: "Reported / Wonder", def: "Embeds a question inside a statement and ends with a period.", ex: "I wonder what she's doing tonight." },
-      { term: "No Double End Mark", tag: "Punctuation Rule", def: "Never combine a period with a question mark or exclamation point.", ex: "He used to work at Yahoo!" },
-      { term: "Parentheses & Periods", tag: "Grouping", def: "Standalone sentence inside ( ) takes a period inside; partial phrases take it outside.", ex: "It was cold. (We wore coats.)" },
-      { term: "Single Space Rule", tag: "Keyboard Habit", def: "Type one space after a period when writing on a computer.", ex: "Drafting is fast. Editing is key." }
-    ];
+      document.getElementById('dpStarterLabel').textContent = currentLevel === 'B1'
+        ? 'Helpful B1 Starters'
+        : 'B2 Discourse Frames';
 
-    const OTE_PROMPTS = [
-      { title: "Indirect Questions & Clear Statements", guide: "Write 3–5 sentences using at least one indirect question (I wonder whether / what...) and one calm imperative ending with a period." },
-      { title: "Quotations, Parentheses & Abbreviations", guide: "Write 3–5 sentences testing quotation marks, parentheses, and single-space discipline without double punctuation." }
-    ];
+      document.getElementById('vocabStageHeading').textContent = currentLevel === 'B1'
+        ? '12 Key Terms for Clean Endings'
+        : '12 Precision Terms for Clauses & Endings';
 
-    let warmIdx = 0;
-    let baMode = 'indirect';
-    let g1Idx = 0, g1Score = 0, g1Streak = 0, g1Done = false;
-    let g2Idx = 0, g2Score = 0, g2Streak = 0, g2Done = false;
+      document.getElementById('readingStageTitle').textContent = currentLevel === 'B1'
+        ? 'Why Small Periods Carry Big Clarity'
+        : 'Clarity at the Finish Line: Mastering Sentence Endings';
 
-    function splitBullets(text) {
+      document.getElementById('rsvpLevelPill').textContent = `SWIPE OR TAP · ${currentLevel}`;
+      document.getElementById('writingTargetLabel').textContent = currentLevel === 'B1'
+        ? '2. Write 90–130 Words (B1)'
+        : '2. Write 130–180 Words (B2)';
+
+      renderDpCards();
+      renderDpVocab();
+      renderReadingStage();
+      renderDpVisualGrammar();
+      renderGramCard();
+      renderDpRound();
+      renderRsvpDeck();
+      renderDpPromptCard();
+      lucide.createIcons();
+    }
+
+    function splitFeedbackBullets(text) {
       if (!text) return [];
-      const parts = text.split(/(?<=[.!?])\s+(?=[A-Z])/).map(s => s.trim()).filter(Boolean);
+      const parts = text
+        .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ])/)
+        .map(s => s.trim())
+        .filter(Boolean);
       return parts.length > 1 ? parts : [text.trim()];
     }
 
-    function buildFeedbackCard({ title, level, transcript, feedback, upgrade }) {
-      const points = splitBullets(feedback);
+    function buildStructuredFeedbackCard({ title, level, transcript, feedback, improved, upgrade }) {
+      const points = splitFeedbackBullets(feedback);
+      const bestLine = improved || upgrade || '';
+      const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
+
       return `
-        <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/25 space-y-2.5 text-xs">
-          <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-sky-500/15">
+        <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/25 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-sky-500/15">
             <span class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">${title}</span>
             <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-extrabold">${level}</span>
           </div>
-          ${transcript ? `<div class="p-2 rounded-xl bg-white dark:bg-[#0B1B32] text-slate-600 dark:text-slate-300"><strong>Heard:</strong> “${transcript}”</div>` : ''}
-          <ul class="space-y-1 text-slate-700 dark:text-slate-200 font-medium">
-            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-600 dark:text-sky-400 font-extrabold">•</span><span>${pt}</span></li>`).join('')}
+          ${transcript ? `
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0B1B32] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
+              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            </div>
+          ` : ''}
+          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-600 dark:text-sky-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
           </ul>
-          ${upgrade ? `<div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">${upgrade}</div>` : ''}
+          ${bestLine ? `
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+              <span>${bestLine}</span>
+            </div>
+          ` : ''}
         </div>
       `;
     }
 
     function fmtClock(sec) {
-      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve((reader.result || '').toString().split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
     }
 
     function countWords(str) {
@@ -659,38 +849,12 @@
       `).join('');
     }
 
-    window.setLevel = (lvl) => {
-      currentLevel = lvl === 'B2' ? 'B2' : 'B1';
-      document.getElementById('btnLevelB1').className = currentLevel === 'B1'
-        ? 'px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 transition'
-        : 'px-2.5 py-1 rounded-lg text-sky-100 hover:text-white transition';
-      document.getElementById('btnLevelB2').className = currentLevel === 'B2'
-        ? 'px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 transition'
-        : 'px-2.5 py-1 rounded-lg text-sky-100 hover:text-white transition';
-
-      const c = LEVEL_COPY[currentLevel];
-      document.getElementById('headerLevelBadge').textContent = c.badge;
-      document.getElementById('briefLevelPill').querySelector('span').textContent = c.briefPill;
-      document.getElementById('heroDesc').textContent = c.heroDesc;
-      document.getElementById('s2Heading').textContent = c.s2Heading;
-      document.getElementById('s3Heading').textContent = c.s3Heading;
-      document.getElementById('s3Badge').textContent = c.s3Badge;
-      document.getElementById('s4Heading').textContent = c.s4Heading;
-      document.getElementById('s5Heading').textContent = c.s5Heading;
-      document.getElementById('s6Heading').textContent = c.s6Heading;
-      document.getElementById('s7Heading').textContent = c.s7Heading;
-      document.getElementById('s8Heading').textContent = c.s8Heading;
-
-      renderWarmup();
-      renderPeriodMoves();
-      renderBeforeAfter();
-      renderToolkit();
-      lucide.createIcons();
-    };
-
     const themeBtn = document.getElementById('themeBtn');
     const themeIcon = document.getElementById('themeIcon');
-    if (localStorage.getItem('provoOtePeriodTheme') === 'light') {
+    if (localStorage.getItem('provoOtePeriodTheme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      themeIcon.setAttribute('data-lucide', 'sun');
+    } else {
       document.documentElement.classList.remove('dark');
       themeIcon.setAttribute('data-lucide', 'moon');
     }
@@ -708,7 +872,7 @@
         img.addEventListener('error', () => {
           container.innerHTML = `
             <div class="w-full h-full flex flex-col items-center justify-center bg-[#002B5C] text-white p-6 text-center">
-              <i data-lucide="file-check-2" class="w-8 h-8 text-sky-300 mb-2"></i>
+              <i data-lucide="sparkles" class="w-8 h-8 text-sky-300 mb-2"></i>
               <span class="text-xs font-extrabold uppercase tracking-widest">${fallbackTitle}</span>
             </div>
           `;
@@ -717,66 +881,209 @@
       }
     }
 
+    function pickVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      return (
+        voices.find(v => /sonia/i.test(v.name)) ||
+        voices.find(v => /en[-_]GB/i.test(v.lang)) ||
+        voices.find(v => /^en/i.test(v.lang)) ||
+        null
+      );
+    }
+
     function speakText(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB';
-      u.rate = 0.94;
+      const v = pickVoice();
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang;
+      } else {
+        u.lang = 'en-GB';
+      }
+      u.rate = 0.93;
+      u.pitch = 1.02;
       window.speechSynthesis.speak(u);
     }
 
-    // ==================== 02: WARM-UP + AI CHECK ====================
-    window.setWarmView = (mode) => {
-      document.getElementById('warmSingleWrap').classList.toggle('hidden', mode !== 'single');
-      const g = document.getElementById('warmAllGrid');
+    // ==================== 02: 10 TOPIC SPEAKING CARDS (NOT ABOUT PUNCTUATION) ====================
+    const DP_CARDS = [
+      {
+        tag: "Learning Habits",
+        photo: PHOTOS.p1,
+        qB1: "When you study or learn a new skill, do you work better in a quiet room or with background noise?",
+        followB1: "Why does that environment help you stay focused?",
+        startersB1: ["• I focus better in a quiet space, whereas my friends like...", "• A calm desk helps me concentrate for longer."],
+        qB2: "How does your ideal study or work environment shift depending on whether you are brainstorming or executing tasks?",
+        followB2: "What distractions make the biggest difference to your concentration?",
+        startersB2: ["• Even though I can tolerate some background hum, deep work requires quiet.", "• While routine tasks flow easily, complex writing takes uninterrupted focus."]
+      },
+      {
+        tag: "Decision Making",
+        photo: PHOTOS.p2,
+        qB1: "When you have to make an important choice, do you decide quickly or take time to think it over?",
+        followB1: "Tell me about a recent choice you felt happy with.",
+        startersB1: ["• I usually think carefully before I decide.", "• Taking one extra day helped me make a better choice."],
+        qB2: "How do you weigh quick instinct against careful analysis when facing a meaningful decision?",
+        followB2: "When has sleeping on a decision changed your mind?",
+        startersB2: ["• Whereas small everyday choices can be instant, bigger commitments reward a pause.", "• Despite feeling pressure to answer fast, stepping back often clarifies priorities."]
+      },
+      {
+        tag: "Curiosity",
+        photo: PHOTOS.p3,
+        qB1: "What is a topic or hobby you enjoy reading or watching videos about in your free time?",
+        followB1: "How did you first get interested in it?",
+        startersB1: ["• In my free time, I love learning about...", "• I started following it after watching..."],
+        qB2: "Which subjects or side interests consistently spark your curiosity even when you are busy?",
+        followB2: "How do you keep curiosity alive without turning every interest into another chore?",
+        startersB2: ["• Even during packed weeks, reading about... gives me a mental reset.", "• I tend to explore topics casually rather than chasing perfection."]
+      },
+      {
+        tag: "Travel & Places",
+        photo: PHOTOS.p4,
+        qB1: "Do you prefer planning every detail of a trip in advance, or deciding things as you go?",
+        followB1: "What is one advantage of each style?",
+        startersB1: ["• I like booking the main travel first, whereas I leave afternoons open.", "• Planning ahead saves stress at busy places."],
+        qB2: "How do you strike a balance between structured travel plans and spontaneous detours?",
+        followB2: "What kind of trip brings out your best mood?",
+        startersB2: ["• While having a rough outline keeps trips smooth, leaving room for detours creates the best stories.", "• Despite liking order, I enjoy discovering quiet corners on foot."]
+      },
+      {
+        tag: "Technology",
+        photo: PHOTOS.p5,
+        qB1: "How do you keep your phone or screen time from interrupting what you are doing?",
+        followB1: "What works best for you—putting it in another room or turning off alerts?",
+        startersB1: ["• I turn off notifications when I need to focus.", "• Leaving my phone aside helps me finish faster."],
+        qB2: "What practical habits help you stay in charge of notifications and digital attention?",
+        followB2: "How has your relationship with screens changed over the past couple of years?",
+        startersB2: ["• Even though constant connectivity feels convenient, intentional offline blocks feel much healthier.", "• I tend to silence non-urgent alerts so my attention stays intact."]
+      },
+      {
+        tag: "Teamwork",
+        photo: PHOTOS.p6,
+        qB1: "In a group project or team, what role do you usually take—organizer, idea person, or helper?",
+        followB1: "Why does that role suit you?",
+        startersB1: ["• I usually help organize the steps and check details.", "• Working with clear roles makes teamwork much easier."],
+        qB2: "Which strengths do you naturally bring to collaborative work, and what frustrates you in teams?",
+        followB2: "How can groups communicate more clearly when priorities differ?",
+        startersB2: ["• Whereas some people love leading from the front, I prefer structuring ideas and keeping things practical.", "• Clear expectations early on prevent most group friction."]
+      },
+      {
+        tag: "Health & Energy",
+        photo: PHOTOS.p7,
+        qB1: "What daily habit gives you the most energy during the week?",
+        followB1: "How do you protect that habit when days get busy?",
+        startersB1: ["• Walking outside and getting enough sleep makes a big difference.", "• Even on busy days, I try to keep a short break."],
+        qB2: "Which daily habits act as your strongest anchor for steady energy and resilience?",
+        followB2: "How do you bounce back when a busy week throws off your rhythm?",
+        startersB2: ["• Despite occasional busy stretches, consistent sleep and outdoor movement keep me grounded.", "• I try to return to simple basics rather than overhauling everything at once."]
+      },
+      {
+        tag: "Communication",
+        photo: PHOTOS.p8,
+        qB1: "When something is unclear in a message or instruction, do you ask right away or try to guess?",
+        followB1: "Why is asking early often a good idea?",
+        startersB1: ["• I prefer asking a quick question so there are no misunderstandings.", "• Clarifying early saves time later."],
+        qB2: "How do you approach unclear instructions or awkward conversations in work and study settings?",
+        followB2: "What makes a clarifying question sound polite and constructive?",
+        startersB2: ["• Even though I hate interrupting, asking a brief clarifying question prevents costly detours.", "• Framing questions around shared goals keeps the tone collaborative."]
+      },
+      {
+        tag: "Weekends",
+        photo: PHOTOS.p1,
+        qB1: "What makes a weekend feel truly restful to you after a full week?",
+        followB1: "Do you like having a plan or keeping the day open?",
+        startersB1: ["• A mix of fresh air and unhurried time at home feels ideal.", "• I like having one main plan and plenty of free time around it."],
+        qB2: "What distinguishes a genuinely restorative weekend from one that simply passes quickly?",
+        followB2: "How do you guard space for rest when chores compete for attention?",
+        startersB2: ["• While catching up on errands is necessary, unscheduled time is what actually restores energy.", "• I try to separate practical tasks from true downtime."]
+      },
+      {
+        tag: "Looking Ahead",
+        photo: PHOTOS.p2,
+        qB1: "What is one small goal or skill you would like to build over the next few months?",
+        followB1: "How will you practice it step by step?",
+        startersB1: ["• I want to speak more smoothly and build stronger vocabulary.", "• Practicing a little bit regularly is my best strategy."],
+        qB2: "What skill or habit are you focusing on developing next, and what will steady progress look like?",
+        followB2: "How do you measure progress beyond perfection?",
+        startersB2: ["• Rather than aiming for instant fluency, I focus on clearer structure and fewer repeated slips.", "• Consistent weekly practice compounds faster than occasional bursts."]
+      }
+    ];
+    let dpIdx = 0;
+
+    window.setDpView = (mode) => {
+      document.getElementById('dpSingleWrap').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('dpAllGrid');
       g.classList.toggle('hidden', mode !== 'grid');
       g.classList.toggle('grid', mode === 'grid');
-      document.getElementById('btnWarmSingle').className = mode === 'single'
+      document.getElementById('btnDpSingle').className = mode === 'single'
         ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
         : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      document.getElementById('btnWarmAll').className = mode === 'grid'
+      document.getElementById('btnDpAll').className = mode === 'grid'
         ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
         : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      renderWarmup();
+      renderDpCards();
     };
 
-    function renderWarmup() {
-      const list = WARMUP_CARDS[currentLevel];
-      warmIdx = ((warmIdx % list.length) + list.length) % list.length;
-      const c = list[warmIdx];
-      document.getElementById('warmBadge').textContent = `CARD ${warmIdx + 1} / ${list.length}`;
-      document.getElementById('warmTag').textContent = c.tag;
-      document.getElementById('warmQuestion').textContent = c.q;
-      document.getElementById('warmFollow').textContent = c.follow;
-      document.getElementById('warmModel').textContent = c.model;
-      mountPhoto(document.getElementById('warmPhotoBox'), c.photo, c.tag, c.tag);
+    function renderDpCards() {
+      dpIdx = ((dpIdx % DP_CARDS.length) + DP_CARDS.length) % DP_CARDS.length;
+      const c = DP_CARDS[dpIdx];
+      const q = currentLevel === 'B1' ? c.qB1 : c.qB2;
+      const follow = currentLevel === 'B1' ? c.followB1 : c.followB2;
+      const starters = currentLevel === 'B1' ? c.startersB1 : c.startersB2;
 
-      document.getElementById('warmDots').innerHTML = list.map((_, i) => `
-        <button type="button" onclick="warmIdx=${i}; renderWarmup();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
-          i === warmIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071324]'
+      document.getElementById('dpBadge').textContent = `CARD ${dpIdx + 1} / ${DP_CARDS.length}`;
+      document.getElementById('dpTag').textContent = c.tag;
+      document.getElementById('dpQuestion').textContent = q;
+      document.getElementById('dpFollow').textContent = follow;
+      document.getElementById('dpStarters').innerHTML = starters.map(s => `<div>${s}</div>`).join('');
+      document.getElementById('dpStarters').classList.add('hidden');
+      mountPhoto(document.getElementById('dpPhotoBox'), c.photo, c.tag, c.tag);
+
+      document.getElementById('dpDots').innerHTML = DP_CARDS.map((_, i) => `
+        <button type="button" onclick="dpIdx=${i}; renderDpCards();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
+          i === dpIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071324]'
         }">${i + 1}</button>
       `).join('');
 
-      document.getElementById('warmAllGrid').innerHTML = list.map((item, i) => `
-        <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-4 space-y-2 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">C${i + 1} · ${item.tag}</span>
-            <button type="button" onclick="speakText('${item.q.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+      document.getElementById('dpAllGrid').innerHTML = DP_CARDS.map((item, i) => {
+        const iq = currentLevel === 'B1' ? item.qB1 : item.qB2;
+        const ifollow = currentLevel === 'B1' ? item.followB1 : item.followB2;
+        const istarters = currentLevel === 'B1' ? item.startersB1 : item.startersB2;
+        return `
+          <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+            <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
+            <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">C${i + 1} · ${item.tag}</span>
+                  <button type="button" onclick="speakText('${(iq + ' ' + ifollow).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                </div>
+                <h4 class="text-sm font-extrabold text-[#002B5C] dark:text-white">${iq}</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${ifollow}</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#071324] text-[11px] space-y-0.5">
+                ${istarters.map(s => `<div>${s}</div>`).join('')}
+              </div>
+            </div>
           </div>
-          <h4 class="text-sm font-extrabold text-[#002B5C] dark:text-white">${item.q}</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300">${item.model}</p>
-        </div>
-      `).join('');
+        `;
+      }).join('');
       lucide.createIcons();
     }
-    window.stepWarm = (d) => { warmIdx += d; renderWarmup(); };
-    window.speakWarmQ = () => speakText(WARMUP_CARDS[currentLevel][warmIdx].q);
+    window.stepDp = (d) => { dpIdx += d; renderDpCards(); };
+    window.speakDpQ = () => {
+      const c = DP_CARDS[dpIdx];
+      speakText(currentLevel === 'B1' ? `${c.qB1} ${c.followB1}` : `${c.qB2} ${c.followB2}`);
+    };
 
-    // Voice Recorder + AI Check + Local Save
-    const oteNameEl = document.getElementById('oteStudentName');
-    oteNameEl.value = localStorage.getItem('provoStudentName') || '';
-    oteNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', oteNameEl.value.trim()));
+    // Voice Recorder + Instant AI Speaking Check + Local Save
+    const dpNameEl = document.getElementById('dpStudentName');
+    dpNameEl.value = localStorage.getItem('provoStudentName') || '';
+    dpNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', dpNameEl.value.trim()));
 
     let mediaRecorder = null, audioChunks = [], audioBlob = null, audioMime = 'audio/webm', recTimerId = null, recSeconds = 0;
 
@@ -788,12 +1095,11 @@
 
     document.getElementById('btnRecord').addEventListener('click', async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return showAudioCard(buildFeedbackCard({ title: 'Speaking Check', level: currentLevel, feedback: 'Microphone recording is not supported in this browser.' }));
+        return showAudioCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: currentLevel, feedback: 'Microphone recording is not supported in this browser.' }));
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        audioBlob = null;
+        audioChunks = []; audioBlob = null;
         mediaRecorder = new MediaRecorder(stream);
         audioMime = mediaRecorder.mimeType || 'audio/webm';
         mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
@@ -806,7 +1112,7 @@
           document.getElementById('btnCheckAudio').disabled = false;
           document.getElementById('btnDownloadAudio').disabled = false;
           document.getElementById('btnClearAudio').disabled = false;
-          showAudioCard(buildFeedbackCard({ title: 'Speaking Check', level: currentLevel, feedback: 'Audio recorded. Click Check AI or Save.' }));
+          showAudioCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: currentLevel, feedback: 'Audio recorded. Click Check AI for feedback or Save to download it.' }));
         };
         mediaRecorder.start();
         recSeconds = 0;
@@ -816,8 +1122,8 @@
         document.getElementById('btnCheckAudio').disabled = true;
         document.getElementById('audioFeedbackBox').classList.add('hidden');
         recTimerId = setInterval(() => { recSeconds++; document.getElementById('recTimer').textContent = fmtClock(recSeconds); }, 1000);
-      } catch (e) {
-        showAudioCard(buildFeedbackCard({ title: 'Speaking Check', level: currentLevel, feedback: 'Please allow microphone access.' }));
+      } catch (err) {
+        showAudioCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: currentLevel, feedback: 'Please allow microphone access to record your answer.' }));
       }
     });
 
@@ -841,10 +1147,11 @@
 
     document.getElementById('btnDownloadAudio').addEventListener('click', () => {
       if (!audioBlob) return;
-      const student = (oteNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const student = (dpNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const ext = audioMime.includes('mp4') ? 'm4a' : audioMime.includes('ogg') ? 'ogg' : 'webm';
       const a = document.createElement('a');
       a.href = URL.createObjectURL(audioBlob);
-      a.download = `PROVO-OTE-Periods-${currentLevel}-${student}-C${warmIdx + 1}.webm`;
+      a.download = `PROVO-OTE-Periods-${currentLevel}-${student}-C${dpIdx + 1}.${ext}`;
       a.click();
     });
 
@@ -853,227 +1160,745 @@
       const btn = document.getElementById('btnCheckAudio');
       const lbl = document.getElementById('checkAudioLabel');
       btn.disabled = true; lbl.textContent = 'Checking...';
-      const c = WARMUP_CARDS[currentLevel][warmIdx];
-      const b64 = await new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onloadend = () => res((r.result || '').toString().split(',')[1] || '');
-        r.onerror = rej; r.readAsDataURL(audioBlob);
-      });
+      const c = DP_CARDS[dpIdx];
+      const activeQ = currentLevel === 'B1' ? c.qB1 : c.qB2;
+      const activeStarter = (currentLevel === 'B1' ? c.startersB1[0] : c.startersB2[0]).replace(/^•\s*/, '');
+      const b64 = await blobToBase64(audioBlob);
       if (AI_COACH_URL) {
         try {
-          const resp = await fetch(AI_COACH_URL, {
+          const res = await fetch(AI_COACH_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ mode: 'audio_check', lesson: 'OTE Periods & Editing', level: currentLevel, prompt: c.q, durationSeconds: recSeconds, mimeType: audioMime, audioBase64: b64 })
+            body: JSON.stringify({ mode: 'audio_check', lesson: 'OTE Periods & Closings', level: currentLevel, prompt: `${c.tag}: ${activeQ}`, durationSeconds: recSeconds, mimeType: audioMime, audioBase64: b64 })
           });
-          const data = await resp.json();
+          const data = await res.json();
           if (data && data.feedback) {
-            showAudioCard(buildFeedbackCard({ title: 'Speaking Check', level: data.levelEstimate || currentLevel, transcript: data.transcript || '', feedback: data.feedback, upgrade: data.upgrade || '' }));
+            showAudioCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: data.levelEstimate || currentLevel, transcript: data.transcript || '', feedback: data.feedback, upgrade: data.upgrade || '' }));
             btn.disabled = false; lbl.textContent = 'Check AI'; return;
           }
         } catch (e) {}
       }
-      showAudioCard(buildFeedbackCard({ title: 'Speaking Check', level: `${currentLevel} · Local`, feedback: `Captured ${fmtClock(recSeconds)}. Keep your explanation clear and concise.`, upgrade: c.model }));
+      showAudioCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: `${currentLevel} · Local`, feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Give a clear reason and wrap up smoothly.`, upgrade: activeStarter }));
       btn.disabled = false; lbl.textContent = 'Check AI';
     });
 
-    // ==================== 03, 04, 05, 06, 07, 08 ====================
-    function renderPeriodMoves() {
-      document.getElementById('periodMovesGrid').innerHTML = PERIOD_MOVES[currentLevel].map(m => `
-        <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 space-y-2.5 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">${m.badge}</span>
-            <button type="button" onclick="speakText('${m.ex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
-          </div>
-          <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${m.title}</h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${m.desc}</p>
-          <p class="text-xs italic font-semibold text-sky-700 dark:text-sky-300 pt-1">“${m.ex}”</p>
-        </div>
-      `).join('');
-      lucide.createIcons();
-    }
+    // ==================== 03: 12 VOCABULARY CARDS ====================
+    const DP_VOCAB = [
+      { word: "declarative sentence", pos: "grammar term", photo: PHOTOS.p3, defB1: "A sentence that makes a statement or gives information and ends with a period.", exB1: "We finished the first draft on time.", defB2: "A statement or assertion that ends with a period rather than asking a question.", exB2: "A declarative sentence ends with a period even when it reports a question." },
+      { word: "imperative sentence", pos: "grammar term", photo: PHOTOS.p6, defB1: "A sentence that gives a direction, tip, or instruction.", exB1: "Please check your spelling before sending.", defB2: "A directive clause giving advice or instructions, normally closed with a period.", exB2: "Calm instructions in a guide usually end with a period rather than an exclamation point." },
+      { word: "indirect question", pos: "clause pattern", photo: PHOTOS.p1, defB1: "A question inside a longer statement that ends with a period, not a question mark.", exB1: "I wonder what time the train leaves.", defB2: "A reported or embedded question framed as a statement and closed with a period.", exB2: "I wonder whether the exam window opens at nine." },
+      { word: "quotation mark", pos: "punctuation", photo: PHOTOS.p2, defB1: "Marks placed around spoken words or a direct quote.", exB1: "She said, “Let's start at eight.”", defB2: "Paired marks framing quoted speech or titles, interacting carefully with end marks.", exB2: "Yesterday he asked, “Why is it so cold on Mars?”" },
+      { word: "parentheses", pos: "punctuation", photo: PHOTOS.p4, defB1: "Round brackets ( ) used to add extra information inside or after a sentence.", exB1: "The meeting is on Tuesday (room 4).", defB2: "Paired brackets enclosing supplementary material or standalone parenthetical sentences.", exB2: "Their house was the largest on the block. (It was also the oldest.)" },
+      { word: "abbreviation", pos: "style rule", photo: PHOTOS.p5, defB1: "A shortened form of a word or phrase, often ending with a period.", exB1: "We arrived at 9:00 a.m.", defB2: "A shortened lexical form requiring consistent punctuation across a whole text.", exB2: "When a sentence ends with an abbreviation that has a period, keep just one period." },
+      { word: "double punctuation", pos: "editing trap", photo: PHOTOS.p7, defB1: "Putting two end marks together at the end of one sentence, such as !.", exB1: "He used to work at Yahoo!", defB2: "Redundant stacking of terminal marks—such as a period after ! or ?—that should be avoided.", exB2: "Do not add a period after a quotation that already ends with a question mark." },
+      { word: "single space", pos: "layout rule", photo: PHOTOS.p8, defB1: "Leaving one space after a period when typing on a computer.", exB1: "Drafting is quick. Editing takes care.", defB2: "Standard digital spacing of one space after a period instead of two legacy spaces.", exB2: "Use one space after a period when typing on a computer." },
+      { word: "embedded clause", pos: "sentence structure", photo: PHOTOS.p3, defB1: "A smaller part of a sentence placed inside a main sentence.", exB1: "I wonder where they went.", defB2: "A subordinate clause nested inside a matrix clause that governs the final end mark.", exB2: "The question was whether anyone agreed." },
+      { word: "proofread", pos: "writing skill", photo: PHOTOS.p2, defB1: "To read your writing again carefully to catch small mistakes.", exB1: "Always proofread your short paragraph once.", defB2: "To inspect a draft systematically for punctuation, clarity, and consistency before submitting.", exB2: "A quick final pass to proofread endings prevents careless punctuation slips." },
+      { word: "consistency", pos: "writing quality", photo: PHOTOS.p1, defB1: "Using the same style or rule in the same way from start to finish.", exB1: "Keep your spacing and punctuation consistent.", defB2: "Uniformity of formatting and stylistic conventions throughout a piece of writing.", exB2: "Consistency in abbreviations and spacing makes a response look polished." },
+      { word: "terminal mark", pos: "editing term", photo: PHOTOS.p6, defB1: "The punctuation mark at the very end of a sentence.", exB1: "Every complete sentence needs a terminal mark.", defB2: "The closing punctuation mark—period, question mark, or exclamation point—at a sentence boundary.", exB2: "Only one terminal mark is needed at the end of a sentence." }
+    ];
+    let dvIdx = 0;
 
-    window.setBaMode = (m) => {
-      baMode = m;
-      document.getElementById('btnBaIndirect').className = m === 'indirect' ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      document.getElementById('btnBaQuotes').className = m === 'quotes' ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-      renderBeforeAfter();
+    window.setDvMode = (mode) => {
+      document.getElementById('dvSingleBox').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('dvGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnDvSingle').className = mode === 'single'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('btnDvGrid').className = mode === 'grid'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      renderDpVocab();
     };
 
-    function renderBeforeAfter() {
-      document.getElementById('beforeAfterBox').innerHTML = BEFORE_AFTER[baMode].map(row => `
-        <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-5 space-y-2 shadow-sm">
-          <span class="text-xs font-extrabold uppercase text-sky-600 dark:text-sky-400">${row.label}</span>
-          <div class="p-2.5 rounded-xl bg-rose-500/10 text-rose-700 dark:text-rose-300 text-xs font-bold">✗ ${row.bad}</div>
-          <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold">✓ ${row.good}</div>
-          <p class="text-xs text-slate-600 dark:text-slate-300">${row.note}</p>
+    function renderDpVocab() {
+      dvIdx = ((dvIdx % DP_VOCAB.length) + DP_VOCAB.length) % DP_VOCAB.length;
+      const w = DP_VOCAB[dvIdx];
+      const def = currentLevel === 'B1' ? w.defB1 : w.defB2;
+      const ex = currentLevel === 'B1' ? w.exB1 : w.exB2;
+      const safeEx = ex.replace(/'/g, "\\'");
+
+      document.getElementById('dvSingleBox').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl">
+          <div id="dvPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">TERM ${dvIdx + 1} / ${DP_VOCAB.length}</span>
+                  <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${w.pos}</span>
+                </div>
+                <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
+                </button>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${w.word}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">${def}</p>
+              <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20">
+                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-sky-200">“${ex}”</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
+              <button type="button" onclick="dvIdx--; renderDpVocab();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
+              <div class="flex flex-wrap gap-1">
+                ${DP_VOCAB.map((_, i) => `<button type="button" onclick="dvIdx=${i}; renderDpVocab();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === dvIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071324]'}">${i + 1}</button>`).join('')}
+              </div>
+              <button type="button" onclick="dvIdx++; renderDpVocab();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      mountPhoto(document.getElementById('dvPhotoBox'), w.photo, w.word, w.word.toUpperCase());
+
+      document.getElementById('dvGridBox').innerHTML = DP_VOCAB.map(item => {
+        const idef = currentLevel === 'B1' ? item.defB1 : item.defB2;
+        const iex = currentLevel === 'B1' ? item.exB1 : item.exB2;
+        return `
+          <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+            <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
+                  <button type="button" onclick="speakText('${iex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#071324] text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                </div>
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300">${item.pos}</span>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${idef}</p>
+              </div>
+              <p class="text-xs italic text-[#002B5C] dark:text-sky-200 border-t border-slate-100 dark:border-sky-400/15 pt-2">“${iex}”</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== 04: READING & COMPREHENSION ====================
+    const READING_CONTENT = {
+      B1: {
+        paragraphs: [
+          "A period looks tiny on the page, yet it does essential work in clear English writing. It marks the end of a <strong>declarative sentence</strong>—a statement or fact—and also closes calm <strong>imperative sentences</strong> that give instructions or advice.",
+          "One common surprise for learners is the <strong>indirect question</strong>. Even when you write about wondering or asking, the sentence itself is a statement and ends with a period: <em>“I wonder what she's doing tonight.”</em>",
+          "Good editing also means avoiding extra marks. When a sentence already ends with an exclamation point or question mark, do not add a period on top, and use <strong>one space</strong> after a period when typing on a computer."
+        ],
+        qs: [
+          { q: "1. What two kinds of sentences does the text say a period ends?", opts: ["Declarative statements and calm imperatives", "Only direct questions"], ans: 0 },
+          { q: "2. How should an indirect question like 'I wonder what she's doing tonight' end?", opts: ["With a period", "With a question mark"], ans: 0 },
+          { q: "3. What should you avoid after an exclamation point?", opts: ["Adding an extra period", "Starting the next sentence with a capital letter"], ans: 0 },
+          { q: "4. How many spaces should follow a period when typing on a computer?", opts: ["One space", "Three spaces"], ans: 0 }
+        ]
+      },
+      B2: {
+        paragraphs: [
+          "In B2 and OTE writing, accuracy at the end of a sentence separates rushed drafts from controlled prose. Periods close declarative statements and measured imperatives, while indirect questions—even those containing words like <em>whether</em> or <em>what</em>—take a period rather than a question mark.",
+          "Quotations and <strong>parentheses</strong> require careful placement. If a sentence ends with a question mark or exclamation point inside quotation marks, you do not stack a period after it; similarly, if a sentence ends with an abbreviation that already has a period, that single period completes the sentence.",
+          "With parentheses, place the period inside when a complete sentence sits on its own inside the brackets, and outside when the parenthetical phrase belongs to a wider sentence. Pairing this with a <strong>single space</strong> after each period keeps your layout clean."
+        ],
+        qs: [
+          { q: "1. Why does an indirect question take a period in OTE writing?", opts: ["Because the overall sentence is a statement rather than a direct question", "Because indirect questions never use verbs"], ans: 0 },
+          { q: "2. What happens when a sentence ends with an abbreviation that already has a period?", opts: ["That same period also ends the sentence", "You add a second period right next to it"], ans: 0 },
+          { q: "3. Where does the period go when a whole sentence is inside parentheses?", opts: ["Inside the closing parenthesis", "Two lines below the paragraph"], ans: 0 },
+          { q: "4. How does single spacing after a period help digital writing?", opts: ["It keeps spacing clean and consistent", "It replaces all commas"], ans: 0 }
+        ]
+      }
+    };
+
+    function renderReadingStage() {
+      const data = READING_CONTENT[currentLevel];
+      document.getElementById('dpReadingBody').innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('readingQuizBox').innerHTML = data.qs.map((item, qi) => `
+        <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20 space-y-2">
+          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+          <div class="grid grid-cols-1 gap-1.5">
+            ${item.opts.map((op, oi) => `
+              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3 py-2 rounded-xl bg-white dark:bg-[#0B1B32] border border-slate-200 dark:border-sky-400/20 hover:border-sky-400 text-xs font-semibold transition">${op}</button>
+            `).join('')}
+          </div>
+          <div id="rqFb${qi}" class="hidden text-xs font-extrabold"></div>
         </div>
       `).join('');
     }
 
-    function renderGame1() {
-      const idx = ((g1Idx % GAME1_ROUNDS.length) + GAME1_ROUNDS.length) % GAME1_ROUNDS.length;
-      const r = GAME1_ROUNDS[idx];
-      g1Done = false;
-      document.getElementById('g1RoundBadge').textContent = `ROUND ${idx + 1} / ${GAME1_ROUNDS.length}`;
-      document.getElementById('g1RuleTag').textContent = r.focus;
-      document.getElementById('g1Prompt').textContent = r.prompt;
-      document.getElementById('g1Feedback').classList.add('hidden');
-      mountPhoto(document.getElementById('g1PhotoBox'), r.photo, r.tag, r.tag);
-      document.getElementById('g1Options').innerHTML = r.opts.map((op, i) => `
-        <button type="button" onclick="pickGame1(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] hover:border-sky-400 border-[1.5px] border-sky-500/20 text-xs sm:text-sm font-extrabold transition">${op}</button>
+    window.checkReadQ = (qi, oi) => {
+      const fb = document.getElementById(`rqFb${qi}`);
+      fb.classList.remove('hidden');
+      if (oi === READING_CONTENT[currentLevel].qs[qi].ans) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
+        fb.textContent = '✓ Spot on!';
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 dark:text-rose-400';
+        fb.textContent = '✗ Check the text again.';
+      }
+    };
+
+    window.speakReadingText = () => speakText(document.getElementById('dpReadingBody').innerText);
+
+    // ==================== 05: VISUAL GRAMMAR BUILDER + CARD-BY-CARD DRILLS ====================
+    const DP_VISUAL_RULES = [
+      {
+        tab: "Indirect Question (.)",
+        lbl1: "FRAME", box1: "I wonder whether",
+        lbl2: "CLAUSE", box2: "she is coming",
+        lbl3: "END MARK", box3: "period (.)",
+        lbl4: "SPACING", box4: "1 space after",
+        ex: "“I wonder whether she is coming today.”",
+        note: "Indirect questions end with a period, not a question mark."
+      },
+      {
+        tab: "Exclamation / Quote",
+        lbl1: "STATEMENT", box1: "He used to work",
+        lbl2: "COMPANY", box2: "at Yahoo!",
+        lbl3: "EXTRA MARK", box3: "none",
+        lbl4: "RULE", box4: "no double mark",
+        ex: "“He used to work at Yahoo!”",
+        note: "Do not add a period when a sentence already ends with an exclamation point or question mark."
+      },
+      {
+        tab: "Full Sentence in ( )",
+        lbl1: "MAIN SENTENCE", box1: "The house was big.",
+        lbl2: "INSIDE ( )", box2: "(It was very old.)",
+        lbl3: "PERIOD PLACE", box3: "inside )",
+        lbl4: "SPACING", box4: "1 space after",
+        ex: "“The house was big. (It was very old.)”",
+        note: "A standalone sentence inside parentheses takes its period inside before closing."
+      },
+      {
+        tab: "Phrase in ( )",
+        lbl1: "MAIN SENTENCE", box1: "Tickets are limited",
+        lbl2: "INSIDE ( )", box2: "(especially in July)",
+        lbl3: "PERIOD PLACE", box3: "outside ).",
+        lbl4: "RULE", box4: "part of sentence",
+        ex: "“Tickets are limited (especially in July).”",
+        note: "When parentheses enclose part of a larger sentence, the period goes outside."
+      }
+    ];
+    let dpRuleIdx = 0;
+
+    function renderDpVisualGrammar() {
+      const r = DP_VISUAL_RULES[dpRuleIdx];
+      document.getElementById('dpRuleTabs').innerHTML = DP_VISUAL_RULES.map((item, i) => `
+        <button type="button" onclick="dpRuleIdx=${i}; renderDpVisualGrammar();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          i === dpRuleIdx ? 'bg-sky-600 text-white' : 'bg-[#EEF4F8] dark:bg-[#071324] border border-sky-500/20'
+        }">${item.tab}</button>
       `).join('');
-      lucide.createIcons();
+
+      document.getElementById('dpSvgLbl1').textContent = r.lbl1;
+      document.getElementById('dpSvgBox1').textContent = r.box1;
+      document.getElementById('dpSvgLbl2').textContent = r.lbl2;
+      document.getElementById('dpSvgBox2').textContent = r.box2;
+      document.getElementById('dpSvgLbl3').textContent = r.lbl3;
+      document.getElementById('dpSvgBox3').textContent = r.box3;
+      document.getElementById('dpSvgLbl4').textContent = r.lbl4;
+      document.getElementById('dpSvgBox4').textContent = r.box4;
+      document.getElementById('dpExampleLine').textContent = r.ex;
+      document.getElementById('dpRuleNote').textContent = r.note;
+    }
+    window.speakDpRuleExample = () => speakText(DP_VISUAL_RULES[dpRuleIdx].ex.replace(/[“”]/g, ''));
+
+    // Card-by-card Grammar Practice (8 cards)
+    const GRAM_CARDS = [
+      { tag: "Indirect Question", prompt: "Which ending fits: “I wonder what she's doing tonight___”", opts: [".", "?"], ans: 0, why: "An indirect question ends with a period, not a question mark." },
+      { tag: "Exclamation Ending", prompt: "Which sentence has a clean ending?", opts: ["He used to work at Yahoo!", "He used to work at Yahoo!."], ans: 0, why: "Do not add a period after an exclamation point." },
+      { tag: "Quoted Question", prompt: "Yesterday he asked, “Why is it so cold on Mars?” — What comes right after the closing quote?", opts: ["Nothing (it already ends with ?)", "An extra period (.)"], ans: 0, why: "The question mark inside the quotation already ends the sentence." },
+      { tag: "Standalone in ( )", prompt: "Choose the right placement for a full sentence inside parentheses:", opts: ["(It was very cold.)", "(It was very cold)."], ans: 0, why: "A complete sentence inside parentheses takes its period inside." },
+      { tag: "Fragment in ( )", prompt: "Choose the right placement when parentheses add a phrase at the end of a sentence:", opts: ["We arrived late (on Friday).", "We arrived late (on Friday.)."], ans: 0, why: "When the parenthetical is part of the sentence, the period goes outside." },
+      { tag: "Abbreviation at End", prompt: "If a sentence ends with an abbreviation that already has a period:", opts: ["Keep one period total", "Add a second period next to it"], ans: 0, why: "That period also serves as the end-of-sentence period." },
+      { tag: "Computer Spacing", prompt: "When typing on a computer, how many spaces belong after a period?", opts: ["One space", "Two spaces"], ans: 0, why: "Use one space after a period when typing on a computer." },
+      { tag: "Question Statement", prompt: "“The question was whether anyone agreed___”", opts: [".", "?"], ans: 0, why: "Even though 'question' appears in the sentence, it is a statement and ends with a period." }
+    ];
+    let gramIdx = 0;
+    const gramSolved = {};
+
+    function renderGramCard() {
+      gramIdx = ((gramIdx % GRAM_CARDS.length) + GRAM_CARDS.length) % GRAM_CARDS.length;
+      const g = GRAM_CARDS[gramIdx];
+      document.getElementById('gramCardBadge').textContent = `CARD ${gramIdx + 1} / ${GRAM_CARDS.length}`;
+      document.getElementById('gramCardTag').textContent = g.tag;
+      document.getElementById('gramCardPrompt').textContent = g.prompt;
+      document.getElementById('gramScorePill').textContent = `SOLVED: ${Object.keys(gramSolved).length} / ${GRAM_CARDS.length}`;
+
+      const fb = document.getElementById('gramCardFb');
+      fb.classList.add('hidden');
+
+      document.getElementById('gramCardOpts').innerHTML = g.opts.map((op, oi) => `
+        <button type="button" onclick="pickGramCard(${oi})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border-[1.5px] border-sky-500/20 hover:border-sky-400 text-sm font-extrabold transition">${op}</button>
+      `).join('');
+
+      document.getElementById('gramCardDots').innerHTML = GRAM_CARDS.map((_, i) => `
+        <button type="button" onclick="gramIdx=${i}; renderGramCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${
+          i === gramIdx
+            ? 'bg-[#002B5C] text-white'
+            : gramSolved[i]
+              ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+              : 'bg-slate-100 dark:bg-[#071324]'
+        }">${i + 1}</button>
+      `).join('');
     }
 
-    window.pickGame1 = (picked) => {
-      if (g1Done) return;
-      g1Done = true;
-      const r = GAME1_ROUNDS[((g1Idx % GAME1_ROUNDS.length) + GAME1_ROUNDS.length) % GAME1_ROUNDS.length];
-      const fb = document.getElementById('g1Feedback');
+    window.pickGramCard = (oi) => {
+      const g = GRAM_CARDS[gramIdx];
+      const fb = document.getElementById('gramCardFb');
+      fb.classList.remove('hidden');
+      if (oi === g.ans) {
+        gramSolved[gramIdx] = true;
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.textContent = `✓ Correct! — ${g.why}`;
+      } else {
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.textContent = `✗ Check the rule — ${g.why}`;
+      }
+      document.getElementById('gramScorePill').textContent = `SOLVED: ${Object.keys(gramSolved).length} / ${GRAM_CARDS.length}`;
+    };
+    window.stepGramCard = (d) => { gramIdx += d; renderGramCard(); };
+
+    // ==================== 06: GAMIFIED CHALLENGE — "PRECISION DECODER" (8 ROUNDS) ====================
+    const DP_ROUNDS = [
+      { prompt: "You write: “I wonder whether the train is on time?” Which mark should end the sentence?", opts: ["A period (.)", "A question mark (?)"], ans: 0, why: "Indirect questions end with a period.", photo: PHOTOS.p3, tag: "INDIRECT QUESTION" },
+      { prompt: "A draft has: “He used to work at Yahoo!.” What needs fixing?", opts: ["Remove the extra period", "Add a second exclamation mark"], ans: 0, why: "Do not add a period when a sentence already ends with an exclamation point.", photo: PHOTOS.p7, tag: "NO DOUBLE MARK" },
+      { prompt: "You quote a direct question: Yesterday he asked, “Why is it so cold on Mars?”", opts: ["Keep ? and no period after", "Add a period after the quote"], ans: 0, why: "The question mark inside the quotation already ends the sentence.", photo: PHOTOS.p2, tag: "QUOTATIONS" },
+      { prompt: "A standalone sentence appears inside parentheses at the end of a paragraph:", opts: ["Put the period inside: (It rained.)", "Put the period outside: (It rained)."], ans: 0, why: "A complete sentence inside parentheses takes its period inside.", photo: PHOTOS.p6, tag: "PARENTHESES" },
+      { prompt: "A short phrase in parentheses finishes a larger sentence:", opts: ["Put the period outside: (in July).", "Put the period inside: (in July.)."], ans: 0, why: "When the parenthetical is part of the sentence, place the period outside.", photo: PHOTOS.p4, tag: "CLAUSE BOUNDARY" },
+      { prompt: "A sentence ends with an abbreviation that already has a period, such as 'a.m.'", opts: ["Use one period total", "Type two periods together"], ans: 0, why: "The period on the abbreviation also ends the sentence.", photo: PHOTOS.p5, tag: "ABBREVIATIONS" },
+      { prompt: "You are typing a paragraph on your laptop after a period:", opts: ["Type one space", "Type two spaces"], ans: 0, why: "Use one space after a period when typing on a computer.", photo: PHOTOS.p1, tag: "SPACING" },
+      { prompt: "Which sentence is a declarative statement that ends with a period?", opts: ["“The question was whether anyone agreed.”", "“Why did everyone leave early?”"], ans: 0, why: "The first sentence states what the question was and ends with a period.", photo: PHOTOS.p8, tag: "STATEMENT" }
+    ];
+    let dpRoundIdx = 0;
+    let dpScore = 0;
+    let dpDone = false;
+
+    function renderDpRound() {
+      const idx = dpRoundIdx % DP_ROUNDS.length;
+      const r = DP_ROUNDS[idx];
+      dpDone = false;
+      document.getElementById('dpRoundBadge').textContent = `ROUND ${idx + 1} / ${DP_ROUNDS.length}`;
+      document.getElementById('dpRoundTag').textContent = r.tag;
+      document.getElementById('dpPrompt').textContent = r.prompt;
+      document.getElementById('dpFeedback').classList.add('hidden');
+      mountPhoto(document.getElementById('dpGamePhotoBox'), r.photo, r.tag, r.tag);
+      document.getElementById('dpOptions').innerHTML = r.opts.map((op, i) => `
+        <button type="button" onclick="pickDpOpt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border-[1.5px] border-sky-500/20 hover:border-sky-400 text-sm font-extrabold transition">${op}</button>
+      `).join('');
+    }
+
+    window.pickDpOpt = (picked) => {
+      if (dpDone) return;
+      dpDone = true;
+      const r = DP_ROUNDS[dpRoundIdx % DP_ROUNDS.length];
+      const fb = document.getElementById('dpFeedback');
       fb.classList.remove('hidden');
       if (picked === r.ans) {
-        g1Score++; g1Streak++;
+        dpScore++;
         fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
         fb.textContent = `✓ Spot on! (+1 pt) — ${r.why}`;
       } else {
-        g1Streak = 0;
         fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
         fb.textContent = `✗ Not quite — ${r.why}`;
       }
-      document.getElementById('g1ScoreBadge').textContent = `SCORE: ${g1Score} / ${GAME1_ROUNDS.length}`;
-      document.getElementById('g1StreakBadge').textContent = `STREAK: ${g1Streak} 🔥`;
+      document.getElementById('dpScoreBadge').textContent = `SCORE: ${dpScore} / ${DP_ROUNDS.length}`;
     };
-    window.nextGame1 = () => { g1Idx++; renderGame1(); };
-    window.resetGame1 = () => {
-      g1Idx = 0; g1Score = 0; g1Streak = 0;
-      document.getElementById('g1ScoreBadge').textContent = `SCORE: 0 / ${GAME1_ROUNDS.length}`;
-      document.getElementById('g1StreakBadge').textContent = `STREAK: 0 🔥`;
-      renderGame1();
+    window.nextDpRound = () => { dpRoundIdx++; renderDpRound(); };
+    window.resetDpGame = () => {
+      dpRoundIdx = 0;
+      dpScore = 0;
+      document.getElementById('dpScoreBadge').textContent = `SCORE: 0 / ${DP_ROUNDS.length}`;
+      renderDpRound();
     };
 
-    function renderGame2() {
-      const idx = ((g2Idx % GAME2_TRAPS.length) + GAME2_TRAPS.length) % GAME2_TRAPS.length;
-      const r = GAME2_TRAPS[idx];
-      g2Done = false;
-      document.getElementById('g2RoundBadge').textContent = `TRAP ${idx + 1} / ${GAME2_TRAPS.length}`;
-      document.getElementById('g2Prompt').textContent = r.prompt;
-      document.getElementById('g2Feedback').classList.add('hidden');
-      document.getElementById('g2Options').innerHTML = r.opts.map((op, i) => `
-        <button type="button" onclick="pickGame2(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] hover:border-sky-400 border-[1.5px] border-sky-500/20 text-xs sm:text-sm font-extrabold transition">${op}</button>
-      `).join('');
-    }
-
-    window.pickGame2 = (picked) => {
-      if (g2Done) return;
-      g2Done = true;
-      const r = GAME2_TRAPS[((g2Idx % GAME2_TRAPS.length) + GAME2_TRAPS.length) % GAME2_TRAPS.length];
-      const fb = document.getElementById('g2Feedback');
-      fb.classList.remove('hidden');
-      if (picked === r.ans) {
-        g2Score++; g2Streak++;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-        fb.textContent = `✓ Trap caught! (+1 pt) — ${r.why}`;
-      } else {
-        g2Streak = 0;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
-        fb.textContent = `✗ Watch out — ${r.why}`;
+    // ==================== 07: INTERACTIVE DRAFT SWIPER ====================
+    const RSVP_PLANS = [
+      {
+        id: 1,
+        title: "Indirect Question Ending",
+        when: "Rule Check · Indirect Questions",
+        vibe: "Statement Ending",
+        batteryCost: "Clean Rule",
+        photo: PHOTOS.p3,
+        descB1: "“I wonder what she's doing tonight.” — Ends with a period because it is an indirect question.",
+        descB2: "“The question was whether anyone agreed.” — Framed as a statement, so it closes with a period.",
+        cleanLine: "I wonder what she's doing tonight."
+      },
+      {
+        id: 2,
+        title: "Exclamation + Extra Period",
+        when: "Rule Check · Double End Marks",
+        vibe: "Needs Fix",
+        batteryCost: "Extra Period Trap",
+        photo: PHOTOS.p7,
+        descB1: "“He used to work at Yahoo!.” — Has both ! and . at the end.",
+        descB2: "“He used to work at Yahoo!.” — Avoid adding a period after an exclamation point.",
+        cleanLine: "He used to work at Yahoo!"
+      },
+      {
+        id: 3,
+        title: "Quoted Question Ending",
+        when: "Rule Check · Quotations",
+        vibe: "Clean Rule",
+        batteryCost: "Single ? at End",
+        photo: PHOTOS.p2,
+        descB1: "Yesterday he asked, “Why is it so cold on Mars?” — Ends cleanly with the question mark.",
+        descB2: "Yesterday he asked, “Why is it so cold on Mars?” — No period needed after the closing quote.",
+        cleanLine: "Yesterday he asked, why is it so cold on Mars?"
+      },
+      {
+        id: 4,
+        title: "Period Inside Parentheses",
+        when: "Rule Check · Parentheses",
+        vibe: "Full Sentence in ( )",
+        batteryCost: "Inside Period",
+        photo: PHOTOS.p6,
+        descB1: "“The room was quiet. (We stayed for an hour.)” — Full sentence inside parentheses.",
+        descB2: "“The house was large. (It was also old.)” — Standalone sentence inside parentheses takes a period inside.",
+        cleanLine: "The house was large. It was also old."
+      },
+      {
+        id: 5,
+        title: "Period After Parenthetical Phrase",
+        when: "Rule Check · Parentheses",
+        vibe: "Needs Fix",
+        batteryCost: "Phrase Inside ( )",
+        photo: PHOTOS.p4,
+        descB1: "“We left early (on Tuesday.).” — Period put inside the short phrase.",
+        descB2: "“We left early (on Tuesday.).” — Put the period outside when the phrase is part of the sentence.",
+        cleanLine: "We left early on Tuesday."
+      },
+      {
+        id: 6,
+        title: "Spacing After a Period",
+        when: "Rule Check · Typing Layout",
+        vibe: "Clean Rule",
+        batteryCost: "1 Space",
+        photo: PHOTOS.p5,
+        descB1: "“I finished my notes. Then I saved the file.” — Uses one space after the period.",
+        descB2: "“I finished my notes. Then I saved the file.” — Clean single spacing after a period on a computer.",
+        cleanLine: "I finished my notes. Then I saved the file."
       }
-      document.getElementById('g2ScoreBadge').textContent = `SCORE: ${g2Score} / ${GAME2_TRAPS.length}`;
-      document.getElementById('g2StreakBadge').textContent = `STREAK: ${g2Streak} 🔥`;
-    };
-    window.nextGame2 = () => { g2Idx++; renderGame2(); };
-    window.resetGame2 = () => {
-      g2Idx = 0; g2Score = 0; g2Streak = 0;
-      document.getElementById('g2ScoreBadge').textContent = `SCORE: 0 / ${GAME2_TRAPS.length}`;
-      document.getElementById('g2StreakBadge').textContent = `STREAK: 0 🔥`;
-      renderGame2();
-    };
+    ];
 
-    function renderToolkit() {
-      document.getElementById('toolkitGrid').innerHTML = TOOLKIT_ITEMS.map(t => `
-        <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-5 space-y-2 shadow-sm">
-          <span class="px-2.5 py-0.5 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[11px] font-bold">${t.tag}</span>
-          <h4 class="text-base font-extrabold text-[#002B5C] dark:text-white">${t.term}</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300">${t.def}</p>
-          <p class="text-xs italic font-semibold text-sky-700 dark:text-sky-300 pt-1">“${t.ex}”</p>
-        </div>
-      `).join('');
+    let rsvpHistory = [];
+    let currentRsvpSample = "I wonder what she's doing tonight.";
+
+    function getRemainingRsvpPlans() {
+      const doneIds = new Set(rsvpHistory.map(h => h.id));
+      return RSVP_PLANS.filter(p => !doneIds.has(p.id));
     }
 
-    function renderOtePromptCard() {
-      const idx = Number(document.getElementById('otePromptSelect').value || 0);
-      const p = OTE_PROMPTS[idx];
-      document.getElementById('otePromptCard').innerHTML = `
+    function renderRsvpDeck() {
+      const remaining = getRemainingRsvpPlans();
+      const viewport = document.getElementById('rsvpDeckViewport');
+      const controls = document.getElementById('rsvpControls');
+      const undoBtn = document.getElementById('btnRsvpUndo');
+
+      undoBtn.disabled = rsvpHistory.length === 0;
+      document.getElementById('rsvpProgressPill').textContent = `${rsvpHistory.length} / ${RSVP_PLANS.length}`;
+
+      const accepted = rsvpHistory.filter(h => h.decision === 'join');
+      const passed = rsvpHistory.filter(h => h.decision === 'pass');
+      document.getElementById('rsvpBalanceTag').textContent = `${accepted.length} Ready · ${passed.length} Flagged`;
+
+      document.getElementById('rsvpAcceptedList').innerHTML = accepted.length
+        ? accepted.map(a => `<li class="font-semibold">• ${a.title}</li>`).join('')
+        : '<li class="text-slate-400 italic">None yet</li>';
+
+      document.getElementById('rsvpPassedList').innerHTML = passed.length
+        ? passed.map(p => `<li class="font-semibold">• ${p.title}</li>`).join('')
+        : '<li class="text-slate-400 italic">None yet</li>';
+
+      if (!remaining.length) {
+        controls.classList.add('hidden');
+        viewport.innerHTML = `
+          <div class="w-full rounded-3xl bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 p-8 text-center space-y-4 shadow-xl">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-300 mx-auto">
+              <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-[#002B5C] dark:text-white">All ${RSVP_PLANS.length} Examples Reviewed!</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+              You marked <strong>${accepted.length}</strong> as ready and flagged <strong>${passed.length}</strong>. Move on to the writing studio to apply these rules in your own sentences.
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="resetRsvpDeck()" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+                Swipe Again
+              </button>
+              <button type="button" onclick="goStage(7)" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
+                Go to Writing Studio →
+              </button>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      controls.classList.remove('hidden');
+      const top = remaining[0];
+      const next = remaining[1];
+      const desc = currentLevel === 'B1' ? top.descB1 : top.descB2;
+
+      viewport.innerHTML = `
+        ${next ? `
+          <div class="absolute inset-x-4 top-3 bottom-0 rounded-3xl bg-white/70 dark:bg-[#0B1B32]/70 border border-sky-500/15 scale-[0.96] pointer-events-none"></div>
+        ` : ''}
+        <div
+          id="activeRsvpCard"
+          class="rsvp-card relative w-full rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/30 shadow-xl cursor-grab"
+        >
+          <div class="relative h-52 sm:h-60 bg-[#091726] overflow-hidden">
+            <img src="${top.photo}" alt="${top.title}" class="w-full h-full object-cover pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#061120]/90 via-[#061120]/20 to-transparent"></div>
+
+            <div id="stampJoin" class="opacity-0 absolute top-5 left-5 px-4 py-1.5 rounded-xl border-4 border-emerald-400 text-emerald-300 font-extrabold text-xl tracking-widest -rotate-12 pointer-events-none">
+              READY
+            </div>
+            <div id="stampPass" class="opacity-0 absolute top-5 right-5 px-4 py-1.5 rounded-xl border-4 border-rose-500 text-rose-400 font-extrabold text-xl tracking-widest rotate-12 pointer-events-none">
+              FLAG
+            </div>
+
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+              <span class="px-3 py-1 rounded-full bg-[#002B5C]/90 text-white text-[11px] font-extrabold">
+                CARD ${rsvpHistory.length + 1} / ${RSVP_PLANS.length}
+              </span>
+              <span class="px-3 py-1 rounded-full bg-black/60 text-sky-200 text-[11px] font-bold">
+                ${top.batteryCost}
+              </span>
+            </div>
+
+            <div class="absolute bottom-4 left-5 right-5 text-white pointer-events-none">
+              <div class="text-xs font-bold text-sky-300 uppercase tracking-wider">${top.when}</div>
+              <h3 class="text-xl sm:text-2xl font-extrabold leading-tight mt-0.5">${top.title}</h3>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${top.vibe}</span>
+              <span class="text-[11px] font-semibold text-slate-400">← Swipe left to Flag · Swipe right for Ready →</span>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${desc}</p>
+          </div>
+        </div>
+      `;
+
+      attachRsvpDrag(document.getElementById('activeRsvpCard'));
+    }
+
+    function attachRsvpDrag(card) {
+      if (!card) return;
+      let startX = 0, currentX = 0, isDragging = false;
+      const stampJoin = document.getElementById('stampJoin');
+      const stampPass = document.getElementById('stampPass');
+
+      const onDown = (e) => {
+        isDragging = true;
+        startX = e.clientX ?? (e.touches && e.touches[0].clientX) ?? 0;
+        currentX = 0;
+        card.classList.add('dragging');
+      };
+
+      const onMove = (e) => {
+        if (!isDragging) return;
+        const x = e.clientX ?? (e.touches && e.touches[0].clientX) ?? startX;
+        currentX = x - startX;
+        card.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.05}deg)`;
+        const ratio = Math.min(Math.abs(currentX) / 95, 1);
+        if (currentX > 12) { stampJoin.style.opacity = ratio; stampPass.style.opacity = 0; }
+        else if (currentX < -12) { stampPass.style.opacity = ratio; stampJoin.style.opacity = 0; }
+        else { stampJoin.style.opacity = 0; stampPass.style.opacity = 0; }
+      };
+
+      const onUp = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        card.classList.remove('dragging');
+        if (currentX > 90) triggerRsvpSwipe('join');
+        else if (currentX < -90) triggerRsvpSwipe('pass');
+        else { card.style.transform = ''; stampJoin.style.opacity = 0; stampPass.style.opacity = 0; }
+      };
+
+      card.addEventListener('pointerdown', onDown);
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp, { once: true });
+    }
+
+    window.triggerRsvpSwipe = (decision) => {
+      const remaining = getRemainingRsvpPlans();
+      if (!remaining.length) return;
+      const plan = remaining[0];
+      const card = document.getElementById('activeRsvpCard');
+      const stampJoin = document.getElementById('stampJoin');
+      const stampPass = document.getElementById('stampPass');
+
+      if (card) {
+        if (decision === 'join' && stampJoin) stampJoin.style.opacity = 1;
+        if (decision === 'pass' && stampPass) stampPass.style.opacity = 1;
+        card.style.transform = decision === 'join' ? 'translateX(420px) rotate(18deg)' : 'translateX(-420px) rotate(-18deg)';
+        card.style.opacity = '0';
+      }
+
+      currentRsvpSample = plan.cleanLine;
+      document.getElementById('rsvpCoachPrompt').innerHTML = decision === 'join'
+        ? `Marked <span class="text-emerald-600 dark:text-emerald-400">READY</span>: “${plan.title}”`
+        : `Marked <span class="text-rose-600 dark:text-rose-400">FLAGGED</span>: “${plan.title}”`;
+
+      document.getElementById('rsvpCoachFrames').innerHTML = `
+        <div class="font-semibold text-[#002B5C] dark:text-sky-200">Clean reference line:</div>
+        <div class="italic">“${plan.cleanLine}”</div>
+      `;
+
+      setTimeout(() => {
+        rsvpHistory.push({ id: plan.id, title: plan.title, decision });
+        renderRsvpDeck();
+      }, 220);
+    };
+
+    window.undoRsvpSwipe = () => {
+      if (!rsvpHistory.length) return;
+      rsvpHistory.pop();
+      renderRsvpDeck();
+    };
+
+    window.resetRsvpDeck = () => {
+      rsvpHistory = [];
+      currentRsvpSample = "I wonder what she's doing tonight.";
+      document.getElementById('rsvpCoachPrompt').textContent =
+        "Swipe right (✓) if the ending is clean or left (✕) to flag a punctuation clash.";
+      document.getElementById('rsvpCoachFrames').innerHTML = `
+        <div><strong>• Ready as is:</strong> Clean ending with one matching mark.</div>
+        <div><strong>• Flag / Fix:</strong> Watch for indirect question marks, double marks, or parentheses placement.</div>
+      `;
+      renderRsvpDeck();
+    };
+
+    window.speakRsvpCoachSample = () => speakText(currentRsvpSample);
+
+    // ==================== 08: WRITING STUDIO + INSTANT AI CHECK ====================
+    const DP_WRITING_PROMPTS = [
+      {
+        title: "A Choice You Made About Your Routine",
+        guideB1: "Write about a habit or schedule choice you made recently and explain why it works for you.",
+        guideB2: "Analyze a recent habit or schedule choice, using contrast linkers and clean sentence endings."
+      },
+      {
+        title: "Something You Wonder About & Why",
+        guideB1: "Write 3–5 sentences including an indirect question (I wonder whether / what...) and clear statements.",
+        guideB2: "Write a nuanced short response featuring indirect questions, clear statements, and accurate punctuation."
+      },
+      {
+        title: "Advice for Staying Focused Without Rush",
+        guideB1: "Share practical advice on staying calm and organized when tasks pile up.",
+        guideB2: "Offer well-structured advice on pacing work and study without unnecessary punctuation or phrasing clutter."
+      }
+    ];
+
+    function renderDpPromptCard() {
+      const idx = Number(document.getElementById('dpPromptSelect').value || 0);
+      const p = DP_WRITING_PROMPTS[idx];
+      const guide = currentLevel === 'B1' ? p.guideB1 : p.guideB2;
+      document.getElementById('dpPromptCard').innerHTML = `
         <div class="text-xs font-extrabold uppercase text-sky-600 dark:text-sky-400">${p.title}</div>
-        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${p.guide}</p>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${guide}</p>
       `;
     }
 
-    const oteTa = document.getElementById('oteDraftTextarea');
-    if (localStorage.getItem('provoOtePeriodDraft')) oteTa.value = localStorage.getItem('provoOtePeriodDraft');
-    function updateOteWords() {
-      localStorage.setItem('provoOtePeriodDraft', oteTa.value);
-      const w = countWords(oteTa.value);
-      document.getElementById('oteWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
-    }
-    oteTa.addEventListener('input', updateOteWords);
-
-    function showOteCard(html) {
-      const box = document.getElementById('oteFeedbackBox');
-      box.classList.remove('hidden'); box.innerHTML = html;
+    const dpTa = document.getElementById('dpDraftTextarea');
+    if (localStorage.getItem('provoOtePeriodDraft')) {
+      dpTa.value = localStorage.getItem('provoOtePeriodDraft');
     }
 
-    window.checkOteDraftWithAi = async () => {
-      const body = oteTa.value.trim();
-      if (!body) return showOteCard(buildFeedbackCard({ title: 'OTE Period Check', level: currentLevel, feedback: 'Write your draft first before clicking Check Writing.' }));
-      const btn = document.getElementById('btnCheckOteAi');
-      const lbl = document.getElementById('checkOteLabel');
+    function updateDpWords() {
+      const txt = dpTa.value;
+      localStorage.setItem('provoOtePeriodDraft', txt);
+      const w = countWords(txt);
+      document.getElementById('dpWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
+    }
+    dpTa.addEventListener('input', updateDpWords);
+
+    function showDpWriteCard(html) {
+      const box = document.getElementById('dpFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    window.checkDpDraftWithAi = async () => {
+      const body = dpTa.value.trim();
+      if (!body) {
+        return showDpWriteCard(buildStructuredFeedbackCard({
+          title: 'OTE Writing Check',
+          level: currentLevel,
+          feedback: 'Write your paragraph first before clicking Check Writing.'
+        }));
+      }
+
+      const btn = document.getElementById('btnCheckDpAi');
+      const lbl = document.getElementById('checkDpLabel');
       btn.disabled = true; lbl.textContent = 'Checking...';
-      const idx = Number(document.getElementById('otePromptSelect').value || 0);
-      const p = OTE_PROMPTS[idx];
+
+      const idx = Number(document.getElementById('dpPromptSelect').value || 0);
+      const p = DP_WRITING_PROMPTS[idx];
+      const guide = currentLevel === 'B1' ? p.guideB1 : p.guideB2;
       const w = countWords(body);
+
       if (AI_COACH_URL) {
         try {
-          const resp = await fetch(AI_COACH_URL, {
+          const res = await fetch(AI_COACH_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ mode: 'text_check', lesson: 'OTE Periods & Editing', level: currentLevel, topic: `${p.title} (${w} words)`, task: p.guide, text: body })
+            body: JSON.stringify({
+              mode: 'text_check',
+              lesson: 'OTE Periods & Sentence Endings',
+              level: currentLevel,
+              topic: `${p.title} (${w} words)`,
+              task: guide,
+              text: body
+            })
           });
-          const data = await resp.json();
+          const data = await res.json();
           if (data && data.feedback) {
-            showOteCard(buildFeedbackCard({ title: 'OTE Period Check', level: data.levelEstimate || currentLevel, feedback: data.feedback, upgrade: data.improved || '' }));
+            showDpWriteCard(buildStructuredFeedbackCard({
+              title: 'OTE Writing Check',
+              level: data.levelEstimate || currentLevel,
+              feedback: data.feedback,
+              improved: data.improved || ''
+            }));
             btn.disabled = false; lbl.textContent = 'Check Writing'; return;
           }
         } catch (e) {}
       }
-      showOteCard(buildFeedbackCard({ title: 'OTE Period Check', level: `${currentLevel} · Local`, feedback: `You wrote ${w} words for "${p.title}". Check indirect question endings, parentheses, and single spaces.` }));
+
+      showDpWriteCard(buildStructuredFeedbackCard({
+        title: 'OTE Writing Check',
+        level: `${currentLevel} · Local`,
+        feedback: `You wrote ${w} words for "${p.title}". Check that indirect questions end with a period and avoid extra end marks.`
+      }));
       btn.disabled = false; lbl.textContent = 'Check Writing';
     };
 
-    window.copyOteText = async () => {
-      if (!oteTa.value.trim()) return;
-      try { await navigator.clipboard.writeText(oteTa.value.trim()); } catch (e) {}
+    window.copyDpText = async () => {
+      if (!dpTa.value.trim()) return;
+      try { await navigator.clipboard.writeText(dpTa.value.trim()); } catch (e) {}
     };
 
-    window.downloadOteTxt = () => {
-      if (!oteTa.value.trim()) return;
-      const student = (oteNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
-      const w = countWords(oteTa.value);
-      const blob = new Blob([`PROVO · OTE PERIODS (${currentLevel})\nWords: ${w}\n\n${oteTa.value.trim()}`], { type: 'text/plain;charset=utf-8' });
+    window.downloadDpTxt = () => {
+      if (!dpTa.value.trim()) return;
+      const student = (dpNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const idx = Number(document.getElementById('dpPromptSelect').value || 0);
+      const p = DP_WRITING_PROMPTS[idx];
+      const w = countWords(dpTa.value);
+      const content = `PROVO · OTE PERIODS (${currentLevel} · ${p.title})\nWords: ${w}\n\n${dpTa.value.trim()}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `PROVO-OTE-Periods-${currentLevel}-${student}-${w}w.txt`;
+      a.download = `PROVO-OTE-Periods-${currentLevel}-${student}-W${idx + 1}-${w}w.txt`;
       a.click();
     };
 
     // Init
     goStage(0);
-    setLevel('B1');
-    renderGame1();
-    renderGame2();
-    renderOtePromptCard();
-    updateOteWords();
+    setDpView('single');
+    setDvMode('single');
+    setLevel(currentLevel);
+    updateDpWords();
     lucide.createIcons();
   </script>
 </body>

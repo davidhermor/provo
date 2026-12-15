@@ -11,7 +11,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
@@ -36,14 +35,14 @@
     }
   </style>
 </head>
-<body class="bg-[#E6EEF6] text-slate-900 dark:bg-[#040E1C] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-[#E6EEF6] text-slate-900 min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- Sticky Top Bar -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md">
     <div class="w-[95%] max-w-[1520px] mx-auto py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Row 1 Left: Logo + Level Pill + Stage Title -->
-      <div class="flex items-center gap-2.5 min-w-0 order-1">
-        <a href="index.html" class="flex items-center shrink-0" title="PROVO Lab">
+      <!-- Row 1 Left: Logo + Stage Title -->
+      <div class="flex items-center gap-3 min-w-0 order-1">
+        <a href="index.html" class="flex items-center shrink-0" title="Back to PROVO Lab Portal">
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
@@ -56,9 +55,6 @@
             <text x="113" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" text-anchor="middle">lab</text>
           </svg>
         </a>
-        <span id="headerLevelTag" class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/45 text-sky-100 text-[10px] sm:text-[11px] font-extrabold tracking-wider whitespace-nowrap shrink-0 leading-none">
-          A1 · WINTER PACE
-        </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-sky-200">
           01 · BRIEFING
         </span>
@@ -70,39 +66,22 @@
         class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
       ></div>
 
-      <!-- Row 1 Right: A1/A2 Level Selector + Theme + Portal -->
+      <!-- Row 1 Right: A1/A2 Level Selector -->
       <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
         <div class="inline-flex items-center rounded-full p-0.5 bg-[#061830] border border-sky-300/30" role="group" aria-label="Select CEFR level">
           <button
             id="btnLvlA1"
             type="button"
             onclick="setLevel('A1')"
-            class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition"
+            class="px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition"
           >A1</button>
           <button
             id="btnLvlA2"
             type="button"
             onclick="setLevel('A2')"
-            class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition"
+            class="px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition"
           >A2</button>
         </div>
-
-        <button
-          id="themeBtn"
-          type="button"
-          class="p-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition"
-          title="Toggle Theme"
-        >
-          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
-        </button>
-
-        <a
-          href="index.html"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition"
-        >
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">PORTAL</span>
-        </a>
       </div>
     </div>
     <div class="w-full h-1.5 bg-black/25">
@@ -304,14 +283,14 @@
       </div>
     </section>
 
-    <!-- ==================== 04: READING & COMPREHENSION (CLEAN BACKDROP, NO EXTRA PHOTO) ==================== -->
-    <section data-stage="3" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[580px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+    <!-- ==================== 04: READING & COMPREHENSION (HIGHER OPACITY FOR READABILITY) ==================== -->
+    <section data-stage="3" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[580px] lg:min-h-[75vh] bg-[#041122] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
       <img
-        src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85"
-        alt="Calm morning coffee and book in winter"
-        class="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none"
+        src="https://images.pexels.com/photos/29508770/pexels-photo-29508770.jpeg?auto=compress&cs=tinysrgb&w=1800"
+        alt="Calm study desk and warm drink"
+        class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
       />
-      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/78 to-[#041224]/88"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/96 via-[#07213E]/92 to-[#041224]/96"></div>
 
       <div class="relative z-10 px-6 sm:px-10 lg:px-14 pt-6 sm:pt-8 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-sky-300/20">
         <div>
@@ -329,7 +308,7 @@
 
       <div class="relative z-10 px-6 sm:px-10 lg:px-14 py-8 lg:py-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <article class="lg:col-span-7 space-y-5">
-          <div id="dpReadingBody" class="space-y-5 text-base sm:text-lg lg:text-xl text-slate-100 leading-relaxed border-l-4 border-cyan-300 pl-5 sm:pl-6"></div>
+          <div id="dpReadingBody" class="space-y-5 text-base sm:text-lg lg:text-xl text-white leading-relaxed border-l-4 border-cyan-300 pl-5 sm:pl-6"></div>
         </article>
 
         <div class="lg:col-span-5 space-y-4">
@@ -356,7 +335,6 @@
       </div>
 
       <div class="relative z-10 px-6 sm:px-10 lg:px-14 py-7 lg:py-9 flex-1 space-y-8">
-        <!-- Interactive Visual Formula Builder -->
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-200">VISUAL SENTENCE BUILDER · TAP A PATTERN</span>
@@ -395,11 +373,9 @@
           </div>
         </div>
 
-        <!-- 3 Visual Rule Strips with Visible Photos + Glass Drill -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-5 space-y-3.5">
+        <div class="lg:col-span-5 space-y-3.5">
             <div class="grid grid-cols-12 gap-3 items-center p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
-              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=85" alt="Quiet home vs busy street" class="col-span-4 h-20 w-full object-cover rounded-xl" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1800&q=85" alt="Books and quiet reading at home" class="col-span-4 h-20 w-full object-cover rounded-xl" loading="lazy" />
               <div class="col-span-8 space-y-1">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-200">1. but &amp; because</span>
                 <p class="text-xs text-white leading-snug">I like lights, <strong>but</strong> not crowds. I stay home <strong>because</strong> I'm tired.</p>
@@ -407,7 +383,7 @@
             </div>
 
             <div class="grid grid-cols-12 gap-3 items-center p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
-              <img src="https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=1800&q=85" alt="Winter evening walk" class="col-span-4 h-20 w-full object-cover rounded-xl" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85" alt="Warm drink in the evening" class="col-span-4 h-20 w-full object-cover rounded-xl" loading="lazy" />
               <div class="col-span-8 space-y-1">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-200">2. when it gets dark early</span>
                 <p class="text-xs text-white leading-snug"><strong>When it gets dark early</strong>, I make hot tea and relax.</p>
@@ -415,7 +391,7 @@
             </div>
 
             <div class="grid grid-cols-12 gap-3 items-center p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
-              <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1800&q=85" alt="Calm winter tea and downtime" class="col-span-4 h-20 w-full object-cover rounded-xl" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=85" alt="Calm daily coffee routine" class="col-span-4 h-20 w-full object-cover rounded-xl" loading="lazy" />
               <div class="col-span-8 space-y-1">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-200">3. usually / don't usually</span>
                 <p class="text-xs text-white leading-snug">I <strong>usually</strong> rest on Sunday. I <strong>don't usually</strong> stay out late.</p>
@@ -601,14 +577,14 @@
       </div>
     </section>
 
-    <!-- ==================== 08: WRITING STUDIO — CLEAN BACKDROP, NO EXTRA PHOTO ==================== -->
+    <!-- ==================== 08: WRITING STUDIO (CLEAN BACKDROP, NO EXTRA PHOTO) ==================== -->
     <section data-stage="7" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[580px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
       <img
         src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1800&q=85"
         alt="Notebook and warm winter writing"
-        class="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none"
+        class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
       />
-      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/78 to-[#0369A1]/35"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/80 to-[#0369A1]/35"></div>
 
       <div class="relative z-10 px-6 sm:px-10 lg:px-14 pt-6 sm:pt-8 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-sky-300/20">
         <div>
@@ -690,14 +666,14 @@
   </main>
 
   <!-- Bottom Navigation -->
-  <footer class="border-t border-sky-500/20 bg-white dark:bg-[#040E1C] py-3.5 px-4 sm:px-6">
+  <footer class="border-t border-sky-500/20 bg-white py-3.5 px-4 sm:px-6">
     <div class="w-[95%] max-w-[1520px] mx-auto flex items-center justify-between gap-4">
-      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-30 text-xs font-bold transition">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold transition">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Previous</span>
       </button>
 
-      <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-500 dark:text-slate-400">
+      <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-500">
         01 / 08
       </span>
 
@@ -722,6 +698,7 @@
       "08 · WRITING + AI"
     ];
 
+    // Unique high-res photos across all speaking prompts (c1..c10) and vocabulary terms (v1..v12)
     const PHOTOS = {
       c1: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85",
       c2: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=85",
@@ -730,9 +707,9 @@
       c5: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85",
       c6: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1800&q=85",
       c7: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=85",
-      c8: "https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=1800&q=85",
+      c8: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=1800&q=85",
       c9: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=85",
-      c10: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=1800&q=85",
+      c10: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85",
       v1: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85",
       v2: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1800&q=85",
       v3: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85",
@@ -756,13 +733,12 @@
       localStorage.setItem('provoDecemberPaceA1A2Level', currentLevel);
 
       document.getElementById('btnLvlA1').className = currentLevel === 'A1'
-        ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition'
-        : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
+        ? 'px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition'
+        : 'px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
       document.getElementById('btnLvlA2').className = currentLevel === 'A2'
-        ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition'
-        : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
+        ? 'px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition'
+        : 'px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
 
-      document.getElementById('headerLevelTag').textContent = `${currentLevel} · WINTER PACE`;
       document.getElementById('heroEyebrow').textContent = currentLevel === 'A1'
         ? 'PROVO · A1 Beginner Conversation'
         : 'PROVO · A2 Pre-Intermediate Conversation';
@@ -890,22 +866,6 @@
         }">${String(i + 1).padStart(2, '0')}</button>
       `).join('');
     }
-
-    const themeBtn = document.getElementById('themeBtn');
-    const themeIcon = document.getElementById('themeIcon');
-    if (localStorage.getItem('provoDecemberPaceA1A2Theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-      themeIcon.setAttribute('data-lucide', 'sun');
-    } else {
-      document.documentElement.classList.remove('dark');
-      themeIcon.setAttribute('data-lucide', 'moon');
-    }
-    themeBtn.addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('provoDecemberPaceA1A2Theme', dark ? 'dark' : 'light');
-      themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
-      lucide.createIcons();
-    });
 
     function mountPhoto(container, url, altText, fallbackTitle) {
       container.innerHTML = `<img src="${url}" alt="${altText}" class="w-full h-full object-cover" loading="lazy" />`;
@@ -1229,7 +1189,7 @@
       lucide.createIcons();
     }
 
-    // ==================== 04: READING & COMPREHENSION (ALTERNATING ANSWERS + GLASS OPTS) ====================
+    // ==================== 04: READING & COMPREHENSION ====================
     const READING_CONTENT = {
       A1: {
         paragraphs: [
@@ -1319,7 +1279,6 @@
     }
     window.speakDpRuleExample = () => speakText(DP_VISUAL_RULES[dpRuleIdx].ex.replace(/[“”]/g, ''));
 
-    // Alternating answer positions (0, 1, 0, 1...)
     const GRAM_CARDS = [
       { tag: "but vs. because", prompt: "I like Christmas music, ________ I don't like loud shops.", opts: ["but", "because"], ans: 0, why: "'But' joins two different ideas: liking music and not liking loud shops." },
       { tag: "because (reason)", prompt: "I am staying home tonight ________ I am very tired.", opts: ["but", "because"], ans: 1, why: "'Because' gives the reason why you are staying home." },
@@ -1375,16 +1334,16 @@
     };
     window.stepGramCard = (d) => { gramIdx += d; renderGramCard(); };
 
-    // ==================== 06: IMMERSIVE CHALLENGE — "PACE DECODER" (ALTERNATING ANSWERS + GLASS OPTS) ====================
+    // ==================== 06: IMMERSIVE CHALLENGE — "PACE DECODER" ====================
     const DP_ROUNDS = [
-      { prompt: "You have three dinners in one week and feel very tired. What do you need?", opts: ["Quiet time", "Crowded streets"], ans: 0, why: "Quiet time helps you rest when you have many plans.", photo: PHOTOS.v1, tag: "REST & QUIET" },
-      { prompt: "Instead of a big party, you meet one friend for coffee. That is a...", opts: ["too much noise", "simple plan"], ans: 1, why: "A simple plan is easy and relaxed.", photo: PHOTOS.v2, tag: "EASY PLANS" },
-      { prompt: "You sit down for 15 minutes and drink tea during a busy day. You...", opts: ["take a break", "crowded streets"], ans: 0, why: "'Take a break' means stop and rest for a short time.", photo: PHOTOS.v3, tag: "DAILY ROUTINE" },
-      { prompt: "It is cold outside, so you put on a warm sweater and make hot soup to...", opts: ["too much noise", "stay warm"], ans: 1, why: "'Stay warm' means keep comfortable and not cold.", photo: PHOTOS.v4, tag: "WINTER COMFORT" },
-      { prompt: "Everyone is shopping at the same time and the street is full of people. Those are...", opts: ["crowded streets", "a slow walk"], ans: 0, why: "Crowded streets have lots of people around.", photo: PHOTOS.v5, tag: "CITY STREETS" },
-      { prompt: "A friend asks you out, and you say 'No thanks, I'm tired today' in a kind way. You...", opts: ["too much noise", "say no politely"], ans: 1, why: "'Say no politely' means say no in a nice, friendly way.", photo: PHOTOS.v6, tag: "POLITE ANSWERS" },
-      { prompt: "You walk slowly in the park and look at the trees without rushing. That is...", opts: ["a slow walk", "crowded streets"], ans: 0, why: "A slow walk is calm and not fast.", photo: PHOTOS.v7, tag: "WINTER WALKS" },
-      { prompt: "You do things at your speed—not too fast, not stressed. You move at...", opts: ["too much noise", "your own pace"], ans: 1, why: "'Your own pace' means your own comfortable speed.", photo: PHOTOS.v12, tag: "OWN SPEED" }
+      { prompt: "You have three dinners in one week and feel very tired. What do you need?", opts: ["Quiet time", "Crowded streets"], ans: 0, why: "Quiet time helps you rest when you have many plans.", photo: "https://images.pexels.com/photos/34575580/pexels-photo-34575580.jpeg?auto=compress&cs=tinysrgb&w=1800", tag: "REST & QUIET" },
+      { prompt: "Instead of a big party, you meet one friend for coffee. That is a...", opts: ["too much noise", "simple plan"], ans: 1, why: "A simple plan is easy and relaxed.", photo: "https://images.pexels.com/photos/29647333/pexels-photo-29647333.jpeg?auto=compress&cs=tinysrgb&w=1800", tag: "EASY PLANS" },
+      { prompt: "You sit down for 15 minutes and drink tea during a busy day. You...", opts: ["take a break", "crowded streets"], ans: 0, why: "'Take a break' means stop and rest for a short time.", photo: "https://images.pexels.com/photos/33630051/pexels-photo-33630051.jpeg?auto=compress&cs=tinysrgb&w=1800", tag: "DAILY ROUTINE" },
+      { prompt: "It is cold outside, so you put on a warm sweater and make hot soup to...", opts: ["too much noise", "stay warm"], ans: 1, why: "'Stay warm' means keep comfortable and not cold.", photo: "https://images.pexels.com/photos/5797900/pexels-photo-5797900.jpeg?auto=compress&cs=tinysrgb&w=1800", tag: "WINTER COMFORT" },
+      { prompt: "Everyone is shopping at the same time and the street is full of people. Those are...", opts: ["crowded streets", "a slow walk"], ans: 0, why: "Crowded streets have lots of people around.", photo: "https://images.pexels.com/photos/297836/pexels-photo-297836.jpeg?auto=compress&cs=tinysrgb&w=1800", tag: "CITY STREETS" },
+      { prompt: "A friend asks you out, and you say 'No thanks, I'm tired today' in a kind way. You...", opts: ["too much noise", "say no politely"], ans: 1, why: "'Say no politely' means say no in a nice, friendly way.", photo: "https://images.pexels.com/photos/8092418/pexels-photo-8092418.jpeg?auto=compress&cs=tinysrgb&w=1800", tag: "POLITE ANSWERS" },
+      { prompt: "You walk slowly in the park and look at the trees without rushing. That is...", opts: ["a slow walk", "crowded streets"], ans: 0, why: "A slow walk is calm and not fast.", photo: "https://images.pexels.com/photos/21937218/pexels-photo-21937218.jpeg?auto=compress&cs=tinysrgb&w=1800", tag: "WINTER WALKS" },
+      { prompt: "You do things at your speed—not too fast, not stressed. You move at...", opts: ["too much noise", "your own pace"], ans: 1, why: "'Your own pace' means your own comfortable speed.", photo: "https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=1800", tag: "OWN SPEED" }
     ];
     let dpRoundIdx = 0;
     let dpScore = 0;
@@ -1430,14 +1389,14 @@
 
     // ==================== 07: DECEMBER RSVP SWIPER ====================
     const RSVP_PLANS = [
-      { id: 1, title: "Christmas Lights Walk", when: "Friday · 6:00 PM · Town Street", vibe: "Lights & Winter", paceNote: "Easy or Busy", photo: PHOTOS.c3, descA1: "Walk and see the Christmas lights with a friend.", descA2: "Walk down the street to see the Christmas lights and have a hot drink.", joinA1: "I want to go because I like Christmas lights.", passA1: "No thanks, I want to stay warm at home.", joinA2: "I'd like to go because the lights look nice, but I don't want to stay late.", passA2: "I'm going to pass because the street is usually too busy for me." },
-      { id: 2, title: "Big Work Party", when: "Thursday · 9:00 PM · City Bar", vibe: "Loud & Late", paceNote: "Late Night", photo: PHOTOS.c9, descA1: "A big, loud party with thirty people late at night.", descA2: "A big, noisy party with many people on a Thursday night.", joinA1: "I want to go because it is fun with friends.", passA1: "No thanks, it is too late and too loud.", joinA2: "I can go for one hour, but I don't usually stay out late on Thursdays.", passA2: "I'll say no politely because I have work on Friday morning." },
-      { id: 3, title: "Tea & Board Games at Home", when: "Saturday · 7:00 PM · Friend's House", vibe: "Calm & Cozy", paceNote: "Small Group", photo: PHOTOS.c4, descA1: "Drink hot tea and play games with two friends.", descA2: "Have a simple dinner, hot tea, and board games with two or three friends.", joinA1: "Yes! I like quiet time with two friends.", passA1: "Not today, I want to sleep early.", joinA2: "Count me in! I like a small group and a simple plan at home.", passA2: "It sounds nice, but I'm really tired this week and need quiet time alone." },
-      { id: 4, title: "Small Gift Game", when: "Wednesday · 1:00 PM · Lunch Break", vibe: "Quick & Fun", paceNote: "Short Plan", photo: PHOTOS.v5, descA1: "A small €10 gift game at lunchtime.", descA2: "A quick €10 gift game with friends during lunch.", joinA1: "Yes, a small gift is fun!", passA1: "No thanks, I don't want to buy a gift.", joinA2: "I'd like to join because it's short and fun at lunchtime.", passA2: "I'm going to pass because I don't have time to shop this week." },
+      { id: 1, title: "Christmas Lights Walk", when: "Friday · 6:00 PM · Town Street", vibe: "Lights & Winter", paceNote: "Easy or Busy", photo: "https://images.pexels.com/photos/36175215/pexels-photo-36175215.jpeg?auto=compress&cs=tinysrgb&w=1800", descA1: "Walk and see the Christmas lights with a friend.", descA2: "Walk down the street to see the Christmas lights and have a hot drink.", joinA1: "I want to go because I like Christmas lights.", passA1: "No thanks, I want to stay warm at home.", joinA2: "I'd like to go because the lights look nice, but I don't want to stay late.", passA2: "I'm going to pass because the street is usually too busy for me." },
+      { id: 2, title: "Big Work Party", when: "Thursday · 9:00 PM · City Bar", vibe: "Loud & Late", paceNote: "Late Night", photo: "https://images.pexels.com/photos/30133443/pexels-photo-30133443.jpeg?auto=compress&cs=tinysrgb&w=1800", descA1: "A big, loud party with thirty people late at night.", descA2: "A big, noisy party with many people on a Thursday night.", joinA1: "I want to go because it is fun with friends.", passA1: "No thanks, it is too late and too loud.", joinA2: "I can go for one hour, but I don't usually stay out late on Thursdays.", passA2: "I'll say no politely because I have work on Friday morning." },
+      { id: 3, title: "Tea & Board Games at Home", when: "Saturday · 7:00 PM · Friend's House", vibe: "Calm & Cozy", paceNote: "Small Group", photo: "https://images.pexels.com/photos/11114651/pexels-photo-11114651.jpeg?auto=compress&cs=tinysrgb&w=1800", descA1: "Drink hot tea and play games with two friends.", descA2: "Have a simple dinner, hot tea, and board games with two or three friends.", joinA1: "Yes! I like quiet time with two friends.", passA1: "Not today, I want to sleep early.", joinA2: "Count me in! I like a small group and a simple plan at home.", passA2: "It sounds nice, but I'm really tired this week and need quiet time alone." },
+      { id: 4, title: "Small Gift Game", when: "Wednesday · 1:00 PM · Lunch Break", vibe: "Quick & Fun", paceNote: "Short Plan", photo: PHOTOS.c5, descA1: "A small €10 gift game at lunchtime.", descA2: "A quick €10 gift game with friends during lunch.", joinA1: "Yes, a small gift is fun!", passA1: "No thanks, I don't want to buy a gift.", joinA2: "I'd like to join because it's short and fun at lunchtime.", passA2: "I'm going to pass because I don't have time to shop this week." },
       { id: 5, title: "Sunday Park Walk", when: "Sunday · 10:30 AM · Green Park", vibe: "Fresh Air", paceNote: "Slow Walk", photo: PHOTOS.c6, descA1: "Go for a slow walk in the park in the morning.", descA2: "Go for a slow walk in the park when the morning sun is out.", joinA1: "Yes! A slow walk in the park is nice.", passA1: "No thanks, I stay in bed on Sunday.", joinA2: "Count me in because a slow walk helps me feel calm.", passA2: "I prefer to stay warm at home on cold Sunday mornings." },
-      { id: 6, title: "Busy Market Square", when: "Saturday · 5:00 PM · Main Square", vibe: "Lots of People", paceNote: "Crowded", photo: PHOTOS.v1, descA1: "Visit a busy market with lots of people and music.", descA2: "Visit a busy market with many shops, loud music, and crowded streets.", joinA1: "I want to go and see the market.", passA1: "No thanks, there are too many people.", joinA2: "I can go for thirty minutes, but there is often too much noise there.", passA2: "I'm going to pass because I don't like crowded streets." },
-      { id: 7, title: "Quiet New Year Dinner", when: "Dec 31 · 8:30 PM · Home", vibe: "Relaxed", paceNote: "Own Pace", photo: PHOTOS.c10, descA1: "Have a nice dinner at home with family.", descA2: "Have a calm dinner at home at your own pace for New Year.", joinA1: "Yes! Dinner at home is very nice.", passA1: "No, I want to go out with friends.", joinA2: "I'd love that because a calm dinner at home feels very relaxing.", passA2: "I usually go out with friends on New Year's Eve, so I'll pass." },
-      { id: 8, title: "Coffee in January", when: "January 10 · 11:00 AM · Café", vibe: "Easy & Calm", paceNote: "After Rush", photo: PHOTOS.c2, descA1: "Meet for coffee in January when things are calm.", descA2: "Meet for coffee in January when December is finished and days are calm.", joinA1: "Yes! Coffee in January is good.", passA1: "No, I want to meet this week.", joinA2: "Yes! Meeting in January is great because December is very busy.", passA2: "I like coffee in January, but I also want to see them in December." }
+      { id: 6, title: "Busy Market Square", when: "Saturday · 5:00 PM · Main Square", vibe: "Lots of People", paceNote: "Crowded", photo: PHOTOS.v5, descA1: "Visit a busy market with lots of people and music.", descA2: "Visit a busy market with many shops, loud music, and crowded streets.", joinA1: "I want to go and see the market.", passA1: "No thanks, there are too many people.", joinA2: "I can go for thirty minutes, but there is often too much noise there.", passA2: "I'm going to pass because I don't like crowded streets." },
+      { id: 7, title: "Quiet New Year Dinner", when: "Dec 31 · 8:30 PM · Home", vibe: "Relaxed", paceNote: "Own Pace", photo: PHOTOS.c4, descA1: "Have a nice dinner at home with family.", descA2: "Have a calm dinner at home at your own pace for New Year.", joinA1: "Yes! Dinner at home is very nice.", passA1: "No, I want to go out with friends.", joinA2: "I'd love that because a calm dinner at home feels very relaxing.", passA2: "I usually go out with friends on New Year's Eve, so I'll pass." },
+      { id: 8, title: "Coffee in January", when: "January 10 · 11:00 AM · Café", vibe: "Easy & Calm", paceNote: "After Rush", photo: PHOTOS.v12, descA1: "Meet for coffee in January when things are calm.", descA2: "Meet for coffee in January when December is finished and days are calm.", joinA1: "Yes! Coffee in January is good.", passA1: "No, I want to meet this week.", joinA2: "Yes! Meeting in January is great because December is very busy.", passA2: "I like coffee in January, but I also want to see them in December." }
     ];
 
     let rsvpHistory = [];
@@ -1639,7 +1598,7 @@
 
     window.speakRsvpCoachSample = () => speakText(currentRsvpSample);
 
-    // ==================== 08: WRITING STUDIO (CLEAN BACKDROP + GLASS BUTTONS) ====================
+    // ==================== 08: WRITING STUDIO ====================
     const DP_WRITING_PROMPTS = [
       { title: "My Calm December Days", guideA1: "Write 3–4 simple sentences about what you do in December when you want a calm day.", guideA2: "Write 5–6 sentences about your December plans and rest. Use 'but' or 'because' and 'usually'." },
       { title: "A Polite Message to a Friend", guideA1: "Write 3–4 short sentences to a friend saying 'yes' to a quiet plan or 'no' because you are tired.", guideA2: "Write a short, friendly message to a friend about meeting for a simple plan or quiet coffee." },

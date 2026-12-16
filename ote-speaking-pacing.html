@@ -11,7 +11,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
@@ -27,58 +26,43 @@
     .stage-anim { animation: stageIn 0.24s ease-out forwards; }
   </style>
 </head>
-<body class="bg-[#F2F7FB] text-slate-900 dark:bg-[#061120] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-[#E6EEF6] text-slate-900 min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Sticky Top Bar -->
-  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Fila 1 izquierda: Logo + Píldora del tema -->
-      <div class="flex items-center gap-2.5 min-w-0 order-1">
-        <a href="index.html" class="flex items-center shrink-0" title="PROVO">
+  <!-- Smart Auto-Hide Top Bar -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md transition-transform duration-300">
+    <div class="w-[95%] max-w-[1520px] mx-auto py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Row 1 Left: Logo + Stage Title -->
+      <div class="flex items-center gap-3 min-w-0 order-1">
+        <a href="index.html" class="flex items-center shrink-0" title="Back to PROVO Lab Portal">
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
             class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
-            onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
+            onerror="this.style.display='none'; document.getElementById('provoFallbackSvg').classList.remove('hidden');"
           />
-          <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
+          <svg id="provoFallbackSvg" class="hidden h-7 sm:h-8 w-auto" viewBox="0 0 185 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PROVO Lab">
+            <text x="2" y="29" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">provo</text>
+            <rect x="86" y="7" width="54" height="27" rx="13.5" fill="#7DD3FC" fill-opacity="0.32" stroke="#38BDF8" stroke-width="1.8"/>
+            <text x="113" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" text-anchor="middle">lab</text>
+          </svg>
         </a>
-        <span id="headerLevelBadge" class="px-2.5 py-0.5 rounded-full bg-sky-400/25 border border-sky-300/45 text-sky-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
-          B1
-        </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-sky-200">
           01 · EXAM BRIEFING
         </span>
       </div>
 
-      <!-- Fila 2 en móvil/tablet / Centro en escritorio: Números de los stages -->
+      <!-- Row 2 Mobile/Tablet / Center Desktop: Stage Pills -->
       <div
         id="stagePills"
-        class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
+        class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1 sm:gap-1.5 overflow-x-auto py-1 border-t border-white/10 lg:border-t-0"
       ></div>
 
-      <!-- Fila 1 derecha: Selector B1/B2 + Botones -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
-        <div class="inline-flex rounded-xl p-0.5 bg-black/30 border border-white/15" title="Switch Level (B1 / B2)">
-          <button id="lvlBtnB1" type="button" onclick="setLessonLevel('B1')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-sky-400 text-slate-950 transition">B1</button>
-          <button id="lvlBtnB2" type="button" onclick="setLessonLevel('B2')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition">B2</button>
+      <!-- Row 1 Right: B1/B2 Level Selector -->
+      <div class="flex items-center gap-2 shrink-0 order-2 lg:order-3">
+        <div class="inline-flex rounded-full p-0.5 bg-[#061830] border border-sky-300/30" title="Switch Level (B1 / B2)">
+          <button id="lvlBtnB1" type="button" onclick="setLessonLevel('B1')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition">B1</button>
+          <button id="lvlBtnB2" type="button" onclick="setLessonLevel('B2')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition">B2</button>
         </div>
-
-        <button
-          id="themeBtn"
-          type="button"
-          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
-          title="Toggle Theme"
-        >
-          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
-        </button>
-        <a
-          href="index.html"
-          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
-        >
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">PORTAL</span>
-        </a>
       </div>
     </div>
     <div class="w-full h-1.5 bg-black/25">
@@ -86,61 +70,64 @@
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-1 flex flex-col justify-center">
+  <!-- Main Content: Full-Screen Immersive Stage Shell -->
+  <main class="w-[95%] max-w-[1520px] mx-auto py-3.5 sm:py-6 flex-1 flex flex-col">
 
     <!-- ==================== 01: EXAM BRIEFING ==================== -->
-    <section data-stage="0" class="stage stage-anim">
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 dark:border-sky-400/25 shadow-xl">
-        <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
-            alt="Microphone and speaking timer"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#061120]/90 via-[#061120]/25 to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span id="coverKicker" class="text-xs font-bold tracking-widest text-sky-300 uppercase"></span>
-            <p id="coverSub" class="text-sm font-semibold text-slate-200"></p>
-          </div>
-        </div>
+    <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1800&q=85"
+        alt="Studio microphone for timed speaking practice"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#041224]/92 via-[#082647]/74 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
 
-        <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
-          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-700 dark:text-sky-300 text-xs font-bold tracking-wider">
-            <i data-lucide="timer" class="w-4 h-4"></i>
-            <span id="coverPillText"></span>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="timer" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 01 · Exam Briefing
           </span>
+          <h2 id="coverKicker" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">
+          <span id="coverPillText"></span>
+        </span>
+      </div>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
-            Speaking Pacing &amp; <span class="text-sky-600 dark:text-sky-400">Strong Closings</span>
+      <div class="relative z-10 w-full px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center flex-1">
+        <div class="lg:col-span-8 space-y-4 sm:space-y-6">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
+            Speaking Pacing &amp; <span class="text-sky-300">Strong Closings</span>
           </h1>
 
-          <p id="coverDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          <p id="coverDesc" class="text-sm sm:text-base lg:text-xl text-slate-100 leading-relaxed max-w-3xl"></p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
-            <div class="p-3 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/20">
-              <div class="font-extrabold text-sky-600 dark:text-sky-400">PART 1 (Q1–2)</div>
-              <div class="font-extrabold text-sm text-[#002B5C] dark:text-white mt-0.5">10 Seconds</div>
+            <div class="p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
+              <div class="font-extrabold text-cyan-200 text-[11px]">PART 1 (Q1–2)</div>
+              <div class="font-extrabold text-sm sm:text-base text-white mt-0.5">10 Seconds</div>
             </div>
-            <div class="p-3 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/20">
-              <div class="font-extrabold text-sky-600 dark:text-sky-400">PART 1 (Q3–8)</div>
-              <div class="font-extrabold text-sm text-[#002B5C] dark:text-white mt-0.5">20 Seconds</div>
+            <div class="p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
+              <div class="font-extrabold text-cyan-200 text-[11px]">PART 1 (Q3–8)</div>
+              <div class="font-extrabold text-sm sm:text-base text-white mt-0.5">20 Seconds</div>
             </div>
-            <div class="p-3 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/20">
-              <div class="font-extrabold text-sky-600 dark:text-sky-400">PART 4</div>
-              <div class="font-extrabold text-sm text-[#002B5C] dark:text-white mt-0.5">30 Seconds</div>
+            <div class="p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
+              <div class="font-extrabold text-cyan-200 text-[11px]">PART 4</div>
+              <div class="font-extrabold text-sm sm:text-base text-white mt-0.5">30 Seconds</div>
             </div>
-            <div class="p-3 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/20">
-              <div class="font-extrabold text-sky-600 dark:text-sky-400">FOCUS</div>
-              <div id="coverFocusVal" class="font-extrabold text-sm text-[#002B5C] dark:text-white mt-0.5"></div>
+            <div class="p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
+              <div class="font-extrabold text-cyan-200 text-[11px]">FOCUS</div>
+              <div id="coverFocusVal" class="font-extrabold text-sm sm:text-base text-white mt-0.5"></div>
             </div>
           </div>
 
-          <div class="pt-1 flex flex-wrap items-center gap-4">
+          <div class="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5">
             <button
               type="button"
               onclick="goStage(1)"
-              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-[#0089A7] hover:opacity-95 text-white text-sm sm:text-base font-bold shadow-lg transition"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs sm:text-base font-extrabold shadow-lg transition"
             >
               <span>Start Speaking Lab</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -148,292 +135,348 @@
             <button
               type="button"
               onclick="goStage(7)"
-              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-sky-500/35 text-sky-700 dark:text-sky-300 hover:bg-sky-500/10 text-xs font-bold transition"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-bold transition"
             >
               <i data-lucide="mic" class="w-4 h-4"></i>
               <span>Jump to Timed Practice</span>
             </button>
           </div>
         </div>
+
+        <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-sky-300/30 pt-4 sm:pt-6 lg:pt-0 lg:pl-8 space-y-2">
+          <div class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-sky-300">Exam Snapshot</div>
+          <p id="coverSub" class="text-base sm:text-xl font-extrabold leading-snug text-white"></p>
+          <p class="text-xs sm:text-sm text-sky-100/90 leading-relaxed">
+            Tip: Use a clear example or a second angle in the middle, then land with a 2–3 second wrap-up.
+          </p>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex items-center justify-between gap-3 bg-[#041224]/70 backdrop-blur-md text-[11px] sm:text-xs text-sky-100">
+        <span class="hidden sm:inline">8 interactive stages · Timed speaking &amp; AI check · B1 / B2 switch</span>
+        <span class="sm:hidden">8 stages · Timed &amp; AI</span>
+        <button type="button" onclick="goStage(1)" class="px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition shrink-0">
+          Next Stage →
+        </button>
       </div>
     </section>
 
     <!-- ==================== 02: CASUAL SPEAKING VIBE + INSTANT AI CHECK ==================== -->
-    <section data-stage="1" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <section data-stage="1" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="convPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/74 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 02 · Speaking Vibe &amp; Instant AI Check</span>
-          <h2 id="s2Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 02 · Speaking Vibe &amp; Instant AI Check
+          </span>
+          <h2 id="s2Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug"></h2>
         </div>
-        <p id="s2Sub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+        <p id="s2Sub" class="text-xs text-sky-100/85"></p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-xl flex flex-col">
-          <div id="convPhotoBox" class="h-56 sm:h-64 bg-[#091726] relative overflow-hidden"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <!-- Left: Question & Starters (7 cols) -->
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="convBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold tracking-wider shadow-sm">QUESTION 1 / 10</span>
+            <span id="convTag" class="px-2.5 py-0.5 rounded-full bg-sky-400/25 border border-sky-300/45 text-cyan-200 text-[10px] sm:text-[11px] font-bold"></span>
+            <button type="button" onclick="speakConvQuestion()" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold shadow-md transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Listen</span>
+            </button>
+          </div>
 
-          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span id="convBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">QUESTION 1 / 10</span>
-                  <span id="convTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
-                </div>
-                <button type="button" onclick="speakConvQuestion()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
-                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                  <span>Listen</span>
-                </button>
-              </div>
+          <h3 id="convQuestion" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight"></h3>
+          <p id="convFollowUp" class="text-sm sm:text-lg text-sky-100 leading-relaxed"></p>
 
-              <h3 id="convQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-              <p id="convFollowUp" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
-
-              <div>
-                <button type="button" onclick="document.getElementById('convHintsBox').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300 hover:underline">
-                  <i data-lucide="message-circle" class="w-4 h-4"></i>
-                  <span>Casual Starters</span>
-                </button>
-                <div id="convHintsBox" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 text-xs space-y-1 text-slate-700 dark:text-slate-200"></div>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-              <button type="button" onclick="stepConv(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-              <div id="convDots" class="flex flex-wrap gap-1"></div>
-              <button type="button" onclick="stepConv(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
-            </div>
+          <div>
+            <button type="button" onclick="document.getElementById('convHintsBox').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/35 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-200 transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-cyan-300"></i>
+              <span>Casual Starters</span>
+            </button>
+            <div id="convHintsBox" class="hidden mt-2.5 border-l-4 border-cyan-300 bg-[#041224]/75 backdrop-blur-md rounded-r-2xl pl-4 pr-4 py-2.5 text-xs sm:text-sm text-white space-y-1"></div>
           </div>
         </div>
 
-        <!-- Instant AI Speaking Check & Local Save -->
-        <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-xl">
-          <img
-            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
-            alt="Recording a speaking answer"
-            class="h-32 w-full object-cover"
+        <!-- Right: Compact Voice Check Panel (5 cols) -->
+        <div class="lg:col-span-5 p-4 sm:p-6 rounded-2xl bg-[#041224]/80 border border-sky-300/25 backdrop-blur-md space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-300">Speaking Check · AI</span>
+            <span id="recTimer" class="font-mono text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 border border-sky-300/30 text-cyan-200">00:00</span>
+          </div>
+
+          <p class="text-xs text-sky-100/80">Record your honest answer, check it with AI, or download the audio file.</p>
+
+          <input
+            id="convStudentName"
+            type="text"
+            placeholder="Your name (optional, for file name)"
+            class="w-full px-4 py-2 rounded-full bg-white/95 text-slate-900 placeholder:text-slate-500 border border-sky-300/50 text-xs sm:text-sm font-medium outline-none focus:ring-2 focus:ring-sky-400"
           />
-          <div class="p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Speaking Check · Instant AI</span>
-              <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Record your honest answer, check it with AI, or download the audio file.</p>
-            <input
-              id="convStudentName"
-              type="text"
-              placeholder="Your name (optional, for file name)"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border border-slate-200 dark:border-sky-400/25 text-sm outline-none focus:border-sky-400"
-            />
-            <div class="flex items-center gap-2">
-              <button id="btnRecord" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
-                <i data-lucide="mic" class="w-4 h-4"></i>
-                <span>Record</span>
-              </button>
-              <button id="btnStop" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
-                <i data-lucide="square" class="w-4 h-4"></i>
-                <span>Stop</span>
-              </button>
-              <button id="btnClearAudio" type="button" disabled class="p-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40" title="Discard">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </div>
-            <audio id="audioPreview" controls class="w-full hidden rounded-xl"></audio>
-            <div class="flex gap-2">
-              <button id="btnCheckAudio" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold transition">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                <span id="checkAudioLabel">Check Speaking</span>
-              </button>
-              <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>Download</span>
-              </button>
-            </div>
-            <div id="audioFeedbackBox" class="hidden space-y-2.5"></div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btnRecord" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+              <span>Record</span>
+            </button>
+            <button id="btnStop" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>
+              <span>Stop</span>
+            </button>
+            <button id="btnClearAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs font-bold transition" title="Discard">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Clear</span>
+            </button>
           </div>
+
+          <audio id="audioPreview" controls class="w-full hidden h-9 rounded-lg"></audio>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnCheckAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-sky-500/30 hover:bg-sky-500/45 backdrop-blur-md border border-sky-300/40 disabled:opacity-35 text-white text-xs font-extrabold transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="checkAudioLabel">Check AI</span>
+            </button>
+            <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Download</span>
+            </button>
+          </div>
+
+          <div id="audioFeedbackBox" class="hidden space-y-2"></div>
         </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="stepConv(-1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="convDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="stepConv(1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition">Next →</button>
       </div>
     </section>
 
     <!-- ==================== 03: THE 4 PACING MOVES + CLEAR VOCABULARY ==================== -->
-    <section data-stage="2" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <section data-stage="2" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-gradient-to-br from-[#0B2C52] via-[#0B3D6B] to-[#0E5E91] text-white border border-sky-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-sky-300/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-10 w-80 h-80 rounded-full bg-cyan-300/20 blur-3xl"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-200/25">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 03 · Pacing Moves &amp; Vocabulary</span>
-          <h2 id="s3Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-cyan-200">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-200"></i>
+            Stage 03 · Pacing Moves &amp; Vocabulary
+          </span>
+          <h2 id="s3Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug"></h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">Part 1 &amp; Part 4</span>
+        <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-sky-200/35 text-cyan-100 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">Part 1 &amp; Part 4</span>
       </div>
 
-      <!-- 4 Move Selector Tabs -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto w-full text-xs">
-        <button type="button" onclick="bpIdx=0; renderBlueprintCard();" class="p-3.5 rounded-2xl bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 hover:border-sky-400 text-left shadow-sm transition">
-          <div class="font-extrabold text-sky-600 dark:text-sky-400">MOVE 1 · +6s</div>
-          <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Quick Example</div>
-        </button>
-        <button type="button" onclick="bpIdx=1; renderBlueprintCard();" class="p-3.5 rounded-2xl bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 hover:border-sky-400 text-left shadow-sm transition">
-          <div class="font-extrabold text-sky-600 dark:text-sky-400">MOVE 2 · +8s</div>
-          <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Other Angle</div>
-        </button>
-        <button type="button" onclick="bpIdx=2; renderBlueprintCard();" class="p-3.5 rounded-2xl bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 hover:border-sky-400 text-left shadow-sm transition">
-          <div class="font-extrabold text-sky-600 dark:text-sky-400">MOVE 3 · +7s</div>
-          <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Then vs. Now</div>
-        </button>
-        <button type="button" onclick="bpIdx=3; renderBlueprintCard();" class="p-3.5 rounded-2xl bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 hover:border-sky-400 text-left shadow-sm transition">
-          <div class="font-extrabold text-sky-600 dark:text-sky-400">MOVE 4 · LAST 2–3s</div>
-          <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Short Wrap-Up</div>
-        </button>
-      </div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 space-y-5 sm:space-y-6">
+        <!-- 4 Move Selector Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
+          <button type="button" onclick="bpIdx=0; renderBlueprintCard();" class="p-3 sm:p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-200/30 text-left transition">
+            <div class="font-extrabold text-cyan-200 text-[11px]">MOVE 1 · +6s</div>
+            <div class="font-bold text-white mt-0.5">Quick Example</div>
+          </button>
+          <button type="button" onclick="bpIdx=1; renderBlueprintCard();" class="p-3 sm:p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-200/30 text-left transition">
+            <div class="font-extrabold text-cyan-200 text-[11px]">MOVE 2 · +8s</div>
+            <div class="font-bold text-white mt-0.5">Other Angle</div>
+          </button>
+          <button type="button" onclick="bpIdx=2; renderBlueprintCard();" class="p-3 sm:p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-200/30 text-left transition">
+            <div class="font-extrabold text-cyan-200 text-[11px]">MOVE 3 · +7s</div>
+            <div class="font-bold text-white mt-0.5">Then vs. Now</div>
+          </button>
+          <button type="button" onclick="bpIdx=3; renderBlueprintCard();" class="p-3 sm:p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-200/30 text-left transition">
+            <div class="font-extrabold text-cyan-200 text-[11px]">MOVE 4 · LAST 2–3s</div>
+            <div class="font-bold text-white mt-0.5">Short Wrap-Up</div>
+          </button>
+        </div>
 
-      <div id="bpCardBox" class="max-w-4xl mx-auto w-full"></div>
+        <div id="bpCardBox"></div>
+      </div>
     </section>
 
     <!-- ==================== 04: BEFORE & AFTER X-RAY (PART 1 & PART 4) ==================== -->
-    <section data-stage="3" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <section data-stage="3" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#041122] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=85"
+        alt="Timed speaking comparison"
+        class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/96 via-[#07213E]/92 to-[#041224]/96"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 04 · Timing Makeover</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Short vs. Full-Time Answers</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="split" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 04 · Timing Makeover
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug">Short vs. Full-Time Answers</h2>
         </div>
-        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 self-start sm:self-auto">
-          <button id="btnXrayP1" type="button" onclick="setXrayPart('P1')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">Part 1 (15–20s)</button>
-          <button id="btnXrayP4" type="button" onclick="setXrayPart('P4')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">Part 4 (30s)</button>
+        <div class="inline-flex rounded-full p-1 bg-[#041224]/75 border border-sky-300/30 backdrop-blur-md self-start sm:self-auto">
+          <button id="btnXrayP1" type="button" onclick="setXrayPart('P1')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition">Part 1 (15–20s)</button>
+          <button id="btnXrayP4" type="button" onclick="setXrayPart('P4')" class="px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition">Part 4 (30s)</button>
         </div>
       </div>
 
-      <div id="xrayCompareBox" class="max-w-5xl mx-auto w-full"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 flex flex-col justify-center">
+        <div id="xrayCompareBox" class="w-full"></div>
+      </div>
     </section>
 
-    <!-- ==================== 05: PRACTICE / GAMIFICATION LAB (NON-OBVIOUS OPTIONS) ==================== -->
-    <section data-stage="4" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <!-- ==================== 05: PRACTICE / GAMIFICATION LAB ==================== -->
+    <section data-stage="4" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="s5BgBackdrop" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/74 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 05 · Interactive Practice Game</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Pick the Smartest Extension or Wrap-Up</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 05 · Interactive Practice Game
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug">Pick the Smartest Extension or Wrap-Up</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="s5ScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 6</span>
-          <span id="s5StreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0B1B32] border border-sky-500/25 text-xs font-extrabold">STREAK: 0 🔥</span>
+          <span id="s5ScoreBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">SCORE: 0 / 6</span>
+          <span id="s5StreakBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-sky-300/35 text-cyan-200 text-[10px] sm:text-[11px] font-extrabold">STREAK: 0 🔥</span>
         </div>
       </div>
 
-      <div id="s5GameCardBox" class="max-w-4xl mx-auto w-full"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 flex flex-col justify-center">
+        <div id="s5GameCardBox" class="max-w-4xl"></div>
+      </div>
     </section>
 
-    <!-- ==================== 06: CLOCK CHALLENGE GAME (REALISTIC + NON-OBVIOUS) ==================== -->
-    <section data-stage="5" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <!-- ==================== 06: CLOCK CHALLENGE GAME ==================== -->
+    <section data-stage="5" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="polishPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/74 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 06 · Clock Challenge</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">What Do You Do With the Seconds Left?</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 06 · Clock Challenge
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug">What Do You Do With the Seconds Left?</h2>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="polishScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 6</span>
-          <span id="polishStreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0B1B32] border border-sky-500/25 text-xs font-extrabold">STREAK: 0 🔥</span>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span id="polishScoreBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">SCORE: 0 / 6</span>
+          <span id="polishStreakBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-sky-300/35 text-cyan-200 text-[10px] sm:text-[11px] font-extrabold">STREAK: 0 🔥</span>
+          <button type="button" onclick="restartPolishGame()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
+            Restart Game
+          </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
-        <div id="polishPhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-
-        <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="polishRoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 6</span>
-              <button type="button" onclick="restartPolishGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
-                Restart Game
-              </button>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 space-y-1">
-              <span id="polishClockHint" class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400"></span>
-              <p id="polishPrompt" class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white"></p>
-            </div>
-
-            <div id="polishOptions" class="grid grid-cols-1 gap-2.5"></div>
-            <div id="polishFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 flex flex-col justify-center">
+        <div class="max-w-3xl space-y-4 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="polishRoundBadge" class="px-3 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-[10px] sm:text-[11px] font-extrabold">ROUND 1 / 6</span>
+            <span id="polishClockHint" class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-sky-300/35 text-cyan-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider"></span>
           </div>
 
-          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="nextPolishRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
-              Next Round →
-            </button>
-          </div>
+          <h3 id="polishPrompt" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight"></h3>
+          <div id="polishOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl"></div>
+          <div id="polishFeedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold max-w-2xl"></div>
         </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex justify-end bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="nextPolishRound()" class="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs sm:text-sm font-extrabold shadow-md transition">
+          Next Round →
+        </button>
       </div>
     </section>
 
     <!-- ==================== 07: VISUAL VOCABULARY & GRAMMAR SUMMARY ==================== -->
-    <section data-stage="6" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <section data-stage="6" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-gradient-to-br from-[#0B2C52] via-[#0B3D6B] to-[#0E5E91] text-white border border-sky-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-sky-300/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-10 w-80 h-80 rounded-full bg-cyan-300/20 blur-3xl"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-200/25">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · Visual Toolkit Summary</span>
-          <h2 id="s7Heading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white"></h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-cyan-200">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-sky-200"></i>
+            Stage 07 · Visual Toolkit Summary
+          </span>
+          <h2 id="s7Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug"></h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Vocab &amp; Grammar</span>
+        <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-sky-200/35 text-cyan-100 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">Vocab &amp; Grammar</span>
       </div>
 
-      <div id="toolkitSummaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto w-full"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="toolkitSummaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+      </div>
     </section>
 
-    <!-- ==================== 08: LIVE OTE SPEAKING TIMER STUDIO (MORE QUESTIONS) ==================== -->
-    <section data-stage="7" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <!-- ==================== 08: LIVE OTE SPEAKING TIMER STUDIO ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=85"
+        alt="Timed speaking studio desk"
+        class="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/80 to-[#0369A1]/35"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 08 · Timed Speaking Practice</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Live Clock Studio: Part 1 &amp; Part 4</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="mic" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 08 · Timed Speaking Practice
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug">Live Clock Studio: Part 1 &amp; Part 4</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="liveExamClock" class="font-mono px-4 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-sm font-extrabold">00:20</span>
-          <button type="button" onclick="resetLiveExamClock()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">Reset Clock</button>
+          <span id="liveExamClock" class="font-mono px-3.5 py-1 rounded-full bg-white text-[#002B5C] text-xs sm:text-sm font-extrabold">00:20</span>
+          <button type="button" onclick="resetLiveExamClock()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">Reset Clock</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-5 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
-          <img
-            src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
-            alt="Speaking prompt selector"
-            class="h-36 w-full object-cover"
-          />
-          <div class="p-6 space-y-4">
-            <div class="space-y-1.5">
-              <label for="liveTaskSelect" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
-                1. Choose a Prompt (6 Questions)
-              </label>
-              <select
-                id="liveTaskSelect"
-                onchange="renderLiveExamTask()"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/25 text-xs sm:text-sm font-bold outline-none focus:border-sky-400"
-              >
-                <option value="0">Part 1 (20s) · Q1: Weekend Plans</option>
-                <option value="1">Part 1 (20s) · Q2: Favorite Place Nearby</option>
-                <option value="2">Part 1 (20s) · Q3: A Hobby You Enjoy</option>
-                <option value="3">Part 1 (20s) · Q4: Morning or Night Person?</option>
-                <option value="4">Part 4 (30s) · Q5: Remote vs. In-Person</option>
-                <option value="5">Part 4 (30s) · Q6: Busy Cities vs. Quiet Towns</option>
-              </select>
-            </div>
-
-            <div id="liveTaskCard" class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 space-y-2.5 text-xs sm:text-sm"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="space-y-1.5">
+            <label for="liveTaskSelect" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-300 block">
+              1. Choose a Prompt (6 Questions)
+            </label>
+            <select
+              id="liveTaskSelect"
+              onchange="renderLiveExamTask()"
+              class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-white/95 backdrop-blur-md text-slate-900 border border-sky-300/50 text-xs sm:text-sm font-extrabold outline-none focus:ring-2 focus:ring-sky-400 cursor-pointer shadow-sm"
+            >
+              <option value="0" class="bg-white text-slate-900">Part 1 (20s) · Q1: Weekend Plans</option>
+              <option value="1" class="bg-white text-slate-900">Part 1 (20s) · Q2: Favorite Place Nearby</option>
+              <option value="2" class="bg-white text-slate-900">Part 1 (20s) · Q3: A Hobby You Enjoy</option>
+              <option value="3" class="bg-white text-slate-900">Part 1 (20s) · Q4: Morning or Night Person?</option>
+              <option value="4" class="bg-white text-slate-900">Part 4 (30s) · Q5: Remote vs. In-Person</option>
+              <option value="5" class="bg-white text-slate-900">Part 4 (30s) · Q6: Busy Cities vs. Quiet Towns</option>
+            </select>
           </div>
+
+          <div id="liveTaskCard" class="p-4 sm:p-5 rounded-2xl bg-[#041224]/80 border border-sky-300/25 backdrop-blur-md space-y-2.5 text-xs sm:text-sm shadow-md"></div>
         </div>
 
-        <div class="lg:col-span-7 bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
+        <div class="lg:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">2. Record Against the Clock</span>
-            <span id="liveRecStatus" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">READY</span>
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-300">2. Record Against the Clock</span>
+            <span id="liveRecStatus" class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-[10px] sm:text-xs font-extrabold">READY</span>
           </div>
 
-          <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-[#071324] overflow-hidden">
-            <div id="liveTimerBar" class="h-full bg-sky-500 transition-all duration-200" style="width: 100%"></div>
+          <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+            <div id="liveTimerBar" class="h-full bg-sky-400 transition-all duration-200" style="width: 100%"></div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="space-y-2 sm:space-y-0 sm:flex sm:items-center sm:gap-2.5">
             <button
               id="btnLiveRecStart"
               type="button"
               onclick="startLiveTimedRec()"
-              class="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold shadow transition"
+              class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs sm:text-sm font-extrabold shadow-md transition"
             >
               <i data-lucide="mic" class="w-4 h-4"></i>
               <span>Start Timed Recording</span>
@@ -443,22 +486,22 @@
               type="button"
               onclick="stopLiveTimedRec()"
               disabled
-              class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs sm:text-sm font-bold transition"
             >
               <i data-lucide="square" class="w-4 h-4"></i>
               <span>Stop</span>
             </button>
           </div>
 
-          <audio id="liveAudioPreview" controls class="w-full hidden rounded-xl"></audio>
+          <audio id="liveAudioPreview" controls class="w-full hidden h-9 rounded-lg"></audio>
 
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
             <button
               id="btnLiveCheckAi"
               type="button"
               onclick="checkLiveTimedWithAi()"
               disabled
-              class="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold transition"
+              class="w-full sm:flex-1 sm:min-w-[180px] inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-sky-500/30 hover:bg-sky-500/45 backdrop-blur-md border border-sky-300/40 disabled:opacity-35 text-white text-xs font-extrabold transition"
             >
               <i data-lucide="sparkles" class="w-4 h-4"></i>
               <span id="liveCheckLabel">Check Speaking</span>
@@ -468,9 +511,9 @@
               type="button"
               onclick="downloadLiveAudio()"
               disabled
-              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs font-bold transition"
             >
-              <i data-lucide="download" class="w-4 h-4"></i>
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span>Save Audio</span>
             </button>
           </div>
@@ -483,18 +526,18 @@
   </main>
 
   <!-- Bottom Navigation -->
-  <footer class="border-t border-sky-500/20 bg-white dark:bg-[#061120] py-4 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-30 text-xs font-bold transition">
+  <footer class="border-t border-sky-500/20 bg-white py-3 px-4 sm:px-6">
+    <div class="w-[95%] max-w-[1520px] mx-auto flex items-center justify-between gap-4">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-300 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold transition">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Previous</span>
       </button>
 
-      <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
+      <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-500">
         01 / 08
       </span>
 
-      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#005A8D] disabled:opacity-30 text-xs font-bold text-white transition">
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[#002B5C] hover:bg-sky-700 disabled:opacity-30 text-xs font-bold text-white transition">
         <span>Next</span>
         <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
@@ -515,6 +558,42 @@
       "08 · TIMED STUDIO"
     ];
 
+    // Unique, topic-matched high-resolution Unsplash photo URLs across stages and rounds
+    const PHOTOS = {
+      c1: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85",
+      c2: "https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=1800&q=85",
+      c3: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85",
+      c4: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1800&q=85",
+      c5: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1800&q=85",
+      c6: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85",
+      c7: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=85",
+      c8: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=85",
+      c9: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=85",
+      c10: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1800&q=85",
+      b1: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=85",
+      b2: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1800&q=85",
+      b3: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1800&q=85",
+      b4: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85",
+      xBefore: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85",
+      xAfter: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1800&q=85",
+      g1: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1800&q=85",
+      g2: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1800&q=85",
+      g3: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=85",
+      g4: "https://images.unsplash.com/photo-1513001900722-370f803f498d?auto=format&fit=crop&w=1800&q=85",
+      g5: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85",
+      g6: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1800&q=85",
+      k1: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1800&q=85",
+      k2: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1800&q=85",
+      k3: "https://images.unsplash.com/photo-1435527173128-983b87201f4d?auto=format&fit=crop&w=1800&q=85",
+      k4: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=85",
+      k5: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85",
+      k6: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1800&q=85",
+      t1: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1800&q=85",
+      t2: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1800&q=85",
+      t3: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=85",
+      t4: "https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=1800&q=85"
+    };
+
     let currentLevel = localStorage.getItem('provoOtePacingLevel') === 'B2' ? 'B2' : 'B1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
@@ -534,22 +613,22 @@
       const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
 
       return `
-        <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 space-y-3 text-xs">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-sky-500/15">
-            <span class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">${title}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-extrabold">${level}</span>
+        <div class="p-4 rounded-2xl bg-white/15 border border-sky-200/35 backdrop-blur-md space-y-3 text-xs text-white">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+            <span class="font-extrabold uppercase tracking-wider text-sky-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 font-extrabold">${level}</span>
           </div>
           ${transcript ? `
-            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0B1B32] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
-              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            <div class="p-2.5 rounded-xl bg-black/25 border border-white/15 text-sky-100">
+              <span class="font-extrabold text-white">Heard:</span> “${transcript}”
             </div>
           ` : ''}
-          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
-            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-600 dark:text-sky-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          <ul class="space-y-1.5 text-slate-100 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-300 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
           </ul>
           ${bestLine ? `
-            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
-              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+            <div class="p-3 rounded-xl bg-emerald-400/15 border border-emerald-300/30 text-emerald-100 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-0.5">${bestLabel}</span>
               <span>${bestLine}</span>
             </div>
           ` : ''}
@@ -583,30 +662,19 @@
       document.getElementById('btnPrev').disabled = currentStage === 0;
       document.getElementById('btnNext').disabled = currentStage === stageSections.length - 1;
       renderStagePills();
+      const hdr = document.getElementById('mainHeader');
+      if (hdr) hdr.style.transform = 'translateY(0)';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
 
     function renderStagePills() {
       document.getElementById('stagePills').innerHTML = STAGES.map((_, i) => `
-        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
-          i === currentStage ? 'bg-sky-500 text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
+        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition ${
+          i === currentStage ? 'bg-sky-400 text-[#041122]' : 'text-white/80 hover:text-white hover:bg-white/15'
         }">${String(i + 1).padStart(2, '0')}</button>
       `).join('');
     }
-
-    const themeBtn = document.getElementById('themeBtn');
-    const themeIcon = document.getElementById('themeIcon');
-    if (localStorage.getItem('provoOtePacingTheme') === 'light') {
-      document.documentElement.classList.remove('dark');
-      themeIcon.setAttribute('data-lucide', 'moon');
-    }
-    themeBtn.addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('provoOtePacingTheme', dark ? 'dark' : 'light');
-      themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
-      lucide.createIcons();
-    });
 
     function mountPhoto(container, url, altText, fallbackTitle) {
       container.innerHTML = `<img src="${url}" alt="${altText}" class="w-full h-full object-cover" loading="lazy" />`;
@@ -669,10 +737,9 @@
       }
     }
 
-    // ==================== LEVEL META (REAL DIFFERENCE BETWEEN B1 & B2) ====================
+    // ==================== LEVEL META ====================
     const LEVEL_META = {
       B1: {
-        badge: "B1",
         kicker: "OTE Prep · B1 Speaking Pacing",
         sub: "Clear, Steady Answers for Part 1 & Part 4",
         pillText: "B1 · CLEAR & STEADY TIMING",
@@ -684,7 +751,6 @@
         s7Heading: "B1 Speaking Toolkit: Vocab & Structures"
       },
       B2: {
-        badge: "B2",
         kicker: "OTE Prep · B2 Speaking Pacing",
         sub: "Nuanced Expansion & Crisp Closings for Part 1 & Part 4",
         pillText: "B2 · AGILE EXPANSION & CLOSINGS",
@@ -699,106 +765,16 @@
 
     // ==================== 02: CASUAL SPEAKING VIBE QUESTIONS (10 QUESTIONS) ====================
     const CONVERSATION_CARDS = [
-      {
-        tag: "Talking to a Screen",
-        qB1: "How does it feel to talk to a computer or microphone instead of a real person?",
-        qB2: "How do you feel about speaking to a screen or mic rather than having a live chat with a person?",
-        fB1: "Is it strange at first? What helps you relax?",
-        fB2: "Does the lack of body language make it harder to keep your energy up?",
-        sB1: ["• At first it feels a bit weird, then I forget the mic.", "• Imagining I am talking to a friend helps me relax."],
-        sB2: ["• Without reactions from a person, it's easy to sound flatter than usual.", "• Pretending I'm explaining it to a mate keeps my tone lively."],
-        photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
-      },
-      {
-        tag: "The Clock Effect",
-        qB1: "When you see the timer counting down, do you speak faster or slower?",
-        qB2: "When the countdown timer is ticking, do you tend to rush ahead or freeze up?",
-        fB1: "What happens when you rush?",
-        fB2: "How can you tell when you're hurrying past your own ideas?",
-        sB1: ["• Sometimes I speak too fast when I see the clock.", "• When I go slow, my English is much better."],
-        sB2: ["• When I see the clock, I sometimes speed up and swallow endings.", "• Taking a tiny breath before my next sentence resets the pace."],
-        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
-      },
-      {
-        tag: "Awkward Silences",
-        qB1: "What do you do when your mind goes blank for two seconds?",
-        qB2: "What goes through your head when your mind goes blank mid-answer?",
-        fB1: "Do you panic or take a breath?",
-        fB2: "Do you feel pressured to fill every millisecond with noise?",
-        sB1: ["• Sometimes I get nervous for a second.", "• Taking a quiet breath helps me think."],
-        sB2: ["• A two-second pause feels like ten when you're being timed.", "• A short pause is fine as long as I pick up with a clear point."],
-        photo: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
-      },
-      {
-        tag: "Finished Too Soon",
-        qB1: "Have you ever said your answer and then thought 'Oh no, I still have 10 seconds left!'?",
-        qB2: "Have you ever hit your main point early and then felt stuck staring at the remaining seconds?",
-        fB1: "How did that feel?",
-        fB2: "What's the hardest part of those extra seconds?",
-        sB1: ["• Yes, that happens to me a lot!", "• I don't know what to say next."],
-        sB2: ["• Yes, once I say the obvious answer, I sometimes draw a blank.", "• Finding a fresh angle without repeating myself is the trick."],
-        photo: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
-      },
-      {
-        tag: "Repeating Yourself",
-        qB1: "Do you ever repeat the same idea with different words just to fill time?",
-        qB2: "Do you ever notice yourself circling around the same point just to stretch the clock?",
-        fB1: "Why do we do that?",
-        fB2: "How do you spot when you're spinning your wheels?",
-        sB1: ["• Yes, when I don't have another idea.", "• It is better to give a new example."],
-        sB2: ["• When I don't have a second angle ready, I can end up saying the same thing twice.", "• Shifting to an example or a contrast keeps it moving forward."],
-        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
-      },
-      {
-        tag: "First Words",
-        qB1: "Is starting the answer the hardest part for you?",
-        qB2: "Is getting your very first sentence out the hardest part of a speaking prompt?",
-        fB1: "What helps you start quickly?",
-        fB2: "Once you're past the first five seconds, does it flow better?",
-        sB1: ["• Starting is the hardest part for me.", "• Once I start, it is easier."],
-        sB2: ["• Once I get past the first sentence, the rest usually flows.", "• Having a go-to opening takes away that initial hesitation."],
-        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
-      },
-      {
-        tag: "Unfamiliar Topics",
-        qB1: "What do you do when the question is about a topic you don't care about?",
-        qB2: "How do you react when a speaking prompt lands on a topic you rarely think about?",
-        fB1: "Do you try to say something simple anyway?",
-        fB2: "How do you keep talking when you don't have strong feelings about the topic?",
-        sB1: ["• I say what I think in simple words.", "• Even a small example is enough."],
-        sB2: ["• Even if I don't care much about the topic, I can still compare two options.", "• Keeping it practical helps when I don't have a strong opinion."],
-        photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
-      },
-      {
-        tag: "English vs. Spanish/Catalan",
-        qB1: "Do you talk more or less in English than in your own language?",
-        qB2: "Do you feel like a different version of yourself when speaking English compared to your first language?",
-        fB1: "Why?",
-        fB2: "Do you tend to be shorter and more direct in English?",
-        sB1: ["• I speak a bit shorter in English.", "• In my language I add more details."],
-        sB2: ["• I usually keep sentences a bit more direct in English.", "• With practice, I'm getting closer to my normal conversational style."],
-        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
-      },
-      {
-        tag: "How You End",
-        qB1: "How do you usually finish when you don't know what else to say?",
-        qB2: "What's your default way of finishing when you're ready to wrap up a speaking turn?",
-        fB1: "Do you stop suddenly or say a short ending?",
-        fB2: "Do you like having a clean final line ready?",
-        sB1: ["• Sometimes I just stop or say 'That's all'.", "• A short final sentence sounds better."],
-        sB2: ["• Having a short closing line ready saves me from trailing off.", "• Ending with a clear summary sentence feels much more complete."],
-        photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
-      },
-      {
-        tag: "Practice Habits",
-        qB1: "Have you ever listened to a recording of your own voice in English?",
-        qB2: "What do you notice when you play back a recording of yourself speaking English?",
-        fB1: "Is it surprising?",
-        fB2: "Do you notice pacing and endings more than grammar?",
-        sB1: ["• Listening to myself feels funny at first.", "• I hear where I speak too fast."],
-        sB2: ["• Hearing myself back shows right away if I rushed or trailed off.", "• It's one of the quickest ways to spot habits to improve."],
-        photo: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&amp;fit=crop&amp;w=950&amp;q=80"
-      }
+      { tag: "Talking to a Screen", qB1: "How does it feel to talk to a computer or microphone instead of a real person?", qB2: "How do you feel about speaking to a screen or mic rather than having a live chat with a person?", fB1: "Is it strange at first? What helps you relax?", fB2: "Does the lack of body language make it harder to keep your energy up?", sB1: ["• At first it feels a bit weird, then I forget the mic.", "• Imagining I am talking to a friend helps me relax."], sB2: ["• Without reactions from a person, it's easy to sound flatter than usual.", "• Pretending I'm explaining it to a mate keeps my tone lively."], photo: PHOTOS.c1 },
+      { tag: "The Clock Effect", qB1: "When you see the timer counting down, do you speak faster or slower?", qB2: "When the countdown timer is ticking, do you tend to rush ahead or freeze up?", fB1: "What happens when you rush?", fB2: "How can you tell when you're hurrying past your own ideas?", sB1: ["• Sometimes I speak too fast when I see the clock.", "• When I go slow, my English is much better."], sB2: ["• When I see the clock, I sometimes speed up and swallow endings.", "• Taking a tiny breath before my next sentence resets the pace."], photo: PHOTOS.c2 },
+      { tag: "Awkward Silences", qB1: "What do you do when your mind goes blank for two seconds?", qB2: "What goes through your head when your mind goes blank mid-answer?", fB1: "Do you panic or take a breath?", fB2: "Do you feel pressured to fill every millisecond with noise?", sB1: ["• Sometimes I get nervous for a second.", "• Taking a quiet breath helps me think."], sB2: ["• A two-second pause feels like ten when you're being timed.", "• A short pause is fine as long as I pick up with a clear point."], photo: PHOTOS.c3 },
+      { tag: "Finished Too Soon", qB1: "Have you ever said your answer and then thought 'Oh no, I still have 10 seconds left!'?", qB2: "Have you ever hit your main point early and then felt stuck staring at the remaining seconds?", fB1: "How did that feel?", fB2: "What's the hardest part of those extra seconds?", sB1: ["• Yes, that happens to me a lot!", "• I don't know what to say next."], sB2: ["• Yes, once I say the obvious answer, I sometimes draw a blank.", "• Finding a fresh angle without repeating myself is the trick."], photo: PHOTOS.c4 },
+      { tag: "Repeating Yourself", qB1: "Do you ever repeat the same idea with different words just to fill time?", qB2: "Do you ever notice yourself circling around the same point just to stretch the clock?", fB1: "Why do we do that?", fB2: "How do you spot when you're spinning your wheels?", sB1: ["• Yes, when I don't have another idea.", "• It is better to give a new example."], sB2: ["• When I don't have a second angle ready, I can end up saying the same thing twice.", "• Shifting to an example or a contrast keeps it moving forward."], photo: PHOTOS.c5 },
+      { tag: "First Words", qB1: "Is starting the answer the hardest part for you?", qB2: "Is getting your very first sentence out the hardest part of a speaking prompt?", fB1: "What helps you start quickly?", fB2: "Once you're past the first five seconds, does it flow better?", sB1: ["• Starting is the hardest part for me.", "• Once I start, it is easier."], sB2: ["• Once I get past the first sentence, the rest usually flows.", "• Having a go-to opening takes away that initial hesitation."], photo: PHOTOS.c6 },
+      { tag: "Unfamiliar Topics", qB1: "What do you do when the question is about a topic you don't care about?", qB2: "How do you react when a speaking prompt lands on a topic you rarely think about?", fB1: "Do you try to say something simple anyway?", fB2: "How do you keep talking when you don't have strong feelings about the topic?", sB1: ["• I say what I think in simple words.", "• Even a small example is enough."], sB2: ["• Even if I don't care much about the topic, I can still compare two options.", "• Keeping it practical helps when I don't have a strong opinion."], photo: PHOTOS.c7 },
+      { tag: "English vs. Spanish/Catalan", qB1: "Do you talk more or less in English than in your own language?", qB2: "Do you feel like a different version of yourself when speaking English compared to your first language?", fB1: "Why?", fB2: "Do you tend to be shorter and more direct in English?", sB1: ["• I speak a bit shorter in English.", "• In my language I add more details."], sB2: ["• I usually keep sentences a bit more direct in English.", "• With practice, I'm getting closer to my normal conversational style."], photo: PHOTOS.c8 },
+      { tag: "How You End", qB1: "How do you usually finish when you don't know what else to say?", qB2: "What's your default way of finishing when you're ready to wrap up a speaking turn?", fB1: "Do you stop suddenly or say a short ending?", fB2: "Do you like having a clean final line ready?", sB1: ["• Sometimes I just stop or say 'That's all'.", "• A short final sentence sounds better."], sB2: ["• Having a short closing line ready saves me from trailing off.", "• Ending with a clear summary sentence feels much more complete."], photo: PHOTOS.c9 },
+      { tag: "Practice Habits", qB1: "Have you ever listened to a recording of your own voice in English?", qB2: "What do you notice when you play back a recording of yourself speaking English?", fB1: "Is it surprising?", fB2: "Do you notice pacing and endings more than grammar?", sB1: ["• Listening to myself feels funny at first.", "• I hear where I speak too fast."], sB2: ["• Hearing myself back shows right away if I rushed or trailed off.", "• It's one of the quickest ways to spot habits to improve."], photo: PHOTOS.c10 }
     ];
     let convIdx = 0;
 
@@ -817,8 +793,10 @@
       document.getElementById('convHintsBox').classList.add('hidden');
       mountPhoto(document.getElementById('convPhotoBox'), c.photo, c.tag, c.tag);
       document.getElementById('convDots').innerHTML = CONVERSATION_CARDS.map((_, i) => `
-        <button type="button" onclick="convIdx=${i}; renderConvCard();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
-          i === convIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071324]'
+        <button type="button" onclick="convIdx=${i}; renderConvCard();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === convIdx
+            ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] shadow-sm'
+            : 'bg-white/15 hover:bg-white/25 border border-white/25 text-white'
         }">${i + 1}</button>
       `).join('');
     }
@@ -833,12 +811,7 @@
     convNameEl.value = localStorage.getItem('provoStudentName') || '';
     convNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', convNameEl.value.trim()));
 
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let audioBlob = null;
-    let audioMime = 'audio/webm';
-    let recTimerId = null;
-    let recSeconds = 0;
+    let mediaRecorder = null, audioChunks = [], audioBlob = null, audioMime = 'audio/webm', recTimerId = null, recSeconds = 0;
 
     function renderAudioFeedbackHtml(data) {
       const box = document.getElementById('audioFeedbackBox');
@@ -854,22 +827,14 @@
 
     document.getElementById('btnRecord').addEventListener('click', async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return renderAudioFeedbackHtml({
-          levelEstimate: currentLevel,
-          feedback: 'Microphone recording is not supported in this browser.'
-        });
+        return renderAudioFeedbackHtml({ levelEstimate: currentLevel, feedback: 'Microphone recording is not supported in this browser.' });
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        audioBlob = null;
+        audioChunks = []; audioBlob = null;
         mediaRecorder = new MediaRecorder(stream);
         audioMime = mediaRecorder.mimeType || 'audio/webm';
-
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) audioChunks.push(e.data);
-        };
-
+        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
         mediaRecorder.onstop = () => {
           stream.getTracks().forEach(t => t.stop());
           audioBlob = new Blob(audioChunks, { type: audioMime });
@@ -879,12 +844,8 @@
           document.getElementById('btnCheckAudio').disabled = false;
           document.getElementById('btnDownloadAudio').disabled = false;
           document.getElementById('btnClearAudio').disabled = false;
-          renderAudioFeedbackHtml({
-            levelEstimate: currentLevel,
-            feedback: `Recorded ${fmtClock(recSeconds)}. Click Check Speaking for AI feedback or Download to save it.`
-          });
+          renderAudioFeedbackHtml({ levelEstimate: currentLevel, feedback: `Recorded ${fmtClock(recSeconds)}. Click Check AI for feedback or Download to save it.` });
         };
-
         mediaRecorder.start();
         recSeconds = 0;
         document.getElementById('recTimer').textContent = '00:00';
@@ -892,16 +853,9 @@
         document.getElementById('btnStop').disabled = false;
         document.getElementById('btnCheckAudio').disabled = true;
         document.getElementById('audioFeedbackBox').classList.add('hidden');
-
-        recTimerId = setInterval(() => {
-          recSeconds++;
-          document.getElementById('recTimer').textContent = fmtClock(recSeconds);
-        }, 1000);
+        recTimerId = setInterval(() => { recSeconds++; document.getElementById('recTimer').textContent = fmtClock(recSeconds); }, 1000);
       } catch (err) {
-        renderAudioFeedbackHtml({
-          levelEstimate: currentLevel,
-          feedback: 'Please allow microphone access to record your answer.'
-        });
+        renderAudioFeedbackHtml({ levelEstimate: currentLevel, feedback: 'Please allow microphone access to record your answer.' });
       }
     });
 
@@ -913,11 +867,9 @@
     });
 
     document.getElementById('btnClearAudio').addEventListener('click', () => {
-      audioBlob = null;
-      audioChunks = [];
+      audioBlob = null; audioChunks = [];
       const preview = document.getElementById('audioPreview');
-      preview.src = '';
-      preview.classList.add('hidden');
+      preview.src = ''; preview.classList.add('hidden');
       document.getElementById('recTimer').textContent = '00:00';
       document.getElementById('btnCheckAudio').disabled = true;
       document.getElementById('btnDownloadAudio').disabled = true;
@@ -939,103 +891,34 @@
       if (!audioBlob) return;
       const btn = document.getElementById('btnCheckAudio');
       const lbl = document.getElementById('checkAudioLabel');
-      btn.disabled = true;
-      lbl.textContent = 'Checking...';
-
+      btn.disabled = true; lbl.textContent = 'Checking...';
       const c = CONVERSATION_CARDS[convIdx];
       const b64 = await blobToBase64(audioBlob);
-
       if (AI_COACH_URL) {
         try {
           const res = await fetch(AI_COACH_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              mode: 'audio_check',
-              lesson: 'OTE Speaking Pacing & Strong Closings',
-              level: currentLevel,
-              prompt: `${c.tag}: ${currentLevel === 'B1' ? c.qB1 : c.qB2}`,
-              durationSeconds: recSeconds,
-              mimeType: audioMime,
-              audioBase64: b64
-            })
+            body: JSON.stringify({ mode: 'audio_check', lesson: 'OTE Speaking Pacing & Strong Closings', level: currentLevel, prompt: `${c.tag}: ${currentLevel === 'B1' ? c.qB1 : c.qB2}`, durationSeconds: recSeconds, mimeType: audioMime, audioBase64: b64 })
           });
           const data = await res.json();
           if (data && data.feedback) {
             renderAudioFeedbackHtml(data);
-            btn.disabled = false;
-            lbl.textContent = 'Check Speaking';
-            return;
+            btn.disabled = false; lbl.textContent = 'Check AI'; return;
           }
-        } catch (e) {
-          // Fall through to local summary
-        }
+        } catch (e) {}
       }
-
       const starters = currentLevel === 'B1' ? c.sB1 : c.sB2;
-      renderAudioFeedbackHtml({
-        levelEstimate: `${currentLevel} · Local`,
-        feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Check your pacing and make sure you finished with a clear sentence.`,
-        upgrade: starters[0].replace(/^•\s*/, '')
-      });
-      btn.disabled = false;
-      lbl.textContent = 'Check Speaking';
+      renderAudioFeedbackHtml({ levelEstimate: `${currentLevel} · Local`, feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Check your pacing and make sure you finished with a clear sentence.`, upgrade: starters[0].replace(/^•\s*/, '') });
+      btn.disabled = false; lbl.textContent = 'Check AI';
     });
 
     // ==================== 03: 4 PACING MOVES WITH HIGHLIGHTED VOCABULARY ====================
     const BLUEPRINT_CARDS = [
-      {
-        badge: "MOVE 1 / 4",
-        budget: "+5 TO 7 SECONDS · QUICK EXAMPLE",
-        titleB1: "Add One Real Example",
-        titleB2: "Bridge With a Micro-Example",
-        descB1: "After giving a short answer, add one simple example from your week or town so the answer feels complete.",
-        descB2: "When you have spare seconds left, anchor your point with a quick real-life example instead of repeating your first sentence.",
-        vocab: ["For example,", "For instance,", "Like last week,", "A good example is..."],
-        sampleB1: "“I like going for walks near the river. For example, last Sunday I walked for forty minutes with a friend.”",
-        sampleB2: "“I enjoy heading out of town for a walk. For instance, last Sunday I spent an hour by the river and felt completely reset.”",
-        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        tag: "QUICK EXAMPLE"
-      },
-      {
-        badge: "MOVE 2 / 4",
-        budget: "+7 TO 10 SECONDS · OTHER ANGLE",
-        titleB1: "Mention the Other Side Briefly",
-        titleB2: "Flip to the Other Angle",
-        descB1: "Show the other side in one short sentence—especially in 30-second Part 4 answers when you finish your main point early.",
-        descB2: "In Part 4, adding a brief counter-point or exception gives you natural material to fill 10+ seconds while showing balanced thinking.",
-        vocab: ["On the other hand,", "That said,", "At the same time,", "Even though..."],
-        sampleB1: "“Working from home saves time. On the other hand, some people miss talking to coworkers every day.”",
-        sampleB2: "“Working remotely saves a lot of commuting time. That said, I can see why some people miss the energy of a shared workspace.”",
-        photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        tag: "OTHER ANGLE"
-      },
-      {
-        badge: "MOVE 3 / 4",
-        budget: "+6 TO 8 SECONDS · THEN VS. NOW",
-        titleB1: "Compare Before and Now",
-        titleB2: "Shift Across Time (Used to vs. Now)",
-        descB1: "Say what you did before and what you do now. It is an easy way to add another sentence without overthinking.",
-        descB2: "Contrasting a past habit ('used to') with your current routine ('nowadays') adds depth and extra seconds smoothly.",
-        vocab: ["I used to...", "Nowadays,", "These days,", "Compared to before,"],
-        sampleB1: "“I used to watch a lot of TV at night, but nowadays I usually read or listen to music.”",
-        sampleB2: "“I used to spend evenings scrolling on my phone, whereas nowadays I prefer putting on a podcast or going to bed earlier.”",
-        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        tag: "THEN VS. NOW"
-      },
-      {
-        badge: "MOVE 4 / 4",
-        budget: "FINAL 2–3 SECONDS · SHORT WRAP-UP",
-        titleB1: "Finish With a Short Verdict",
-        titleB2: "Land With a Crisp 2–3 Second Line",
-        descB1: "In the last two or three seconds, use one short ending sentence so you don't stop suddenly or say 'that's all'.",
-        descB2: "With only 2–3 seconds left, keep it brief—a 3-second sentence lands cleanly without rushing or getting cut off.",
-        vocab: ["So that's my take.", "Overall, it works well.", "All things considered,", "That's how I see it."],
-        sampleB1: "“So that's my take on it.”",
-        sampleB2: "“All things considered, that's how I see it.”",
-        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        tag: "SHORT WRAP-UP"
-      }
+      { badge: "MOVE 1 / 4", budget: "+5 TO 7 SECONDS · QUICK EXAMPLE", titleB1: "Add One Real Example", titleB2: "Bridge With a Micro-Example", descB1: "After giving a short answer, add one simple example from your week or town so the answer feels complete.", descB2: "When you have spare seconds left, anchor your point with a quick real-life example instead of repeating your first sentence.", vocab: ["For example,", "For instance,", "Like last week,", "A good example is..."], sampleB1: "“I like going for walks near the river. For example, last Sunday I walked for forty minutes with a friend.”", sampleB2: "“I enjoy heading out of town for a walk. For instance, last Sunday I spent an hour by the river and felt completely reset.”", photo: PHOTOS.b1, tag: "QUICK EXAMPLE" },
+      { badge: "MOVE 2 / 4", budget: "+7 TO 10 SECONDS · OTHER ANGLE", titleB1: "Mention the Other Side Briefly", titleB2: "Flip to the Other Angle", descB1: "Show the other side in one short sentence—especially in 30-second Part 4 answers when you finish your main point early.", descB2: "In Part 4, adding a brief counter-point or exception gives you natural material to fill 10+ seconds while showing balanced thinking.", vocab: ["On the other hand,", "That said,", "At the same time,", "Even though..."], sampleB1: "“Working from home saves time. On the other hand, some people miss talking to coworkers every day.”", sampleB2: "“Working remotely saves a lot of commuting time. That said, I can see why some people miss the energy of a shared workspace.”", photo: PHOTOS.b2, tag: "OTHER ANGLE" },
+      { badge: "MOVE 3 / 4", budget: "+6 TO 8 SECONDS · THEN VS. NOW", titleB1: "Compare Before and Now", titleB2: "Shift Across Time (Used to vs. Now)", descB1: "Say what you did before and what you do now. It is an easy way to add another sentence without overthinking.", descB2: "Contrasting a past habit ('used to') with your current routine ('nowadays') adds depth and extra seconds smoothly.", vocab: ["I used to...", "Nowadays,", "These days,", "Compared to before,"], sampleB1: "“I used to watch a lot of TV at night, but nowadays I usually read or listen to music.”", sampleB2: "“I used to spend evenings scrolling on my phone, whereas nowadays I prefer putting on a podcast or going to bed earlier.”", photo: PHOTOS.b3, tag: "THEN VS. NOW" },
+      { badge: "MOVE 4 / 4", budget: "FINAL 2–3 SECONDS · SHORT WRAP-UP", titleB1: "Finish With a Short Verdict", titleB2: "Land With a Crisp 2–3 Second Line", descB1: "In the last two or three seconds, use one short ending sentence so you don't stop suddenly or say 'that's all'.", descB2: "With only 2–3 seconds left, keep it brief—a 3-second sentence lands cleanly without rushing or getting cut off.", vocab: ["So that's my take.", "Overall, it works well.", "All things considered,", "That's how I see it."], sampleB1: "“So that's my take on it.”", sampleB2: "“All things considered, that's how I see it.”", photo: PHOTOS.b4, tag: "SHORT WRAP-UP" }
     ];
     let bpIdx = 0;
 
@@ -1048,42 +931,42 @@
       const safeSample = sample.replace(/[“”']/g, "\\'");
 
       document.getElementById('bpCardBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl">
-          <div id="bpPhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-[#041224]/75 border border-sky-200/30 backdrop-blur-md">
+          <div id="bpPhotoBox" class="lg:col-span-4 h-48 lg:h-auto bg-[#041122] relative overflow-hidden"></div>
 
-          <div class="lg:col-span-8 p-6 sm:p-8 space-y-5 flex flex-col justify-between">
-            <div class="space-y-4">
+          <div class="lg:col-span-8 p-5 sm:p-7 space-y-4 flex flex-col justify-between">
+            <div class="space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">${b.badge}</span>
-                  <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">${b.budget}</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">${b.badge}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/35 text-cyan-200 text-[10px] sm:text-[11px] font-extrabold">${b.budget}</span>
                 </div>
-                <button type="button" onclick="speakText('${safeSample}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
-                  <i data-lucide="volume-2" class="w-4 h-4"></i> Hear Example
+                <button type="button" onclick="speakText('${safeSample}')" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Hear Example
                 </button>
               </div>
 
-              <h3 class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white">${title}</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${desc}</p>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">${title}</h3>
+              <p class="text-xs sm:text-base text-sky-100/90 leading-relaxed">${desc}</p>
 
-              <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-2">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 block">Key Words &amp; Phrases to Use</span>
+              <div class="p-3.5 rounded-xl bg-white/10 border border-sky-200/25 space-y-2">
+                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-cyan-200 block">Key Words &amp; Phrases to Use</span>
                 <div class="flex flex-wrap gap-1.5">
-                  ${b.vocab.map(v => `<span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#071324] border border-amber-500/25 text-xs font-extrabold text-[#002B5C] dark:text-amber-200">${v}</span>`).join('')}
+                  ${b.vocab.map(v => `<span class="px-2.5 py-1 rounded-full bg-sky-400/20 border border-sky-300/35 text-xs font-extrabold text-white">${v}</span>`).join('')}
                 </div>
               </div>
 
-              <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20">
-                <p class="text-xs sm:text-sm italic font-semibold text-[#002B5C] dark:text-sky-200">${sample}</p>
+              <div class="border-l-4 border-cyan-300 bg-white/8 rounded-r-xl pl-4 pr-4 py-3">
+                <p class="text-xs sm:text-base italic font-semibold text-white">${sample}</p>
               </div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-sky-400/15">
-              <button type="button" onclick="bpIdx--; renderBlueprintCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev Card</button>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-sky-200/20">
+              <button type="button" onclick="bpIdx--; renderBlueprintCard();" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-sky-200/30 text-white text-xs font-bold transition">← Prev Card</button>
               <div class="flex gap-1.5">
-                ${BLUEPRINT_CARDS.map((_, i) => `<button type="button" onclick="bpIdx=${i}; renderBlueprintCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === bpIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071324]'}">${i + 1}</button>`).join('')}
+                ${BLUEPRINT_CARDS.map((_, i) => `<button type="button" onclick="bpIdx=${i}; renderBlueprintCard();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold transition ${i === bpIdx ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122]' : 'bg-white/15 border border-sky-200/30 text-white'}">${i + 1}</button>`).join('')}
               </div>
-              <button type="button" onclick="bpIdx++; renderBlueprintCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+              <button type="button" onclick="bpIdx++; renderBlueprintCard();" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold transition">Next Card →</button>
             </div>
           </div>
         </div>
@@ -1092,7 +975,7 @@
       lucide.createIcons();
     }
 
-    // ==================== 04: BEFORE & AFTER X-RAY (DIFFERENT FOR B1 & B2) ====================
+    // ==================== 04: BEFORE & AFTER X-RAY ====================
     let xrayPart = 'P1';
     const XRAY_DATA = {
       P1: {
@@ -1118,11 +1001,11 @@
     window.setXrayPart = (part) => {
       xrayPart = part;
       document.getElementById('btnXrayP1').className = part === 'P1'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition';
       document.getElementById('btnXrayP4').className = part === 'P4'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition';
       renderXrayCompare();
     };
 
@@ -1134,30 +1017,30 @@
 
       document.getElementById('xrayCompareBox').innerHTML = `
         <div class="space-y-4">
-          <div class="p-4 rounded-2xl bg-white dark:bg-[#0B1B32] border border-sky-500/25 text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white shadow-sm">
+          <div class="p-4 rounded-2xl bg-white/12 border border-sky-300/25 backdrop-blur-md text-sm sm:text-lg font-extrabold text-white">
             ${d.question}
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-rose-500/30 rounded-3xl overflow-hidden shadow-md flex flex-col">
-              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Short answer" class="h-32 w-full object-cover" />
-              <div class="p-6 space-y-3 flex-1">
-                <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">BEFORE · ${d.beforeTime}</span>
-                <p class="text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">${d.beforeText}</p>
+            <div class="rounded-2xl overflow-hidden bg-[#041224]/80 border border-rose-400/35 backdrop-blur-md flex flex-col">
+              <img src="${PHOTOS.xBefore}" alt="Short answer" class="h-36 w-full object-cover" loading="lazy" />
+              <div class="p-5 sm:p-6 space-y-3 flex-1">
+                <span class="px-3 py-1 rounded-full bg-rose-500/25 border border-rose-300/40 text-rose-200 text-[10px] sm:text-[11px] font-extrabold">BEFORE · ${d.beforeTime}</span>
+                <p class="text-sm sm:text-base text-slate-200 italic leading-relaxed">${d.beforeText}</p>
               </div>
             </div>
 
-            <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-emerald-500/35 rounded-3xl overflow-hidden shadow-md flex flex-col">
-              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Full timed answer" class="h-32 w-full object-cover" />
-              <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+            <div class="rounded-2xl overflow-hidden bg-[#041224]/80 border border-emerald-400/35 backdrop-blur-md flex flex-col">
+              <img src="${PHOTOS.xAfter}" alt="Full timed answer" class="h-36 w-full object-cover" loading="lazy" />
+              <div class="p-5 sm:p-6 space-y-3 flex-1 flex flex-col justify-between">
                 <div class="space-y-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">AFTER (${currentLevel}) · ${afterTime}</span>
-                    <button type="button" onclick="speakText('${safeUpgraded}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/35 text-emerald-200 text-[10px] sm:text-[11px] font-extrabold">AFTER (${currentLevel}) · ${afterTime}</span>
+                    <button type="button" onclick="speakText('${safeUpgraded}')" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold">
                       <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Listen
                     </button>
                   </div>
-                  <p class="text-sm font-semibold text-[#002B5C] dark:text-white leading-relaxed">${upgraded}</p>
+                  <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${upgraded}</p>
                 </div>
               </div>
             </div>
@@ -1167,80 +1050,14 @@
       lucide.createIcons();
     }
 
-    // ==================== 05: INTERACTIVE PRACTICE GAME (NON-OBVIOUS OPTIONS) ====================
+    // ==================== 05: INTERACTIVE PRACTICE GAME ====================
     const S5_ITEMS = [
-      {
-        tag: "PART 1 · 8s LEFT",
-        photo: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        qB1: "You said: 'I like going to the gym.' You still have 8 seconds. Which line is better?",
-        qB2: "You said: 'I enjoy strength training.' You still have 8 seconds. Which extension works best?",
-        opts: [
-          "A) For example, going at 7 a.m. helps me wake up before work.",
-          "B) I like the gym because I go to the gym to exercise."
-        ],
-        ans: 0,
-        why: "Adding a specific time and benefit ('7 a.m. helps me wake up') adds real content without repeating 'gym'."
-      },
-      {
-        tag: "PART 4 · 12s LEFT",
-        photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        qB1: "You said buses are cheap, with 12 seconds left. What adds a good second point?",
-        qB2: "You argued buses are practical, with 12 seconds left. Which move adds balance?",
-        opts: [
-          "A) Buses are cheap and cheap buses are good for people.",
-          "B) On the other hand, when traffic is heavy, a train can be faster."
-        ],
-        ans: 1,
-        why: "Introducing a realistic trade-off ('when traffic is heavy, a train can be faster') extends the answer naturally."
-      },
-      {
-        tag: "FINAL 2–3s",
-        photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        qB1: "Only 2 seconds remain on the clock. How do you finish?",
-        qB2: "Only 2 seconds remain on the clock. Which ending is realistic and clean?",
-        opts: [
-          "A) So that's my take on it.",
-          "B) Let me explain three more reasons why this happens in every country."
-        ],
-        ans: 0,
-        why: "In 2 seconds, a short wrap-up like 'So that's my take on it' lands cleanly before the beep."
-      },
-      {
-        tag: "THEN VS. NOW",
-        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        qB1: "You want to add a few seconds about reading. Which sentence is natural?",
-        qB2: "You want to add depth about reading habits. Which sentence sounds more natural?",
-        opts: [
-          "A) I used to read before sleep, whereas nowadays I often listen to audiobooks.",
-          "B) I used to read books, and now I also read books at night."
-        ],
-        ans: 0,
-        why: "Contrasting 'used to read before sleep' with 'nowadays I often listen to audiobooks' adds genuine variety."
-      },
-      {
-        tag: "PART 4 · CONTRAST",
-        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        qB1: "You talked about shopping in local shops. How can you add another angle?",
-        qB2: "You praised small local shops. Which line adds a realistic counter-point?",
-        opts: [
-          "A) Local shops are nice and nice local shops are in my town.",
-          "B) That said, big stores sometimes have more sizes in stock."
-        ],
-        ans: 1,
-        why: "Acknowledging stock/size variety in bigger stores makes your Part 4 answer sound well-rounded."
-      },
-      {
-        tag: "AVOIDING FILLERS",
-        photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        qB1: "You have 6 seconds left and nothing new to add. What is best?",
-        qB2: "You have 6 seconds left and have made your main point. What works best?",
-        opts: [
-          "A) Give a brief example or short wrap-up and stop clearly.",
-          "B) Say 'um, like, you know, yeah, yeah' until the timer hits zero."
-        ],
-        ans: 0,
-        why: "A short example or clean wrap-up beats empty filler words every time."
-      }
+      { tag: "PART 1 · 8s LEFT", photo: PHOTOS.g1, qB1: "You said: 'I like going to the gym.' You still have 8 seconds. Which line is better?", qB2: "You said: 'I enjoy strength training.' You still have 8 seconds. Which extension works best?", opts: ["A) For example, going at 7 a.m. helps me wake up before work.", "B) I like the gym because I go to the gym to exercise."], ans: 0, why: "Adding a specific time and benefit ('7 a.m. helps me wake up') adds real content without repeating 'gym'." },
+      { tag: "PART 4 · 12s LEFT", photo: PHOTOS.g2, qB1: "You said buses are cheap, with 12 seconds left. What adds a good second point?", qB2: "You argued buses are practical, with 12 seconds left. Which move adds balance?", opts: ["A) Buses are cheap and cheap buses are good for people.", "B) On the other hand, when traffic is heavy, a train can be faster."], ans: 1, why: "Introducing a realistic trade-off ('when traffic is heavy, a train can be faster') extends the answer naturally." },
+      { tag: "FINAL 2–3s", photo: PHOTOS.g3, qB1: "Only 2 seconds remain on the clock. How do you finish?", qB2: "Only 2 seconds remain on the clock. Which ending is realistic and clean?", opts: ["A) So that's my take on it.", "B) Let me explain three more reasons why this happens in every country."], ans: 0, why: "In 2 seconds, a short wrap-up like 'So that's my take on it' lands cleanly before the beep." },
+      { tag: "THEN VS. NOW", photo: PHOTOS.g4, qB1: "You want to add a few seconds about reading. Which sentence is natural?", qB2: "You want to add depth about reading habits. Which sentence sounds more natural?", opts: ["A) I used to read before sleep, whereas nowadays I often listen to audiobooks.", "B) I used to read books, and now I also read books at night."], ans: 0, why: "Contrasting 'used to read before sleep' with 'nowadays I often listen to audiobooks' adds genuine variety." },
+      { tag: "PART 4 · CONTRAST", photo: PHOTOS.g5, qB1: "You talked about shopping in local shops. How can you add another angle?", qB2: "You praised small local shops. Which line adds a realistic counter-point?", opts: ["A) Local shops are nice and nice local shops are in my town.", "B) That said, big stores sometimes have more sizes in stock."], ans: 1, why: "Acknowledging stock/size variety in bigger stores makes your Part 4 answer sound well-rounded." },
+      { tag: "AVOIDING FILLERS", photo: PHOTOS.g6, qB1: "You have 6 seconds left and nothing new to add. What is best?", qB2: "You have 6 seconds left and have made your main point. What works best?", opts: ["A) Give a brief example or short wrap-up and stop clearly.", "B) Say 'um, like, you know, yeah, yeah' until the timer hits zero."], ans: 0, why: "A short example or clean wrap-up beats empty filler words every time." }
     ];
     let s5Idx = 0;
     let s5Score = 0;
@@ -1253,35 +1070,31 @@
       s5Done = false;
       const qText = currentLevel === 'B1' ? item.qB1 : item.qB2;
 
+      mountPhoto(document.getElementById('s5BgBackdrop'), item.photo, item.tag, item.tag);
+
       document.getElementById('s5GameCardBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 shadow-xl">
-          <div id="s5PhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-          <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CHALLENGE ${s5Idx + 1} / ${S5_ITEMS.length}</span>
-                <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${item.tag}</span>
-              </div>
+        <div class="space-y-4 sm:space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">CHALLENGE ${s5Idx + 1} / ${S5_ITEMS.length}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-400/25 border border-sky-300/45 text-cyan-200 text-[10px] sm:text-[11px] font-bold">${item.tag}</span>
+          </div>
 
-              <p class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white leading-snug">${qText}</p>
+          <h3 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight">${qText}</h3>
 
-              <div class="space-y-2.5 text-xs sm:text-sm font-bold">
-                ${item.opts.map((op, i) => `
-                  <button type="button" onclick="pickS5Opt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/20 hover:border-sky-400 transition">${op}</button>
-                `).join('')}
-              </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl">
+            ${item.opts.map((op, i) => `
+              <button type="button" onclick="pickS5Opt(${i})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-200/35 text-white text-xs sm:text-sm font-extrabold transition">${op}</button>
+            `).join('')}
+          </div>
 
-              <div id="s5Feedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
-            </div>
+          <div id="s5Feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold max-w-3xl"></div>
 
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-              <button type="button" onclick="s5Idx--; renderS5Game();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-              <button type="button" onclick="s5Idx++; renderS5Game();" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs font-bold">Next →</button>
-            </div>
+          <div class="pt-3 flex items-center justify-between gap-2 max-w-3xl">
+            <button type="button" onclick="s5Idx--; renderS5Game();" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+            <button type="button" onclick="s5Idx++; renderS5Game();" class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition">Next →</button>
           </div>
         </div>
       `;
-      mountPhoto(document.getElementById('s5PhotoBox'), item.photo, item.tag, item.tag);
       lucide.createIcons();
     }
 
@@ -1294,97 +1107,25 @@
       if (picked === item.ans) {
         s5Score++;
         s5Streak++;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100 max-w-3xl';
         fb.textContent = `✓ Smart choice! (+1 pt) — ${item.why}`;
       } else {
         s5Streak = 0;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100 max-w-3xl';
         fb.textContent = `✗ Not quite — ${item.why}`;
       }
       document.getElementById('s5ScoreBadge').textContent = `SCORE: ${s5Score} / ${S5_ITEMS.length}`;
       document.getElementById('s5StreakBadge').textContent = `STREAK: ${s5Streak} 🔥`;
     };
 
-    // ==================== 06: CLOCK CHALLENGE GAME (REALISTIC + NON-OBVIOUS) ====================
+    // ==================== 06: CLOCK CHALLENGE GAME ====================
     const POLISH_ROUNDS = [
-      {
-        clock: "PART 1 (20s) · 9 SECONDS LEFT",
-        promptB1: "You said you like cooking at home. You have 9 seconds left.",
-        promptB2: "You said you enjoy cooking at home. You have 9 seconds left on a 20s prompt.",
-        opts: [
-          "A) Say 'Cooking is good, cooking is nice' until the timer ends.",
-          "B) For example, making a quick stir-fry on busy nights saves money and feels relaxing."
-        ],
-        ans: 1,
-        explain: "9 seconds is enough for one clear example and reason without padding.",
-        photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        tag: "9 SECONDS LEFT"
-      },
-      {
-        clock: "PART 4 (30s) · 14 SECONDS LEFT",
-        promptB1: "You gave one reason why city life is fun. You still have 14 seconds.",
-        promptB2: "You gave your main reason for liking city life. 14 seconds remain in Part 4.",
-        opts: [
-          "A) That said, it can get noisy at night, so some people prefer smaller towns.",
-          "B) And that is why city life is fun because it is fun in the city."
-        ],
-        ans: 0,
-        explain: "14 seconds is plenty of time for a realistic contrast sentence ('That said...').",
-        photo: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        tag: "14 SECONDS LEFT"
-      },
-      {
-        clock: "PART 1 (20s) · 2 SECONDS LEFT",
-        promptB1: "You have 2 seconds left on a 20-second question. What fits in 2 seconds?",
-        promptB2: "Only 2 seconds remain on a 20-second Part 1 prompt. Which choice fits the time?",
-        opts: [
-          "A) So that's my take on it.",
-          "B) Let me tell you a long story about what happened last summer in detail."
-        ],
-        ans: 0,
-        explain: "In 2 seconds, you only have time for a short 2–3 second wrap-up line.",
-        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        tag: "2 SECONDS LEFT"
-      },
-      {
-        clock: "PART 4 (30s) · 10 SECONDS LEFT",
-        promptB1: "You talked about learning languages. You have 10 seconds left.",
-        promptB2: "You discussed learning a new language. 10 seconds remain in Part 4.",
-        opts: [
-          "A) I used to memorize lists, whereas now watching shows helps me much more.",
-          "B) Yes, learning languages is good, very good, really good."
-        ],
-        ans: 0,
-        explain: "A 'used to vs. now' comparison fits cleanly into about 8–10 seconds.",
-        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        tag: "10 SECONDS LEFT"
-      },
-      {
-        clock: "PART 1 (20s) · 3 SECONDS LEFT",
-        promptB1: "You finished your example and 3 seconds are left. How do you close?",
-        promptB2: "Your example is done and 3 seconds are left on the Part 1 clock.",
-        opts: [
-          "A) Start a brand-new example from scratch.",
-          "B) Overall, that's how I see it."
-        ],
-        ans: 1,
-        explain: "A 3-second closing phrase wraps up cleanly without getting cut off mid-example.",
-        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        tag: "3 SECONDS LEFT"
-      },
-      {
-        clock: "PART 4 (30s) · 11 SECONDS LEFT",
-        promptB1: "You talked about weekend trips. You have 11 seconds left.",
-        promptB2: "You talked about short weekend trips. 11 seconds remain in Part 4.",
-        opts: [
-          "A) Even if traffic can be slow on Sunday evening, getting away still feels worth it.",
-          "B) Weekend trips are trips on the weekend when it is the weekend."
-        ],
-        ans: 0,
-        explain: "A short concession ('Even if...') adds real nuance and fills 10–11 seconds naturally.",
-        photo: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-        tag: "11 SECONDS LEFT"
-      }
+      { clock: "PART 1 (20s) · 9 SECONDS LEFT", promptB1: "You said you like cooking at home. You have 9 seconds left.", promptB2: "You said you enjoy cooking at home. You have 9 seconds left on a 20s prompt.", opts: ["A) Say 'Cooking is good, cooking is nice' until the timer ends.", "B) For example, making a quick stir-fry on busy nights saves money and feels relaxing."], ans: 1, explain: "9 seconds is enough for one clear example and reason without padding.", photo: PHOTOS.k1, tag: "9 SECONDS LEFT" },
+      { clock: "PART 4 (30s) · 14 SECONDS LEFT", promptB1: "You gave one reason why city life is fun. You still have 14 seconds.", promptB2: "You gave your main reason for liking city life. 14 seconds remain in Part 4.", opts: ["A) That said, it can get noisy at night, so some people prefer smaller towns.", "B) And that is why city life is fun because it is fun in the city."], ans: 0, explain: "14 seconds is plenty of time for a realistic contrast sentence ('That said...').", photo: PHOTOS.k2, tag: "14 SECONDS LEFT" },
+      { clock: "PART 1 (20s) · 2 SECONDS LEFT", promptB1: "You have 2 seconds left on a 20-second question. What fits in 2 seconds?", promptB2: "Only 2 seconds remain on a 20-second Part 1 prompt. Which choice fits the time?", opts: ["A) So that's my take on it.", "B) Let me tell you a long story about what happened last summer in detail."], ans: 0, explain: "In 2 seconds, you only have time for a short 2–3 second wrap-up line.", photo: PHOTOS.k3, tag: "2 SECONDS LEFT" },
+      { clock: "PART 4 (30s) · 10 SECONDS LEFT", promptB1: "You talked about learning languages. You have 10 seconds left.", promptB2: "You discussed learning a new language. 10 seconds remain in Part 4.", opts: ["A) I used to memorize lists, whereas now watching shows helps me much more.", "B) Yes, learning languages is good, very good, really good."], ans: 0, explain: "A 'used to vs. now' comparison fits cleanly into about 8–10 seconds.", photo: PHOTOS.k4, tag: "10 SECONDS LEFT" },
+      { clock: "PART 1 (20s) · 3 SECONDS LEFT", promptB1: "You finished your example and 3 seconds are left. How do you close?", promptB2: "Your example is done and 3 seconds are left on the Part 1 clock.", opts: ["A) Start a brand-new example from scratch.", "B) Overall, that's how I see it."], ans: 1, explain: "A 3-second closing phrase wraps up cleanly without getting cut off mid-example.", photo: PHOTOS.k5, tag: "3 SECONDS LEFT" },
+      { clock: "PART 4 (30s) · 11 SECONDS LEFT", promptB1: "You talked about weekend trips. You have 11 seconds left.", promptB2: "You talked about short weekend trips. 11 seconds remain in Part 4.", opts: ["A) Even if traffic can be slow on Sunday evening, getting away still feels worth it.", "B) Weekend trips are trips on the weekend when it is the weekend."], ans: 0, explain: "A short concession ('Even if...') adds real nuance and fills 10–11 seconds naturally.", photo: PHOTOS.k6, tag: "11 SECONDS LEFT" }
     ];
     let polishIdx = 0;
     let polishScore = 0;
@@ -1401,7 +1142,7 @@
       document.getElementById('polishFeedback').classList.add('hidden');
       mountPhoto(document.getElementById('polishPhotoBox'), r.photo, r.tag, r.tag);
       document.getElementById('polishOptions').innerHTML = r.opts.map((op, i) => `
-        <button type="button" onclick="pickPolishOption(${i})" class="w-full text-left p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] hover:border-sky-400 border-[1.5px] border-sky-500/20 text-xs sm:text-sm font-bold transition">${op}</button>
+        <button type="button" onclick="pickPolishOption(${i})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-sky-200/35 text-white text-xs sm:text-sm font-extrabold backdrop-blur-md transition">${op}</button>
       `).join('');
       lucide.createIcons();
     }
@@ -1415,11 +1156,11 @@
       if (picked === r.ans) {
         polishScore++;
         polishStreak++;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100 max-w-2xl';
         fb.textContent = `✓ Well timed! (+1 pt) — ${r.explain}`;
       } else {
         polishStreak = 0;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100 max-w-2xl';
         fb.textContent = `✗ Watch the clock: ${r.explain}`;
       }
       document.getElementById('polishScoreBadge').textContent = `SCORE: ${polishScore} / ${POLISH_ROUNDS.length}`;
@@ -1438,88 +1179,16 @@
     // ==================== 07: VISUAL VOCABULARY & GRAMMAR SUMMARY ====================
     const TOOLKIT_SUMMARY = {
       B1: [
-        {
-          title: "1. Example & Detail Words",
-          badge: "VOCABULARY · B1",
-          photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-          items: [
-            "<strong>For example / For instance</strong> — add a simple real-life example.",
-            "<strong>Because / That's why</strong> — give a clear reason.",
-            "<strong>Usually / Sometimes</strong> — talk about your normal routine."
-          ]
-        },
-        {
-          title: "2. Other Side & Contrast Words",
-          badge: "VOCABULARY · B1",
-          photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-          items: [
-            "<strong>On the other hand</strong> — show a different opinion or situation.",
-            "<strong>But / Although</strong> — connect two contrasting ideas.",
-            "<strong>Before / Now</strong> — compare past and present habits."
-          ]
-        },
-        {
-          title: "3. Grammar for Extending Smoothly",
-          badge: "GRAMMAR · B1",
-          photo: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-          items: [
-            "<strong>used to + verb</strong> — past habits (<em>“I used to play...”</em>).",
-            "<strong>enjoy / like + -ing</strong> — hobbies (<em>“I enjoy walking...”</em>).",
-            "<strong>Although + clause</strong> — contrast (<em>“Although it's cold, I go.”</em>)."
-          ]
-        },
-        {
-          title: "4. Short Wrap-Up Lines (2–3s)",
-          badge: "CLOSINGS · B1",
-          photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-          items: [
-            "<strong>“So that's my take on it.”</strong>",
-            "<strong>“Overall, that's how I see it.”</strong>",
-            "<strong>“So yes, I really enjoy that.”</strong>"
-          ]
-        }
+        { title: "1. Example & Detail Words", badge: "VOCABULARY · B1", photo: PHOTOS.t1, items: ["<strong>For example / For instance</strong> — add a simple real-life example.", "<strong>Because / That's why</strong> — give a clear reason.", "<strong>Usually / Sometimes</strong> — talk about your normal routine."] },
+        { title: "2. Other Side & Contrast Words", badge: "VOCABULARY · B1", photo: PHOTOS.t2, items: ["<strong>On the other hand</strong> — show a different opinion or situation.", "<strong>But / Although</strong> — connect two contrasting ideas.", "<strong>Before / Now</strong> — compare past and present habits."] },
+        { title: "3. Grammar for Extending Smoothly", badge: "GRAMMAR · B1", photo: PHOTOS.t3, items: ["<strong>used to + verb</strong> — past habits (<em>“I used to play...”</em>).", "<strong>enjoy / like + -ing</strong> — hobbies (<em>“I enjoy walking...”</em>).", "<strong>Although + clause</strong> — contrast (<em>“Although it's cold, I go.”</em>)."] },
+        { title: "4. Short Wrap-Up Lines (2–3s)", badge: "CLOSINGS · B1", photo: PHOTOS.t4, items: ["<strong>“So that's my take on it.”</strong>", "<strong>“Overall, that's how I see it.”</strong>", "<strong>“So yes, I really enjoy that.”</strong>"] }
       ],
       B2: [
-        {
-          title: "1. Precision Bridges & Nuance",
-          badge: "VOCABULARY · B2",
-          photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-          items: [
-            "<strong>That said / At the same time</strong> — pivot smoothly to another angle.",
-            "<strong>A good example of that is...</strong> — introduce a crisp illustration.",
-            "<strong>Switch off / Wind down</strong> — natural words for relaxing."
-          ]
-        },
-        {
-          title: "2. Framing & Time Shifts",
-          badge: "VOCABULARY · B2",
-          photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-          items: [
-            "<strong>Nowadays / These days</strong> — contrast current habits with the past.",
-            "<strong>From my perspective</strong> — frame your view naturally in Part 4.",
-            "<strong>Drawbacks / Trade-offs</strong> — weigh pros and cons clearly."
-          ]
-        },
-        {
-          title: "3. B2 Grammar Structures for Pacing",
-          badge: "GRAMMAR · B2",
-          photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-          items: [
-            "<strong>Whereas / While</strong> — contrast two ideas in one flowing sentence.",
-            "<strong>Unless + present</strong> — add a realistic condition (<em>“Unless it rains...”</em>).",
-            "<strong>Used to vs. Present Continuous/Simple</strong> — show habit shifts clearly."
-          ]
-        },
-        {
-          title: "4. Crisp 2–3 Second Landings",
-          badge: "CLOSINGS · B2",
-          photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80",
-          items: [
-            "<strong>“All things considered, that's how I see it.”</strong>",
-            "<strong>“So overall, that's my take on it.”</strong>",
-            "<strong>“Ultimately, that's what makes the difference for me.”</strong>"
-          ]
-        }
+        { title: "1. Precision Bridges & Nuance", badge: "VOCABULARY · B2", photo: PHOTOS.t1, items: ["<strong>That said / At the same time</strong> — pivot smoothly to another angle.", "<strong>A good example of that is...</strong> — introduce a crisp illustration.", "<strong>Switch off / Wind down</strong> — natural words for relaxing."] },
+        { title: "2. Framing & Time Shifts", badge: "VOCABULARY · B2", photo: PHOTOS.t2, items: ["<strong>Nowadays / These days</strong> — contrast current habits with the past.", "<strong>From my perspective</strong> — frame your view naturally in Part 4.", "<strong>Drawbacks / Trade-offs</strong> — weigh pros and cons clearly."] },
+        { title: "3. B2 Grammar Structures for Pacing", badge: "GRAMMAR · B2", photo: PHOTOS.t3, items: ["<strong>Whereas / While</strong> — contrast two ideas in one flowing sentence.", "<strong>Unless + present</strong> — add a realistic condition (<em>“Unless it rains...”</em>).", "<strong>Used to vs. Present Continuous/Simple</strong> — show habit shifts clearly."] },
+        { title: "4. Crisp 2–3 Second Landings", badge: "CLOSINGS · B2", photo: PHOTOS.t4, items: ["<strong>“All things considered, that's how I see it.”</strong>", "<strong>“So overall, that's my take on it.”</strong>", "<strong>“Ultimately, that's what makes the difference for me.”</strong>"] }
       ]
     };
 
@@ -1527,15 +1196,15 @@
       const list = TOOLKIT_SUMMARY[currentLevel];
       document.getElementById('s7Heading').textContent = LEVEL_META[currentLevel].s7Heading;
       document.getElementById('toolkitSummaryGrid').innerHTML = list.map(card => `
-        <div class="bg-white dark:bg-[#0B1B32] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
-          <img src="${card.photo}" alt="${card.title}" class="h-32 w-full object-cover" loading="lazy" />
-          <div class="p-5 space-y-3 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">${card.badge}</span>
+        <div class="grid grid-cols-12 gap-3.5 items-center p-3.5 sm:p-4 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
+          <img src="${card.photo}" alt="${card.title}" class="col-span-4 h-24 sm:h-28 w-full object-cover rounded-xl" loading="lazy" />
+          <div class="col-span-8 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <h3 class="text-sm sm:text-base font-extrabold text-white">${card.title}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/35 text-cyan-200 text-[10px] font-extrabold">${card.badge}</span>
             </div>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${card.title}</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              ${card.items.map(it => `<li class="p-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/15">${it}</li>`).join('')}
+            <ul class="space-y-1 text-xs text-sky-100">
+              ${card.items.map(it => `<li>• ${it}</li>`).join('')}
             </ul>
           </div>
         </div>
@@ -1544,64 +1213,15 @@
 
     // ==================== 08: LIVE OTE SPEAKING TIMER STUDIO (6 QUESTIONS) ====================
     const LIVE_TASKS = [
-      {
-        part: "Part 1 (Q1–4) · 20 Seconds",
-        seconds: 20,
-        questionB1: "“What do you usually do on a free Saturday morning?”",
-        questionB2: "“How do you like to spend a free Saturday morning when you have no rush?”",
-        planB1: "1) Answer (5s) → 2) Simple example (7s) → 3) Short wrap-up (3s).",
-        planB2: "1) Answer + reason (6s) → 2) Quick example (6s) → 3) Short wrap-up (3s)."
-      },
-      {
-        part: "Part 1 (Q1–4) · 20 Seconds",
-        seconds: 20,
-        questionB1: "“Do you prefer going to the cinema or watching films at home?”",
-        questionB2: "“Do you prefer going to the cinema or watching films at home?”",
-        planB1: "1) Pick + reason (5s) → 2) Quick example (6s) → 3) Short wrap-up (4s).",
-        planB2: "1) Pick + reason (6s) → 2) Specific detail (6s) → 3) Short wrap-up (3s)."
-      },
-      {
-        part: "Part 1 (Q5–8) · 20 Seconds",
-        seconds: 20,
-        questionB1: "“What is a hobby or activity you enjoy doing in your free time?”",
-        questionB2: "“What's a hobby or activity that helps you unwind during the week?”",
-        planB1: "1) Hobby + why (7s) → 2) Example / frequency (10s) → 3) Short wrap-up (3s).",
-        planB2: "1) Hobby + why (7s) → 2) Before vs. now or example (10s) → 3) Short wrap-up (3s)."
-      },
-      {
-        part: "Part 1 (Q5–8) · 20 Seconds",
-        seconds: 20,
-        questionB1: "“Are you more of a morning person or a night person?”",
-        questionB2: "“Would you say you're more of a morning person or a night owl?”",
-        planB1: "1) Answer + reason (7s) → 2) Daily example (10s) → 3) Short wrap-up (3s).",
-        planB2: "1) Answer + reason (7s) → 2) Contrast with the other part of the day (10s) → 3) Short wrap-up (3s)."
-      },
-      {
-        part: "Part 4 Follow-Up · 30 Seconds",
-        seconds: 30,
-        questionB1: "“Is it better to work or study from home or in a shared place?”",
-        questionB2: "“Do you think working or studying from home is better than being in a shared space?”",
-        planB1: "1) Main view + reason (12s) → 2) Other side (14s) → 3) Short wrap-up (4s).",
-        planB2: "1) Main view + reason (12s) → 2) Contrast flip ('That said...') (15s) → 3) Short wrap-up (3s)."
-      },
-      {
-        part: "Part 4 Follow-Up · 30 Seconds",
-        seconds: 30,
-        questionB1: "“Do you prefer living in a busy city or a quieter town?”",
-        questionB2: "“What do you see as the main trade-offs between busy cities and quieter towns?”",
-        planB1: "1) Preference + reason (12s) → 2) Other option (14s) → 3) Short wrap-up (4s).",
-        planB2: "1) Core view + example (13s) → 2) Opposite angle (14s) → 3) Short wrap-up (3s)."
-      }
+      { part: "Part 1 (Q1–4) · 20 Seconds", seconds: 20, questionB1: "“What do you usually do on a free Saturday morning?”", questionB2: "“How do you like to spend a free Saturday morning when you have no rush?”", planB1: "1) Answer (5s) → 2) Simple example (7s) → 3) Short wrap-up (3s).", planB2: "1) Answer + reason (6s) → 2) Quick example (6s) → 3) Short wrap-up (3s)." },
+      { part: "Part 1 (Q1–4) · 20 Seconds", seconds: 20, questionB1: "“Do you prefer going to the cinema or watching films at home?”", questionB2: "“Do you prefer going to the cinema or watching films at home?”", planB1: "1) Pick + reason (5s) → 2) Quick example (6s) → 3) Short wrap-up (4s).", planB2: "1) Pick + reason (6s) → 2) Specific detail (6s) → 3) Short wrap-up (3s)." },
+      { part: "Part 1 (Q5–8) · 20 Seconds", seconds: 20, questionB1: "“What is a hobby or activity you enjoy doing in your free time?”", questionB2: "“What's a hobby or activity that helps you unwind during the week?”", planB1: "1) Hobby + why (7s) → 2) Example / frequency (10s) → 3) Short wrap-up (3s).", planB2: "1) Hobby + why (7s) → 2) Before vs. now or example (10s) → 3) Short wrap-up (3s)." },
+      { part: "Part 1 (Q5–8) · 20 Seconds", seconds: 20, questionB1: "“Are you more of a morning person or a night person?”", questionB2: "“Would you say you're more of a morning person or a night owl?”", planB1: "1) Answer + reason (7s) → 2) Daily example (10s) → 3) Short wrap-up (3s).", planB2: "1) Answer + reason (7s) → 2) Contrast with the other part of the day (10s) → 3) Short wrap-up (3s)." },
+      { part: "Part 4 Follow-Up · 30 Seconds", seconds: 30, questionB1: "“Is it better to work or study from home or in a shared place?”", questionB2: "“Do you think working or studying from home is better than being in a shared space?”", planB1: "1) Main view + reason (12s) → 2) Other side (14s) → 3) Short wrap-up (4s).", planB2: "1) Main view + reason (12s) → 2) Contrast flip ('That said...') (15s) → 3) Short wrap-up (3s)." },
+      { part: "Part 4 Follow-Up · 30 Seconds", seconds: 30, questionB1: "“Do you prefer living in a busy city or a quieter town?”", questionB2: "“What do you see as the main trade-offs between busy cities and quieter towns?”", planB1: "1) Preference + reason (12s) → 2) Other option (14s) → 3) Short wrap-up (4s).", planB2: "1) Core view + example (13s) → 2) Opposite angle (14s) → 3) Short wrap-up (3s)." }
     ];
 
-    let liveTargetSecs = 20;
-    let liveRemainingSecs = 20;
-    let liveRecordedSecs = 0;
-    let liveCountdownId = null;
-    let liveRecorder = null;
-    let liveChunks = [];
-    let liveBlob = null;
-    let liveMime = 'audio/webm';
+    let liveTargetSecs = 20, liveRemainingSecs = 20, liveRecordedSecs = 0, liveCountdownId = null, liveRecorder = null, liveChunks = [], liveBlob = null, liveMime = 'audio/webm';
 
     function renderLiveExamTask() {
       const idx = Number(document.getElementById('liveTaskSelect').value || 0);
@@ -1611,43 +1231,31 @@
       const qText = currentLevel === 'B1' ? t.questionB1 : t.questionB2;
       const planText = currentLevel === 'B1' ? t.planB1 : t.planB2;
       document.getElementById('liveTaskCard').innerHTML = `
-        <div class="text-xs font-extrabold uppercase text-sky-600 dark:text-sky-400">${t.part}</div>
-        <p class="font-extrabold text-[#002B5C] dark:text-white text-sm sm:text-base">${qText}</p>
-        <p class="text-xs text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-sky-400/15"><strong>Pacing Plan:</strong> ${planText}</p>
+        <div class="text-xs font-extrabold uppercase text-sky-300">${t.part}</div>
+        <p class="font-extrabold text-white text-base sm:text-xl">${qText}</p>
+        <p class="text-xs sm:text-sm text-sky-100/90 pt-2 border-t border-sky-300/20"><strong>Pacing Plan:</strong> ${planText}</p>
       `;
     }
 
     function resetLiveExamClock() {
-      if (liveCountdownId) {
-        clearInterval(liveCountdownId);
-        liveCountdownId = null;
-      }
+      if (liveCountdownId) { clearInterval(liveCountdownId); liveCountdownId = null; }
       liveRemainingSecs = liveTargetSecs;
       document.getElementById('liveExamClock').textContent = fmtClock(liveRemainingSecs);
       document.getElementById('liveTimerBar').style.width = '100%';
-      document.getElementById('liveTimerBar').className = 'h-full bg-sky-500 transition-all duration-200';
+      document.getElementById('liveTimerBar').className = 'h-full bg-sky-400 transition-all duration-200';
       document.getElementById('liveRecStatus').textContent = `TARGET: ${liveTargetSecs}s`;
     }
 
     window.startLiveTimedRec = async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return showLiveCard(buildStructuredFeedbackCard({
-          title: 'Timed Speaking Check',
-          level: currentLevel,
-          feedback: 'Microphone recording is not supported in this browser.'
-        }));
+        return showLiveCard(buildStructuredFeedbackCard({ title: 'Timed Speaking Check', level: currentLevel, feedback: 'Microphone recording is not supported in this browser.' }));
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        liveChunks = [];
-        liveBlob = null;
+        liveChunks = []; liveBlob = null;
         liveRecorder = new MediaRecorder(stream);
         liveMime = liveRecorder.mimeType || 'audio/webm';
-
-        liveRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) liveChunks.push(e.data);
-        };
-
+        liveRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) liveChunks.push(e.data); };
         liveRecorder.onstop = () => {
           stream.getTracks().forEach(t => t.stop());
           liveBlob = new Blob(liveChunks, { type: liveMime });
@@ -1659,13 +1267,8 @@
           document.getElementById('btnLiveRecStart').disabled = false;
           document.getElementById('btnLiveRecStop').disabled = true;
           document.getElementById('liveRecStatus').textContent = `USED ${liveRecordedSecs}s / ${liveTargetSecs}s`;
-          showLiveCard(buildStructuredFeedbackCard({
-            title: 'Timed Speaking Check',
-            level: currentLevel,
-            feedback: `You used ${liveRecordedSecs}s out of ${liveTargetSecs}s. Click Check Speaking for AI feedback.`
-          }));
+          showLiveCard(buildStructuredFeedbackCard({ title: 'Timed Speaking Check', level: currentLevel, feedback: `You used ${liveRecordedSecs}s out of ${liveTargetSecs}s. Click Check Speaking for AI feedback.` }));
         };
-
         liveRecorder.start();
         liveRecordedSecs = 0;
         liveRemainingSecs = liveTargetSecs;
@@ -1684,32 +1287,21 @@
           const bar = document.getElementById('liveTimerBar');
           bar.style.width = `${pct}%`;
           if (liveRemainingSecs <= 3) {
-            bar.className = 'h-full bg-rose-500 transition-all duration-200';
+            bar.className = 'h-full bg-rose-400 transition-all duration-200';
             document.getElementById('liveRecStatus').textContent = 'WRAP UP NOW (≤3s)';
           } else if (liveRemainingSecs <= Math.round(liveTargetSecs / 2)) {
-            bar.className = 'h-full bg-amber-500 transition-all duration-200';
+            bar.className = 'h-full bg-amber-300 transition-all duration-200';
           }
-          if (liveRemainingSecs === 0) {
-            stopLiveTimedRec();
-          }
+          if (liveRemainingSecs === 0) stopLiveTimedRec();
         }, 1000);
       } catch (err) {
-        showLiveCard(buildStructuredFeedbackCard({
-          title: 'Timed Speaking Check',
-          level: currentLevel,
-          feedback: 'Please allow microphone access to start the timed recording.'
-        }));
+        showLiveCard(buildStructuredFeedbackCard({ title: 'Timed Speaking Check', level: currentLevel, feedback: 'Please allow microphone access to start the timed recording.' }));
       }
     };
 
     window.stopLiveTimedRec = () => {
-      if (liveCountdownId) {
-        clearInterval(liveCountdownId);
-        liveCountdownId = null;
-      }
-      if (liveRecorder && liveRecorder.state !== 'inactive') {
-        liveRecorder.stop();
-      }
+      if (liveCountdownId) { clearInterval(liveCountdownId); liveCountdownId = null; }
+      if (liveRecorder && liveRecorder.state !== 'inactive') liveRecorder.stop();
     };
 
     function showLiveCard(html) {
@@ -1733,54 +1325,27 @@
       if (!liveBlob) return;
       const btn = document.getElementById('btnLiveCheckAi');
       const lbl = document.getElementById('liveCheckLabel');
-      btn.disabled = true;
-      lbl.textContent = 'Checking...';
-
+      btn.disabled = true; lbl.textContent = 'Checking...';
       const idx = Number(document.getElementById('liveTaskSelect').value || 0);
       const t = LIVE_TASKS[idx];
       const qText = currentLevel === 'B1' ? t.questionB1 : t.questionB2;
       const b64 = await blobToBase64(liveBlob);
-
       if (AI_COACH_URL) {
         try {
           const res = await fetch(AI_COACH_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              mode: 'audio_check',
-              lesson: 'OTE Speaking Pacing & Strong Closings',
-              level: currentLevel,
-              prompt: `${t.part} (${liveRecordedSecs}s used of ${t.seconds}s): ${qText}`,
-              durationSeconds: liveRecordedSecs,
-              mimeType: liveMime,
-              audioBase64: b64
-            })
+            body: JSON.stringify({ mode: 'audio_check', lesson: 'OTE Speaking Pacing & Strong Closings', level: currentLevel, prompt: `${t.part} (${liveRecordedSecs}s used of ${t.seconds}s): ${qText}`, durationSeconds: liveRecordedSecs, mimeType: liveMime, audioBase64: b64 })
           });
           const data = await res.json();
           if (data && data.feedback) {
-            showLiveCard(buildStructuredFeedbackCard({
-              title: 'Timed Pacing & Closing Check',
-              level: data.levelEstimate || currentLevel,
-              transcript: data.transcript || '',
-              feedback: data.feedback,
-              upgrade: data.upgrade || ''
-            }));
-            btn.disabled = false;
-            lbl.textContent = 'Check Speaking';
-            return;
+            showLiveCard(buildStructuredFeedbackCard({ title: 'Timed Pacing & Closing Check', level: data.levelEstimate || currentLevel, transcript: data.transcript || '', feedback: data.feedback, upgrade: data.upgrade || '' }));
+            btn.disabled = false; lbl.textContent = 'Check Speaking'; return;
           }
-        } catch (e) {
-          // Fall through to local summary
-        }
+        } catch (e) {}
       }
-
-      showLiveCard(buildStructuredFeedbackCard({
-        title: 'Timed Pacing & Closing Check',
-        level: `${currentLevel} · Local`,
-        feedback: `You used ${liveRecordedSecs}s out of ${t.seconds}s. Check that you added detail or a second angle and ended with a short wrap-up.`
-      }));
-      btn.disabled = false;
-      lbl.textContent = 'Check Speaking';
+      showLiveCard(buildStructuredFeedbackCard({ title: 'Timed Pacing & Closing Check', level: `${currentLevel} · Local`, feedback: `You used ${liveRecordedSecs}s out of ${t.seconds}s. Check that you added detail or a second angle and ended with a short wrap-up.` }));
+      btn.disabled = false; lbl.textContent = 'Check Speaking';
     };
 
     // ==================== LEVEL SWITCHER ====================
@@ -1789,13 +1354,12 @@
       const isB1 = currentLevel === 'B1';
 
       document.getElementById('lvlBtnB1').className = isB1
-        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-sky-400 text-slate-950 transition'
-        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+        ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition'
+        : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
       document.getElementById('lvlBtnB2').className = !isB1
-        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-sky-400 text-slate-950 transition'
-        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold text-white/80 hover:text-white transition';
+        ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition'
+        : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
 
-      document.getElementById('headerLevelBadge').textContent = meta.badge;
       document.getElementById('coverKicker').textContent = meta.kicker;
       document.getElementById('coverSub').textContent = meta.sub;
       document.getElementById('coverPillText').textContent = meta.pillText;
@@ -1822,6 +1386,19 @@
       localStorage.setItem('provoOtePacingLevel', currentLevel);
       applyLevelUI();
     };
+
+    // Smart Auto-Hide Header on Scroll Down
+    let lastScrollY = window.scrollY;
+    const mainHeader = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > 70 && currentScrollY > lastScrollY) {
+        mainHeader.style.transform = 'translateY(-100%)';
+      } else {
+        mainHeader.style.transform = 'translateY(0)';
+      }
+      lastScrollY = currentScrollY;
+    }, { passive: true });
 
     // Init
     goStage(0);

@@ -11,7 +11,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
@@ -27,53 +26,42 @@
     .stage-anim { animation: stageIn 0.24s ease-out forwards; }
   </style>
 </head>
-<body class="bg-[#F2F7FA] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-[#E6EEF6] text-slate-900 min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- Sticky Top Bar -->
   <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Fila 1 izquierda: Logo + Píldora del tema -->
-      <div class="flex items-center gap-2.5 min-w-0 order-1">
-        <a href="index.html" class="flex items-center shrink-0" title="PROVO">
+    <div class="w-[95%] max-w-[1520px] mx-auto py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Row 1 Left: Logo + Stage Title -->
+      <div class="flex items-center gap-3 min-w-0 order-1">
+        <a href="index.html" class="flex items-center shrink-0" title="Back to PROVO Lab Portal">
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
             class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
-            onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
+            onerror="this.style.display='none'; document.getElementById('provoFallbackSvg').classList.remove('hidden');"
           />
-          <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
+          <svg id="provoFallbackSvg" class="hidden h-7 sm:h-8 w-auto" viewBox="0 0 185 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PROVO Lab">
+            <text x="2" y="29" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">provo</text>
+            <rect x="86" y="7" width="54" height="27" rx="13.5" fill="#7DD3FC" fill-opacity="0.32" stroke="#38BDF8" stroke-width="1.8"/>
+            <text x="113" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" text-anchor="middle">lab</text>
+          </svg>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/45 text-sky-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
-          A1–A2 · GRAMMAR
-        </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-sky-200">
           01 · BRIEFING
         </span>
       </div>
 
-      <!-- Fila 2 en móvil / Centro en escritorio: Números de los stages -->
+      <!-- Row 2 Mobile / Center Desktop: Stage Pills -->
       <div
         id="stagePills"
-        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1 sm:gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
       ></div>
 
-      <!-- Fila 1 derecha: Botones -->
+      <!-- Row 1 Right: Level Badge -->
       <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
-        <button
-          id="themeBtn"
-          type="button"
-          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
-          title="Toggle Theme"
-        >
-          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
-        </button>
-        <a
-          href="index.html"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
-        >
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">PORTAL</span>
-        </a>
+        <span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-[10px] sm:text-[11px] font-extrabold tracking-wider">
+          A1–A2
+        </span>
       </div>
     </div>
     <div class="w-full h-1.5 bg-black/25">
@@ -81,50 +69,47 @@
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-1 flex flex-col justify-center">
+  <!-- Main Content: Full-Screen Immersive Stage Shell -->
+  <main class="w-[95%] max-w-[1520px] mx-auto py-3.5 sm:py-6 flex-1 flex flex-col">
 
     <!-- ==================== 01: BRIEFING & WARM-UP ==================== -->
-    <section data-stage="0" class="stage stage-anim">
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
-        <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
-            alt="People discussing daily routines and current activities"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/25 to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span class="text-xs font-bold tracking-widest text-sky-300 uppercase">PROVO · A1–A2 Grammar Lab</span>
-            <p class="text-sm font-semibold text-slate-200">Habits &amp; Facts vs. Right Now &amp; Temporary</p>
-          </div>
-        </div>
+    <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=85"
+        alt="People discussing daily routines and current activities"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#041224]/92 via-[#082647]/74 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
 
-        <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
-          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-700 dark:text-sky-300 text-xs font-bold tracking-wider">
-            <i data-lucide="layers" class="w-4 h-4"></i>
-            <span>A1–A2 · TENSE CONTRAST</span>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 01 · Grammar Briefing
           </span>
+          <span class="block text-[11px] sm:text-xs font-bold tracking-wider text-cyan-200 uppercase mt-1">PROVO · A1–A2 Tense Contrast</span>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-[10px] sm:text-xs font-extrabold self-start sm:self-auto">
+          HABITS VS. RIGHT NOW
+        </span>
+      </div>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
-            Present Simple <span class="text-sky-600 dark:text-sky-400">vs.</span> Present Continuous
+      <div class="relative z-10 w-full px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center flex-1">
+        <div class="lg:col-span-8 space-y-4 sm:space-y-6">
+          <h1 class="text-2xl sm:text-4xl lg:text-6xl font-extrabold tracking-tight leading-snug lg:leading-[1.06] text-white">
+            Present Simple <span class="text-sky-300">vs.</span> Present Continuous
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-sm sm:text-base lg:text-xl text-slate-100 leading-relaxed max-w-3xl">
             Contrast regular habits and facts (<strong>Present Simple</strong>) with actions happening right now or temporary situations around this week (<strong>Present Continuous</strong>), plus common stative verbs.
           </p>
 
-          <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Warm-Up Prompt</div>
-            <p class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white">“What do you usually do on weekday mornings, and what are you doing right now?”</p>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Starter: “I usually... on weekdays, and right now I'm...”</p>
-          </div>
-
-          <div class="pt-1 flex flex-wrap items-center gap-4">
+          <div class="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5">
             <button
               type="button"
               onclick="goStage(1)"
-              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-sky-600 hover:opacity-95 text-white text-sm sm:text-base font-bold shadow-lg transition"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs sm:text-base font-extrabold shadow-lg transition"
             >
               <span>Start Contrast Lab</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -132,257 +117,282 @@
             <button
               type="button"
               onclick="goStage(7)"
-              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-sky-500/35 text-sky-700 dark:text-sky-300 hover:bg-sky-500/10 text-xs font-bold transition"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-bold transition"
             >
               <i data-lucide="pen-tool" class="w-4 h-4"></i>
               <span>Jump to Writing Studio</span>
             </button>
           </div>
         </div>
+
+        <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-sky-300/30 pt-4 sm:pt-6 lg:pt-0 lg:pl-8 space-y-2">
+          <div class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-sky-300">Warm-Up Prompt</div>
+          <p class="text-base sm:text-xl font-extrabold leading-snug text-white">
+            “What do you usually do on weekday mornings, and what are you doing right now?”
+          </p>
+          <p class="text-xs sm:text-sm text-sky-100/90 leading-relaxed">
+            Starter: <em>“I usually... on weekdays, and right now I'm...”</em>
+          </p>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex items-center justify-between gap-3 bg-[#041224]/70 backdrop-blur-md text-[11px] sm:text-xs text-sky-100">
+        <span class="hidden sm:inline">8 interactive stages · Voice &amp; AI feedback · Contrast &amp; spelling practice</span>
+        <span class="sm:hidden">8 stages · Voice &amp; AI</span>
+        <button type="button" onclick="goStage(1)" class="px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition shrink-0">
+          Next Stage →
+        </button>
       </div>
     </section>
 
-    <!-- ==================== 02: SPEAKING CARDS (1 BY 1 OR ALL CARDS) + COMPACT AI VOICE CHECK ==================== -->
-    <section data-stage="1" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
+    <!-- ==================== 02: SPEAKING CARDS + INSTANT AI VOICE CHECK ==================== -->
+    <section data-stage="1" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="pcPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/72 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 02 · Speaking &amp; Instant AI Check</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Habits vs. Right Now in Conversation</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 02 · Speaking &amp; Instant AI Check
+          </span>
+          <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-0.5 leading-snug">Habits vs. Right Now in Conversation</h2>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25">
-            <button id="btnPcSingle" type="button" onclick="setPcView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
-            <button id="btnPcAll" type="button" onclick="setPcView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
-          </div>
+        <div class="inline-flex rounded-full p-1 bg-[#041224]/75 border border-sky-300/30 backdrop-blur-md self-start sm:self-auto">
+          <button id="btnPcSingle" type="button" onclick="setPcView('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition">Stage View</button>
+          <button id="btnPcAll" type="button" onclick="setPcView('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition">All Prompts</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Wide Question Card (8 cols) -->
-        <div class="lg:col-span-8 space-y-4">
-          <div id="pcSingleWrap" class="grid grid-cols-1 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
-            <div class="grid grid-cols-1 md:grid-cols-12">
-              <div id="pcPhotoBox" class="md:col-span-4 h-52 md:h-auto bg-[#091726] relative overflow-hidden"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="pcSingleWrap" class="max-w-4xl space-y-4 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="pcBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[11px] sm:text-xs font-extrabold tracking-wider shadow-sm">CARD 1 / 8</span>
+            <span id="pcTag" class="px-3 py-1 rounded-full bg-sky-400/25 border border-sky-300/45 text-cyan-200 text-[11px] sm:text-xs font-extrabold"></span>
+            <button type="button" onclick="speakPcQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold shadow-md transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Listen</span>
+            </button>
+          </div>
 
-              <div class="md:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-                <div class="space-y-4">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      <span id="pcBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
-                      <span id="pcTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
-                    </div>
-                    <button type="button" onclick="speakPcQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
-                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                      <span>Listen</span>
-                    </button>
-                  </div>
+          <h3 id="pcQuestion" class="text-xl sm:text-3xl lg:text-5xl font-extrabold text-white leading-snug lg:leading-[1.1] tracking-tight max-w-3xl"></h3>
+          <p id="pcFollow" class="text-sm sm:text-lg lg:text-xl text-sky-100 leading-relaxed max-w-2xl"></p>
 
-                  <h3 id="pcQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-                  <p id="pcFollow" class="text-sm text-slate-600 dark:text-slate-300"></p>
+          <div>
+            <button type="button" onclick="document.getElementById('pcStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/35 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-200 transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-cyan-300"></i>
+              <span>Helpful Contrast Starters</span>
+            </button>
+            <div id="pcStarters" class="hidden mt-2.5 border-l-4 border-cyan-300 bg-[#041224]/75 backdrop-blur-md rounded-r-2xl pl-4 pr-4 py-2.5 text-xs sm:text-base text-white space-y-1 max-w-2xl"></div>
+          </div>
 
-                  <div>
-                    <button type="button" onclick="document.getElementById('pcStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300 hover:underline">
-                      <i data-lucide="message-circle" class="w-4 h-4"></i>
-                      <span>Helpful Contrast Starters</span>
-                    </button>
-                    <div id="pcStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 text-xs space-y-1"></div>
-                  </div>
-                </div>
+          <!-- Compact Integrated Voice & AI Bar -->
+          <div class="pt-4 border-t border-sky-300/20 max-w-4xl space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-300">Voice Practice &amp; AI Check</span>
+              <span id="recTimer" class="font-mono text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-sky-300/35 text-cyan-200">00:00</span>
+            </div>
 
-                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-                  <button type="button" onclick="stepPc(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-                  <div id="pcDots" class="flex flex-wrap gap-1"></div>
-                  <button type="button" onclick="stepPc(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
-                </div>
+            <div class="space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+              <input
+                id="pcStudentName"
+                type="text"
+                placeholder="Your name (optional)"
+                class="w-full sm:w-48 px-3.5 py-2 rounded-full bg-white/95 text-slate-900 placeholder:text-slate-500 border border-sky-300/50 text-xs sm:text-sm font-medium outline-none focus:ring-2 focus:ring-sky-400"
+              />
+
+              <div class="grid grid-cols-2 sm:flex gap-2">
+                <button id="btnRecord" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold shadow-sm transition">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                  <span>Record</span>
+                </button>
+                <button id="btnStop" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+                  <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                  <span>Stop</span>
+                </button>
+              </div>
+
+              <button id="btnCheckAudio" type="button" disabled class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-sky-500/30 hover:bg-sky-500/45 backdrop-blur-md border border-sky-300/40 disabled:opacity-35 text-white text-xs font-extrabold transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="checkAudioLabel">Check AI</span>
+              </button>
+
+              <div class="grid grid-cols-2 sm:flex gap-2">
+                <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Save</span>
+                </button>
+                <button id="btnClearAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs font-bold transition" title="Discard">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
+
+            <audio id="audioPreview" controls class="w-full max-w-md hidden h-9 rounded-lg"></audio>
+            <div id="audioFeedbackBox" class="hidden max-w-2xl space-y-2"></div>
+          </div>
+        </div>
+
+        <div id="pcAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div id="pcBottomBar" class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="stepPc(-1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="pcDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="stepPc(1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 03: COMPLETE GRAMMAR GUIDE + CONTRAST DRILL ==================== -->
+    <section data-stage="2" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-gradient-to-br from-[#0B2C52] via-[#0B3D6B] to-[#0E5E91] text-white border border-sky-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-sky-300/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-10 w-80 h-80 rounded-full bg-cyan-300/20 blur-3xl"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-200/25">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-cyan-200">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-200"></i>
+            Stage 03 · Complete Grammar Guide
+          </span>
+          <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-0.5 leading-snug">Present Simple vs. Present Continuous</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-sky-200/35 text-cyan-100 text-[10px] sm:text-xs font-extrabold self-start sm:self-auto">A1–A2 · Contrast Rules</span>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-5 sm:py-7 lg:py-9 flex-1 space-y-5 sm:space-y-7">
+        <!-- Core Uses Side by Side -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-xs sm:text-sm">
+          <div class="p-4 sm:p-5 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25 space-y-1">
+            <div class="font-extrabold text-cyan-200 text-xs sm:text-base">Present Simple (work / works · don't / doesn't)</div>
+            <p class="text-slate-100">Use for <strong>habits, routines, facts, and schedules</strong>.</p>
+            <p class="italic font-semibold text-sky-200 pt-1">“She usually walks to work on weekdays.”</p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25 space-y-1">
+            <div class="font-extrabold text-cyan-200 text-xs sm:text-base">Present Continuous (am / is / are + verb-ing)</div>
+            <p class="text-slate-100">Use for <strong>actions right now</strong> or <strong>temporary periods around now</strong>.</p>
+            <p class="italic font-semibold text-sky-200 pt-1">“Today she is taking the train because it's raining.”</p>
+          </div>
+        </div>
+
+        <!-- Visual Sentence Builder -->
+        <div class="space-y-3 sm:space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-cyan-200">CONTRAST BUILDER · TAP A PATTERN</span>
+            <div class="flex flex-wrap gap-1.5" id="pcRuleTabs"></div>
+          </div>
+
+          <div class="rounded-2xl bg-[#041224]/70 border border-sky-200/25 p-3.5 sm:p-5 overflow-x-auto backdrop-blur-md">
+            <svg viewBox="0 0 820 130" class="w-full min-w-[620px] h-auto" role="img" aria-label="Present simple vs present continuous visual structure">
+              <rect x="20" y="16" width="175" height="94" rx="16" fill="#002B5C" stroke="#7DD3FC" stroke-width="2" />
+              <text id="pcSvgLbl1" x="107" y="40" fill="#BAE6FD" font-size="10" font-weight="800" text-anchor="middle">SUBJECT</text>
+              <text id="pcSvgBox1" x="107" y="74" fill="#FFFFFF" font-size="17" font-weight="800" text-anchor="middle">She</text>
+
+              <rect x="215" y="16" width="230" height="94" rx="16" fill="#0284C7" stroke="#E0F2FE" stroke-width="2" />
+              <text id="pcSvgLbl2" x="330" y="40" fill="#E0F2FE" font-size="10" font-weight="800" text-anchor="middle">VERB FORM</text>
+              <text id="pcSvgBox2" x="330" y="74" fill="#FFFFFF" font-size="17" font-weight="800" text-anchor="middle">usually walks</text>
+
+              <rect x="465" y="16" width="165" height="94" rx="16" fill="#0369A1" stroke="#BAE6FD" stroke-width="2" />
+              <text id="pcSvgLbl3" x="547" y="40" fill="#E0F2FE" font-size="10" font-weight="800" text-anchor="middle">DETAIL</text>
+              <text id="pcSvgBox3" x="547" y="74" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">to work</text>
+
+              <rect x="650" y="16" width="150" height="94" rx="16" fill="#0F2942" stroke="#93C5FD" stroke-width="2" />
+              <text id="pcSvgLbl4" x="725" y="40" fill="#E0F2FE" font-size="10" font-weight="800" text-anchor="middle">CONTEXT</text>
+              <text id="pcSvgBox4" x="725" y="74" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">on weekdays</text>
+            </svg>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-sky-200/35">
+            <div class="space-y-0.5">
+              <div id="pcExampleLine" class="text-sm sm:text-lg font-extrabold text-white"></div>
+              <div id="pcRuleNote" class="text-xs sm:text-sm text-sky-100"></div>
+            </div>
+            <button type="button" onclick="speakPcRuleExample()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold shrink-0 transition">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+              <span>Listen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Detailed Rule Strips with Visible Photos + Interactive Contrast Drill -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="grid grid-cols-12 gap-3 items-center p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
+              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85" alt="Daily habit vs present moment" class="col-span-4 h-16 sm:h-20 w-full object-cover rounded-xl" loading="lazy" />
+              <div class="col-span-8 space-y-0.5">
+                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-cyan-200">1. Habit vs. Right Now</span>
+                <p class="text-xs text-white leading-snug">Usually: <em>I drink tea.</em> Now: <em>I'm drinking water.</em></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
+              <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1800&q=85" alt="Temporary period around now" class="col-span-4 h-16 sm:h-20 w-full object-cover rounded-xl" loading="lazy" />
+              <div class="col-span-8 space-y-0.5">
+                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-cyan-200">2. Temporary Change</span>
+                <p class="text-xs text-white leading-snug">Normally: <em>He works at the office.</em> This week: <em>He is working from home.</em></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-sky-200/25">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85" alt="Stative verbs like know and like" class="col-span-4 h-16 sm:h-20 w-full object-cover rounded-xl" loading="lazy" />
+              <div class="col-span-8 space-y-0.5">
+                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-cyan-200">3. Stative Verbs</span>
+                <p class="text-xs text-white leading-snug">✓ <em>I know the answer.</em> ✓ <em>She likes this song.</em></p>
               </div>
             </div>
           </div>
 
-          <div id="pcAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
-        </div>
-
-        <!-- Compact Voice Check Card (4 cols) -->
-        <div class="lg:col-span-4 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-4 sm:p-5 shadow-lg space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Speaking Check · AI</span>
-            <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
-          </div>
-
-          <input
-            id="pcStudentName"
-            type="text"
-            placeholder="Your name (optional)"
-            class="w-full px-3 py-2 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs outline-none focus:border-sky-400"
-          />
-
-          <div class="grid grid-cols-3 gap-1.5">
-            <button id="btnRecord" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
-              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-              <span>Record</span>
-            </button>
-            <button id="btnStop" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
-              <i data-lucide="square" class="w-3.5 h-3.5"></i>
-              <span>Stop</span>
-            </button>
-            <button id="btnClearAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold" title="Discard">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              <span>Clear</span>
-            </button>
-          </div>
-
-          <audio id="audioPreview" controls class="w-full hidden h-8 rounded-lg"></audio>
-
-          <div class="flex gap-1.5">
-            <button id="btnCheckAudio" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#002B5C] hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold transition">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              <span id="checkAudioLabel">Check AI</span>
-            </button>
-            <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Save</span>
-            </button>
-          </div>
-
-          <div id="audioFeedbackBox" class="hidden space-y-2"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 03: COMPLETE GRAMMAR GUIDE (SIMPLE VS. CONTINUOUS) ==================== -->
-    <section data-stage="2" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
-        <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 03 · Complete Grammar Guide</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Present Simple vs. Present Continuous</h2>
-        </div>
-        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">A1–A2 · Contrast Rules</span>
-      </div>
-
-      <!-- Core Uses Side by Side -->
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 space-y-4 shadow-lg">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">WHEN DO WE USE EACH TENSE?</span>
-          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Routine vs. In Progress</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 space-y-1.5">
-            <div class="font-extrabold text-[#002B5C] dark:text-sky-300">Present Simple (work / works · don't / doesn't)</div>
-            <p class="text-slate-600 dark:text-slate-300">Use for <strong>habits, routines, facts, and schedules</strong>.</p>
-            <p class="italic font-semibold text-sky-700 dark:text-sky-200 pt-1">“She usually walks to work on weekdays.”</p>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 space-y-1.5">
-            <div class="font-extrabold text-[#002B5C] dark:text-sky-300">Present Continuous (am / is / are + verb-ing)</div>
-            <p class="text-slate-600 dark:text-slate-300">Use for <strong>actions right now</strong> or <strong>temporary periods around now</strong>.</p>
-            <p class="italic font-semibold text-sky-700 dark:text-sky-200 pt-1">“Today she is taking the train because it's raining.”</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Visual Sentence Builder -->
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">CONTRAST BUILDER · TAP A PAIR</span>
-          <div class="flex flex-wrap gap-1.5" id="pcRuleTabs"></div>
-        </div>
-
-        <div class="rounded-2xl bg-[#F2F7FB] dark:bg-[#071628] border border-sky-500/20 p-4 sm:p-5 overflow-x-auto">
-          <svg viewBox="0 0 820 140" class="w-full min-w-[620px] h-auto" role="img" aria-label="Present simple vs present continuous visual structure">
-            <rect x="20" y="20" width="175" height="96" rx="16" fill="#002B5C" stroke="#38BDF8" stroke-width="2" />
-            <text id="pcSvgLbl1" x="107" y="44" fill="#7DD3FC" font-size="10" font-weight="800" text-anchor="middle">SUBJECT</text>
-            <text id="pcSvgBox1" x="107" y="78" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">She</text>
-
-            <rect x="215" y="20" width="230" height="96" rx="16" fill="#0369A1" stroke="#7DD3FC" stroke-width="2" />
-            <text id="pcSvgLbl2" x="330" y="44" fill="#BAE6FD" font-size="10" font-weight="800" text-anchor="middle">VERB FORM</text>
-            <text id="pcSvgBox2" x="330" y="78" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">usually walks</text>
-
-            <rect x="465" y="20" width="165" height="96" rx="16" fill="#0284C7" stroke="#BAE6FD" stroke-width="2" />
-            <text id="pcSvgLbl3" x="547" y="44" fill="#E0F2FE" font-size="10" font-weight="800" text-anchor="middle">DETAIL</text>
-            <text id="pcSvgBox3" x="547" y="78" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">to work</text>
-
-            <rect x="650" y="20" width="150" height="96" rx="16" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
-            <text id="pcSvgLbl4" x="725" y="44" fill="#CBD5E1" font-size="10" font-weight="800" text-anchor="middle">CONTEXT</text>
-            <text id="pcSvgBox4" x="725" y="78" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">on weekdays</text>
-          </svg>
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-sky-500/10 border border-sky-500/25">
-          <div class="space-y-0.5">
-            <div id="pcExampleLine" class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white"></div>
-            <div id="pcRuleNote" class="text-xs text-slate-600 dark:text-slate-300"></div>
-          </div>
-          <button type="button" onclick="speakPcRuleExample()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold shrink-0">
-            <i data-lucide="volume-2" class="w-4 h-4"></i>
-            <span>Listen</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 3 Detailed Rule Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
-          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Daily habit vs present moment" class="h-28 w-full object-cover" />
-          <div class="p-5 space-y-2">
-            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">1. HABIT VS. RIGHT NOW</span>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Every Day vs. Now</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Compare a normal habit with what is happening at this moment:</p>
-            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1.5">
-              <div>• Habit: <em>I <strong>usually drink</strong> tea in the morning.</em></div>
-              <div>• Right now: <em>Right now I <strong>am drinking</strong> water.</em></div>
+          <div class="lg:col-span-7 p-4 sm:p-6 rounded-2xl bg-[#041224]/75 border border-sky-200/30 backdrop-blur-md space-y-3.5 sm:space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="s3DrillBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[11px] sm:text-xs font-extrabold">CHECK 1 / 6</span>
+                <span id="s3DrillTag" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-sky-200/30 text-cyan-100 text-[11px] sm:text-xs font-bold"></span>
+              </div>
+              <span id="s3DrillScore" class="px-3 py-1 rounded-full bg-emerald-400/25 border border-emerald-200/40 text-emerald-100 text-[11px] sm:text-xs font-extrabold">SOLVED: 0 / 6</span>
             </div>
-          </div>
-        </div>
 
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
-          <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Temporary period around now" class="h-28 w-full object-cover" />
-          <div class="p-5 space-y-2">
-            <span class="px-2.5 py-1 rounded-lg bg-sky-700 text-white text-xs font-extrabold">2. THIS WEEK / TEMPORARY</span>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Short-Term Changes</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Use Present Continuous for something temporary around now:</p>
-            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1.5">
-              <div>• Normal: <em>He <strong>works</strong> in a small office.</em></div>
-              <div>• This week: <em>This week he <strong>is working</strong> from home.</em></div>
-            </div>
-          </div>
-        </div>
+            <h3 id="s3DrillPrompt" class="text-lg sm:text-2xl font-extrabold text-white leading-snug"></h3>
+            <div id="s3DrillOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
+            <div id="s3DrillFb" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-bold"></div>
 
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-sm">
-          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Stative verbs like know and like" class="h-28 w-full object-cover" />
-          <div class="p-5 space-y-2">
-            <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-extrabold">3. STATIVE VERBS</span>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">Know, Like, Want, Need</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Verbs for states, feelings, or thoughts usually stay in Present Simple:</p>
-            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1.5">
-              <div>• ✓ <em>I <strong>know</strong> the answer.</em> (NOT <em>I'm knowing</em>)</div>
-              <div>• ✓ <em>She <strong>likes</strong> this song.</em> (NOT <em>is liking</em>)</div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-sky-200/25">
+              <button type="button" onclick="stepS3Drill(-1)" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-200/30 text-white text-xs font-bold transition">← Prev</button>
+              <div id="s3DrillDots" class="flex flex-wrap justify-center gap-1"></div>
+              <button type="button" onclick="stepS3Drill(1)" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition">Next →</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 04: READING & COMPREHENSION ==================== -->
-    <section data-stage="3" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <!-- ==================== 04: READING & COMPREHENSION (HIGHER OPACITY FOR READABILITY) ==================== -->
+    <section data-stage="3" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#041122] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1800&q=85"
+        alt="Reading notes and morning routine"
+        class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/96 via-[#07213E]/92 to-[#041224]/96"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 04 · Short Reading</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">A Different Kind of Morning</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 04 · Short Reading
+          </span>
+          <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-0.5 leading-snug">A Different Kind of Morning</h2>
         </div>
-        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold self-start sm:self-auto transition">
+        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold self-start sm:self-auto shadow-md transition">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
           <span>Listen to Story</span>
         </button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <article class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
-          <img
-            src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=1050&amp;q=80"
-            alt="Walking outdoors during a change of routine"
-            class="h-48 w-full object-cover"
-          />
-          <div id="pcReadingBody" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+        <article class="lg:col-span-7 space-y-4">
+          <div id="pcReadingBody" class="space-y-4 text-sm sm:text-lg lg:text-xl text-white leading-relaxed border-l-4 border-cyan-300 pl-4 sm:pl-6">
             <p>
               Usually, <strong>Marco</strong> starts his workday at his desk at eight o'clock and drinks two cups of coffee before noon. He likes quiet mornings and knows his schedule well.
             </p>
@@ -395,194 +405,211 @@
           </div>
         </article>
 
-        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
-          <img
-            src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
-            alt="Checking comprehension questions"
-            class="h-36 w-full object-cover"
-          />
-          <div class="p-6 space-y-4">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Comprehension Check (4 Questions)</span>
-            <div id="readingQuizBox" class="space-y-4"></div>
-          </div>
+        <div class="lg:col-span-5 space-y-3.5">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-sky-300 block">Comprehension Check (4 Questions)</span>
+          <div id="readingQuizBox" class="space-y-3"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 05: VOCABULARY — CONTRAST & TIME SIGNALS (EXAMPLE + QUESTION ON EVERY CARD) ==================== -->
-    <section data-stage="4" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-sky-500/20 pb-3">
+    <!-- ==================== 05: VOCABULARY — CONTRAST & TIME SIGNALS (IMMERSIVE STAGE) ==================== -->
+    <section data-stage="4" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="pvBgBackdrop" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/72 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 05 · Contrast &amp; Time Signals</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Vocabulary for Simple vs. Continuous</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="tag" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 05 · Contrast &amp; Time Signals
+          </span>
+          <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-0.5 leading-snug">Vocabulary for Simple vs. Continuous</h2>
         </div>
-        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 self-start sm:self-auto">
-          <button id="btnPvSingle" type="button" onclick="setPvMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">1 by 1 Card</button>
-          <button id="btnPvGrid" type="button" onclick="setPvMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        <div class="inline-flex rounded-full p-1 bg-[#041224]/75 border border-sky-300/30 backdrop-blur-md self-start sm:self-auto">
+          <button id="btnPvSingle" type="button" onclick="setPvMode('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition">Stage View</button>
+          <button id="btnPvGrid" type="button" onclick="setPvMode('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition">All Cards</button>
         </div>
       </div>
 
-      <div id="pvSingleBox" class="max-w-4xl mx-auto w-full"></div>
-      <div id="pvGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="pvSingleBox" class="max-w-4xl"></div>
+        <div id="pvGridBox" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div id="pvBottomBar" class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="pvIdx--; renderPvCards();" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="pvDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="pvIdx++; renderPvCards();" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition">Next →</button>
+      </div>
     </section>
 
-    <!-- ==================== 06: SPELLING & CONTRAST RULES LAB (12 VARIED ROUNDS) ==================== -->
-    <section data-stage="5" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <!-- ==================== 06: SPELLING & CONTRAST RULES LAB (12 VARIED ROUNDS · IMMERSIVE STAGE) ==================== -->
+    <section data-stage="5" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="psGamePhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/72 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 06 · Spelling &amp; Rules Lab</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Spelling &amp; Form Rules Challenge</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="spell-check" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 06 · Spelling &amp; Rules Lab
+          </span>
+          <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-0.5 leading-snug">Spelling &amp; Form Rules Challenge</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="psScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 12</span>
-          <button type="button" onclick="resetPsGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+          <span id="psScoreBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[11px] sm:text-xs font-extrabold">SCORE: 0 / 12</span>
+          <button type="button" onclick="resetPsGame()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
             Play Again
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
-        <div id="psGamePhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-
-        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span id="psRoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 12</span>
-              <span id="psRoundType" class="text-xs font-bold text-sky-600 dark:text-sky-400"></span>
-            </div>
-
-            <h3 id="psPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-            <div id="psOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-            <div id="psFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 flex flex-col justify-center">
+        <div class="max-w-3xl space-y-4 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="psRoundBadge" class="px-3 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-[11px] sm:text-xs font-extrabold">ROUND 1 / 12</span>
+            <span id="psRoundType" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-sky-300/35 text-cyan-200 text-[11px] sm:text-xs font-bold"></span>
           </div>
 
-          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="nextPsRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
-              Next Exercise →
-            </button>
-          </div>
+          <h3 id="psPrompt" class="text-xl sm:text-3xl lg:text-[42px] font-extrabold text-white leading-snug lg:leading-[1.12] tracking-tight"></h3>
+          <div id="psOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl"></div>
+          <div id="psFeedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold max-w-2xl"></div>
         </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex justify-end bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="nextPsRound()" class="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs sm:text-sm font-extrabold shadow-md transition">
+          Next Exercise →
+        </button>
       </div>
     </section>
 
     <!-- ==================== 07: PRESENT SIMPLE VS. PRESENT CONTINUOUS GAMIFIED ARCADE ==================== -->
-    <section data-stage="6" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <section data-stage="6" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="s7PhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/72 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 07 · Gamified Practice</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Simple vs. Continuous Arcade</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 07 · Gamified Practice
+          </span>
+          <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-0.5 leading-snug">Simple vs. Continuous Arcade</h2>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="s7ScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-sky-300 text-xs font-extrabold">SCORE: 0 / 8</span>
-          <span id="s7StreakBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-sky-500/25 text-xs font-extrabold">STREAK: 0 🔥</span>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span id="s7ScoreBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[11px] sm:text-xs font-extrabold">SCORE: 0 / 8</span>
+          <span id="s7StreakBadge" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-sky-300/35 text-cyan-200 text-[11px] sm:text-xs font-extrabold">STREAK: 0 🔥</span>
+          <button type="button" onclick="resetS7Game()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
+            Play Again
+          </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl max-w-4xl mx-auto w-full">
-        <div id="s7PhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-
-        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span id="s7RoundBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">ROUND 1 / 8</span>
-                <span id="s7FocusTag" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
-              </div>
-              <button type="button" onclick="resetS7Game()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
-                Play Again
-              </button>
-            </div>
-
-            <h3 id="s7Prompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-            <div id="s7Options" class="grid grid-cols-1 gap-2.5"></div>
-            <div id="s7Feedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 flex flex-col justify-center">
+        <div class="max-w-3xl space-y-4 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="s7RoundBadge" class="px-3 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-[11px] sm:text-xs font-extrabold">ROUND 1 / 8</span>
+            <span id="s7FocusTag" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-sky-300/35 text-cyan-200 text-[11px] sm:text-xs font-bold"></span>
           </div>
 
-          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="nextS7Round()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-sky-600 text-white text-xs sm:text-sm font-bold">
-              Next Challenge →
-            </button>
-          </div>
+          <h3 id="s7Prompt" class="text-xl sm:text-3xl lg:text-[40px] font-extrabold text-white leading-snug lg:leading-[1.12] tracking-tight"></h3>
+          <div id="s7Options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl"></div>
+          <div id="s7Feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold max-w-2xl"></div>
         </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex justify-end bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="nextS7Round()" class="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs sm:text-sm font-extrabold shadow-md transition">
+          Next Challenge →
+        </button>
       </div>
     </section>
 
-    <!-- ==================== 08: CONTRAST WRITING STUDIO + INSTANT AI CHECK ==================== -->
-    <section data-stage="7" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-sky-500/20 pb-3">
+    <!-- ==================== 08: CONTRAST WRITING STUDIO + INSTANT AI CHECK (IMMERSIVE STAGE) ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85"
+        alt="Writing a short contrast paragraph"
+        class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/80 to-[#0369A1]/35"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase">Stage 08 · Writing Studio</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Write Contrast Sentences: Routine vs. Now</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 08 · Writing Studio
+          </span>
+          <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-0.5 leading-snug">Write Contrast Sentences: Routine vs. Now</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Instant AI Check · Local Save</span>
+        <span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-[10px] sm:text-xs font-extrabold self-start sm:self-auto">Instant AI Check · Local Save</span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto w-full">
-        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-lg">
-          <img
-            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
-            alt="Writing a short contrast paragraph"
-            class="h-36 w-full object-cover"
-          />
-          <div class="p-6 space-y-4">
-            <div class="space-y-1.5">
-              <label for="pspcPromptSelect" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
-                1. Choose a Contrast Prompt
-              </label>
-              <select
-                id="pspcPromptSelect"
-                onchange="renderPspcPromptCard()"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/25 text-xs sm:text-sm font-bold outline-none focus:border-sky-400"
-              >
-                <option value="0">Prompt 1: Normal Habit vs. What You're Doing Right Now</option>
-                <option value="1">Prompt 2: Usual Routine vs. Temporary Change This Week</option>
-                <option value="2">Prompt 3: Stative Opinions &amp; Current Actions</option>
-              </select>
-            </div>
-
-            <div id="pspcPromptCard" class="p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/25 space-y-2 text-xs sm:text-sm"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="space-y-1.5">
+            <label for="pspcPromptSelect" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-300 block">
+              1. Choose a Contrast Prompt
+            </label>
+            <select
+              id="pspcPromptSelect"
+              onchange="renderPspcPromptCard()"
+              class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-white/95 backdrop-blur-md text-slate-900 border border-sky-300/50 text-xs sm:text-sm font-extrabold outline-none focus:ring-2 focus:ring-sky-400 cursor-pointer shadow-sm"
+            >
+              <option value="0" class="bg-white text-slate-900">Prompt 1: Normal Habit vs. What You're Doing Right Now</option>
+              <option value="1" class="bg-white text-slate-900">Prompt 2: Usual Routine vs. Temporary Change This Week</option>
+              <option value="2" class="bg-white text-slate-900">Prompt 3: Stative Opinions &amp; Current Actions</option>
+            </select>
           </div>
+
+          <div id="pspcPromptCard" class="p-4 sm:p-5 rounded-2xl bg-[#041224]/80 border border-sky-300/25 backdrop-blur-md space-y-2 text-xs sm:text-sm shadow-md"></div>
         </div>
 
-        <div class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
+        <div class="lg:col-span-7 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">2. Write 3–5 Sentences</span>
-            <span id="pspcWordBadge" class="px-3 py-1 rounded-full bg-[#F2F7FB] dark:bg-[#071324] border border-sky-500/20 text-xs font-extrabold">0 WORDS</span>
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-300">2. Write 3–5 Sentences</span>
+            <span id="pspcWordBadge" class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-[11px] sm:text-xs font-extrabold">0 WORDS</span>
           </div>
 
           <textarea
             id="pspcDraftTextarea"
             rows="6"
             placeholder="I usually study in the morning, but right now I'm practicing this lesson. This week I'm..."
-            class="w-full p-4 rounded-2xl bg-[#F2F7FB] dark:bg-[#071324] border-[1.5px] border-sky-500/20 text-sm leading-relaxed outline-none focus:border-sky-400 resize-y"
+            class="w-full p-4 sm:p-5 rounded-2xl bg-[#041224]/80 border border-sky-300/30 text-white placeholder:text-slate-400 text-xs sm:text-base leading-relaxed outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/35 resize-y backdrop-blur-md"
           ></textarea>
 
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
             <button
               id="btnCheckPspcAi"
               type="button"
               onclick="checkPspcDraftWithAi()"
-              class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-sky-600 text-white text-xs font-bold transition"
+              class="w-full sm:flex-1 sm:min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold shadow-md transition"
             >
               <i data-lucide="sparkles" class="w-4 h-4"></i>
               <span id="checkPspcLabel">Check Writing</span>
             </button>
-            <button
-              type="button"
-              onclick="downloadPspcTxt()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
-            >
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>Download .TXT</span>
-            </button>
-            <button
-              type="button"
-              onclick="copyPspcText()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
-            >
-              <i data-lucide="copy" class="w-4 h-4"></i>
-              <span>Copy</span>
-            </button>
+            <div class="grid grid-cols-2 sm:flex gap-2">
+              <button
+                type="button"
+                onclick="downloadPspcTxt()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Download .TXT</span>
+              </button>
+              <button
+                type="button"
+                onclick="copyPspcText()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy</span>
+              </button>
+            </div>
           </div>
 
           <div id="pspcFeedbackBox" class="hidden space-y-2.5"></div>
@@ -593,18 +620,18 @@
   </main>
 
   <!-- Bottom Navigation -->
-  <footer class="border-t border-sky-500/20 bg-white dark:bg-[#061322] py-4 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-30 text-xs font-bold transition">
+  <footer class="border-t border-sky-500/20 bg-white py-3 px-4 sm:px-6">
+    <div class="w-[95%] max-w-[1520px] mx-auto flex items-center justify-between gap-4">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-300 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold transition">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Previous</span>
       </button>
 
-      <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
+      <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-500">
         01 / 08
       </span>
 
-      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-[#005A8D] disabled:opacity-30 text-xs font-bold text-white transition">
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[#002B5C] hover:bg-sky-700 disabled:opacity-30 text-xs font-bold text-white transition">
         <span>Next</span>
         <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
@@ -625,6 +652,44 @@
       "08 · WRITING + AI"
     ];
 
+    // Unique, topic-matched high-resolution images across all stages and cards
+    const PHOTOS = {
+      c1: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=85",
+      c2: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85",
+      c3: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1800&q=85",
+      c4: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1800&q=85",
+      c5: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1800&q=85",
+      c6: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85",
+      c7: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1800&q=85",
+      c8: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1800&q=85",
+      v1: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1800&q=85",
+      v2: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85",
+      v3: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1800&q=85",
+      v4: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1800&q=85",
+      v5: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85",
+      v6: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85",
+      s1: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85",
+      s2: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1800&q=85",
+      s3: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=85",
+      s4: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1800&q=85",
+      s5: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1800&q=85",
+      s6: "https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=1800&q=85",
+      s7: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=85",
+      s8: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1800&q=85",
+      s9: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1800&q=85",
+      s10: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=85",
+      s11: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=1800&q=85",
+      s12: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1800&q=85",
+      a1: "https://images.pexels.com/photos/29508770/pexels-photo-29508770.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      a2: "https://images.pexels.com/photos/20852093/pexels-photo-20852093.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      a3: "https://images.pexels.com/photos/30530404/pexels-photo-30530404.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      a4: "https://images.pexels.com/photos/1268477/pexels-photo-1268477.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      a5: "https://images.pexels.com/photos/297836/pexels-photo-297836.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      a6: "https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      a7: "https://images.pexels.com/photos/30133443/pexels-photo-30133443.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      a8: "https://images.pexels.com/photos/21937218/pexels-photo-21937218.jpeg?auto=compress&cs=tinysrgb&w=1800"
+    };
+
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
@@ -643,22 +708,22 @@
       const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
 
       return `
-        <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/25 space-y-3 text-xs">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-sky-500/15">
-            <span class="font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">${title}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-extrabold">${level}</span>
+        <div class="p-4 rounded-2xl bg-white/15 border border-sky-200/35 backdrop-blur-md space-y-3 text-xs text-white">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+            <span class="font-extrabold uppercase tracking-wider text-sky-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 font-extrabold">${level}</span>
           </div>
           ${transcript ? `
-            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
-              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            <div class="p-2.5 rounded-xl bg-black/25 border border-white/15 text-sky-100">
+              <span class="font-extrabold text-white">Heard:</span> “${transcript}”
             </div>
           ` : ''}
-          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
-            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-600 dark:text-sky-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          <ul class="space-y-1.5 text-slate-100 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-300 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
           </ul>
           ${bestLine ? `
-            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
-              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+            <div class="p-3 rounded-xl bg-emerald-400/15 border border-emerald-300/30 text-emerald-100 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-0.5">${bestLabel}</span>
               <span>${bestLine}</span>
             </div>
           ` : ''}
@@ -703,24 +768,11 @@
 
     function renderStagePills() {
       document.getElementById('stagePills').innerHTML = STAGES.map((_, i) => `
-        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
-          i === currentStage ? 'bg-sky-500 text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
+        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition ${
+          i === currentStage ? 'bg-sky-400 text-[#041122]' : 'text-white/80 hover:text-white hover:bg-white/15'
         }">${String(i + 1).padStart(2, '0')}</button>
       `).join('');
     }
-
-    const themeBtn = document.getElementById('themeBtn');
-    const themeIcon = document.getElementById('themeIcon');
-    if (localStorage.getItem('provoPsVsPcTheme') === 'light') {
-      document.documentElement.classList.remove('dark');
-      themeIcon.setAttribute('data-lucide', 'moon');
-    }
-    themeBtn.addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('provoPsVsPcTheme', dark ? 'dark' : 'light');
-      themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
-      lucide.createIcons();
-    });
 
     function mountPhoto(container, url, altText, fallbackTitle) {
       container.innerHTML = `<img src="${url}" alt="${altText}" class="w-full h-full object-cover" loading="lazy" />`;
@@ -768,28 +820,29 @@
 
     // ==================== 02: SPEAKING CARDS + INSTANT AI CHECK ====================
     const PC_CARDS = [
-      { tag: "Habit vs. Now", q: "What do you usually do on weekday mornings, and what are you doing right now?", follow: "Contrast a daily routine with your exact action at this moment.", starters: ["• I usually... on weekdays, and right now I'm...", "• Every morning I..., whereas at the moment I'm..."], photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Temporary Week", q: "What are you doing differently this week compared to your normal routine?", follow: "Use Present Simple for the normal habit and Continuous for this week.", starters: ["• Normally I..., but this week I'm...", "• I usually..., though right now I'm..."], photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Think / Opinion", q: "What do you think about learning English online, and what are you thinking about today?", follow: "Notice 'think' (opinion) vs. 'am thinking about' (active thought).", starters: ["• I think online classes... because...", "• Right now I'm thinking about..."], photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Meals & Drinks", q: "What do you usually drink in the morning, and what are you drinking right now?", follow: "Answer both parts clearly.", starters: ["• I usually drink... in the morning.", "• Right now I'm drinking..."], photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Outdoors Today", q: "Where do you usually go for a walk, and what is happening outside right now?", follow: "Use Present Simple for the place/habit and Continuous for outside now.", starters: ["• I usually walk near...", "• Outside right now, people are..."], photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Someone Else", q: "What does a friend or family member usually do on weekdays, and what are they doing now?", follow: "Remember -s / -es / -ies for he, she, or it.", starters: ["• My friend/partner usually...", "• Right now she/he is probably..."], photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Reading & Shows", q: "How often do you read or watch series, and what are you watching or reading these days?", follow: "Contrast frequency with what you are currently following.", starters: ["• I usually watch/read...", "• These days I'm watching/reading..."], photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=950&amp;q=80" },
-      { tag: "Getting Around", q: "How do you normally travel around town, and how are you getting around today?", follow: "Contrast normal transport with today's situation.", starters: ["• Normally I travel by...", "• Today I'm..."], photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=950&amp;q=80" }
+      { tag: "Habit vs. Now", q: "What do you usually do on weekday mornings, and what are you doing right now?", follow: "Contrast a daily routine with your exact action at this moment.", starters: ["• I usually... on weekdays, and right now I'm...", "• Every morning I..., whereas at the moment I'm..."], photo: PHOTOS.c1 },
+      { tag: "Temporary Week", q: "What are you doing differently this week compared to your normal routine?", follow: "Use Present Simple for the normal habit and Continuous for this week.", starters: ["• Normally I..., but this week I'm...", "• I usually..., though right now I'm..."], photo: PHOTOS.c2 },
+      { tag: "Think / Opinion", q: "What do you think about learning English online, and what are you thinking about today?", follow: "Notice 'think' (opinion) vs. 'am thinking about' (active thought).", starters: ["• I think online classes... because...", "• Right now I'm thinking about..."], photo: PHOTOS.c3 },
+      { tag: "Meals & Drinks", q: "What do you usually drink in the morning, and what are you drinking right now?", follow: "Answer both parts clearly.", starters: ["• I usually drink... in the morning.", "• Right now I'm drinking..."], photo: PHOTOS.c4 },
+      { tag: "Outdoors Today", q: "Where do you usually go for a walk, and what is happening outside right now?", follow: "Use Present Simple for the place/habit and Continuous for outside now.", starters: ["• I usually walk near...", "• Outside right now, people are..."], photo: PHOTOS.c5 },
+      { tag: "Someone Else", q: "What does a friend or family member usually do on weekdays, and what are they doing now?", follow: "Remember -s / -es / -ies for he, she, or it.", starters: ["• My friend/partner usually...", "• Right now she/he is probably..."], photo: PHOTOS.c6 },
+      { tag: "Reading & Shows", q: "How often do you read or watch series, and what are you watching or reading these days?", follow: "Contrast frequency with what you are currently following.", starters: ["• I usually watch/read...", "• These days I'm watching/reading..."], photo: PHOTOS.c7 },
+      { tag: "Getting Around", q: "How do you normally travel around town, and how are you getting around today?", follow: "Contrast normal transport with today's situation.", starters: ["• Normally I travel by...", "• Today I'm..."], photo: PHOTOS.c8 }
     ];
     let pcIdx = 0;
 
     window.setPcView = (mode) => {
       document.getElementById('pcSingleWrap').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('pcBottomBar').classList.toggle('hidden', mode !== 'single');
       const g = document.getElementById('pcAllGrid');
       g.classList.toggle('hidden', mode !== 'grid');
       g.classList.toggle('grid', mode === 'grid');
       document.getElementById('btnPcSingle').className = mode === 'single'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition';
       document.getElementById('btnPcAll').className = mode === 'grid'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition';
       renderPcCards();
     };
 
@@ -805,27 +858,26 @@
       mountPhoto(document.getElementById('pcPhotoBox'), c.photo, c.tag, c.tag);
 
       document.getElementById('pcDots').innerHTML = PC_CARDS.map((_, i) => `
-        <button type="button" onclick="pcIdx=${i}; renderPcCards();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
-          i === pcIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'
+        <button type="button" onclick="pcIdx=${i}; renderPcCards();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === pcIdx
+            ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] shadow-sm'
+            : 'bg-white/15 hover:bg-white/25 border border-white/25 text-white'
         }">${i + 1}</button>
       `).join('');
 
-      document.getElementById('psAllGrid') && null;
       document.getElementById('pcAllGrid').innerHTML = PC_CARDS.map((item, i) => `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+        <div class="rounded-2xl bg-[#081C33]/85 border border-sky-300/25 backdrop-blur-md overflow-hidden flex flex-col justify-between">
           <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
           <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
             <div class="space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">C${i + 1} · ${item.tag}</span>
-                <button type="button" onclick="speakText('${(item.q + ' ' + item.follow).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-400 text-[#041122] text-[10px] font-extrabold">C${i + 1} · ${item.tag}</span>
+                <button type="button" onclick="speakText('${(item.q + ' ' + item.follow).replace(/'/g, "\\'")}')" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
               </div>
-              <h4 class="text-sm font-extrabold text-[#002B5C] dark:text-white">${item.q}</h4>
-              <p class="text-xs text-slate-600 dark:text-slate-300">${item.follow}</p>
+              <h4 class="text-sm font-extrabold text-white">${item.q}</h4>
+              <p class="text-xs text-sky-100/80">${item.follow}</p>
             </div>
-            <div class="p-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-[11px] space-y-0.5">
-              ${item.starters.map(s => `<div>${s}</div>`).join('')}
-            </div>
+            <button type="button" onclick="pcIdx=${i}; setPcView('single');" class="mt-2 w-full py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 text-white text-[11px] font-bold transition">Open Slide →</button>
           </div>
         </div>
       `).join('');
@@ -839,12 +891,7 @@
     pcNameEl.value = localStorage.getItem('provoStudentName') || '';
     pcNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', pcNameEl.value.trim()));
 
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let audioBlob = null;
-    let audioMime = 'audio/webm';
-    let recTimerId = null;
-    let recSeconds = 0;
+    let mediaRecorder = null, audioChunks = [], audioBlob = null, audioMime = 'audio/webm', recTimerId = null, recSeconds = 0;
 
     function renderAudioFeedbackHtml(data) {
       const box = document.getElementById('audioFeedbackBox');
@@ -860,22 +907,14 @@
 
     document.getElementById('btnRecord').addEventListener('click', async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return renderAudioFeedbackHtml({
-          levelEstimate: 'A1–A2',
-          feedback: 'Microphone recording is not supported in this browser.'
-        });
+        return renderAudioFeedbackHtml({ levelEstimate: 'A1–A2', feedback: 'Microphone recording is not supported in this browser.' });
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        audioBlob = null;
+        audioChunks = []; audioBlob = null;
         mediaRecorder = new MediaRecorder(stream);
         audioMime = mediaRecorder.mimeType || 'audio/webm';
-
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) audioChunks.push(e.data);
-        };
-
+        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
         mediaRecorder.onstop = () => {
           stream.getTracks().forEach(t => t.stop());
           audioBlob = new Blob(audioChunks, { type: audioMime });
@@ -885,12 +924,8 @@
           document.getElementById('btnCheckAudio').disabled = false;
           document.getElementById('btnDownloadAudio').disabled = false;
           document.getElementById('btnClearAudio').disabled = false;
-          renderAudioFeedbackHtml({
-            levelEstimate: 'A1–A2',
-            feedback: 'Audio recorded. Click Check AI for feedback or Save to download it.'
-          });
+          renderAudioFeedbackHtml({ levelEstimate: 'A1–A2', feedback: 'Audio recorded. Click Check AI for feedback or Save to download it.' });
         };
-
         mediaRecorder.start();
         recSeconds = 0;
         document.getElementById('recTimer').textContent = '00:00';
@@ -898,16 +933,9 @@
         document.getElementById('btnStop').disabled = false;
         document.getElementById('btnCheckAudio').disabled = true;
         document.getElementById('audioFeedbackBox').classList.add('hidden');
-
-        recTimerId = setInterval(() => {
-          recSeconds++;
-          document.getElementById('recTimer').textContent = fmtClock(recSeconds);
-        }, 1000);
+        recTimerId = setInterval(() => { recSeconds++; document.getElementById('recTimer').textContent = fmtClock(recSeconds); }, 1000);
       } catch (err) {
-        renderAudioFeedbackHtml({
-          levelEstimate: 'A1–A2',
-          feedback: 'Please allow microphone access to record your answer.'
-        });
+        renderAudioFeedbackHtml({ levelEstimate: 'A1–A2', feedback: 'Please allow microphone access to record your answer.' });
       }
     });
 
@@ -919,11 +947,9 @@
     });
 
     document.getElementById('btnClearAudio').addEventListener('click', () => {
-      audioBlob = null;
-      audioChunks = [];
+      audioBlob = null; audioChunks = [];
       const preview = document.getElementById('audioPreview');
-      preview.src = '';
-      preview.classList.add('hidden');
+      preview.src = ''; preview.classList.add('hidden');
       document.getElementById('recTimer').textContent = '00:00';
       document.getElementById('btnCheckAudio').disabled = true;
       document.getElementById('btnDownloadAudio').disabled = true;
@@ -945,85 +971,40 @@
       if (!audioBlob) return;
       const btn = document.getElementById('btnCheckAudio');
       const lbl = document.getElementById('checkAudioLabel');
-      btn.disabled = true;
-      lbl.textContent = 'Checking...';
-
+      btn.disabled = true; lbl.textContent = 'Checking...';
       const c = PC_CARDS[pcIdx];
       const b64 = await blobToBase64(audioBlob);
-
       if (AI_COACH_URL) {
         try {
           const res = await fetch(AI_COACH_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              mode: 'audio_check',
-              lesson: 'Present Simple vs. Present Continuous (A1–A2)',
-              level: 'A1–A2',
-              prompt: `${c.tag}: ${c.q}`,
-              durationSeconds: recSeconds,
-              mimeType: audioMime,
-              audioBase64: b64
-            })
+            body: JSON.stringify({ mode: 'audio_check', lesson: 'Present Simple vs. Present Continuous (A1–A2)', level: 'A1–A2', prompt: `${c.tag}: ${c.q}`, durationSeconds: recSeconds, mimeType: audioMime, audioBase64: b64 })
           });
           const data = await res.json();
           if (data && data.feedback) {
             renderAudioFeedbackHtml(data);
-            btn.disabled = false;
-            lbl.textContent = 'Check AI';
-            return;
+            btn.disabled = false; lbl.textContent = 'Check AI'; return;
           }
-        } catch (e) {
-          // Fall through to local summary
-        }
+        } catch (e) {}
       }
-
-      renderAudioFeedbackHtml({
-        levelEstimate: 'A1–A2 · Local',
-        feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Check that habits use Present Simple and actions right now use am/is/are + -ing.`,
-        upgrade: c.starters[0].replace(/^•\s*/, '')
-      });
-      btn.disabled = false;
-      lbl.textContent = 'Check AI';
+      renderAudioFeedbackHtml({ levelEstimate: 'A1–A2 · Local', feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Check that habits use Present Simple and actions right now use am/is/are + -ing.`, upgrade: c.starters[0].replace(/^•\s*/, '') });
+      btn.disabled = false; lbl.textContent = 'Check AI';
     });
 
-    // ==================== 03: VISUAL GRAMMAR BUILDER ====================
+    // ==================== 03: VISUAL GRAMMAR BUILDER + CONTRAST DRILL ====================
     const PC_VISUAL_RULES = [
-      {
-        tab: "Habit (Simple)",
-        lbl1: "SUBJECT", box1: "She",
-        lbl2: "VERB + -S", box2: "usually walks",
-        lbl3: "DETAIL", box3: "to work",
-        lbl4: "CONTEXT", box4: "on weekdays",
-        ex: "“She usually walks to work on weekdays.”",
-        note: "Present Simple describes a regular habit or routine."
-      },
-      {
-        tab: "Right Now (Continuous)",
-        lbl1: "SUBJECT", box1: "She",
-        lbl2: "IS + -ING", box2: "is taking",
-        lbl3: "DETAIL", box3: "the train",
-        lbl4: "CONTEXT", box4: "today",
-        ex: "“Today she is taking the train because it's raining.”",
-        note: "Present Continuous describes an action in progress or temporary change today."
-      },
-      {
-        tab: "Stative (Simple)",
-        lbl1: "SUBJECT", box1: "I",
-        lbl2: "STATIVE VERB", box2: "know",
-        lbl3: "DETAIL", box3: "the answer",
-        lbl4: "CONTEXT", box4: "right now",
-        ex: "“I know the answer right now.”",
-        note: "Stative verbs like know, like, and want usually stay in Present Simple."
-      }
+      { tab: "Habit (Simple)", lbl1: "SUBJECT", box1: "She", lbl2: "VERB + -S", box2: "usually walks", lbl3: "DETAIL", box3: "to work", lbl4: "CONTEXT", box4: "on weekdays", ex: "“She usually walks to work on weekdays.”", note: "Present Simple describes a regular habit or routine." },
+      { tab: "Right Now (Continuous)", lbl1: "SUBJECT", box1: "She", lbl2: "IS + -ING", box2: "is taking", lbl3: "DETAIL", box3: "the train", lbl4: "CONTEXT", box4: "today", ex: "“Today she is taking the train because it's raining.”", note: "Present Continuous describes an action in progress or temporary change today." },
+      { tab: "Stative (Simple)", lbl1: "SUBJECT", box1: "I", lbl2: "STATIVE VERB", box2: "know", lbl3: "DETAIL", box3: "the answer", lbl4: "CONTEXT", box4: "right now", ex: "“I know the answer right now.”", note: "Stative verbs like know, like, and want usually stay in Present Simple." }
     ];
     let pcRuleIdx = 0;
 
     function renderPcVisual() {
       const r = PC_VISUAL_RULES[pcRuleIdx];
       document.getElementById('pcRuleTabs').innerHTML = PC_VISUAL_RULES.map((item, i) => `
-        <button type="button" onclick="pcRuleIdx=${i}; renderPcVisual();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-          i === pcRuleIdx ? 'bg-sky-600 text-white' : 'bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20'
+        <button type="button" onclick="pcRuleIdx=${i}; renderPcVisual();" class="px-3 py-1.5 rounded-full text-xs font-extrabold backdrop-blur-md transition ${
+          i === pcRuleIdx ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122]' : 'bg-white/15 hover:bg-white/25 border border-sky-200/30 text-white'
         }">${item.tab}</button>
       `).join('');
 
@@ -1040,21 +1021,74 @@
     }
     window.speakPcRuleExample = () => speakText(PC_VISUAL_RULES[pcRuleIdx].ex.replace(/[“”]/g, ''));
 
-    // ==================== 04: READING & COMPREHENSION ====================
+    const S3_DRILLS = [
+      { tag: "Habit vs. Now", prompt: "She usually ________ tea in the morning, but today she is drinking coffee.", opts: ["drinks", "is drinking"], ans: 0, why: "'Usually' indicates a regular habit, so we use Present Simple ('drinks')." },
+      { tag: "Right Now", prompt: "Be quiet! The baby ________ right now.", opts: ["sleeps", "is sleeping"], ans: 1, why: "'Right now' shows an action in progress, so we use Present Continuous ('is sleeping')." },
+      { tag: "Temporary Period", prompt: "This week I ________ from home because the office is closed.", opts: ["am working", "work every day"], ans: 0, why: "'This week' marks a temporary change around now ('am working')." },
+      { tag: "Stative Verb", prompt: "I ________ what you mean—let's keep it simple.", opts: ["am understanding", "understand"], ans: 1, why: "'Understand' is a stative verb and stays in Present Simple ('understand')." },
+      { tag: "Routine Contrast", prompt: "We ________ dinner at seven, although tonight we are eating later.", opts: ["usually have", "are having"], ans: 0, why: "The general routine contrasts with 'tonight', so we use 'usually have'." },
+      { tag: "Stative Feeling", prompt: "He ________ this new café near the park.", opts: ["is liking", "likes"], ans: 1, why: "'Like' expresses a state/feeling and normally uses Present Simple ('likes')." }
+    ];
+    let s3DrillIdx = 0;
+    const s3Solved = {};
+
+    function renderS3Drill() {
+      s3DrillIdx = ((s3DrillIdx % S3_DRILLS.length) + S3_DRILLS.length) % S3_DRILLS.length;
+      const d = S3_DRILLS[s3DrillIdx];
+      document.getElementById('s3DrillBadge').textContent = `CHECK ${s3DrillIdx + 1} / ${S3_DRILLS.length}`;
+      document.getElementById('s3DrillTag').textContent = d.tag;
+      document.getElementById('s3DrillPrompt').textContent = d.prompt;
+      document.getElementById('s3DrillScore').textContent = `SOLVED: ${Object.keys(s3Solved).length} / ${S3_DRILLS.length}`;
+
+      const fb = document.getElementById('s3DrillFb');
+      fb.classList.add('hidden');
+
+      document.getElementById('s3DrillOpts').innerHTML = d.opts.map((op, oi) => `
+        <button type="button" onclick="pickS3Drill(${oi})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-200/35 text-white text-xs sm:text-base font-extrabold shadow-sm transition">${op}</button>
+      `).join('');
+
+      document.getElementById('s3DrillDots').innerHTML = S3_DRILLS.map((_, i) => `
+        <button type="button" onclick="s3DrillIdx=${i}; renderS3Drill();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === s3DrillIdx
+            ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122]'
+            : s3Solved[i]
+              ? 'bg-emerald-400/30 border border-emerald-300/40 text-emerald-200'
+              : 'bg-white/15 border border-sky-200/30 text-white'
+        }">${i + 1}</button>
+      `).join('');
+    }
+
+    window.pickS3Drill = (oi) => {
+      const d = S3_DRILLS[s3DrillIdx];
+      const fb = document.getElementById('s3DrillFb');
+      fb.classList.remove('hidden');
+      if (oi === d.ans) {
+        s3Solved[s3DrillIdx] = true;
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100';
+        fb.textContent = `✓ Spot on! — ${d.why}`;
+      } else {
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100';
+        fb.textContent = `✗ Check the rule — ${d.why}`;
+      }
+      document.getElementById('s3DrillScore').textContent = `SOLVED: ${Object.keys(s3Solved).length} / ${S3_DRILLS.length}`;
+    };
+    window.stepS3Drill = (dir) => { s3DrillIdx += dir; renderS3Drill(); };
+
+    // ==================== 04: READING & COMPREHENSION (ALTERNATING ANSWERS + GLASS OPTS) ====================
     const READING_QS = [
       { q: "1. What does Marco usually drink before noon?", opts: ["Two cups of coffee", "Herbal tea"], ans: 0 },
-      { q: "2. Why is he working from a café this week?", opts: ["Because his office is getting new paint", "Because he moved to another city"], ans: 0 },
+      { q: "2. Why is he working from a café this week?", opts: ["Because he moved to another city", "Because his office is getting new paint"], ans: 1 },
       { q: "3. What is he doing right now?", opts: ["Typing notes on his laptop and drinking herbal tea", "Sleeping at home"], ans: 0 },
-      { q: "4. What is happening outside?", opts: ["People are walking dogs along the path", "It is snowing"], ans: 0 }
+      { q: "4. What is happening outside?", opts: ["It is snowing", "People are walking dogs along the path"], ans: 1 }
     ];
 
     function renderReadingQuiz() {
       document.getElementById('readingQuizBox').innerHTML = READING_QS.map((item, qi) => `
-        <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
-          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-[#041224]/75 border border-sky-300/25 backdrop-blur-md space-y-2">
+          <p class="text-xs sm:text-sm font-extrabold text-white">${item.q}</p>
           <div class="grid grid-cols-1 gap-1.5">
             ${item.opts.map((op, oi) => `
-              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/20 hover:border-sky-400 text-xs font-semibold transition">${op}</button>
+              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-200/30 text-white text-xs sm:text-sm font-semibold transition">${op}</button>
             `).join('')}
           </div>
           <div id="rqFb${qi}" class="hidden text-xs font-extrabold"></div>
@@ -1066,10 +1100,10 @@
       const fb = document.getElementById(`rqFb${qi}`);
       fb.classList.remove('hidden');
       if (oi === READING_QS[qi].ans) {
-        fb.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
+        fb.className = 'text-xs font-extrabold text-emerald-300';
         fb.textContent = '✓ Correct!';
       } else {
-        fb.className = 'text-xs font-extrabold text-rose-600 dark:text-rose-400';
+        fb.className = 'text-xs font-extrabold text-rose-300';
         fb.textContent = '✗ Check the reading again.';
       }
     };
@@ -1078,68 +1112,27 @@
 
     // ==================== 05: VOCABULARY (EXAMPLE + QUESTION ON EVERY CARD) ====================
     const PV_ITEMS = [
-      {
-        word: "usually / every day",
-        tag: "Present Simple Cue",
-        def: "Shows a repeated habit or regular routine.",
-        ex: "I usually walk to work on weekdays.",
-        q: "What is one thing you usually do every morning?",
-        photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-      },
-      {
-        word: "right now / at the moment",
-        tag: "Present Continuous Cue",
-        def: "Shows an action happening at this exact moment.",
-        ex: "She is reading her notes at the moment.",
-        q: "What are you doing right now?",
-        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-      },
-      {
-        word: "this week / these days",
-        tag: "Temporary Period",
-        def: "Shows a short-term situation or change around now.",
-        ex: "This week I'm trying a new morning routine.",
-        q: "Are you doing anything different this week?",
-        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-      },
-      {
-        word: "Look! / Listen!",
-        tag: "Live Alert",
-        def: "Signals something happening right in front of you or in your ears.",
-        ex: "Look! The bus is arriving at the corner.",
-        q: "Can you say a sentence starting with 'Look!' or 'Listen!'?",
-        photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-      },
-      {
-        word: "know / like / want",
-        tag: "Stative Verbs",
-        def: "Describes a state, feeling, or thought (usually Present Simple).",
-        ex: "I know the answer and want a cup of tea.",
-        q: "What is something you like or know well?",
-        photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-      },
-      {
-        word: "instead of",
-        tag: "Contrast Connector",
-        def: "Shows a replacement for what normally happens.",
-        ex: "Today he is drinking tea instead of coffee.",
-        q: "What did you choose instead of something else recently?",
-        photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-      }
+      { word: "usually / every day", tag: "Present Simple Cue", def: "Shows a repeated habit or regular routine.", ex: "I usually walk to work on weekdays.", q: "What is one thing you usually do every morning?", photo: PHOTOS.v1 },
+      { word: "right now / at the moment", tag: "Present Continuous Cue", def: "Shows an action happening at this exact moment.", ex: "She is reading her notes at the moment.", q: "What are you doing right now?", photo: PHOTOS.v2 },
+      { word: "this week / these days", tag: "Temporary Period", def: "Shows a short-term situation or change around now.", ex: "This week I'm trying a new morning routine.", q: "Are you doing anything different this week?", photo: PHOTOS.v3 },
+      { word: "Look! / Listen!", tag: "Live Alert", def: "Signals something happening right in front of you or in your ears.", ex: "Look! The bus is arriving at the corner.", q: "Can you say a sentence starting with 'Look!' or 'Listen!'?", photo: PHOTOS.v4 },
+      { word: "know / like / want", tag: "Stative Verbs", def: "Describes a state, feeling, or thought (usually Present Simple).", ex: "I know the answer and want a cup of tea.", q: "What is something you like or know well?", photo: PHOTOS.v5 },
+      { word: "instead of", tag: "Contrast Connector", def: "Shows a replacement for what normally happens.", ex: "Today he is drinking tea instead of coffee.", q: "What did you choose instead of something else recently?", photo: PHOTOS.v6 }
     ];
     let pvIdx = 0;
 
     window.setPvMode = (mode) => {
       document.getElementById('pvSingleBox').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('pvBottomBar').classList.toggle('hidden', mode !== 'single');
       const g = document.getElementById('pvGridBox');
       g.classList.toggle('hidden', mode !== 'grid');
       g.classList.toggle('grid', mode === 'grid');
       document.getElementById('btnPvSingle').className = mode === 'single'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition';
       document.getElementById('btnPvGrid').className = mode === 'grid'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition';
       renderPvCards();
     };
 
@@ -1148,57 +1141,51 @@
       const w = PV_ITEMS[pvIdx];
       const safeEx = w.ex.replace(/'/g, "\\'");
 
+      mountPhoto(document.getElementById('pvBgBackdrop'), w.photo, w.word, w.word.toUpperCase());
+
       document.getElementById('pvSingleBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 shadow-xl">
-          <div id="pvPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD ${pvIdx + 1} / ${PV_ITEMS.length}</span>
-                  <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${w.tag}</span>
-                </div>
-                <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
-                  <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
-                </button>
-              </div>
+        <div class="space-y-4 sm:space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[11px] sm:text-xs font-extrabold tracking-wider">CARD ${pvIdx + 1} / ${PV_ITEMS.length}</span>
+            <span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-100 text-[11px] sm:text-xs font-bold">${w.tag}</span>
+            <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold shadow-md transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Listen
+            </button>
+          </div>
 
-              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${w.word}</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300">${w.def}</p>
+          <h3 class="text-2xl sm:text-4xl lg:text-6xl font-extrabold text-white tracking-tight">${w.word}</h3>
+          <p class="text-sm sm:text-xl text-sky-100/90 leading-relaxed max-w-2xl">${w.def}</p>
 
-              <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-sky-500/20 space-y-2">
-                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-sky-200">Example: “${w.ex}”</p>
-                <p class="text-xs sm:text-sm font-extrabold text-sky-700 dark:text-sky-300 pt-1 border-t border-sky-500/15">Question: ${w.q}</p>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-              <button type="button" onclick="pvIdx--; renderPvCards();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-              <div class="flex flex-wrap gap-1">
-                ${PV_ITEMS.map((_, i) => `<button type="button" onclick="pvIdx=${i}; renderPvCards();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === pvIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
-              </div>
-              <button type="button" onclick="pvIdx++; renderPvCards();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
-            </div>
+          <div class="border-l-4 border-cyan-300 bg-[#041224]/75 backdrop-blur-md rounded-r-2xl pl-4 pr-5 py-3.5 sm:py-4 max-w-2xl space-y-1.5">
+            <p class="text-xs sm:text-base italic font-semibold text-white">Example: “${w.ex}”</p>
+            <p class="text-xs sm:text-sm font-extrabold text-cyan-200 pt-1.5 border-t border-sky-300/20">Question: ${w.q}</p>
           </div>
         </div>
       `;
-      mountPhoto(document.getElementById('pvPhotoBox'), w.photo, w.word, w.word.toUpperCase());
 
-      document.getElementById('pvGridBox').innerHTML = PV_ITEMS.map(item => `
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-sky-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+      document.getElementById('pvDots').innerHTML = PV_ITEMS.map((_, i) => `
+        <button type="button" onclick="pvIdx=${i}; renderPvCards();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === pvIdx
+            ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] shadow-sm'
+            : 'bg-white/15 hover:bg-white/25 border border-white/25 text-white'
+        }">${i + 1}</button>
+      `).join('');
+
+      document.getElementById('pvGridBox').innerHTML = PV_ITEMS.map((item, i) => `
+        <div class="rounded-2xl bg-[#081C33]/85 border border-sky-300/25 backdrop-blur-md overflow-hidden flex flex-col justify-between">
           <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
-          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
-                <button type="button" onclick="speakText('${item.ex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#081526] text-sky-600 dark:text-sky-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+          <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-400 text-[#041122] text-[10px] font-extrabold">V${i + 1} · ${item.tag}</span>
+                <button type="button" onclick="speakText('${item.ex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
               </div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300">${item.tag}</span>
-              <p class="text-xs text-slate-600 dark:text-slate-300">${item.def}</p>
+              <h4 class="text-base font-extrabold text-white">${item.word}</h4>
+              <p class="text-xs text-slate-200">${item.def}</p>
             </div>
-            <div class="border-t border-slate-100 dark:border-sky-400/15 pt-2 space-y-1">
-              <p class="text-xs italic text-[#002B5C] dark:text-sky-200">“${item.ex}”</p>
-              <p class="text-xs font-bold text-sky-700 dark:text-sky-300">Q: ${item.q}</p>
+            <div class="border-t border-white/15 pt-2 space-y-1">
+              <p class="text-xs italic text-sky-200">“${item.ex}”</p>
+              <p class="text-xs font-bold text-cyan-200">Q: ${item.q}</p>
             </div>
           </div>
         </div>
@@ -1208,18 +1195,18 @@
 
     // ==================== 06: SPELLING & RULES CHALLENGE (12 VARIED ROUNDS) ====================
     const PS_ROUNDS = [
-      { type: "Silent -e + -ing", prompt: "How do you spell 'make' + -ing?", opts: ["makeing", "making"], ans: 1, why: "Drop silent '-e' before adding -ing → making.", photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "DROP -E" },
-      { type: "Double Consonant", prompt: "How do you spell 'sit' + -ing?", opts: ["sitting", "siting"], ans: 0, why: "Short vowel + single consonant ('t') → double 't' + -ing: sitting.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "DOUBLE CONSONANT" },
-      { type: "Third-Person -ies", prompt: "How do you spell 'study' for 'he / she' in Present Simple?", opts: ["studys", "studies"], ans: 1, why: "Consonant ('d') + 'y' becomes '-ies' → studies.", photo: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "-Y TO -IES" },
-      { type: "Stative Rule", prompt: "Which sentence follows the stative verb rule?", opts: ["I know the answer.", "I am knowing the answer."], ans: 0, why: "'Know' is a stative verb and stays in Present Simple ('I know').", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "STATIVE VERB" },
-      { type: "Third-Person -es", prompt: "How do you spell 'watch' with 'she' in Present Simple?", opts: ["watchs", "watches"], ans: 1, why: "Verbs ending in '-ch' take '-es' → watches.", photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "ENDING IN -CH" },
-      { type: "Never Drop 'Be'", prompt: "Which Present Continuous sentence is spelled and formed right?", opts: ["She is writing a note.", "She writing a note."], ans: 0, why: "Present Continuous always needs am / is / are + verb-ing.", photo: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "INCLUDE BE" },
-      { type: "Silent -e + -ing", prompt: "How do you spell 'write' + -ing?", opts: ["writeing", "writing"], ans: 1, why: "Drop final '-e' before adding -ing → writing.", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "DROP -E" },
-      { type: "After Doesn't", prompt: "Which negative sentence is correct?", opts: ["He doesn't work on Sundays.", "He doesn't works on Sundays."], ans: 0, why: "After 'doesn't', use the base verb without '-s' ('work').", photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "DOESN'T + BASE" },
-      { type: "Double Consonant", prompt: "How do you spell 'run' + -ing?", opts: ["runing", "running"], ans: 1, why: "Short vowel + single consonant ('n') → double 'n' + -ing: running.", photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "DOUBLE CONSONANT" },
-      { type: "Vowel + y", prompt: "How do you spell 'play' with 'he' in Present Simple?", opts: ["plays", "plaies"], ans: 0, why: "Vowel ('a') + 'y' keeps 'y' and adds '-s' → plays.", photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "VOWEL + -Y" },
-      { type: "Two Vowels Rule", prompt: "How do you spell 'read' + -ing?", opts: ["readding", "reading"], ans: 1, why: "'Read' has two vowels ('ea'), so do not double the 'd' → reading.", photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "TWO VOWELS" },
-      { type: "Irregular Have", prompt: "Which third-person form of 'have' is correct?", opts: ["has", "haves"], ans: 0, why: "The third-person singular form of 'have' is irregular: 'has'.", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=900&amp;q=80", tag: "IRREGULAR HAVE" }
+      { type: "Silent -e + -ing", prompt: "How do you spell 'make' + -ing?", opts: ["makeing", "making"], ans: 1, why: "Drop silent '-e' before adding -ing → making.", photo: PHOTOS.s1, tag: "DROP -E" },
+      { type: "Double Consonant", prompt: "How do you spell 'sit' + -ing?", opts: ["sitting", "siting"], ans: 0, why: "Short vowel + single consonant ('t') → double 't' + -ing: sitting.", photo: PHOTOS.s2, tag: "DOUBLE CONSONANT" },
+      { type: "Third-Person -ies", prompt: "How do you spell 'study' for 'he / she' in Present Simple?", opts: ["studys", "studies"], ans: 1, why: "Consonant ('d') + 'y' becomes '-ies' → studies.", photo: PHOTOS.s3, tag: "-Y TO -IES" },
+      { type: "Stative Rule", prompt: "Which sentence follows the stative verb rule?", opts: ["I know the answer.", "I am knowing the answer."], ans: 0, why: "'Know' is a stative verb and stays in Present Simple ('I know').", photo: PHOTOS.s4, tag: "STATIVE VERB" },
+      { type: "Third-Person -es", prompt: "How do you spell 'watch' with 'she' in Present Simple?", opts: ["watchs", "watches"], ans: 1, why: "Verbs ending in '-ch' take '-es' → watches.", photo: PHOTOS.s5, tag: "ENDING IN -CH" },
+      { type: "Never Drop 'Be'", prompt: "Which Present Continuous sentence is spelled and formed right?", opts: ["She is writing a note.", "She writing a note."], ans: 0, why: "Present Continuous always needs am / is / are + verb-ing.", photo: PHOTOS.s6, tag: "INCLUDE BE" },
+      { type: "Silent -e + -ing", prompt: "How do you spell 'write' + -ing?", opts: ["writeing", "writing"], ans: 1, why: "Drop final '-e' before adding -ing → writing.", photo: PHOTOS.s7, tag: "DROP -E" },
+      { type: "After Doesn't", prompt: "Which negative sentence is correct?", opts: ["He doesn't work on Sundays.", "He doesn't works on Sundays."], ans: 0, why: "After 'doesn't', use the base verb without '-s' ('work').", photo: PHOTOS.s8, tag: "DOESN'T + BASE" },
+      { type: "Double Consonant", prompt: "How do you spell 'run' + -ing?", opts: ["runing", "running"], ans: 1, why: "Short vowel + single consonant ('n') → double 'n' + -ing: running.", photo: PHOTOS.s9, tag: "DOUBLE CONSONANT" },
+      { type: "Vowel + y", prompt: "How do you spell 'play' with 'he' in Present Simple?", opts: ["plays", "plaies"], ans: 0, why: "Vowel ('a') + 'y' keeps 'y' and adds '-s' → plays.", photo: PHOTOS.s10, tag: "VOWEL + -Y" },
+      { type: "Two Vowels Rule", prompt: "How do you spell 'read' + -ing?", opts: ["readding", "reading"], ans: 1, why: "'Read' has two vowels ('ea'), so do not double the 'd' → reading.", photo: PHOTOS.s11, tag: "TWO VOWELS" },
+      { type: "Irregular Have", prompt: "Which third-person form of 'have' is correct?", opts: ["has", "haves"], ans: 0, why: "The third-person singular form of 'have' is irregular: 'has'.", photo: PHOTOS.s12, tag: "IRREGULAR HAVE" }
     ];
     let psRoundIdx = 0;
     let psScore = 0;
@@ -1236,7 +1223,7 @@
       document.getElementById('psScoreBadge').textContent = `SCORE: ${psScore} / ${PS_ROUNDS.length}`;
       mountPhoto(document.getElementById('psGamePhotoBox'), r.photo, r.tag, r.tag);
       document.getElementById('psOptions').innerHTML = r.opts.map((op, i) => `
-        <button type="button" onclick="pickPsOpt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-sky-500/20 hover:border-sky-400 text-sm font-extrabold transition">${op}</button>
+        <button type="button" onclick="pickPsOpt(${i})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-200/35 text-white text-xs sm:text-base font-extrabold transition">${op}</button>
       `).join('');
     }
 
@@ -1248,10 +1235,10 @@
       fb.classList.remove('hidden');
       if (picked === r.ans) {
         psScore++;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100';
         fb.textContent = `✓ Spot on! (+1 pt) — ${r.why}`;
       } else {
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100';
         fb.textContent = `✗ Check the rule — ${r.why}`;
       }
       document.getElementById('psScoreBadge').textContent = `SCORE: ${psScore} / ${PS_ROUNDS.length}`;
@@ -1266,78 +1253,14 @@
 
     // ==================== 07: PRESENT SIMPLE VS. PRESENT CONTINUOUS GAMIFIED ARCADE ====================
     const S7_ROUNDS = [
-      {
-        focus: "Habit vs. Right Now",
-        prompt: "“She usually walks to the gym, but today she ________ by bike.”",
-        opts: ["A) is cycling", "B) cycles"],
-        ans: 0,
-        why: "'Today' contrasts with 'usually walks', so use Present Continuous ('is cycling').",
-        photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        tag: "TODAY CONTRAST"
-      },
-      {
-        focus: "Live Alert",
-        prompt: "“Look! The train ________ at the station right now.”",
-        opts: ["A) arrives", "B) is arriving"],
-        ans: 1,
-        why: "'Look!' and 'right now' show an action in progress → is arriving.",
-        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        tag: "RIGHT NOW"
-      },
-      {
-        focus: "Stative Verb",
-        prompt: "“I ________ what you mean—that makes sense.”",
-        opts: ["A) understand", "B) am understanding"],
-        ans: 0,
-        why: "'Understand' is a stative verb and stays in Present Simple ('I understand').",
-        photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        tag: "STATIVE"
-      },
-      {
-        focus: "Temporary Period",
-        prompt: "“This week we ________ at home because the office is closed.”",
-        opts: ["A) are working", "B) work every day"],
-        ans: 0,
-        why: "'This week' signals a temporary situation around now → are working.",
-        photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        tag: "THIS WEEK"
-      },
-      {
-        focus: "Regular Routine",
-        prompt: "“Daniel ________ dinner at eight o'clock on most weekdays.”",
-        opts: ["A) is having", "B) usually has"],
-        ans: 1,
-        why: "'On most weekdays' shows a regular habit → usually has.",
-        photo: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        tag: "ROUTINE"
-      },
-      {
-        focus: "Question Contrast",
-        prompt: "Which question asks about an action happening right now?",
-        opts: ["A) What are you doing right now?", "B) What do you do right now?"],
-        ans: 0,
-        why: "For actions in progress at this moment, use 'What are you doing right now?'.",
-        photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        tag: "QUESTION"
-      },
-      {
-        focus: "Preference / State",
-        prompt: "“She ________ herbal tea, so right now she's having a cup.”",
-        opts: ["A) likes", "B) is liking"],
-        ans: 0,
-        why: "'Like' expresses a general preference (stative) → likes.",
-        photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        tag: "PREFERENCE"
-      },
-      {
-        focus: "Habit vs. Current Action",
-        prompt: "“Every Saturday they hike in the hills, and today they ________ near the river.”",
-        opts: ["A) hike every day", "B) are walking"],
-        ans: 1,
-        why: "'Today' shows what they are doing now → are walking.",
-        photo: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
-        tag: "CONTRAST"
-      }
+      { focus: "Habit vs. Right Now", prompt: "“She usually walks to the gym, but today she ________ by bike.”", opts: ["A) is cycling", "B) cycles"], ans: 0, why: "'Today' contrasts with 'usually walks', so use Present Continuous ('is cycling').", photo: PHOTOS.a1, tag: "TODAY CONTRAST" },
+      { focus: "Live Alert", prompt: "“Look! The train ________ at the station right now.”", opts: ["A) arrives", "B) is arriving"], ans: 1, why: "'Look!' and 'right now' show an action in progress → is arriving.", photo: PHOTOS.a2, tag: "RIGHT NOW" },
+      { focus: "Stative Verb", prompt: "“I ________ what you mean—that makes sense.”", opts: ["A) understand", "B) am understanding"], ans: 0, why: "'Understand' is a stative verb and stays in Present Simple ('I understand').", photo: PHOTOS.a3, tag: "STATIVE" },
+      { focus: "Temporary Period", prompt: "“This week we ________ at home because the office is closed.”", opts: ["A) work every day", "B) are working"], ans: 1, why: "'This week' signals a temporary situation around now → are working.", photo: PHOTOS.a4, tag: "THIS WEEK" },
+      { focus: "Regular Routine", prompt: "“Daniel ________ dinner at eight o'clock on most weekdays.”", opts: ["A) usually has", "B) is having"], ans: 0, why: "'On most weekdays' shows a regular habit → usually has.", photo: PHOTOS.a5, tag: "ROUTINE" },
+      { focus: "Question Contrast", prompt: "Which question asks about an action happening right now?", opts: ["A) What do you do right now?", "B) What are you doing right now?"], ans: 1, why: "For actions in progress at this moment, use 'What are you doing right now?'.", photo: PHOTOS.a6, tag: "QUESTION" },
+      { focus: "Preference / State", prompt: "“She ________ herbal tea, so right now she's having a cup.”", opts: ["A) likes", "B) is liking"], ans: 0, why: "'Like' expresses a general preference (stative) → likes.", photo: PHOTOS.a7, tag: "PREFERENCE" },
+      { focus: "Habit vs. Current Action", prompt: "“Every Saturday they hike in the hills, and today they ________ near the river.”", opts: ["A) hike every day", "B) are walking"], ans: 1, why: "'Today' shows what they are doing now → are walking.", photo: PHOTOS.a8, tag: "CONTRAST" }
     ];
 
     let s7Idx = 0;
@@ -1355,7 +1278,7 @@
       document.getElementById('s7Feedback').classList.add('hidden');
       mountPhoto(document.getElementById('s7PhotoBox'), r.photo, r.tag, r.tag);
       document.getElementById('s7Options').innerHTML = r.opts.map((op, i) => `
-        <button type="button" onclick="pickS7Opt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] hover:border-sky-400 border-[1.5px] border-sky-500/20 text-xs sm:text-sm font-extrabold transition">${op}</button>
+        <button type="button" onclick="pickS7Opt(${i})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-sky-200/35 text-white text-xs sm:text-base font-extrabold backdrop-blur-md transition">${op}</button>
       `).join('');
       lucide.createIcons();
     }
@@ -1369,11 +1292,11 @@
       if (picked === r.ans) {
         s7Score++;
         s7Streak++;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100 max-w-2xl';
         fb.textContent = `✓ Spot on! (+1 pt) — ${r.why}`;
       } else {
         s7Streak = 0;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100 max-w-2xl';
         fb.textContent = `✗ Not quite — ${r.why}`;
       }
       document.getElementById('s7ScoreBadge').textContent = `SCORE: ${s7Score} / ${S7_ROUNDS.length}`;
@@ -1392,26 +1315,17 @@
 
     // ==================== 08: CONTRAST WRITING STUDIO + INSTANT AI CHECK ====================
     const PSPC_PROMPTS = [
-      {
-        title: "Normal Habit vs. What You're Doing Right Now",
-        guide: "Write 3–5 sentences contrasting a regular habit (Present Simple) with what you are doing right now (Present Continuous)."
-      },
-      {
-        title: "Usual Routine vs. Temporary Change This Week",
-        guide: "Describe your usual routine and one temporary activity or change happening 'this week' or 'these days'."
-      },
-      {
-        title: "Stative Opinions & Current Actions",
-        guide: "Write 3–5 sentences using a stative verb (like, know, want) and a Present Continuous action."
-      }
+      { title: "Normal Habit vs. What You're Doing Right Now", guide: "Write 3–5 sentences contrasting a regular habit (Present Simple) with what you are doing right now (Present Continuous)." },
+      { title: "Usual Routine vs. Temporary Change This Week", guide: "Describe your usual routine and one temporary activity or change happening 'this week' or 'these days'." },
+      { title: "Stative Opinions & Current Actions", guide: "Write 3–5 sentences using a stative verb (like, know, want) and a Present Continuous action." }
     ];
 
     function renderPspcPromptCard() {
       const idx = Number(document.getElementById('pspcPromptSelect').value || 0);
       const p = PSPC_PROMPTS[idx];
       document.getElementById('pspcPromptCard').innerHTML = `
-        <div class="text-xs font-extrabold uppercase text-sky-600 dark:text-sky-400">${p.title}</div>
-        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${p.guide}</p>
+        <div class="text-xs font-extrabold uppercase text-sky-300">${p.title}</div>
+        <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">${p.guide}</p>
       `;
     }
 
@@ -1446,8 +1360,7 @@
 
       const btn = document.getElementById('btnCheckPspcAi');
       const lbl = document.getElementById('checkPspcLabel');
-      btn.disabled = true;
-      lbl.textContent = 'Checking...';
+      btn.disabled = true; lbl.textContent = 'Checking...';
 
       const idx = Number(document.getElementById('pspcPromptSelect').value || 0);
       const p = PSPC_PROMPTS[idx];
@@ -1475,13 +1388,9 @@
               feedback: data.feedback,
               improved: data.improved || ''
             }));
-            btn.disabled = false;
-            lbl.textContent = 'Check Writing';
-            return;
+            btn.disabled = false; lbl.textContent = 'Check Writing'; return;
           }
-        } catch (e) {
-          // Fall through to local summary
-        }
+        } catch (e) {}
       }
 
       showPspcCard(buildStructuredFeedbackCard({
@@ -1489,41 +1398,24 @@
         level: 'A1–A2 · Local',
         feedback: `You wrote ${w} words for "${p.title}". Check that habits use Present Simple and actions in progress use am/is/are + -ing.`
       }));
-      btn.disabled = false;
-      lbl.textContent = 'Check Writing';
+      btn.disabled = false; lbl.textContent = 'Check Writing';
     };
 
     window.copyPspcText = async () => {
       if (!pspcTa.value.trim()) {
-        return showPspcCard(buildStructuredFeedbackCard({
-          title: 'Tense Contrast Check',
-          level: 'A1–A2',
-          feedback: 'Write something first before copying.'
-        }));
+        return showPspcCard(buildStructuredFeedbackCard({ title: 'Tense Contrast Check', level: 'A1–A2', feedback: 'Write something first before copying.' }));
       }
       try {
         await navigator.clipboard.writeText(pspcTa.value.trim());
-        showPspcCard(buildStructuredFeedbackCard({
-          title: 'Tense Contrast Check',
-          level: 'A1–A2',
-          feedback: 'Text copied to clipboard.'
-        }));
+        showPspcCard(buildStructuredFeedbackCard({ title: 'Tense Contrast Check', level: 'A1–A2', feedback: 'Text copied to clipboard.' }));
       } catch (e) {
-        showPspcCard(buildStructuredFeedbackCard({
-          title: 'Tense Contrast Check',
-          level: 'A1–A2',
-          feedback: 'Could not copy automatically.'
-        }));
+        showPspcCard(buildStructuredFeedbackCard({ title: 'Tense Contrast Check', level: 'A1–A2', feedback: 'Could not copy automatically.' }));
       }
     };
 
     window.downloadPspcTxt = () => {
       if (!pspcTa.value.trim()) {
-        return showPspcCard(buildStructuredFeedbackCard({
-          title: 'Tense Contrast Check',
-          level: 'A1–A2',
-          feedback: 'Write something first before downloading.'
-        }));
+        return showPspcCard(buildStructuredFeedbackCard({ title: 'Tense Contrast Check', level: 'A1–A2', feedback: 'Write something first before downloading.' }));
       }
       const student = (pcNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
       const idx = Number(document.getElementById('pspcPromptSelect').value || 0);
@@ -1541,6 +1433,7 @@
     goStage(0);
     renderPcCards();
     renderPcVisual();
+    renderS3Drill();
     renderReadingQuiz();
     renderPvCards();
     renderPsRound();

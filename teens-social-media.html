@@ -11,7 +11,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
@@ -27,53 +26,42 @@
     .stage-anim { animation: stageIn 0.24s ease-out forwards; }
   </style>
 </head>
-<body class="bg-[#F2FBF7] text-slate-900 dark:bg-[#06141B] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-[#E6EEF6] text-slate-900 min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Sticky Top Bar (Teens Emerald/Teal Accent) -->
-  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-emerald-400/35 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Fila 1 izquierda: Logo + Píldora del tema -->
-      <div class="flex items-center gap-2.5 min-w-0 order-1">
-        <a href="index.html" class="flex items-center shrink-0" title="PROVO">
+  <!-- Smart Auto-Hide Top Bar (Teens Emerald/Teal Accent) -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-emerald-400/35 shadow-md transition-transform duration-300">
+    <div class="w-[95%] max-w-[1520px] mx-auto py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Row 1 Left: Logo + Stage Title -->
+      <div class="flex items-center gap-3 min-w-0 order-1">
+        <a href="index.html" class="flex items-center shrink-0" title="Back to PROVO Lab Portal">
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
             class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
-            onerror="this.style.display='none'; document.getElementById('provoFallback').classList.remove('hidden');"
+            onerror="this.style.display='none'; document.getElementById('provoFallbackSvg').classList.remove('hidden');"
           />
-          <span id="provoFallback" class="hidden font-extrabold tracking-widest text-lg text-white">PROVO</span>
+          <svg id="provoFallbackSvg" class="hidden h-7 sm:h-8 w-auto" viewBox="0 0 185 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PROVO Lab">
+            <text x="2" y="29" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">provo</text>
+            <rect x="86" y="7" width="54" height="27" rx="13.5" fill="#34D399" fill-opacity="0.32" stroke="#34D399" stroke-width="1.8"/>
+            <text x="113" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" text-anchor="middle">lab</text>
+          </svg>
         </a>
-        <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/45 text-emerald-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap truncate max-w-[145px] sm:max-w-none leading-none">
-          TEENS
-        </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-emerald-200">
           01 · FEED CHECK-IN
         </span>
       </div>
 
-      <!-- Fila 2 en móvil / Centro en escritorio: Números de los stages -->
+      <!-- Row 2 Mobile / Center Desktop: Stage Pills -->
       <div
         id="stagePills"
-        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1 sm:gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
       ></div>
 
-      <!-- Fila 1 derecha: Botones -->
+      <!-- Row 1 Right: Teens Pill -->
       <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
-        <button
-          id="themeBtn"
-          type="button"
-          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
-          title="Toggle Theme"
-        >
-          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
-        </button>
-        <a
-          href="index.html"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
-        >
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">PORTAL</span>
-        </a>
+        <span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[10px] sm:text-[11px] font-extrabold tracking-wider">
+          TEENS
+        </span>
       </div>
     </div>
     <div class="w-full h-1.5 bg-black/25">
@@ -81,55 +69,58 @@
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-1 flex flex-col justify-center">
+  <!-- Main Content: Full-Screen Immersive Stage Shell -->
+  <main class="w-[95%] max-w-[1520px] mx-auto py-3.5 sm:py-6 flex-1 flex flex-col">
 
     <!-- ==================== 01: COVER & FEED CHECK-IN ==================== -->
-    <section data-stage="0" class="stage stage-anim">
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 dark:border-emerald-400/25 shadow-xl">
-        <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1050&q=80"
-            alt="Friends hanging out, taking photos and sharing stories on phones"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#06141B]/90 via-[#06141B]/25 to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span class="text-xs font-bold tracking-widest text-emerald-300 uppercase">PROVO · Teens Conversation Class</span>
-            <p class="text-sm font-semibold text-slate-200">For You Pages, Lurkers vs. Posters, Group Chats &amp; Digital Boundaries</p>
-          </div>
-        </div>
+    <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85"
+        alt="Friends hanging out, taking photos and sharing stories on phones"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#041118]/92 via-[#072633]/75 to-[#065F46]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#041118]/90 via-transparent to-[#041118]/50"></div>
 
-        <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
-          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-700 dark:text-emerald-300 text-xs font-bold tracking-wider">
-            <i data-lucide="smartphone" class="w-4 h-4"></i>
-            <span>PROVO STAGE LAB · CONVERSATION CLASS</span>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 01 · Feed Check-In
           </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug">PROVO · Teens Conversation Class</h2>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">
+          FEED CULTURE &amp; BOUNDARIES
+        </span>
+      </div>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
-            Social Media &amp; <span class="text-emerald-600 dark:text-emerald-400">Your Feed</span>
+      <div class="relative z-10 w-full px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center flex-1">
+        <div class="lg:col-span-8 space-y-4 sm:space-y-6">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
+            Social Media &amp; <span class="text-emerald-300">Your Feed</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-sm sm:text-base lg:text-xl text-slate-100 leading-relaxed max-w-3xl">
             Real talk about algorithms, close friends stories, group chats, lurking vs. posting, and keeping your peace online. Includes conversation cards with instant AI speaking check, illustrated feed vocabulary, a short reading, card-by-card practice, This or That, Hot Takes with writing check, and a Feed Streak Arena.
           </p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
-            <button type="button" onclick="goStage(1)" class="p-3 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border-[1.5px] border-emerald-500/20 hover:border-emerald-400 text-left transition">
-              <div class="font-extrabold text-emerald-600 dark:text-emerald-400">02 · SPEAKING</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Real Talk + AI</div>
+            <button type="button" onclick="goStage(1)" class="p-3 rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-emerald-200/25 text-left transition">
+              <div class="font-extrabold text-emerald-300 text-[11px]">02 · SPEAKING</div>
+              <div class="font-bold text-white mt-0.5">Real Talk + AI</div>
             </button>
-            <button type="button" onclick="goStage(2)" class="p-3 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border-[1.5px] border-emerald-500/20 hover:border-emerald-400 text-left transition">
-              <div class="font-extrabold text-emerald-600 dark:text-emerald-400">03 · VOCAB</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Illustrated Cards</div>
+            <button type="button" onclick="goStage(2)" class="p-3 rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-emerald-200/25 text-left transition">
+              <div class="font-extrabold text-emerald-300 text-[11px]">03 · VOCAB</div>
+              <div class="font-bold text-white mt-0.5">Illustrated Cards</div>
             </button>
-            <button type="button" onclick="goStage(5)" class="p-3 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border-[1.5px] border-emerald-500/20 hover:border-emerald-400 text-left transition">
-              <div class="font-extrabold text-emerald-600 dark:text-emerald-400">06 · GAME</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">This or That</div>
+            <button type="button" onclick="goStage(5)" class="p-3 rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-emerald-200/25 text-left transition">
+              <div class="font-extrabold text-emerald-300 text-[11px]">06 · GAME</div>
+              <div class="font-bold text-white mt-0.5">This or That</div>
             </button>
-            <button type="button" onclick="goStage(7)" class="p-3 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border-[1.5px] border-emerald-500/20 hover:border-emerald-400 text-left transition">
-              <div class="font-extrabold text-emerald-600 dark:text-emerald-400">08 · ARENA</div>
-              <div class="font-bold text-[#002B5C] dark:text-white mt-0.5">Streak &amp; XP</div>
+            <button type="button" onclick="goStage(7)" class="p-3 rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-emerald-200/25 text-left transition">
+              <div class="font-extrabold text-emerald-300 text-[11px]">08 · ARENA</div>
+              <div class="font-bold text-white mt-0.5">Streak &amp; XP</div>
             </button>
           </div>
 
@@ -137,144 +128,184 @@
             <button
               type="button"
               onclick="goStage(1)"
-              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-emerald-700 to-emerald-600 hover:opacity-95 text-white text-sm sm:text-base font-bold shadow-lg transition"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs sm:text-base font-extrabold shadow-lg transition"
             >
               <span>Start Conversation Class</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
+
+        <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-emerald-300/30 pt-4 sm:pt-6 lg:pt-0 lg:pl-8 space-y-2">
+          <div class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-300">Session Topics</div>
+          <p class="text-base sm:text-xl font-extrabold leading-snug text-white">
+            For You Pages, Lurkers vs. Posters, Group Chats &amp; Digital Boundaries
+          </p>
+          <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+            Speak out loud, test hot takes, and beat the Feed Streak Arena.
+          </p>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-emerald-300/20 flex items-center justify-between gap-3 bg-[#041118]/70 backdrop-blur-md text-[11px] sm:text-xs text-emerald-100">
+        <span class="hidden sm:inline">8 interactive stages · Voice &amp; writing AI check · Games &amp; debates</span>
+        <span class="sm:hidden">8 stages · Voice &amp; games</span>
+        <button type="button" onclick="goStage(1)" class="px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold transition shrink-0">
+          Next Stage →
+        </button>
       </div>
     </section>
 
     <!-- ==================== 02: TEEN CONVERSATION CARDS + INSTANT AI SPEAKING CHECK ==================== -->
-    <section data-stage="1" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-emerald-500/20 pb-3">
+    <section data-stage="1" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="teenQPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/92 via-[#072633]/75 to-[#065F46]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041118]/90 via-transparent to-[#041118]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase">Stage 02 · Speaking &amp; Instant AI Check</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Real Talk Cards</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 02 · Speaking &amp; Instant AI Check
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug">Real Talk Cards</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Answer out loud, check your speaking with AI, or save the audio locally.</p>
+        <p class="text-xs text-emerald-100/85">Answer out loud, check your speaking with AI, or save the audio locally.</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 rounded-2xl px-4 py-3 shadow-sm">
-            <div class="flex items-center gap-2">
-              <span id="teenQBadge" class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">Q1 / 12</span>
-              <span id="teenQTag" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold"></span>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <!-- Left: Question & Starters (7 cols) -->
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="teenQBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold tracking-wider shadow-sm">Q1 / 12</span>
+              <span id="teenQTag" class="px-2.5 py-0.5 rounded-full bg-emerald-400/25 border border-emerald-300/45 text-emerald-200 text-[10px] sm:text-[11px] font-bold"></span>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="stepTeenQ(-1)" class="p-2 rounded-xl border border-slate-200 dark:border-emerald-400/25 hover:bg-slate-100 dark:hover:bg-[#133342]"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-              <button type="button" onclick="stepTeenQ(1)" class="p-2 rounded-xl border border-slate-200 dark:border-emerald-400/25 hover:bg-slate-100 dark:hover:bg-[#133342]"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-              <button type="button" onclick="shuffleTeenQ()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#071922] text-xs font-bold">
-                <i data-lucide="shuffle" class="w-3.5 h-3.5 text-emerald-500"></i>
+              <button type="button" onclick="stepTeenQ(-1)" class="p-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <button type="button" onclick="stepTeenQ(1)" class="p-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              <button type="button" onclick="shuffleTeenQ()" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-xs font-bold text-white transition">
+                <i data-lucide="shuffle" class="w-3.5 h-3.5 text-emerald-300"></i>
                 <span>Random</span>
               </button>
             </div>
           </div>
 
-          <div class="bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 rounded-3xl overflow-hidden shadow-md">
-            <div id="teenQPhotoBox" class="h-52 sm:h-60 bg-[#091726] relative overflow-hidden"></div>
-            <div class="p-6 sm:p-8 space-y-4">
-              <h3 id="teenQText" class="text-xl sm:text-2xl font-extrabold leading-snug text-[#002B5C] dark:text-white"></h3>
-              <p id="teenQFollow" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
-              <div>
-                <button type="button" onclick="document.getElementById('teenStartersBox').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 hover:underline">
-                  <i data-lucide="sparkles" class="w-4 h-4"></i>
-                  <span>Conversation Starters</span>
-                </button>
-                <div id="teenStartersBox" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border border-emerald-500/20 text-xs space-y-1"></div>
-              </div>
-            </div>
-          </div>
+          <h3 id="teenQText" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight"></h3>
+          <p id="teenQFollow" class="text-sm sm:text-lg text-emerald-100 leading-relaxed"></p>
 
-          <div id="teenQPills" class="flex flex-wrap gap-1.5"></div>
+          <div>
+            <button type="button" onclick="document.getElementById('teenStartersBox').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/35 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-200 transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-300"></i>
+              <span>Conversation Starters</span>
+            </button>
+            <div id="teenStartersBox" class="hidden mt-2.5 border-l-4 border-emerald-300 bg-[#041118]/75 backdrop-blur-md rounded-r-2xl pl-4 pr-4 py-2.5 text-xs sm:text-sm text-white space-y-1"></div>
+          </div>
         </div>
 
-        <!-- Instant Speaking Check & Local Download Column -->
-        <div class="lg:col-span-5 bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 rounded-3xl overflow-hidden shadow-md">
-          <img
-            src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80"
-            alt="Microphone for speaking practice"
-            class="h-32 w-full object-cover"
+        <!-- Right: Compact Voice Check Panel (5 cols) -->
+        <div class="lg:col-span-5 p-4 sm:p-6 rounded-2xl bg-[#041118]/80 border border-emerald-300/25 backdrop-blur-md space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-300">Speaking Check · Instant AI</span>
+            <span id="teenRecTimer" class="font-mono text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 border border-emerald-300/30 text-emerald-200">00:00</span>
+          </div>
+
+          <p class="text-xs text-emerald-100/80">Record a quick answer in English, check it right away, or save the audio locally.</p>
+
+          <input
+            id="teenNameInput"
+            type="text"
+            placeholder="Your name (optional, for file name)"
+            class="w-full px-4 py-2 rounded-full bg-white/95 text-slate-900 placeholder:text-slate-500 border border-emerald-300/50 text-xs sm:text-sm font-medium outline-none focus:ring-2 focus:ring-emerald-400"
           />
-          <div class="p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Speaking Check · Instant AI</span>
-              <span id="teenRecTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Record a quick answer in English, check it right away, or save the audio locally.</p>
-            <input
-              id="teenNameInput"
-              type="text"
-              placeholder="Your name (optional, for file name)"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F2FBF7] dark:bg-[#071922] border border-slate-200 dark:border-emerald-400/25 text-sm outline-none focus:border-emerald-400"
-            />
-            <div class="flex items-center gap-2">
-              <button id="teenBtnRec" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
-                <i data-lucide="mic" class="w-4 h-4"></i>
-                <span>Record</span>
-              </button>
-              <button id="teenBtnStop" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
-                <i data-lucide="square" class="w-4 h-4"></i>
-                <span>Stop</span>
-              </button>
-              <button id="teenBtnClear" type="button" disabled class="p-2.5 rounded-xl border border-slate-200 dark:border-emerald-400/25 disabled:opacity-40" title="Discard">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </div>
-            <audio id="teenAudioPreview" controls class="w-full hidden rounded-xl"></audio>
-            <div class="flex gap-2">
-              <button id="teenBtnCheckAi" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-emerald-600 disabled:opacity-40 text-white text-xs font-bold transition">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                <span id="teenCheckLabel">Check Speaking</span>
-              </button>
-              <button id="teenBtnDl" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-emerald-400/25 disabled:opacity-40 text-xs font-semibold">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>Save</span>
-              </button>
-            </div>
-            <div id="teenUploadFb" class="hidden space-y-2.5"></div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button id="teenBtnRec" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold transition">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+              <span>Record</span>
+            </button>
+            <button id="teenBtnStop" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>
+              <span>Stop</span>
+            </button>
+            <button id="teenBtnClear" type="button" disabled class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/30 disabled:opacity-35 text-white text-xs font-bold transition" title="Discard">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Clear</span>
+            </button>
           </div>
+
+          <audio id="teenAudioPreview" controls class="w-full hidden h-9 rounded-lg"></audio>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="teenBtnCheckAi" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500/30 hover:bg-emerald-500/45 backdrop-blur-md border border-emerald-300/40 disabled:opacity-35 text-white text-xs font-extrabold transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="teenCheckLabel">Check Speaking</span>
+            </button>
+            <button id="teenBtnDl" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Save</span>
+            </button>
+          </div>
+
+          <div id="teenUploadFb" class="hidden space-y-2"></div>
         </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-emerald-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041118]/70 backdrop-blur-md">
+        <button type="button" onclick="stepTeenQ(-1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="teenQPills" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="stepTeenQ(1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold transition">Next →</button>
       </div>
     </section>
 
-    <!-- ==================== 03: CARD-BY-CARD TEEN FEED VOCABULARY WITH DISTINCT IMAGES ==================== -->
-    <section data-stage="2" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-emerald-500/20 pb-3">
+    <!-- ==================== 03: CARD-BY-CARD TEEN FEED VOCABULARY ==================== -->
+    <section data-stage="2" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="tvBgBackdrop" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/92 via-[#072633]/75 to-[#065F46]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041118]/90 via-transparent to-[#041118]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase">Stage 03 · How People Talk About Feeds</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Social Media Vocabulary</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 03 · How People Talk About Feeds
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug">Social Media Vocabulary</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Each expression has its own visual cue and audio example.</p>
+        <p class="text-xs text-emerald-100/85">Each expression has its own visual cue and audio example.</p>
       </div>
 
-      <div id="teenVocabCardBox" class="max-w-4xl mx-auto w-full"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="teenVocabCardBox" class="max-w-4xl"></div>
+      </div>
     </section>
 
     <!-- ==================== 04: SHORT TEEN READING — "THE HIGHLIGHT REEL" ==================== -->
-    <section data-stage="3" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-emerald-500/20 pb-3">
+    <section data-stage="3" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#041118] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=85"
+        alt="Young people talking and sharing moments"
+        class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/96 via-[#072633]/92 to-[#041118]/96"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase">Stage 04 · Short Reading &amp; Chat</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Everyone Looks Like They're Having More Fun</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 04 · Short Reading &amp; Chat
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug">Everyone Looks Like They're Having More Fun</h2>
         </div>
-        <button type="button" onclick="speakTeenArticle()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold self-start sm:self-auto">
+        <button type="button" onclick="speakTeenArticle()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold self-start sm:self-auto shadow-md transition">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
           <span>Listen to Text</span>
         </button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 rounded-3xl overflow-hidden shadow-md">
-          <img
-            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=950&q=80"
-            alt="Young people talking and sharing moments"
-            class="h-44 w-full object-cover"
-          />
-          <div class="p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+        <article class="lg:col-span-7 space-y-4">
+          <div class="space-y-4 text-sm sm:text-lg lg:text-xl text-white leading-relaxed border-l-4 border-emerald-300 pl-4 sm:pl-6">
             <p>
               Scroll for ten minutes at 11:30 p.m. and it can feel like everyone else is at a rooftop party, hitting PRs at the gym, or traveling somewhere sunny—while you are just lying on your bed eating cereal. Most teens know logically that feeds are curated, yet <strong>doomscrolling</strong> late at night still messes with your mood.
             </p>
@@ -282,174 +313,182 @@
               A lot of what gets posted is a <strong>highlight reel</strong>: the best angle, the best lighting, or a clip filmed on the one sunny afternoon out of a rainy week. <strong>Muting chats</strong>, taking a break from <strong>main-character energy</strong> when you just want to chill, or keeping a <strong>finsta / alt account</strong> for real friends are ways teens actually protect their space without deleting everything.
             </p>
           </div>
-        </div>
+        </article>
 
-        <div class="lg:col-span-5 bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 rounded-3xl overflow-hidden shadow-md">
-          <img
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
-            alt="Checking discussion questions on a screen"
-            class="h-32 w-full object-cover"
-          />
-          <div class="p-6 space-y-4">
-            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold uppercase">Quick Discussion Check</span>
-            <p id="readCheckQ" class="text-sm font-bold text-[#002B5C] dark:text-white"></p>
-            <div id="readCheckOpts" class="space-y-2 text-xs font-bold"></div>
-            <div id="readCheckFb" class="hidden p-3 rounded-xl text-xs font-bold"></div>
-            <button type="button" onclick="nextReadCheck()" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline">
-              Next Check Question →
-            </button>
-          </div>
+        <div class="lg:col-span-5 p-4 sm:p-6 rounded-2xl bg-[#041118]/80 border border-emerald-300/25 backdrop-blur-md space-y-4">
+          <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold uppercase inline-block">Quick Discussion Check</span>
+          <p id="readCheckQ" class="text-base sm:text-lg font-extrabold text-white leading-snug"></p>
+          <div id="readCheckOpts" class="space-y-2 text-xs sm:text-sm font-bold"></div>
+          <div id="readCheckFb" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-bold"></div>
+          <button type="button" onclick="nextReadCheck()" class="text-xs sm:text-sm font-extrabold text-emerald-300 hover:underline">
+            Next Check Question →
+          </button>
         </div>
       </div>
     </section>
 
-       <!-- ==================== 05: QUICK INTERACTIVE PRACTICE LAB (VISUAL + CARD-BY-CARD OR GRID) ==================== -->
-    <section data-stage="4" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-emerald-500/20 pb-3">
+    <!-- ==================== 05: QUICK INTERACTIVE PRACTICE LAB ==================== -->
+    <section data-stage="4" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-gradient-to-br from-[#072633] via-[#083542] to-[#064E3B] text-white border border-emerald-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-emerald-400/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-10 w-80 h-80 rounded-full bg-teal-300/20 blur-3xl"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-200/25">
         <div>
-          <span class="text-xs font-bold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase">Stage 05 · Quick Practice</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Pick the Natural Phrasing</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-200">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-200"></i>
+            Stage 05 · Quick Practice
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug">Pick the Natural Phrasing</h2>
         </div>
-        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 self-start sm:self-auto">
-          <button id="btnPracSingle" type="button" onclick="setTeenPracticeView('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition">1 by 1 Card</button>
-          <button id="btnPracGrid" type="button" onclick="setTeenPracticeView('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        <div class="inline-flex rounded-full p-1 bg-[#041118]/75 border border-emerald-300/30 backdrop-blur-md self-start sm:self-auto">
+          <button id="btnPracSingle" type="button" onclick="setTeenPracticeView('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition">1 by 1 Card</button>
+          <button id="btnPracGrid" type="button" onclick="setTeenPracticeView('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/15 backdrop-blur-md transition">All Cards</button>
         </div>
       </div>
 
-      <div id="teenPracticeSingleBox" class="max-w-4xl mx-auto w-full"></div>
-      <div id="teenPracticeGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="teenPracticeSingleBox" class="max-w-4xl w-full"></div>
+        <div id="teenPracticeGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
     </section>
 
     <!-- ==================== 06: GAMIFIED CHALLENGE — "THIS OR THAT: FEED EDITION" ==================== -->
-    <section data-stage="5" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-emerald-500/20 pb-3">
+    <section data-stage="5" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="totPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/92 via-[#072633]/75 to-[#065F46]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041118]/90 via-transparent to-[#041118]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase">Stage 06 · Interactive Speaking Game</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">This or That: Feed Edition!</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 06 · Interactive Speaking Game
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug">This or That: Feed Edition!</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="totRoundBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-emerald-300 text-xs font-extrabold">ROUND 1 / 8</span>
-          <button type="button" onclick="randomTotRound()" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+          <span id="totRoundBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">ROUND 1 / 8</span>
+          <button type="button" onclick="randomTotRound()" class="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-emerald-300"></i>
             <span>Shuffle</span>
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 max-w-4xl mx-auto w-full shadow-xl">
-        <div id="totPhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-
-        <div class="lg:col-span-8 p-6 sm:p-8 space-y-6">
-          <div class="space-y-1">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">TAP YOUR PICK &amp; DEFEND WHY IN 15 SECONDS!</span>
-            <h3 id="totTopicTitle" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white"></h3>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <button
-              id="totBtnA"
-              type="button"
-              onclick="pickTotChoice('A')"
-              class="p-5 sm:p-6 rounded-3xl border-2 border-emerald-500/25 bg-[#F2FBF7] dark:bg-[#071922] hover:border-emerald-400 text-left space-y-2 transition"
-            >
-              <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">THIS</span>
-              <div id="totOptionAText" class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white pt-1"></div>
-              <p id="totOptionASub" class="text-xs text-slate-500 dark:text-slate-400"></p>
-            </button>
-
-            <button
-              id="totBtnB"
-              type="button"
-              onclick="pickTotChoice('B')"
-              class="p-5 sm:p-6 rounded-3xl border-2 border-emerald-500/25 bg-[#F2FBF7] dark:bg-[#071922] hover:border-emerald-400 text-left space-y-2 transition"
-            >
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">THAT</span>
-              <div id="totOptionBText" class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white pt-1"></div>
-              <p id="totOptionBSub" class="text-xs text-slate-500 dark:text-slate-400"></p>
-            </button>
-          </div>
-
-          <div id="totFollowBox" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">FOLLOW-UP CHALLENGE</span>
-            <p id="totFollowQuestion" class="text-sm font-bold text-[#002B5C] dark:text-white"></p>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-emerald-400/15">
-            <button type="button" onclick="stepTot(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-400/25 text-xs font-bold">← Prev</button>
-            <div id="totDots" class="flex flex-wrap gap-1.5"></div>
-            <button type="button" onclick="stepTot(1)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#002B5C] to-emerald-600 text-white text-xs sm:text-sm font-bold">Next →</button>
-          </div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center space-y-5">
+        <div class="max-w-4xl space-y-1">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-300">TAP YOUR PICK &amp; DEFEND WHY IN 15 SECONDS!</span>
+          <h3 id="totTopicTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight"></h3>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl">
+          <button
+            id="totBtnA"
+            type="button"
+            onclick="pickTotChoice('A')"
+            class="p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/30 bg-white/12 hover:bg-white/20 backdrop-blur-md text-left space-y-2 transition"
+          >
+            <span class="px-2.5 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">THIS</span>
+            <div id="totOptionAText" class="text-lg sm:text-2xl font-extrabold text-white pt-1"></div>
+            <p id="totOptionASub" class="text-xs sm:text-sm text-emerald-100/85"></p>
+          </button>
+
+          <button
+            id="totBtnB"
+            type="button"
+            onclick="pickTotChoice('B')"
+            class="p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/30 bg-white/12 hover:bg-white/20 backdrop-blur-md text-left space-y-2 transition"
+          >
+            <span class="px-2.5 py-1 rounded-full bg-emerald-400 text-[#041118] text-[10px] sm:text-[11px] font-extrabold">THAT</span>
+            <div id="totOptionBText" class="text-lg sm:text-2xl font-extrabold text-white pt-1"></div>
+            <p id="totOptionBSub" class="text-xs sm:text-sm text-emerald-100/85"></p>
+          </button>
+        </div>
+
+        <div id="totFollowBox" class="hidden p-4 rounded-2xl bg-[#041118]/80 border border-emerald-300/30 backdrop-blur-md space-y-1 max-w-4xl">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">FOLLOW-UP CHALLENGE</span>
+          <p id="totFollowQuestion" class="text-sm sm:text-base font-bold text-white"></p>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-emerald-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041118]/70 backdrop-blur-md">
+        <button type="button" onclick="stepTot(-1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="totDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="stepTot(1)" class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold transition">Next →</button>
       </div>
     </section>
 
     <!-- ==================== 07: HOT TAKES & DEBATE BUILDER + INSTANT AI CHECK ==================== -->
-    <section data-stage="6" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-emerald-500/20 pb-3">
+    <section data-stage="6" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85"
+        alt="Group discussion and hot takes"
+        class="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/92 via-[#072633]/80 to-[#065F46]/35"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase">Stage 07 · Speaking &amp; Opinion Builder</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Hot Takes &amp; Opinion Builder</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="flame" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 07 · Speaking &amp; Opinion Builder
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug">Hot Takes &amp; Opinion Builder</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pick a hot take, tap your stance, say it out loud, or check your written take with AI.</p>
+        <p class="text-xs text-emerald-100/85">Pick a hot take, tap your stance, say it out loud, or check your written take with AI.</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 max-w-4xl mx-auto w-full shadow-xl">
-        <div class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
-            alt="Group discussion and hot takes"
-            class="w-full h-full object-cover"
-          />
-        </div>
-
-        <div class="lg:col-span-8 p-6 sm:p-8 space-y-6">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
           <div class="space-y-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">1. CHOOSE A HOT TAKE</span>
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-300 block">1. CHOOSE A HOT TAKE</span>
             <div id="hotTakePicker" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
           </div>
 
           <div class="space-y-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">2. YOUR STANCE</span>
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-300 block">2. YOUR STANCE</span>
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="stanceAgree" onclick="setTeenStance('agree')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white">I'm with this ✓</button>
-              <button type="button" id="stanceDepends" onclick="setTeenStance('depends')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-[#071922] border border-emerald-500/25">Depends on the app ~</button>
-              <button type="button" id="stanceDisagree" onclick="setTeenStance('disagree')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-[#071922] border border-emerald-500/25">Nah, hard disagree ✕</button>
+              <button type="button" id="stanceAgree" onclick="setTeenStance('agree')" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition">I'm with this ✓</button>
+              <button type="button" id="stanceDepends" onclick="setTeenStance('depends')" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white transition">Depends on the app ~</button>
+              <button type="button" id="stanceDisagree" onclick="setTeenStance('disagree')" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white transition">Nah, hard disagree ✕</button>
             </div>
           </div>
 
-          <div class="p-5 rounded-3xl bg-[#F2FBF7] dark:bg-[#071922] border-2 border-emerald-500/35 space-y-3">
-            <p id="teenOpinionOut" class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white leading-relaxed"></p>
-            <button type="button" onclick="speakTeenOpinion()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow transition">
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#041118]/80 border border-emerald-300/30 backdrop-blur-md space-y-3">
+            <p id="teenOpinionOut" class="text-base sm:text-xl font-extrabold text-white leading-snug"></p>
+            <button type="button" onclick="speakTeenOpinion()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold shadow transition">
               <i data-lucide="volume-2" class="w-4 h-4"></i>
               <span>Listen &amp; Speak Out Loud</span>
             </button>
           </div>
+        </div>
 
-          <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-emerald-400/15">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">3. ADD YOUR OWN REASON &amp; CHECK</span>
-              <span id="teenTakeWordBadge" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">0 WORDS</span>
-            </div>
-            <textarea
-              id="teenTakeTextarea"
-              rows="3"
-              placeholder="Add your own reason or example..."
-              class="w-full p-3.5 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border border-emerald-500/25 text-xs sm:text-sm outline-none focus:border-emerald-400"
-            ></textarea>
-            <div class="flex flex-wrap items-center gap-2">
-              <button
-                id="btnCheckTeenTake"
-                type="button"
-                onclick="checkTeenTakeWithAi()"
-                class="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002B5C] hover:bg-emerald-600 text-white text-xs font-bold transition"
-              >
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                <span id="checkTeenTakeLabel">Check Writing</span>
-              </button>
+        <div class="lg:col-span-7 p-4 sm:p-6 rounded-2xl bg-[#041118]/80 border border-emerald-300/25 backdrop-blur-md space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-300">3. ADD YOUR OWN REASON &amp; CHECK</span>
+            <span id="teenTakeWordBadge" class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/35 text-emerald-200 text-[10px] sm:text-[11px] font-extrabold">0 WORDS</span>
+          </div>
+          <textarea
+            id="teenTakeTextarea"
+            rows="5"
+            placeholder="Add your own reason or example..."
+            class="w-full p-4 rounded-2xl bg-white/10 border border-emerald-300/30 text-white placeholder:text-slate-400 text-xs sm:text-base leading-relaxed outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-400/35 resize-y"
+          ></textarea>
+          <div class="space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
+            <button
+              id="btnCheckTeenTake"
+              type="button"
+              onclick="checkTeenTakeWithAi()"
+              class="w-full sm:flex-1 sm:min-w-[160px] inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold shadow-md transition"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="checkTeenTakeLabel">Check Writing</span>
+            </button>
+            <div class="grid grid-cols-2 sm:flex gap-2">
               <button
                 type="button"
                 onclick="downloadTeenTakeTxt()"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-400/25 text-xs font-bold"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/30 text-white text-xs font-bold transition"
               >
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 <span>.TXT</span>
@@ -457,80 +496,82 @@
               <button
                 type="button"
                 onclick="copyTeenTakeText()"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-400/25 text-xs font-bold"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/30 text-white text-xs font-bold transition"
               >
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                 <span>Copy</span>
               </button>
             </div>
-            <div id="teenTakeFeedback" class="hidden space-y-2.5"></div>
           </div>
+          <div id="teenTakeFeedback" class="hidden space-y-2"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================== 08: GAMIFIED CHALLENGE — "FEED STREAK ARENA" ==================== -->
-    <section data-stage="7" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-emerald-500/20 pb-3">
+    <section data-stage="7" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="arenaPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/92 via-[#072633]/75 to-[#065F46]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041118]/90 via-transparent to-[#041118]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase">Stage 08 · Gamified Boss Finale</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Feed Streak Arena: Beat the Algorithm!</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="trophy" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 08 · Gamified Boss Finale
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug">Feed Streak Arena: Beat the Algorithm!</h2>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="arenaXpBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-emerald-300 text-xs font-extrabold">XP: 0</span>
-          <span id="arenaStreakBadge" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">STREAK: 0 ⚡</span>
-          <span id="arenaRankBadge" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0B222D] border border-emerald-500/25 text-xs font-extrabold">RANK: ROOKIE</span>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span id="arenaXpBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">XP: 0</span>
+          <span id="arenaStreakBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/35 text-emerald-200 text-[10px] sm:text-[11px] font-extrabold">STREAK: 0 ⚡</span>
+          <span id="arenaRankBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-emerald-300/30 text-white text-[10px] sm:text-[11px] font-extrabold">RANK: ROOKIE</span>
+          <button type="button" onclick="resetArenaGame()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
+            Reset Arena
+          </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 max-w-4xl mx-auto w-full shadow-xl">
-        <div id="arenaPhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-
-        <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="arenaMissionBadge" class="px-3.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">MISSION 1 / 6 · +25 XP</span>
-              <button type="button" onclick="resetArenaGame()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-emerald-400/25 text-xs font-bold">
-                Reset Arena
-              </button>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 flex flex-col justify-center">
+        <div class="max-w-3xl space-y-4 sm:space-y-6">
+          <div class="space-y-2">
+            <span id="arenaMissionBadge" class="px-3 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] text-[10px] sm:text-[11px] font-extrabold inline-block">MISSION 1 / 6 · +25 XP</span>
+            <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+              <div id="arenaXpBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-300" style="width: 0%"></div>
             </div>
-
-            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-[#071922] overflow-hidden">
-              <div id="arenaXpBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
-            </div>
-
-            <p id="arenaScenario" class="text-base sm:text-lg font-extrabold text-[#002B5C] dark:text-white leading-snug"></p>
-
-            <div id="arenaChoices" class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm font-bold"></div>
-
-            <div id="arenaOutcome" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
           </div>
 
-          <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-emerald-400/15">
-            <button type="button" onclick="stepArena(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-emerald-400/25 text-xs font-bold">← Prev</button>
-            <button type="button" onclick="nextArenaMission()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#002B5C] to-emerald-600 text-white text-xs sm:text-sm font-bold">
-              Next Mission →
-            </button>
-          </div>
+          <h3 id="arenaScenario" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight"></h3>
+
+          <div id="arenaChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl"></div>
+
+          <div id="arenaOutcome" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold max-w-2xl"></div>
         </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-emerald-300/20 flex items-center justify-between gap-3 bg-[#041118]/70 backdrop-blur-md">
+        <button type="button" onclick="stepArena(-1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <button type="button" onclick="nextArenaMission()" class="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs sm:text-sm font-extrabold shadow-md transition">
+          Next Mission →
+        </button>
       </div>
     </section>
 
   </main>
 
   <!-- Bottom Navigation -->
-  <footer class="border-t border-emerald-500/20 bg-white dark:bg-[#06141B] py-4 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-400/25 hover:bg-slate-100 dark:hover:bg-[#133342] disabled:opacity-30 text-xs font-bold transition">
+  <footer class="border-t border-emerald-500/20 bg-white py-3 px-4 sm:px-6">
+    <div class="w-[95%] max-w-[1520px] mx-auto flex items-center justify-between gap-4">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-300 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold transition">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Previous</span>
       </button>
 
-      <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
+      <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-500">
         01 / 08
       </span>
 
-      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-emerald-700 disabled:opacity-30 text-xs font-bold text-white transition">
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[#002B5C] hover:bg-emerald-700 disabled:opacity-30 text-xs font-bold text-white transition">
         <span>Next</span>
         <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
@@ -551,6 +592,52 @@
       "08 · STREAK ARENA"
     ];
 
+    // Unique, topic-matched high-resolution Unsplash photo URLs across stages and cards
+    const PHOTOS = {
+      c1: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1800&q=85",
+      c2: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1800&q=85",
+      c3: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85",
+      c4: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85",
+      c5: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85",
+      c6: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=85",
+      c7: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1800&q=85",
+      c8: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1800&q=85",
+      c9: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1800&q=85",
+      c10: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85",
+      c11: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=85",
+      c12: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1800&q=85",
+      v1: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1800&q=85",
+      v2: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1800&q=85",
+      v3: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1800&q=85",
+      v4: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1800&q=85",
+      v5: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=85",
+      v6: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1800&q=85",
+      v7: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1800&q=85",
+      v8: "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1800&q=85",
+      v9: "https://images.unsplash.com/photo-1516534775068-ba3e7458af70?auto=format&fit=crop&w=1800&q=85",
+      v10: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1800&q=85",
+      p1: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=85",
+      p2: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=85",
+      p3: "https://images.unsplash.com/photo-1513001900722-370f803f498d?auto=format&fit=crop&w=1800&q=85",
+      p4: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85",
+      p5: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1800&q=85",
+      p6: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85",
+      d1: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1800&q=85",
+      d2: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1800&q=85",
+      d3: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=85",
+      d4: "https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=1800&q=85",
+      d5: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1800&q=85",
+      d6: "https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=1800&q=85",
+      d7: "https://images.unsplash.com/photo-1435527173128-983b87201f4d?auto=format&fit=crop&w=1800&q=85",
+      d8: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1800&q=85",
+      m1: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1800&q=85",
+      m2: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1800&q=85",
+      m3: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=85",
+      m4: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85",
+      m5: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1800&q=85",
+      m6: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1800&q=85"
+    };
+
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
@@ -569,22 +656,22 @@
       const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
 
       return `
-        <div class="p-4 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border border-emerald-500/25 space-y-3 text-xs">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-emerald-500/15">
-            <span class="font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">${title}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-extrabold">${level}</span>
+        <div class="p-4 rounded-2xl bg-white/15 border border-emerald-200/35 backdrop-blur-md space-y-3 text-xs text-white">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+            <span class="font-extrabold uppercase tracking-wider text-emerald-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 font-extrabold">${level}</span>
           </div>
           ${transcript ? `
-            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0B222D] border border-slate-200 dark:border-emerald-400/15 text-slate-600 dark:text-slate-300">
-              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            <div class="p-2.5 rounded-xl bg-black/25 border border-white/15 text-emerald-100">
+              <span class="font-extrabold text-white">Heard:</span> “${transcript}”
             </div>
           ` : ''}
-          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
-            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          <ul class="space-y-1.5 text-slate-100 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-emerald-300 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
           </ul>
           ${bestLine ? `
-            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
-              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+            <div class="p-3 rounded-xl bg-emerald-400/15 border border-emerald-300/30 text-emerald-100 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-0.5">${bestLabel}</span>
               <span>${bestLine}</span>
             </div>
           ` : ''}
@@ -618,30 +705,19 @@
       document.getElementById('btnPrev').disabled = currentStage === 0;
       document.getElementById('btnNext').disabled = currentStage === stageSections.length - 1;
       renderStagePills();
+      const hdr = document.getElementById('mainHeader');
+      if (hdr) hdr.style.transform = 'translateY(0)';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
 
     function renderStagePills() {
       document.getElementById('stagePills').innerHTML = STAGES.map((_, i) => `
-        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
-          i === currentStage ? 'bg-emerald-500 text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
+        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition ${
+          i === currentStage ? 'bg-emerald-400 text-[#041118]' : 'text-white/80 hover:text-white hover:bg-white/15'
         }">${String(i + 1).padStart(2, '0')}</button>
       `).join('');
     }
-
-    const themeBtn = document.getElementById('themeBtn');
-    const themeIcon = document.getElementById('themeIcon');
-    if (localStorage.getItem('provoTeensTheme') === 'light') {
-      document.documentElement.classList.remove('dark');
-      themeIcon.setAttribute('data-lucide', 'moon');
-    }
-    themeBtn.addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('provoTeensTheme', dark ? 'dark' : 'light');
-      themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
-      lucide.createIcons();
-    });
 
     function mountPhoto(container, url, altText, fallbackTitle) {
       container.innerHTML = `<img src="${url}" alt="${altText}" class="w-full h-full object-cover" loading="lazy" />`;
@@ -706,25 +782,18 @@
 
     // ==================== 02: 12 TEEN CONVERSATION CARDS ====================
     const TEEN_CARDS = [
-      {
-  tag: "Lurker vs. Poster",
-  q: "Are you more of a lurker who just scrolls and likes, or do you actually post stories and videos?",
-  follow: "When do you actually decide to post something vs. keep it in your drafts?",
-  photo: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=950&q=80",
-  starters: ["• Honestly, I mostly just scroll and send memes to...", "• Usually I post when something funny happens like..."]
-},
-
-      { tag: "The Algorithm", q: "What kind of stuff is your feed or For You page full of right now?", follow: "Football, music, gaming, cooking, art, or random weird clips?", photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=950&q=80", starters: ["• My algorithm knows me way too well—it's all...", "• One random thing I somehow ended up watching is..."] },
-      { tag: "Group Chats", q: "What are your group chats with friends actually like—non-stop memes or super quiet?", follow: "Do you mute them or read every single message?", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=950&q=80", starters: ["• Our group chat goes crazy whenever...", "• I keep most chats muted except..."] },
-      { tag: "Late Night Scrolling", q: "How often do you end up staying awake later than planned just watching short videos?", follow: "What makes you finally put the phone down?", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=950&q=80", starters: ["• It happens way too often when...", "• I usually stop when I realize..."] },
-      { tag: "Close Friends", q: "Who makes the cut for 'Close Friends' on stories, and what goes there instead of your main feed?", follow: "Is it for low-key updates, inside jokes, or messy real life?", photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=950&q=80", starters: ["• Close friends is more for...", "• I post on my main feed only when..."] },
-      { tag: "Trends & Challenges", q: "Have you ever tried a viral trend, sound, or recipe you saw online? Did it live up to the hype?", follow: "Or do you skip trends most of the time?", photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=950&q=80", starters: ["• I tried ___ once and it turned out...", "• Most trends feel pretty repetitive after..."] },
-      { tag: "Creator Trust", q: "Do you trust recommendations from creators/YouTubers more or less than normal ads?", follow: "How can you tell when someone actually likes a product vs. is just promoting it?", photo: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=950&q=80", starters: ["• I trust creators more when they...", "• You can tell it's just promo when..."] },
-      { tag: "Comparison & Pressure", q: "Does seeing other people's posts ever make you feel behind, or do you not really care?", follow: "What helps keep things in perspective?", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=950&q=80", starters: ["• Sometimes when everyone looks busy, it feels like...", "• Remembering that people only post the good bits helps..."] },
-      { tag: "Voice Notes & DMs", q: "Do you prefer texting short messages or sending voice notes to friends?", follow: "How long are your voice notes—10 seconds or two-minute podcasts?", photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=950&q=80", starters: ["• I send voice notes when I have a whole story to tell...", "• Short texts are way easier when..."] },
-      { tag: "Digital Detox", q: "Have you ever taken a break from an app for a few days? What happened?", follow: "Did you miss it or feel more relaxed?", photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=950&q=80", starters: ["• For the first day I kept tapping the icon out of habit...", "• After a couple of days, I noticed..."] },
-      { tag: "Comment Sections", q: "Are comment sections a goldmine of funny jokes or mostly toxic arguments?", follow: "Do you ever leave comments or just read them?", photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=950&q=80", starters: ["• The funniest part of a video is often the comments...", "• I skip comments completely when..."] },
-      { tag: "Real Life vs. Screen Time", q: "What's one thing you love doing offline that beats scrolling any day?", follow: "Music, sport, hanging out, gaming with mates, or going outside?", photo: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=950&q=80", starters: ["• Nothing beats ___ offline because...", "• When I'm actually doing something fun, I forget to check my phone."] }
+      { tag: "Lurker vs. Poster", q: "Are you more of a lurker who just scrolls and likes, or do you actually post stories and videos?", follow: "When do you actually decide to post something vs. keep it in your drafts?", photo: PHOTOS.c1, starters: ["• Honestly, I mostly just scroll and send memes to...", "• Usually I post when something funny happens like..."] },
+      { tag: "The Algorithm", q: "What kind of stuff is your feed or For You page full of right now?", follow: "Football, music, gaming, cooking, art, or random weird clips?", photo: PHOTOS.c2, starters: ["• My algorithm knows me way too well—it's all...", "• One random thing I somehow ended up watching is..."] },
+      { tag: "Group Chats", q: "What are your group chats with friends actually like—non-stop memes or super quiet?", follow: "Do you mute them or read every single message?", photo: PHOTOS.c3, starters: ["• Our group chat goes crazy whenever...", "• I keep most chats muted except..."] },
+      { tag: "Late Night Scrolling", q: "How often do you end up staying awake later than planned just watching short videos?", follow: "What makes you finally put the phone down?", photo: PHOTOS.c4, starters: ["• It happens way too often when...", "• I usually stop when I realize..."] },
+      { tag: "Close Friends", q: "Who makes the cut for 'Close Friends' on stories, and what goes there instead of your main feed?", follow: "Is it for low-key updates, inside jokes, or messy real life?", photo: PHOTOS.c5, starters: ["• Close friends is more for...", "• I post on my main feed only when..."] },
+      { tag: "Trends & Challenges", q: "Have you ever tried a viral trend, sound, or recipe you saw online? Did it live up to the hype?", follow: "Or do you skip trends most of the time?", photo: PHOTOS.c6, starters: ["• I tried ___ once and it turned out...", "• Most trends feel pretty repetitive after..."] },
+      { tag: "Creator Trust", q: "Do you trust recommendations from creators/YouTubers more or less than normal ads?", follow: "How can you tell when someone actually likes a product vs. is just promoting it?", photo: PHOTOS.c7, starters: ["• I trust creators more when they...", "• You can tell it's just promo when..."] },
+      { tag: "Comparison & Pressure", q: "Does seeing other people's posts ever make you feel behind, or do you not really care?", follow: "What helps keep things in perspective?", photo: PHOTOS.c8, starters: ["• Sometimes when everyone looks busy, it feels like...", "• Remembering that people only post the good bits helps..."] },
+      { tag: "Voice Notes & DMs", q: "Do you prefer texting short messages or sending voice notes to friends?", follow: "How long are your voice notes—10 seconds or two-minute podcasts?", photo: PHOTOS.c9, starters: ["• I send voice notes when I have a whole story to tell...", "• Short texts are way easier when..."] },
+      { tag: "Digital Detox", q: "Have you ever taken a break from an app for a few days? What happened?", follow: "Did you miss it or feel more relaxed?", photo: PHOTOS.c10, starters: ["• For the first day I kept tapping the icon out of habit...", "• After a couple of days, I noticed..."] },
+      { tag: "Comment Sections", q: "Are comment sections a goldmine of funny jokes or mostly toxic arguments?", follow: "Do you ever leave comments or just read them?", photo: PHOTOS.c11, starters: ["• The funniest part of a video is often the comments...", "• I skip comments completely when..."] },
+      { tag: "Real Life vs. Screen Time", q: "What's one thing you love doing offline that beats scrolling any day?", follow: "Music, sport, hanging out, gaming with mates, or going outside?", photo: PHOTOS.c12, starters: ["• Nothing beats ___ offline because...", "• When I'm actually doing something fun, I forget to check my phone."] }
     ];
 
     let teenQIdx = 0;
@@ -741,26 +810,28 @@
       mountPhoto(document.getElementById('teenQPhotoBox'), c.photo, c.tag, c.tag);
 
       document.getElementById('teenQPills').innerHTML = TEEN_CARDS.map((_, i) => `
-        <button type="button" onclick="renderTeenQ(${i})" class="w-8 h-8 rounded-lg text-xs font-extrabold transition ${
-          i === teenQIdx ? 'bg-[#002B5C] text-white' : 'bg-white dark:bg-[#0B222D] border border-emerald-500/20'
+        <button type="button" onclick="renderTeenQ(${i})" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === teenQIdx
+            ? 'bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] shadow-sm'
+            : 'bg-white/15 hover:bg-white/25 border border-white/25 text-white'
         }">${i + 1}</button>
       `).join('');
     }
     window.stepTeenQ = (d) => renderTeenQ(teenQIdx + d);
     window.shuffleTeenQ = () => renderTeenQ(Math.floor(Math.random() * TEEN_CARDS.length));
 
-    // ==================== 03: CARD-BY-CARD TEEN FEED VOCABULARY WITH DISTINCT IMAGES ====================
+    // ==================== 03: CARD-BY-CARD TEEN FEED VOCABULARY ====================
     const TEEN_VOCAB = [
-      { term: "lurker", tag: "Everyday Noun", def: "Someone who reads or watches posts regularly without commenting or posting much themselves.", ex: "I'm a total lurker on that app—I watch everything and barely post.", photo: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=900&q=80" },
-      { term: "doomscrolling", tag: "Modern Habit", def: "Scrolling endlessly through negative or stressful news and posts late at night.", ex: "Try not to fall into doomscrolling right before going to sleep.", photo: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=900&q=80" },
-      { term: "highlight reel", tag: "Metaphor", def: "The best, most polished moments people share online rather than everyday routine.", ex: "Remember everyone's feed is a highlight reel, not real life 24/7.", photo: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=900&q=80" },
-      { term: "go viral", tag: "Collocation", def: "Spread super fast and get shared or viewed by tons of people online.", ex: "That random 10-second clip went viral overnight.", photo: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80" },
-      { term: "mute a thread / chat", tag: "Action Phrase", def: "Turn off notifications from a group chat or account so you aren't constantly pinged.", ex: "I muted the class chat during exam week so I could focus.", photo: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80" },
-      { term: "curate your feed", tag: "Verb Phrase", def: "Choose carefully who you follow and interact with so your feed feels positive and relevant.", ex: "Curating your feed makes a huge difference to how you feel online.", photo: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80" },
-      { term: "clickbait", tag: "Media Noun", def: "Sensational or exaggerated titles/thumbnails designed just to get clicks.", ex: "The title sounded huge, but the video was total clickbait.", photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80" },
-      { term: "take a step back", tag: "Phrasal Expression", def: "Pause and get distance from a situation or app for a bit.", ex: "When social media gets annoying, I just take a step back for a weekend.", photo: "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=900&q=80" },
-      { term: "overshare", tag: "Verb", def: "Share personal details or drama online that probably work better kept private.", ex: "Some people overshare every argument they have.", photo: "https://images.unsplash.com/photo-1516534775068-ba3e7458af70?auto=format&fit=crop&w=900&q=80" },
-      { term: "call someone out", tag: "Phrasal Verb", def: "Publicly point out fake behavior, hypocrisy, or a bad take.", ex: "Lots of comments called the post out for being obviously staged.", photo: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80" }
+      { term: "lurker", tag: "Everyday Noun", def: "Someone who reads or watches posts regularly without commenting or posting much themselves.", ex: "I'm a total lurker on that app—I watch everything and barely post.", photo: PHOTOS.v1 },
+      { term: "doomscrolling", tag: "Modern Habit", def: "Scrolling endlessly through negative or stressful news and posts late at night.", ex: "Try not to fall into doomscrolling right before going to sleep.", photo: PHOTOS.v2 },
+      { term: "highlight reel", tag: "Metaphor", def: "The best, most polished moments people share online rather than everyday routine.", ex: "Remember everyone's feed is a highlight reel, not real life 24/7.", photo: PHOTOS.v3 },
+      { term: "go viral", tag: "Collocation", def: "Spread super fast and get shared or viewed by tons of people online.", ex: "That random 10-second clip went viral overnight.", photo: PHOTOS.v4 },
+      { term: "mute a thread / chat", tag: "Action Phrase", def: "Turn off notifications from a group chat or account so you aren't constantly pinged.", ex: "I muted the class chat during exam week so I could focus.", photo: PHOTOS.v5 },
+      { term: "curate your feed", tag: "Verb Phrase", def: "Choose carefully who you follow and interact with so your feed feels positive and relevant.", ex: "Curating your feed makes a huge difference to how you feel online.", photo: PHOTOS.v6 },
+      { term: "clickbait", tag: "Media Noun", def: "Sensational or exaggerated titles/thumbnails designed just to get clicks.", ex: "The title sounded huge, but the video was total clickbait.", photo: PHOTOS.v7 },
+      { term: "take a step back", tag: "Phrasal Expression", def: "Pause and get distance from a situation or app for a bit.", ex: "When social media gets annoying, I just take a step back for a weekend.", photo: PHOTOS.v8 },
+      { term: "overshare", tag: "Verb", def: "Share personal details or drama online that probably work better kept private.", ex: "Some people overshare every argument they have.", photo: PHOTOS.v9 },
+      { term: "call someone out", tag: "Phrasal Verb", def: "Publicly point out fake behavior, hypocrisy, or a bad take.", ex: "Lots of comments called the post out for being obviously staged.", photo: PHOTOS.v10 }
     ];
     let tvIdx = 0;
 
@@ -769,40 +840,36 @@
       const v = TEEN_VOCAB[tvIdx];
       const safeEx = v.ex.replace(/'/g, "\\'");
 
+      mountPhoto(document.getElementById('tvBgBackdrop'), v.photo, v.term, v.term.toUpperCase());
+
       document.getElementById('teenVocabCardBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 shadow-xl">
-          <div id="tvPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-3.5 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">WORD ${tvIdx + 1} / ${TEEN_VOCAB.length}</span>
-                  <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">${v.tag}</span>
-                </div>
-                <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
-                  <i data-lucide="volume-2" class="w-4 h-4"></i> Hear Example
-                </button>
-              </div>
-
-              <h3 class="text-3xl sm:text-4xl font-extrabold text-[#002B5C] dark:text-white">${v.term}</h3>
-              <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200">${v.def}</p>
-
-              <div class="p-4 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border border-emerald-500/20">
-                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-emerald-200">“${v.ex}”</p>
-              </div>
+        <div class="space-y-4 sm:space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold tracking-wider">WORD ${tvIdx + 1} / ${TEEN_VOCAB.length}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 text-[10px] sm:text-[11px] font-bold">${v.tag}</span>
             </div>
+            <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold shadow-md transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Hear Example
+            </button>
+          </div>
 
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-emerald-400/15">
-              <button type="button" onclick="tvIdx--; renderTeenVocabCard();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-emerald-400/25 text-xs font-bold">← Prev</button>
-              <div class="flex flex-wrap gap-1">
-                ${TEEN_VOCAB.map((_, i) => `<button type="button" onclick="tvIdx=${i}; renderTeenVocabCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === tvIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071922]'}">${i + 1}</button>`).join('')}
-              </div>
-              <button type="button" onclick="tvIdx++; renderTeenVocabCard();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
+          <h3 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight">${v.term}</h3>
+          <p class="text-sm sm:text-xl text-emerald-100/90 leading-relaxed max-w-2xl">${v.def}</p>
+
+          <div class="border-l-4 border-emerald-300 bg-[#041118]/75 backdrop-blur-md rounded-r-2xl pl-4 pr-5 py-3.5 sm:py-4 max-w-2xl">
+            <p class="text-sm sm:text-lg italic font-semibold text-white">“${v.ex}”</p>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-2.5 max-w-2xl">
+            <button type="button" onclick="tvIdx--; renderTeenVocabCard();" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+            <div class="flex flex-wrap justify-center gap-1">
+              ${TEEN_VOCAB.map((_, i) => `<button type="button" onclick="tvIdx=${i}; renderTeenVocabCard();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${i === tvIdx ? 'bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118]' : 'bg-white/15 border border-white/25 text-white'}">${i + 1}</button>`).join('')}
             </div>
+            <button type="button" onclick="tvIdx++; renderTeenVocabCard();" class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold transition">Next →</button>
           </div>
         </div>
       `;
-      mountPhoto(document.getElementById('tvPhotoBox'), v.photo, v.term, v.term.toUpperCase());
       lucide.createIcons();
     }
 
@@ -822,7 +889,7 @@
       document.getElementById('readCheckQ').textContent = item.q;
       document.getElementById('readCheckFb').classList.add('hidden');
       document.getElementById('readCheckOpts').innerHTML = item.opts.map((op, i) => `
-        <button type="button" onclick="pickReadCheck(${i})" class="w-full text-left p-3 rounded-xl bg-[#F2FBF7] dark:bg-[#071922] border border-emerald-500/20 hover:border-emerald-400 transition">${op}</button>
+        <button type="button" onclick="pickReadCheck(${i})" class="w-full text-left p-3 sm:p-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white transition">${op}</button>
       `).join('');
     }
     window.pickReadCheck = (i) => {
@@ -830,23 +897,23 @@
       const fb = document.getElementById('readCheckFb');
       fb.classList.remove('hidden');
       if (i === item.ans) {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100';
         fb.textContent = `✓ Spot on! ${item.why}`;
       } else {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100';
         fb.textContent = `✗ Try again. ${item.why}`;
       }
     };
     window.nextReadCheck = () => { rcIdx++; renderReadCheck(); };
 
-        // ==================== 05: QUICK PRACTICE LAB (VISUAL + 1 BY 1 CARD OR GRID) ====================
+    // ==================== 05: QUICK PRACTICE LAB (VISUAL + 1 BY 1 CARD OR GRID) ====================
     const TEEN_PRACTICE = [
-      { q: "1. You don't want 200 notifications from a group chat while doing homework:", opts: ["A) I'll mute the chat for a bit.", "B) I'll silence the speech of the chat."], ans: 0, why: "'Mute the chat' is natural everyday English.", photo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80", tag: "GROUP CHATS" },
-      { q: "2. A video has a huge title like 'YOU WON'T BELIEVE WHAT HAPPENED!' but nothing happens:", opts: ["A) That's total clickbait.", "B) That's total clickfood."], ans: 0, why: "'Clickbait' describes sensationalized titles/thumbnails made just for clicks.", photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80", tag: "HEADLINES" },
-      { q: "3. Someone watches clips all day without ever posting or commenting:", opts: ["A) They're a lurker.", "B) They're a walker."], ans: 0, why: "A 'lurker' browses or watches without actively posting.", photo: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80", tag: "SCROLLING" },
-      { q: "4. A small clip suddenly gets shared by thousands of people:", opts: ["A) It went viral.", "B) It went infected."], ans: 0, why: "'Go viral' means spread rapidly online.", photo: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80", tag: "TRENDING" },
-      { q: "5. You stay up till 1 a.m. reading bad news and stressful posts:", opts: ["A) Doomscrolling.", "B) Moodtyping."], ans: 0, why: "'Doomscrolling' is endless scrolling through stressful/negative content.", photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80", tag: "LATE NIGHT" },
-      { q: "6. Someone posts only their best outfits and trips, never boring days:", opts: ["A) A highlight reel.", "B) A spotlight wheel."], ans: 0, why: "'Highlight reel' refers to curated best moments.", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80", tag: "STORIES" }
+      { q: "1. You don't want 200 notifications from a group chat while doing homework:", opts: ["A) I'll mute the chat for a bit.", "B) I'll silence the speech of the chat."], ans: 0, why: "'Mute the chat' is natural everyday English.", photo: PHOTOS.p1, tag: "GROUP CHATS" },
+      { q: "2. A video has a huge title like 'YOU WON'T BELIEVE WHAT HAPPENED!' but nothing happens:", opts: ["A) That's total clickbait.", "B) That's total clickfood."], ans: 0, why: "'Clickbait' describes sensationalized titles/thumbnails made just for clicks.", photo: PHOTOS.p2, tag: "HEADLINES" },
+      { q: "3. Someone watches clips all day without ever posting or commenting:", opts: ["A) They're a lurker.", "B) They're a walker."], ans: 0, why: "A 'lurker' browses or watches without actively posting.", photo: PHOTOS.p3, tag: "SCROLLING" },
+      { q: "4. A small clip suddenly gets shared by thousands of people:", opts: ["A) It went viral.", "B) It went infected."], ans: 0, why: "'Go viral' means spread rapidly online.", photo: PHOTOS.p4, tag: "TRENDING" },
+      { q: "5. You stay up till 1 a.m. reading bad news and stressful posts:", opts: ["A) Doomscrolling.", "B) Moodtyping."], ans: 0, why: "'Doomscrolling' is endless scrolling through stressful/negative content.", photo: PHOTOS.p5, tag: "LATE NIGHT" },
+      { q: "6. Someone posts only their best outfits and trips, never boring days:", opts: ["A) A highlight reel.", "B) A spotlight wheel."], ans: 0, why: "'Highlight reel' refers to curated best moments.", photo: PHOTOS.p6, tag: "STORIES" }
     ];
 
     let teenPracIdx = 0;
@@ -856,11 +923,11 @@
       document.getElementById('teenPracticeGrid').classList.toggle('hidden', mode !== 'grid');
       document.getElementById('teenPracticeGrid').classList.toggle('grid', mode === 'grid');
       document.getElementById('btnPracSingle').className = mode === 'single'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/15 backdrop-blur-md transition';
       document.getElementById('btnPracGrid').className = mode === 'grid'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/15 backdrop-blur-md transition';
       renderTeenPractice();
     };
 
@@ -869,48 +936,47 @@
       const singleItem = TEEN_PRACTICE[teenPracIdx];
 
       document.getElementById('teenPracticeSingleBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 shadow-xl">
-          <div id="tpSinglePhotoBox" class="lg:col-span-4 h-52 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
+          <div class="lg:col-span-5 h-52 sm:h-64 rounded-2xl overflow-hidden border border-emerald-200/25 shadow-lg">
+            <img src="${singleItem.photo}" alt="${singleItem.tag}" class="w-full h-full object-cover" loading="lazy" />
+          </div>
 
-          <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-3.5 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">DRILL ${teenPracIdx + 1} / ${TEEN_PRACTICE.length}</span>
-                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${singleItem.tag}</span>
-              </div>
-
-              <p class="text-lg sm:text-xl font-extrabold text-[#002B5C] dark:text-white leading-snug">${singleItem.q}</p>
-
-              <div class="space-y-2.5 text-sm font-semibold">
-                ${singleItem.opts.map((op, i) => `
-                  <button type="button" onclick="checkTeenPracticeSingle(${i})" class="w-full text-left px-4 py-3.5 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border-[1.5px] border-emerald-500/20 hover:border-emerald-400 transition">${op}</button>
-                `).join('')}
-              </div>
-
-              <div id="tpSingleFb" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          <div class="lg:col-span-7 p-4 sm:p-6 rounded-2xl bg-[#041118]/75 border border-emerald-200/30 backdrop-blur-md space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">DRILL ${teenPracIdx + 1} / ${TEEN_PRACTICE.length}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/35 text-emerald-200 text-[10px] sm:text-[11px] font-bold">${singleItem.tag}</span>
             </div>
 
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-emerald-400/15">
-              <button type="button" onclick="teenPracIdx--; renderTeenPractice();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-emerald-400/25 text-xs font-bold">← Prev Card</button>
-              <div class="flex gap-1.5">
-                ${TEEN_PRACTICE.map((_, i) => `<button type="button" onclick="teenPracIdx=${i}; renderTeenPractice();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === teenPracIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071922]'}">${i + 1}</button>`).join('')}
+            <p class="text-base sm:text-xl font-extrabold text-white leading-snug">${singleItem.q}</p>
+
+            <div class="space-y-2.5 text-xs sm:text-sm font-extrabold">
+              ${singleItem.opts.map((op, i) => `
+                <button type="button" onclick="checkTeenPracticeSingle(${i})" class="w-full text-left px-4 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/35 text-white transition">${op}</button>
+              `).join('')}
+            </div>
+
+            <div id="tpSingleFb" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-bold"></div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-emerald-200/20">
+              <button type="button" onclick="teenPracIdx--; renderTeenPractice();" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white text-xs font-bold transition">← Prev Card</button>
+              <div class="flex gap-1">
+                ${TEEN_PRACTICE.map((_, i) => `<button type="button" onclick="teenPracIdx=${i}; renderTeenPractice();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold transition ${i === teenPracIdx ? 'bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118]' : 'bg-white/15 border border-emerald-200/30 text-white'}">${i + 1}</button>`).join('')}
               </div>
-              <button type="button" onclick="teenPracIdx++; renderTeenPractice();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next Card →</button>
+              <button type="button" onclick="teenPracIdx++; renderTeenPractice();" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] text-xs font-extrabold transition">Next Card →</button>
             </div>
           </div>
         </div>
       `;
-      mountPhoto(document.getElementById('tpSinglePhotoBox'), singleItem.photo, singleItem.tag, singleItem.tag);
 
       document.getElementById('teenPracticeGrid').innerHTML = TEEN_PRACTICE.map((item, idx) => `
-        <div class="bg-white dark:bg-[#0B222D] border-[1.5px] border-emerald-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+        <div class="rounded-2xl bg-[#041118]/75 border border-emerald-200/25 backdrop-blur-md overflow-hidden flex flex-col">
           <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
-          <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+          <div class="p-4 sm:p-5 space-y-3 flex-1 flex flex-col justify-between">
             <div class="space-y-3">
-              <p class="text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
-              <div class="space-y-1.5 text-xs sm:text-sm font-semibold">
+              <p class="text-sm font-extrabold text-white">${item.q}</p>
+              <div class="space-y-1.5 text-xs sm:text-sm font-bold">
                 ${item.opts.map((op, i) => `
-                  <button type="button" onclick="checkTeenPractice(${idx}, ${i})" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#F2FBF7] dark:bg-[#071922] border border-emerald-500/20 hover:border-emerald-400 transition">${op}</button>
+                  <button type="button" onclick="checkTeenPractice(${idx}, ${i})" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white transition">${op}</button>
                 `).join('')}
               </div>
             </div>
@@ -921,80 +987,42 @@
       lucide.createIcons();
     }
 
+    window.checkTeenPracticeSingle = (i) => {
+      const item = TEEN_PRACTICE[teenPracIdx];
+      const fb = document.getElementById('tpSingleFb');
+      fb.classList.remove('hidden');
+      if (i === item.ans) {
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100';
+        fb.textContent = `✓ Yes! ${item.why}`;
+      } else {
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100';
+        fb.textContent = `✗ Not quite. ${item.why}`;
+      }
+    };
+
+    window.checkTeenPractice = (idx, i) => {
+      const item = TEEN_PRACTICE[idx];
+      const fb = document.getElementById(`tpFb${idx}`);
+      fb.classList.remove('hidden');
+      if (i === item.ans) {
+        fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100';
+        fb.textContent = `✓ Yes! ${item.why}`;
+      } else {
+        fb.className = 'p-3 rounded-xl text-xs font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100';
+        fb.textContent = `✗ Not quite. ${item.why}`;
+      }
+    };
+
     // ==================== 06: THIS OR THAT — FEED EDITION ====================
     const TOT_ROUNDS = [
-      {
-        title: "Communication Style",
-        photo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80",
-        aText: "Short text messages",
-        aSub: "Fast to read anywhere without headphones",
-        bText: "45-second voice notes",
-        bSub: "Better tone, zero typing effort",
-        follow: "What's the longest voice note you'll actually listen to before skipping it?"
-      },
-      {
-        title: "Feed Behavior",
-        photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80",
-        aText: "Full-time Lurker",
-        aSub: "Watch everything, leave zero trace",
-        bText: "Regular Story Poster",
-        bSub: "Share daily moments, music & memes",
-        follow: "Do you feel pressure to make stories look aesthetic, or do you post whatever?"
-      },
-      {
-        title: "Video Length",
-        photo: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80",
-        aText: "15-second vertical clips",
-        aSub: "Quick laughs, fast scrolling",
-        bText: "30-minute YouTube deep dives",
-        bSub: "Watch while eating or chilling at night",
-        follow: "Which type of content do you actually remember the next day?"
-      },
-      {
-        title: "Account Setup",
-        photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80",
-        aText: "One public / main account",
-        aSub: "Keep everything in one place",
-        bText: "Main + Close Friends / Alt",
-        bSub: "Keep real life for a small circle",
-        follow: "Why do so many people prefer smaller private spaces over huge public profiles?"
-      },
-      {
-        title: "Group Chat Energy",
-        photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80",
-        aText: "Notifications ON 24/7",
-        aSub: "Never miss a joke or plan",
-        bText: "Muted & check later",
-        bSub: "Protect focus while gaming or studying",
-        follow: "Have you ever missed an important plan because a chat was muted?"
-      },
-      {
-        title: "Discovery",
-        photo: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
-        aText: "Trust the For You algorithm",
-        aSub: "Let the app surprise you",
-        bText: "Only watch people you follow",
-        bSub: "Stay in control of what shows up",
-        follow: "How often does your algorithm show you something totally irrelevant?"
-      },
-      {
-        title: "Offline Hangouts",
-        photo: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=800&q=80",
-        aText: "Take photos/clips for memories",
-        aSub: "Capture the moment while hanging out",
-        bText: "Phones stay in pockets",
-        bSub: "Enjoy the moment with zero cameras",
-        follow: "When does filming an event ruin the vibe vs. make it funnier later?"
-      },
-      {
-        title: "Weekend Reset",
-        photo: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
-        aText: "Late-night scroll session",
-        aSub: "Unwind in bed with funny clips",
-        bText: "48-hour app break",
-        bSub: "Reset attention and sleep early",
-        follow: "Which app would be hardest for you to delete for a whole weekend?"
-      }
+      { title: "Communication Style", photo: PHOTOS.d1, aText: "Short text messages", aSub: "Fast to read anywhere without headphones", bText: "45-second voice notes", bSub: "Better tone, zero typing effort", follow: "What's the longest voice note you'll actually listen to before skipping it?" },
+      { title: "Feed Behavior", photo: PHOTOS.d2, aText: "Full-time Lurker", aSub: "Watch everything, leave zero trace", bText: "Regular Story Poster", bSub: "Share daily moments, music & memes", follow: "Do you feel pressure to make stories look aesthetic, or do you post whatever?" },
+      { title: "Video Length", photo: PHOTOS.d3, aText: "15-second vertical clips", aSub: "Quick laughs, fast scrolling", bText: "30-minute YouTube deep dives", bSub: "Watch while eating or chilling at night", follow: "Which type of content do you actually remember the next day?" },
+      { title: "Account Setup", photo: PHOTOS.d4, aText: "One public / main account", aSub: "Keep everything in one place", bText: "Main + Close Friends / Alt", bSub: "Keep real life for a small circle", follow: "Why do so many people prefer smaller private spaces over huge public profiles?" },
+      { title: "Group Chat Energy", photo: PHOTOS.d5, aText: "Notifications ON 24/7", aSub: "Never miss a joke or plan", bText: "Muted & check later", bSub: "Protect focus while gaming or studying", follow: "Have you ever missed an important plan because a chat was muted?" },
+      { title: "Discovery", photo: PHOTOS.d6, aText: "Trust the For You algorithm", aSub: "Let the app surprise you", bText: "Only watch people you follow", bSub: "Stay in control of what shows up", follow: "How often does your algorithm show you something totally irrelevant?" },
+      { title: "Offline Hangouts", photo: PHOTOS.d7, aText: "Take photos/clips for memories", aSub: "Capture the moment while hanging out", bText: "Phones stay in pockets", bSub: "Enjoy the moment with zero cameras", follow: "When does filming an event ruin the vibe vs. make it funnier later?" },
+      { title: "Weekend Reset", photo: PHOTOS.d8, aText: "Late-night scroll session", aSub: "Unwind in bed with funny clips", bText: "48-hour app break", bSub: "Reset attention and sleep early", follow: "Which app would be hardest for you to delete for a whole weekend?" }
     ];
 
     let totIdx = 0;
@@ -1012,12 +1040,12 @@
       document.getElementById('totFollowBox').classList.add('hidden');
       mountPhoto(document.getElementById('totPhotoBox'), r.photo, r.title, r.title.toUpperCase());
 
-      document.getElementById('totBtnA').className = 'p-5 sm:p-6 rounded-3xl border-2 border-emerald-500/25 bg-[#F2FBF7] dark:bg-[#071922] hover:border-emerald-400 text-left space-y-2 transition';
-      document.getElementById('totBtnB').className = 'p-5 sm:p-6 rounded-3xl border-2 border-emerald-500/25 bg-[#F2FBF7] dark:bg-[#071922] hover:border-emerald-400 text-left space-y-2 transition';
+      document.getElementById('totBtnA').className = 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/30 bg-white/12 hover:bg-white/20 backdrop-blur-md text-left space-y-2 transition';
+      document.getElementById('totBtnB').className = 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/30 bg-white/12 hover:bg-white/20 backdrop-blur-md text-left space-y-2 transition';
 
       document.getElementById('totDots').innerHTML = TOT_ROUNDS.map((_, i) => `
-        <button type="button" onclick="totIdx=${i}; renderTotRound();" class="w-7 h-7 rounded-lg text-xs font-bold ${
-          i === totIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#071922]'
+        <button type="button" onclick="totIdx=${i}; renderTotRound();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === totIdx ? 'bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118]' : 'bg-white/15 border border-white/25 text-white'
         }">${i + 1}</button>
       `).join('');
       lucide.createIcons();
@@ -1026,11 +1054,11 @@
     window.pickTotChoice = (side) => {
       const r = TOT_ROUNDS[totIdx];
       document.getElementById('totBtnA').className = side === 'A'
-        ? 'p-5 sm:p-6 rounded-3xl border-2 border-emerald-500 bg-emerald-500/15 text-left space-y-2 transition shadow-md'
-        : 'p-5 sm:p-6 rounded-3xl border-2 border-emerald-500/20 bg-[#F2FBF7] dark:bg-[#071922] opacity-60 text-left space-y-2 transition';
+        ? 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300 bg-emerald-400/25 backdrop-blur-md text-left space-y-2 transition shadow-md'
+        : 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/20 bg-white/8 opacity-55 backdrop-blur-md text-left space-y-2 transition';
       document.getElementById('totBtnB').className = side === 'B'
-        ? 'p-5 sm:p-6 rounded-3xl border-2 border-emerald-500 bg-emerald-500/15 text-left space-y-2 transition shadow-md'
-        : 'p-5 sm:p-6 rounded-3xl border-2 border-emerald-500/20 bg-[#F2FBF7] dark:bg-[#071922] opacity-60 text-left space-y-2 transition';
+        ? 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300 bg-emerald-400/25 backdrop-blur-md text-left space-y-2 transition shadow-md'
+        : 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/20 bg-white/8 opacity-55 backdrop-blur-md text-left space-y-2 transition';
 
       document.getElementById('totFollowBox').classList.remove('hidden');
       const chosen = side === 'A' ? r.aText : r.bText;
@@ -1055,10 +1083,10 @@
 
     function renderHotTakes() {
       document.getElementById('hotTakePicker').innerHTML = HOT_TAKES.map(t => `
-        <button type="button" onclick="selectedTakeId=${t.id}; renderHotTakes();" class="p-3.5 rounded-2xl text-left text-xs sm:text-sm font-bold border-2 transition ${
+        <button type="button" onclick="selectedTakeId=${t.id}; renderHotTakes();" class="p-3.5 rounded-2xl text-left text-xs sm:text-sm font-extrabold border-2 backdrop-blur-md transition ${
           selectedTakeId === t.id
-            ? 'bg-[#002B5C] border-[#002B5C] text-white'
-            : 'bg-[#F2FBF7] dark:bg-[#071922] border-emerald-500/20'
+            ? 'bg-gradient-to-r from-emerald-400 to-teal-300 border-emerald-200 text-[#041118]'
+            : 'bg-white/12 hover:bg-white/20 border-emerald-200/25 text-white'
         }">${t.short}</button>
       `).join('');
 
@@ -1079,8 +1107,8 @@
       ['agree', 'depends', 'disagree'].forEach(k => {
         const el = document.getElementById('stance' + k[0].toUpperCase() + k.slice(1));
         el.className = k === s
-          ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white'
-          : 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-[#071922] border border-emerald-500/25';
+          ? 'px-3.5 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition'
+          : 'px-3.5 py-2 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white transition';
       });
       renderHotTakes();
     };
@@ -1116,17 +1144,12 @@
     window.checkTeenTakeWithAi = async () => {
       const body = teenTakeTa.value.trim();
       if (!body) {
-        return showTeenTakeCard(buildStructuredFeedbackCard({
-          title: 'Writing Check',
-          level: 'Teens',
-          feedback: 'Write your reason or example first before clicking Check Writing.'
-        }));
+        return showTeenTakeCard(buildStructuredFeedbackCard({ title: 'Writing Check', level: 'Teens', feedback: 'Write your reason or example first before clicking Check Writing.' }));
       }
 
       const btn = document.getElementById('btnCheckTeenTake');
       const lbl = document.getElementById('checkTeenTakeLabel');
-      btn.disabled = true;
-      lbl.textContent = 'Checking...';
+      btn.disabled = true; lbl.textContent = 'Checking...';
 
       const t = HOT_TAKES[selectedTakeId];
       const w = countWords(body);
@@ -1147,61 +1170,31 @@
           });
           const data = await res.json();
           if (data && data.feedback) {
-            showTeenTakeCard(buildStructuredFeedbackCard({
-              title: 'Writing Check',
-              level: data.levelEstimate || 'A2–B1',
-              feedback: data.feedback,
-              improved: data.improved || ''
-            }));
-            btn.disabled = false;
-            lbl.textContent = 'Check Writing';
-            return;
+            showTeenTakeCard(buildStructuredFeedbackCard({ title: 'Writing Check', level: data.levelEstimate || 'A2–B1', feedback: data.feedback, improved: data.improved || '' }));
+            btn.disabled = false; lbl.textContent = 'Check Writing'; return;
           }
-        } catch (e) {
-          // Fall through to local summary
-        }
+        } catch (e) {}
       }
 
-      showTeenTakeCard(buildStructuredFeedbackCard({
-        title: 'Writing Check',
-        level: 'Teens · Local',
-        feedback: `You wrote ${w} words on "${t.short}". Connect your reason with 'because' or 'so'.`
-      }));
-      btn.disabled = false;
-      lbl.textContent = 'Check Writing';
+      showTeenTakeCard(buildStructuredFeedbackCard({ title: 'Writing Check', level: 'Teens · Local', feedback: `You wrote ${w} words on "${t.short}". Connect your reason with 'because' or 'so'.` }));
+      btn.disabled = false; lbl.textContent = 'Check Writing';
     };
 
     window.copyTeenTakeText = async () => {
       if (!teenTakeTa.value.trim()) {
-        return showTeenTakeCard(buildStructuredFeedbackCard({
-          title: 'Writing Check',
-          level: 'Teens',
-          feedback: 'Write something first before copying.'
-        }));
+        return showTeenTakeCard(buildStructuredFeedbackCard({ title: 'Writing Check', level: 'Teens', feedback: 'Write something first before copying.' }));
       }
       try {
         await navigator.clipboard.writeText(teenTakeTa.value.trim());
-        showTeenTakeCard(buildStructuredFeedbackCard({
-          title: 'Writing Check',
-          level: 'Teens',
-          feedback: 'Text copied to clipboard.'
-        }));
+        showTeenTakeCard(buildStructuredFeedbackCard({ title: 'Writing Check', level: 'Teens', feedback: 'Text copied to clipboard.' }));
       } catch (e) {
-        showTeenTakeCard(buildStructuredFeedbackCard({
-          title: 'Writing Check',
-          level: 'Teens',
-          feedback: 'Could not copy automatically.'
-        }));
+        showTeenTakeCard(buildStructuredFeedbackCard({ title: 'Writing Check', level: 'Teens', feedback: 'Could not copy automatically.' }));
       }
     };
 
     window.downloadTeenTakeTxt = () => {
       if (!teenTakeTa.value.trim()) {
-        return showTeenTakeCard(buildStructuredFeedbackCard({
-          title: 'Writing Check',
-          level: 'Teens',
-          feedback: 'Write something first before downloading.'
-        }));
+        return showTeenTakeCard(buildStructuredFeedbackCard({ title: 'Writing Check', level: 'Teens', feedback: 'Write something first before downloading.' }));
       }
       const student = (teenNameInput.value.trim() || 'Student').replace(/\s+/g, '_');
       const t = HOT_TAKES[selectedTakeId];
@@ -1216,83 +1209,15 @@
 
     // ==================== 08: GAMIFIED CHALLENGE — FEED STREAK ARENA ====================
     const ARENA_MISSIONS = [
-      {
-        tag: "ALGORITHM TRAP",
-        xp: 25,
-        photo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80",
-        scenario: "It's 12:15 a.m. and your For You page keeps feeding you dramatic clips. What's the smartest move?",
-        opts: [
-          "Close the app now so I don't fall into doomscrolling.",
-          "Keep watching until the algorithm runs out of videos."
-        ],
-        ans: 0,
-        explain: "+25 XP! Stepping away stops late-night doomscrolling early."
-      },
-      {
-        tag: "CLICKBAIT RADAR",
-        xp: 25,
-        photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80",
-        scenario: "A post screams 'SECRET RULE NOBODY KNOWS!!' with a shocked face. How do you call it out naturally?",
-        opts: [
-          "That title is pure clickbait.",
-          "That title is pure clickfood."
-        ],
-        ans: 0,
-        explain: "+25 XP! 'Clickbait' is the exact term for sensational click-chasing hooks."
-      },
-      {
-        tag: "CHAT CONTROL",
-        xp: 30,
-        photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80",
-        scenario: "Your group chat has 94 unread messages while you're studying. How do you say you're turning alerts off?",
-        opts: [
-          "I'm going to mute the chat for an hour.",
-          "I'm going to mute the message of the friends."
-        ],
-        ans: 0,
-        explain: "+30 XP! 'Mute the chat' sounds completely natural."
-      },
-      {
-        tag: "REALITY CHECK",
-        xp: 30,
-        photo: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=800&q=80",
-        scenario: "Everyone's vacation photos look like a movie poster. What reminder keeps your feed in perspective?",
-        opts: [
-          "A feed is a highlight reel, not real life every single day.",
-          "Everyone has a perfect life 24 hours a day."
-        ],
-        ans: 0,
-        explain: "+30 XP! Recognizing a 'highlight reel' beats unfair comparison."
-      },
-      {
-        tag: "VIRAL SURGE",
-        xp: 35,
-        photo: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80",
-        scenario: "Your friend's funny clip hit 200,000 views in two days. What do you say?",
-        opts: [
-          "Your video went viral!",
-          "Your video went infected!"
-        ],
-        ans: 0,
-        explain: "+35 XP! 'Go viral' is the natural expression for blowing up online."
-      },
-      {
-        tag: "BOUNDARY BOSS",
-        xp: 40,
-        photo: "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=800&q=80",
-        scenario: "Apps are taking too much of your headspace this week. How do you explain your reset?",
-        opts: [
-          "I'm taking a step back from social media for a few days.",
-          "I'm taking a foot back from my internet."
-        ],
-        ans: 0,
-        explain: "+40 XP! Boss cleared—'take a step back' is smooth, natural English."
-      }
+      { tag: "ALGORITHM TRAP", xp: 25, photo: PHOTOS.m1, scenario: "It's 12:15 a.m. and your For You page keeps feeding you dramatic clips. What's the smartest move?", opts: ["Close the app now so I don't fall into doomscrolling.", "Keep watching until the algorithm runs out of videos."], ans: 0, explain: "+25 XP! Stepping away stops late-night doomscrolling early." },
+      { tag: "CLICKBAIT RADAR", xp: 25, photo: PHOTOS.m2, scenario: "A post screams 'SECRET RULE NOBODY KNOWS!!' with a shocked face. How do you call it out naturally?", opts: ["That title is pure clickbait.", "That title is pure clickfood."], ans: 0, explain: "+25 XP! 'Clickbait' is the exact term for sensational click-chasing hooks." },
+      { tag: "CHAT CONTROL", xp: 30, photo: PHOTOS.m3, scenario: "Your group chat has 94 unread messages while you're studying. How do you say you're turning alerts off?", opts: ["I'm going to mute the chat for an hour.", "I'm going to mute the message of the friends."], ans: 0, explain: "+30 XP! 'Mute the chat' sounds completely natural." },
+      { tag: "REALITY CHECK", xp: 30, photo: PHOTOS.m4, scenario: "Everyone's vacation photos look like a movie poster. What reminder keeps your feed in perspective?", opts: ["A feed is a highlight reel, not real life every single day.", "Everyone has a perfect life 24 hours a day."], ans: 0, explain: "+30 XP! Recognizing a 'highlight reel' beats unfair comparison." },
+      { tag: "VIRAL SURGE", xp: 35, photo: PHOTOS.m5, scenario: "Your friend's funny clip hit 200,000 views in two days. What do you say?", opts: ["Your video went viral!", "Your video went infected!"], ans: 0, explain: "+35 XP! 'Go viral' is the natural expression for blowing up online." },
+      { tag: "BOUNDARY BOSS", xp: 40, photo: PHOTOS.m6, scenario: "Apps are taking too much of your headspace this week. How do you explain your reset?", opts: ["I'm taking a step back from social media for a few days.", "I'm taking a foot back from my internet."], ans: 0, explain: "+40 XP! Boss cleared—'take a step back' is smooth, natural English." }
     ];
 
-    let arenaIdx = 0;
-    let arenaXp = 0;
-    let arenaStreak = 0;
+    let arenaIdx = 0, arenaXp = 0, arenaStreak = 0;
     const arenaCleared = new Set();
 
     function getArenaRank(xp) {
@@ -1318,7 +1243,7 @@
       mountPhoto(document.getElementById('arenaPhotoBox'), m.photo, m.tag, m.tag);
 
       document.getElementById('arenaChoices').innerHTML = m.opts.map((op, i) => `
-        <button type="button" onclick="pickArenaChoice(${i})" class="w-full text-left p-4 rounded-2xl bg-[#F2FBF7] dark:bg-[#071922] border-[1.5px] border-emerald-500/25 hover:border-emerald-400 transition">${op}</button>
+        <button type="button" onclick="pickArenaChoice(${i})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/35 text-white text-xs sm:text-sm font-extrabold transition">${op}</button>
       `).join('');
       lucide.createIcons();
     }
@@ -1333,24 +1258,24 @@
           arenaCleared.add(arenaIdx);
           const streakBonus = arenaStreak > 1 ? 10 : 0;
           arenaXp += m.xp + streakBonus;
-          out.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+          out.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100 max-w-2xl';
           out.textContent = `✓ ${m.explain}${streakBonus ? ` (+${streakBonus} streak bonus!)` : ''}`;
         } else {
-          out.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+          out.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100 max-w-2xl';
           out.textContent = `✓ Already cleared! Streak: ${arenaStreak} ⚡`;
         }
       } else {
         arenaStreak = 0;
-        out.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        out.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100 max-w-2xl';
         out.textContent = '✗ Streak reset! Pick the more natural feed phrase and try again.';
       }
       renderArenaMission();
       document.getElementById('arenaOutcome').classList.remove('hidden');
       if (picked === m.ans) {
-        document.getElementById('arenaOutcome').className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        document.getElementById('arenaOutcome').className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100 max-w-2xl';
         document.getElementById('arenaOutcome').textContent = `✓ ${m.explain}`;
       } else {
-        document.getElementById('arenaOutcome').className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        document.getElementById('arenaOutcome').className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100 max-w-2xl';
         document.getElementById('arenaOutcome').textContent = '✗ Streak reset! Pick the more natural feed phrase and try again.';
       }
     };
@@ -1358,9 +1283,7 @@
     window.stepArena = (d) => { arenaIdx += d; renderArenaMission(); };
     window.nextArenaMission = () => { arenaIdx++; renderArenaMission(); };
     window.resetArenaGame = () => {
-      arenaIdx = 0;
-      arenaXp = 0;
-      arenaStreak = 0;
+      arenaIdx = 0; arenaXp = 0; arenaStreak = 0;
       arenaCleared.clear();
       renderArenaMission();
     };
@@ -1368,15 +1291,9 @@
     // ==================== VOICE RECORDER + INSTANT AI SPEAKING CHECK + LOCAL SAVE ====================
     const teenNameInput = document.getElementById('teenNameInput');
     teenNameInput.value = localStorage.getItem('provoStudentName') || '';
-    teenNameInput.addEventListener('input', () => {
-      localStorage.setItem('provoStudentName', teenNameInput.value.trim());
-    });
+    teenNameInput.addEventListener('input', () => localStorage.setItem('provoStudentName', teenNameInput.value.trim()));
 
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let audioBlob = null;
-    let recSec = 0;
-    let recInterval = null;
+    let mediaRecorder = null, audioChunks = [], audioBlob = null, recSec = 0, recInterval = null;
 
     const teenBtnRec = document.getElementById('teenBtnRec');
     const teenBtnStop = document.getElementById('teenBtnStop');
@@ -1407,29 +1324,18 @@
           teenBtnCheckAi.disabled = false;
           teenBtnDl.disabled = false;
           teenBtnClear.disabled = false;
-          showTeenSpeakingCard(buildStructuredFeedbackCard({
-            title: 'Speaking Check',
-            level: 'A2–B1',
-            feedback: 'Audio recorded. Click Check Speaking for AI feedback or Save to download it.'
-          }));
+          showTeenSpeakingCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: 'A2–B1', feedback: 'Audio recorded. Click Check Speaking for AI feedback or Save to download it.' }));
         };
         mediaRecorder.start();
         recSec = 0;
         teenRecTimer.textContent = '00:00';
-        recInterval = setInterval(() => {
-          recSec++;
-          teenRecTimer.textContent = fmtClock(recSec);
-        }, 1000);
+        recInterval = setInterval(() => { recSec++; teenRecTimer.textContent = fmtClock(recSec); }, 1000);
         teenBtnRec.disabled = true;
         teenBtnStop.disabled = false;
         teenBtnClear.disabled = true;
         teenBtnCheckAi.disabled = true;
       } catch (e) {
-        showTeenSpeakingCard(buildStructuredFeedbackCard({
-          title: 'Speaking Check',
-          level: 'A2–B1',
-          feedback: 'Microphone unavailable. Allow mic permissions in your browser.'
-        }));
+        showTeenSpeakingCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: 'A2–B1', feedback: 'Microphone unavailable. Allow mic permissions in your browser.' }));
       }
     });
 
@@ -1462,54 +1368,39 @@
     teenBtnCheckAi.addEventListener('click', async () => {
       if (!audioBlob) return;
       const lbl = document.getElementById('teenCheckLabel');
-      teenBtnCheckAi.disabled = true;
-      lbl.textContent = 'Checking...';
-
+      teenBtnCheckAi.disabled = true; lbl.textContent = 'Checking...';
       const c = TEEN_CARDS[teenQIdx];
       const b64 = await blobToBase64(audioBlob);
-
       if (AI_COACH_URL) {
         try {
           const res = await fetch(AI_COACH_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              mode: 'audio_check',
-              lesson: 'Teens: Social Media & Feed Culture',
-              level: 'A2–B1',
-              prompt: `${c.tag}: ${c.q}`,
-              durationSeconds: recSec,
-              mimeType: audioBlob.type || 'audio/webm',
-              audioBase64: b64
-            })
+            body: JSON.stringify({ mode: 'audio_check', lesson: 'Teens: Social Media & Feed Culture', level: 'A2–B1', prompt: `${c.tag}: ${c.q}`, durationSeconds: recSec, mimeType: audioBlob.type || 'audio/webm', audioBase64: b64 })
           });
           const data = await res.json();
           if (data && data.feedback) {
-            showTeenSpeakingCard(buildStructuredFeedbackCard({
-              title: 'Speaking Check',
-              level: data.levelEstimate || 'A2–B1',
-              transcript: data.transcript || '',
-              feedback: data.feedback,
-              upgrade: data.upgrade || ''
-            }));
-            teenBtnCheckAi.disabled = false;
-            lbl.textContent = 'Check Speaking';
-            return;
+            showTeenSpeakingCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: data.levelEstimate || 'A2–B1', transcript: data.transcript || '', feedback: data.feedback, upgrade: data.upgrade || '' }));
+            teenBtnCheckAi.disabled = false; lbl.textContent = 'Check Speaking'; return;
           }
-        } catch (err) {
-          // Fall through to local summary
-        }
+        } catch (err) {}
       }
-
-      showTeenSpeakingCard(buildStructuredFeedbackCard({
-        title: 'Speaking Check',
-        level: 'Teens · Local',
-        feedback: `Captured ${fmtClock(recSec)} for ${c.tag}. Give a direct answer and add one personal example.`,
-        upgrade: c.starters[0].replace(/^•\s*/, '')
-      }));
-      teenBtnCheckAi.disabled = false;
-      lbl.textContent = 'Check Speaking';
+      showTeenSpeakingCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: 'Teens · Local', feedback: `Captured ${fmtClock(recSec)} for ${c.tag}. Give a direct answer and add one personal example.`, upgrade: c.starters[0].replace(/^•\s*/, '') }));
+      teenBtnCheckAi.disabled = false; lbl.textContent = 'Check Speaking';
     });
+
+    // Smart Auto-Hide Header on Scroll Down
+    let lastScrollY = window.scrollY;
+    const mainHeader = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > 70 && currentScrollY > lastScrollY) {
+        mainHeader.style.transform = 'translateY(-100%)';
+      } else {
+        mainHeader.style.transform = 'translateY(0)';
+      }
+      lastScrollY = currentScrollY;
+    }, { passive: true });
 
     // Init
     goStage(0);

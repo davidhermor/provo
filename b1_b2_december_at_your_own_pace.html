@@ -10,9 +10,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
-    // Configure Tailwind class-based dark mode and Plus Jakarta Sans font
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
@@ -37,14 +35,14 @@
     }
   </style>
 </head>
-<body class="bg-[#F2F7FA] text-slate-900 dark:bg-[#061322] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-[#E6EEF6] text-slate-900 min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Sticky Top Bar -->
-  <header class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-rose-400/35 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Row 1 Left: Logo + Level Pill + Stage Title -->
-      <div class="flex items-center gap-2.5 min-w-0 order-1">
-        <a href="index.html" class="flex items-center shrink-0" title="PROVO Lab">
+  <!-- Smart Auto-Hide Top Bar -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-rose-400/35 shadow-md transition-transform duration-300">
+    <div class="w-[95%] max-w-[1520px] mx-auto py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Row 1 Left: Logo + Stage Title -->
+      <div class="flex items-center gap-3 min-w-0 order-1">
+        <a href="index.html" class="flex items-center shrink-0" title="Back to PROVO Lab Portal">
           <img
             src="./provo-lab.svg"
             alt="PROVO Lab"
@@ -57,9 +55,6 @@
             <text x="113" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" text-anchor="middle">lab</text>
           </svg>
         </a>
-        <span id="headerLevelTag" class="px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-300/45 text-rose-100 text-[10px] sm:text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0 leading-none">
-          B1 · WINTER PACE
-        </span>
         <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-rose-200">
           01 · BRIEFING
         </span>
@@ -68,42 +63,25 @@
       <!-- Row 2 Mobile / Center Desktop: Stage Pills -->
       <div
         id="stagePills"
-        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1 sm:gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
       ></div>
 
-      <!-- Row 1 Right: B1/B2 Level Selector + Theme + Portal -->
+      <!-- Row 1 Right: B1/B2 Level Selector -->
       <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
-        <div class="inline-flex items-center rounded-xl p-0.5 bg-[#061830] border border-white/15" role="group" aria-label="Select CEFR level">
+        <div class="inline-flex items-center rounded-full p-0.5 bg-[#061830] border border-rose-300/30" role="group" aria-label="Select CEFR level">
           <button
             id="btnLvlB1"
             type="button"
             onclick="setLevel('B1')"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider bg-rose-600 text-white transition"
+            class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-rose-600 text-white transition"
           >B1</button>
           <button
             id="btnLvlB2"
             type="button"
             onclick="setLevel('B2')"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider text-white/75 hover:text-white transition"
+            class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-rose-100 hover:text-white transition"
           >B2</button>
         </div>
-
-        <button
-          id="themeBtn"
-          type="button"
-          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
-          title="Toggle Theme"
-        >
-          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
-        </button>
-
-        <a
-          href="index.html"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition"
-        >
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">PORTAL</span>
-        </a>
       </div>
     </div>
     <div class="w-full h-1.5 bg-black/25">
@@ -111,48 +89,45 @@
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-1 flex flex-col justify-center">
+  <!-- Main Content: Full-Screen Immersive Stage Shell -->
+  <main class="w-[95%] max-w-[1520px] mx-auto py-3.5 sm:py-6 flex-1 flex flex-col">
 
     <!-- ==================== 01: BRIEFING & WARM-UP ==================== -->
-    <section data-stage="0" class="stage stage-anim">
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
-        <div class="lg:col-span-5 h-64 sm:h-auto relative bg-[#091726] overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=1050&q=80"
-            alt="Quiet winter evening window with warm lights"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/25 to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 space-y-1 text-white">
-            <span id="heroEyebrow" class="text-xs font-bold tracking-widest text-rose-300 uppercase">PROVO · B1 Intermediate Conversation</span>
-            <p class="text-sm font-semibold text-slate-200">Social Battery · Low-Key Plans · Honest Boundaries</p>
-          </div>
-        </div>
+    <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-rose-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=1800&q=85"
+        alt="Quiet winter evening window with warm lights"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#041224]/92 via-[#082647]/76 to-[#881337]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
 
-        <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-5">
-          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-700 dark:text-rose-300 text-xs font-bold tracking-wider">
-            <i data-lucide="coffee" class="w-4 h-4"></i>
-            <span id="heroBadgeText">B1 · REALISTIC &amp; UNHURRIED</span>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-rose-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-rose-300">
+            <i data-lucide="coffee" class="w-3.5 h-3.5 text-rose-300"></i>
+            Stage 01 · Session Briefing
           </span>
+          <h2 id="heroEyebrow" class="text-base sm:text-xl lg:text-2xl font-extrabold text-rose-200 tracking-tight mt-0.5 leading-snug">PROVO · B1 Intermediate Conversation</h2>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/40 text-rose-200 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">
+          <span id="heroBadgeText">B1 · REALISTIC &amp; UNHURRIED</span>
+        </span>
+      </div>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#002B5C] dark:text-white">
-            December at Your Own Pace: <span class="text-rose-600 dark:text-rose-400">Quiet Winter vs. Forced Cheer</span>
+      <div class="relative z-10 w-full px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center flex-1">
+        <div class="lg:col-span-8 space-y-4 sm:space-y-6">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
+            December at Your Own Pace: <span class="text-rose-300">Quiet Winter vs. Forced Cheer</span>
           </h1>
 
-          <p id="heroIntroText" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          <p id="heroIntroText" class="text-sm sm:text-base lg:text-xl text-slate-100 leading-relaxed max-w-3xl"></p>
 
-          <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 space-y-2">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Warm-Up Prompt</div>
-            <p id="heroWarmupQ" class="text-sm sm:text-base font-bold text-[#002B5C] dark:text-white"></p>
-            <p id="heroWarmupStarter" class="text-xs text-slate-600 dark:text-slate-300"></p>
-          </div>
-
-          <div class="pt-1 flex flex-wrap items-center gap-4">
+          <div class="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5">
             <button
               type="button"
               onclick="goStage(1)"
-              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#002B5C] via-rose-700 to-rose-600 hover:opacity-95 text-white text-sm sm:text-base font-bold shadow-lg transition"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs sm:text-base font-extrabold shadow-lg transition"
             >
               <span>Start Conversation Lab</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -160,348 +135,379 @@
             <button
               type="button"
               onclick="goStage(7)"
-              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-rose-500/35 text-rose-700 dark:text-rose-300 hover:bg-rose-500/10 text-xs font-bold transition"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-bold transition"
             >
               <i data-lucide="pen-tool" class="w-4 h-4"></i>
               <span>Jump to Writing Studio</span>
             </button>
           </div>
         </div>
+
+        <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-rose-300/30 pt-4 sm:pt-6 lg:pt-0 lg:pl-8 space-y-2">
+          <div class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-rose-300">Warm-Up Prompt</div>
+          <p id="heroWarmupQ" class="text-base sm:text-xl font-extrabold leading-snug text-white"></p>
+          <p id="heroWarmupStarter" class="text-xs sm:text-sm text-rose-100/90 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-rose-300/20 flex items-center justify-between gap-3 bg-[#041224]/70 backdrop-blur-md text-[11px] sm:text-xs text-rose-100">
+        <span class="hidden sm:inline">Social battery · Low-key plans · Honest boundaries · B1 / B2 switch</span>
+        <span class="sm:hidden">8 stages · B1 / B2</span>
+        <button type="button" onclick="goStage(1)" class="px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold transition shrink-0">
+          Next Stage →
+        </button>
       </div>
     </section>
 
     <!-- ==================== 02: 10 CASUAL SPEAKING CARDS + INSTANT AI VOICE CHECK ==================== -->
-    <section data-stage="1" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-rose-500/20 pb-3">
+    <section data-stage="1" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-rose-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="dpPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/74 to-[#881337]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-rose-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 02 · Warm-Up Chat &amp; Instant AI Check</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">10 Honest Questions About December Energy</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-rose-300">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-rose-300"></i>
+            Stage 02 · Warm-Up Chat &amp; Instant AI Check
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-rose-200 tracking-tight mt-0.5 leading-snug">10 Honest Questions About December Energy</h2>
         </div>
-        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 self-start lg:self-auto">
-          <button id="btnDpSingle" type="button" onclick="setDpView('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
-          <button id="btnDpAll" type="button" onclick="setDpView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All Cards</button>
+        <div class="inline-flex rounded-full p-1 bg-[#041224]/75 border border-rose-300/30 backdrop-blur-md self-start sm:self-auto">
+          <button id="btnDpSingle" type="button" onclick="setDpView('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-rose-500 to-pink-400 text-white transition">Stage View</button>
+          <button id="btnDpAll" type="button" onclick="setDpView('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-rose-100 hover:bg-white/15 backdrop-blur-md transition">All Prompts</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Wide Question Card (8 cols) -->
-        <div class="lg:col-span-8 space-y-4">
-          <div id="dpSingleWrap" class="grid grid-cols-1 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
-            <div class="grid grid-cols-1 md:grid-cols-12">
-              <div id="dpPhotoBox" class="md:col-span-4 h-52 md:h-auto bg-[#091726] relative overflow-hidden"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="dpSingleWrap" class="max-w-4xl space-y-4 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="dpBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold tracking-wider shadow-sm">CARD 1 / 10</span>
+            <span id="dpTag" class="px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-300/45 text-rose-200 text-[10px] sm:text-[11px] font-bold"></span>
+            <button type="button" onclick="speakDpQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold shadow-md transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Listen</span>
+            </button>
+          </div>
 
-              <div class="md:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-                <div class="space-y-4">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      <span id="dpBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 10</span>
-                      <span id="dpTag" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold"></span>
-                    </div>
-                    <button type="button" onclick="speakDpQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
-                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                      <span>Listen</span>
-                    </button>
-                  </div>
+          <h3 id="dpQuestion" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight max-w-3xl"></h3>
+          <p id="dpFollow" class="text-sm sm:text-lg lg:text-xl text-rose-100 leading-relaxed max-w-2xl"></p>
 
-                  <h3 id="dpQuestion" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-                  <p id="dpFollow" class="text-sm text-slate-600 dark:text-slate-300"></p>
+          <div>
+            <button type="button" onclick="document.getElementById('dpStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-rose-300/35 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-rose-200 transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-rose-300"></i>
+              <span id="dpStarterLabel">Helpful B1 Starters</span>
+            </button>
+            <div id="dpStarters" class="hidden mt-2.5 border-l-4 border-rose-400 bg-[#041224]/75 backdrop-blur-md rounded-r-2xl pl-4 pr-4 py-2.5 text-xs sm:text-base text-white space-y-1 max-w-2xl"></div>
+          </div>
 
-                  <div>
-                    <button type="button" onclick="document.getElementById('dpStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300 hover:underline">
-                      <i data-lucide="message-circle" class="w-4 h-4"></i>
-                      <span id="dpStarterLabel">Helpful Starters</span>
-                    </button>
-                    <div id="dpStarters" class="hidden mt-2.5 p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 text-xs space-y-1"></div>
-                  </div>
-                </div>
+          <!-- Compact Integrated Voice & AI Bar -->
+          <div class="pt-4 border-t border-rose-300/20 max-w-4xl space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-rose-300">Speaking Check · AI</span>
+              <span id="recTimer" class="font-mono text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-rose-300/35 text-rose-200">00:00</span>
+            </div>
 
-                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-                  <button type="button" onclick="stepDp(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-                  <div id="dpDots" class="flex flex-wrap gap-1"></div>
-                  <button type="button" onclick="stepDp(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
-                </div>
+            <div class="space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+              <input
+                id="dpStudentName"
+                type="text"
+                placeholder="Your name (optional)"
+                class="w-full sm:w-48 px-3.5 py-2 rounded-full bg-white/95 text-slate-900 placeholder:text-slate-500 border border-rose-300/50 text-xs sm:text-sm font-medium outline-none focus:ring-2 focus:ring-rose-400"
+              />
+
+              <div class="grid grid-cols-2 sm:flex gap-2">
+                <button id="btnRecord" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold shadow-sm transition">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                  <span>Record</span>
+                </button>
+                <button id="btnStop" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-rose-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+                  <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                  <span>Stop</span>
+                </button>
+              </div>
+
+              <button id="btnCheckAudio" type="button" disabled class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-rose-600/40 hover:bg-rose-600/60 backdrop-blur-md border border-rose-300/40 disabled:opacity-35 text-white text-xs font-extrabold transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="checkAudioLabel">Check AI</span>
+              </button>
+
+              <div class="grid grid-cols-2 sm:flex gap-2">
+                <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-rose-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Save</span>
+                </button>
+                <button id="btnClearAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-rose-300/30 disabled:opacity-35 text-white text-xs font-bold transition" title="Discard">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Clear</span>
+                </button>
               </div>
             </div>
-          </div>
 
-          <div id="dpAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            <audio id="audioPreview" controls class="w-full max-w-md hidden h-9 rounded-lg"></audio>
+            <div id="audioFeedbackBox" class="hidden max-w-2xl space-y-2"></div>
+          </div>
         </div>
 
-        <!-- Compact Voice Check Card (4 cols) -->
-        <div class="lg:col-span-4 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-4 sm:p-5 shadow-lg space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Speaking Check · AI</span>
-            <span id="recTimer" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">00:00</span>
-          </div>
+        <div id="dpAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"></div>
+      </div>
 
-          <input
-            id="dpStudentName"
-            type="text"
-            placeholder="Your name (optional)"
-            class="w-full px-3 py-2 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] border border-slate-200 dark:border-sky-400/25 text-xs outline-none focus:border-rose-400"
-          />
-
-          <div class="grid grid-cols-3 gap-1.5">
-            <button id="btnRecord" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
-              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-              <span>Record</span>
-            </button>
-            <button id="btnStop" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slate-800 disabled:opacity-40 text-white text-xs font-bold transition">
-              <i data-lucide="square" class="w-3.5 h-3.5"></i>
-              <span>Stop</span>
-            </button>
-            <button id="btnClearAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold" title="Discard">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              <span>Clear</span>
-            </button>
-          </div>
-
-          <audio id="audioPreview" controls class="w-full hidden h-8 rounded-lg"></audio>
-
-          <div class="flex gap-1.5">
-            <button id="btnCheckAudio" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#002B5C] hover:bg-rose-600 disabled:opacity-40 text-white text-xs font-bold transition">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              <span id="checkAudioLabel">Check AI</span>
-            </button>
-            <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-sky-400/25 disabled:opacity-40 text-xs font-bold">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Save</span>
-            </button>
-          </div>
-
-          <div id="audioFeedbackBox" class="hidden space-y-2"></div>
-        </div>
+      <div id="dpBottomBar" class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-rose-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="stepDp(-1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="dpDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="stepDp(1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold transition">Next →</button>
       </div>
     </section>
 
-    <!-- ==================== 03: 12 VOCABULARY CARDS ==================== -->
-    <section data-stage="2" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-rose-500/20 pb-3">
+    <!-- ==================== 03: 12 VOCABULARY CARDS (IMMERSIVE STAGE) ==================== -->
+    <section data-stage="2" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-rose-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="dvBgBackdrop" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/74 to-[#881337]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-rose-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 03 · Emotional &amp; Social Vocabulary</span>
-          <h2 id="vocabStageHeading" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">12 Useful Winter Pace Terms</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-rose-300">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-rose-300"></i>
+            Stage 03 · Emotional &amp; Social Vocabulary
+          </span>
+          <h2 id="vocabStageHeading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-rose-200 tracking-tight mt-0.5 leading-snug">12 Useful Winter Pace Terms</h2>
         </div>
-        <div class="inline-flex rounded-xl p-1 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 self-start sm:self-auto">
-          <button id="btnDvSingle" type="button" onclick="setDvMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">1 by 1 Card</button>
-          <button id="btnDvGrid" type="button" onclick="setDvMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">All 12 Terms</button>
+        <div class="inline-flex rounded-full p-1 bg-[#041224]/75 border border-rose-300/30 backdrop-blur-md self-start sm:self-auto">
+          <button id="btnDvSingle" type="button" onclick="setDvMode('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-rose-500 to-pink-400 text-white transition">Stage View</button>
+          <button id="btnDvGrid" type="button" onclick="setDvMode('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-rose-100 hover:bg-white/15 backdrop-blur-md transition">All 12 Terms</button>
         </div>
       </div>
 
-      <div id="dvSingleBox" class="max-w-4xl mx-auto w-full"></div>
-      <div id="dvGridBox" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="dvSingleBox" class="max-w-4xl"></div>
+        <div id="dvGridBox" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div id="dvBottomBar" class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-rose-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="dvIdx--; renderDpVocab();" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="dvDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="dvIdx++; renderDpVocab();" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold transition">Next →</button>
+      </div>
     </section>
 
-    <!-- ==================== 04: READING & COMPREHENSION ==================== -->
-    <section data-stage="3" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
+    <!-- ==================== 04: READING & COMPREHENSION (HIGHER OPACITY FOR READABILITY) ==================== -->
+    <section data-stage="3" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#041122] text-white border border-rose-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1800&q=85"
+        alt="Reading calmly during winter"
+        class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/96 via-[#07213E]/92 to-[#041224]/96"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-rose-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 04 · Reading &amp; Perspective</span>
-          <h2 id="readingStageTitle" class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Why Going at Your Own Pace in December Makes Sense</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-rose-300">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-rose-300"></i>
+            Stage 04 · Reading &amp; Perspective
+          </span>
+          <h2 id="readingStageTitle" class="text-base sm:text-xl lg:text-2xl font-extrabold text-rose-200 tracking-tight mt-0.5 leading-snug">Why Going at Your Own Pace in December Makes Sense</h2>
         </div>
-        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold self-start sm:self-auto transition">
+        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold self-start sm:self-auto shadow-md transition">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
           <span>Listen to Article</span>
         </button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <article class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-lg">
-          <img
-            src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1050&q=80"
-            alt="Calm morning coffee and book in winter"
-            class="h-48 w-full object-cover"
-          />
-          <div id="dpReadingBody" class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+        <article class="lg:col-span-7 space-y-4">
+          <div id="dpReadingBody" class="space-y-4 text-sm sm:text-lg lg:text-xl text-white leading-relaxed border-l-4 border-rose-400 pl-4 sm:pl-6"></div>
         </article>
 
-        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-6 space-y-4 shadow-lg">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Comprehension Check (4 Questions)</span>
-          <div id="readingQuizBox" class="space-y-4"></div>
+        <div class="lg:col-span-5 space-y-3.5">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-rose-300 block">Comprehension Check (4 Questions)</span>
+          <div id="readingQuizBox" class="space-y-3"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================== 05: VISUAL GRAMMAR + CARD-BY-CARD DRILLS ==================== -->
-    <section data-stage="4" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
+    <section data-stage="4" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-gradient-to-br from-[#0B2C52] via-[#133863] to-[#282B54] text-white border border-rose-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-rose-400/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-10 w-80 h-80 rounded-full bg-sky-300/20 blur-3xl"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-rose-200/25">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 05 · Visual Grammar &amp; Card Drill</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Expressing Contrast, Expectations &amp; Personal Pace</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-rose-200">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-rose-200"></i>
+            Stage 05 · Visual Grammar &amp; Card Drill
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-rose-200 tracking-tight mt-0.5 leading-snug">Expressing Contrast, Expectations &amp; Personal Pace</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">whereas / while · even though · despite</span>
+        <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-rose-200/35 text-rose-100 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">whereas / while · even though · despite</span>
       </div>
 
-      <!-- Interactive Visual Formula Builder -->
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">VISUAL STRUCTURE BUILDER · TAP A PATTERN</span>
-          <div class="flex flex-wrap gap-1.5" id="dpRuleTabs"></div>
-        </div>
-
-        <div class="rounded-2xl bg-[#EEF4F8] dark:bg-[#071628] border border-rose-500/20 p-4 sm:p-5 overflow-x-auto">
-          <svg viewBox="0 0 820 140" class="w-full min-w-[620px] h-auto" role="img" aria-label="Contrast and concession grammar visual blueprint">
-            <rect x="20" y="20" width="175" height="96" rx="16" fill="#BE123C" stroke="#FDA4AF" stroke-width="2" />
-            <text id="dpSvgLbl1" x="107" y="44" fill="#FFE4E6" font-size="10" font-weight="800" text-anchor="middle">LINKER</text>
-            <text id="dpSvgBox1" x="107" y="78" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">Even though</text>
-
-            <rect x="215" y="20" width="225" height="96" rx="16" fill="#002B5C" stroke="#FB7185" stroke-width="2" />
-            <text id="dpSvgLbl2" x="327" y="44" fill="#FDA4AF" font-size="10" font-weight="800" text-anchor="middle">CLAUSE / NOUN PHRASE</text>
-            <text id="dpSvgBox2" x="327" y="78" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">December gets hectic</text>
-
-            <rect x="460" y="20" width="185" height="96" rx="16" fill="#E11D48" stroke="#FECDD3" stroke-width="2" />
-            <text id="dpSvgLbl3" x="552" y="44" fill="#FFE4E6" font-size="10" font-weight="800" text-anchor="middle">PERSONAL CHOICE</text>
-            <text id="dpSvgBox3" x="552" y="78" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">I keep evenings free</text>
-
-            <rect x="665" y="20" width="135" height="96" rx="16" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
-            <text id="dpSvgLbl4" x="732" y="44" fill="#CBD5E1" font-size="10" font-weight="800" text-anchor="middle">EFFECT</text>
-            <text id="dpSvgBox4" x="732" y="78" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">to recharge</text>
-          </svg>
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25">
-          <div class="space-y-0.5">
-            <div id="dpExampleLine" class="text-sm sm:text-base font-extrabold text-[#002B5C] dark:text-white"></div>
-            <div id="dpRuleNote" class="text-xs text-slate-600 dark:text-slate-300"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-5 sm:py-7 lg:py-9 flex-1 space-y-6 sm:space-y-8">
+        <!-- Interactive Visual Formula Builder -->
+        <div class="space-y-3 sm:space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-rose-200">VISUAL STRUCTURE BUILDER · TAP A PATTERN</span>
+            <div class="flex flex-wrap gap-1.5" id="dpRuleTabs"></div>
           </div>
-          <button type="button" onclick="speakDpRuleExample()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shrink-0">
-            <i data-lucide="volume-2" class="w-4 h-4"></i>
-            <span>Listen</span>
-          </button>
-        </div>
-      </div>
 
-      <!-- 3 Visual Contrast Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-sm">
-          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Quiet home vs busy street" class="h-28 w-full object-cover" />
-          <div class="p-5 space-y-2">
-            <span class="px-2.5 py-1 rounded-lg bg-[#002B5C] text-white text-xs font-extrabold">1. DIRECT CONTRAST</span>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">whereas / while</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Compare two different preferences or personalities side by side in one balanced sentence.</p>
-            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
-              <div>• Some people love big parties, <strong>whereas</strong> I prefer a quiet dinner.</div>
-              <div>• <strong>While</strong> malls are packed, winter trails stay peaceful.</div>
+          <div class="rounded-2xl bg-[#041224]/70 border border-rose-200/25 p-3.5 sm:p-5 overflow-x-auto backdrop-blur-md">
+            <svg viewBox="0 0 820 130" class="w-full min-w-[620px] h-auto" role="img" aria-label="Contrast and concession grammar visual blueprint">
+              <rect x="20" y="16" width="175" height="94" rx="16" fill="#BE123C" stroke="#FDA4AF" stroke-width="2" />
+              <text id="dpSvgLbl1" x="107" y="40" fill="#FFE4E6" font-size="10" font-weight="800" text-anchor="middle">LINKER</text>
+              <text id="dpSvgBox1" x="107" y="74" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">Even though</text>
+
+              <rect x="215" y="16" width="225" height="94" rx="16" fill="#002B5C" stroke="#FB7185" stroke-width="2" />
+              <text id="dpSvgLbl2" x="327" y="40" fill="#FDA4AF" font-size="10" font-weight="800" text-anchor="middle">CLAUSE / NOUN PHRASE</text>
+              <text id="dpSvgBox2" x="327" y="74" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">December gets hectic</text>
+
+              <rect x="460" y="16" width="185" height="94" rx="16" fill="#E11D48" stroke="#FECDD3" stroke-width="2" />
+              <text id="dpSvgLbl3" x="552" y="40" fill="#FFE4E6" font-size="10" font-weight="800" text-anchor="middle">PERSONAL CHOICE</text>
+              <text id="dpSvgBox3" x="552" y="74" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">I keep evenings free</text>
+
+              <rect x="665" y="16" width="135" height="94" rx="16" fill="#0F2942" stroke="#93C5FD" stroke-width="2" />
+              <text id="dpSvgLbl4" x="732" y="40" fill="#E0F2FE" font-size="10" font-weight="800" text-anchor="middle">EFFECT</text>
+              <text id="dpSvgBox4" x="732" y="74" fill="#FFFFFF" font-size="15" font-weight="800" text-anchor="middle">to recharge</text>
+            </svg>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-rose-200/35">
+            <div class="space-y-0.5">
+              <div id="dpExampleLine" class="text-base sm:text-lg font-extrabold text-white"></div>
+              <div id="dpRuleNote" class="text-xs sm:text-sm text-rose-100"></div>
+            </div>
+            <button type="button" onclick="speakDpRuleExample()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold shrink-0 transition">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+              <span>Listen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Visual Contrast Strips + Card-by-Card Grammar Practice -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="grid grid-cols-12 gap-3 items-center p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-rose-200/25">
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=85" alt="Quiet home vs busy street" class="col-span-4 h-16 sm:h-20 w-full object-cover rounded-xl" loading="lazy" />
+              <div class="col-span-8 space-y-0.5">
+                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-rose-200">1. whereas / while</span>
+                <p class="text-xs text-white leading-snug">Some love crowds, <strong>whereas</strong> I prefer quiet dinners.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-rose-200/25">
+              <img src="https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=1800&q=85" alt="Winter outdoor walk" class="col-span-4 h-16 sm:h-20 w-full object-cover rounded-xl" loading="lazy" />
+              <div class="col-span-8 space-y-0.5">
+                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-rose-200">2. even though / although</span>
+                <p class="text-xs text-white leading-snug"><strong>Even though</strong> December is busy, I keep Sundays free.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center p-3 rounded-2xl bg-white/12 backdrop-blur-md border border-rose-200/25">
+              <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1800&q=85" alt="Calm winter tea and downtime" class="col-span-4 h-16 sm:h-20 w-full object-cover rounded-xl" loading="lazy" />
+              <div class="col-span-8 space-y-0.5">
+                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-rose-200">3. despite / in spite of</span>
+                <p class="text-xs text-white leading-snug"><strong>Despite the noise</strong> downtown, our street stays calm.</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-sm">
-          <img src="https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=800&q=80" alt="Winter outdoor walk" class="h-28 w-full object-cover" />
-          <div class="p-5 space-y-2">
-            <span class="px-2.5 py-1 rounded-lg bg-rose-700 text-white text-xs font-extrabold">2. + FULL CLAUSE</span>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">even though / although</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Followed by <strong>subject + verb</strong> to show a surprising result despite social pressure.</p>
-            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
-              <div>• <strong>Even though</strong> everyone seems busy, I keep Sundays free.</div>
-              <div>• She enjoyed December <strong>although</strong> she skipped most parties.</div>
+          <div class="lg:col-span-7 p-4 sm:p-6 rounded-2xl bg-[#041224]/75 border border-rose-200/30 backdrop-blur-md space-y-3.5 sm:space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="gramCardBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">CARD 1 / 8</span>
+                <span id="gramCardTag" class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-rose-200/30 text-rose-100 text-[10px] sm:text-[11px] font-bold"></span>
+              </div>
+              <span id="gramScorePill" class="px-3 py-1 rounded-full bg-emerald-400/25 border border-emerald-200/40 text-emerald-100 text-[10px] sm:text-[11px] font-extrabold">SOLVED: 0 / 8</span>
+            </div>
+
+            <h3 id="gramCardPrompt" class="text-base sm:text-lg lg:text-xl font-extrabold text-white leading-snug"></h3>
+            <div id="gramCardOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
+            <div id="gramCardFb" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-bold"></div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-rose-200/25">
+              <button type="button" onclick="stepGramCard(-1)" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-rose-200/30 text-white text-xs font-bold transition">← Prev</button>
+              <div id="gramCardDots" class="flex flex-wrap justify-center gap-1"></div>
+              <button type="button" onclick="stepGramCard(1)" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold transition">Next →</button>
             </div>
           </div>
-        </div>
-
-        <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-sm">
-          <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80" alt="Calm winter tea and downtime" class="h-28 w-full object-cover" />
-          <div class="p-5 space-y-2">
-            <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">3. + NOUN OR -ING</span>
-            <h3 class="text-lg font-extrabold text-[#002B5C] dark:text-white">despite / in spite of</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Followed by a <strong>noun phrase</strong> or <strong>verb-ing</strong>—never directly by a full clause without <em>the fact that</em>.</p>
-            <div class="p-3 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-xs font-semibold space-y-1">
-              <div>• <strong>Despite the noise</strong> downtown, our street stays calm.</div>
-              <div>• <strong>In spite of feeling</strong> tired, we went for a short walk.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card-by-Card Grammar Practice (8 cards) -->
-      <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl max-w-4xl mx-auto w-full">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span id="gramCardBadge" class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">CARD 1 / 8</span>
-            <span id="gramCardTag" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold"></span>
-          </div>
-          <span id="gramScorePill" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">SOLVED: 0 / 8</span>
-        </div>
-
-        <h3 id="gramCardPrompt" class="text-lg sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-        <div id="gramCardOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        <div id="gramCardFb" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
-
-        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-          <button type="button" onclick="stepGramCard(-1)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-          <div id="gramCardDots" class="flex flex-wrap gap-1"></div>
-          <button type="button" onclick="stepGramCard(1)" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
         </div>
       </div>
     </section>
 
     <!-- ==================== 06: VISUAL CHALLENGE — "PACE DECODER" (8 ROUNDS) ==================== -->
-    <section data-stage="5" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
+    <section data-stage="5" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-rose-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="dpGamePhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/74 to-[#881337]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-rose-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 06 · Visual Concept Challenge</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Pace Decoder: Spot the December Dynamic (8 Rounds)</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-rose-300">
+            <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-rose-300"></i>
+            Stage 06 · Visual Concept Challenge
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-rose-200 tracking-tight mt-0.5 leading-snug">Pace Decoder: Spot the December Dynamic</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="dpScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-rose-300 text-xs font-extrabold">SCORE: 0 / 8</span>
-          <button type="button" onclick="resetDpGame()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+          <span id="dpScoreBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">SCORE: 0 / 8</span>
+          <button type="button" onclick="resetDpGame()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
             Restart
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl max-w-4xl mx-auto w-full">
-        <div id="dpGamePhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-
-        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span id="dpRoundBadge" class="px-3.5 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">ROUND 1 / 8</span>
-              <span id="dpRoundTag" class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Winter Psychology</span>
-            </div>
-
-            <h3 id="dpPrompt" class="text-xl sm:text-2xl font-extrabold text-[#002B5C] dark:text-white leading-snug"></h3>
-            <div id="dpOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-            <div id="dpFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-bold"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 flex flex-col justify-center">
+        <div class="max-w-3xl space-y-4 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="dpRoundBadge" class="px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 text-white text-[10px] sm:text-[11px] font-extrabold">ROUND 1 / 8</span>
+            <span id="dpRoundTag" class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-rose-300/35 text-rose-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">Winter Psychology</span>
           </div>
 
-          <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-sky-400/15">
-            <button type="button" onclick="nextDpRound()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#002B5C] to-rose-600 text-white text-xs sm:text-sm font-bold">
-              Next Scenario →
-            </button>
-          </div>
+          <h3 id="dpPrompt" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-snug lg:leading-[1.15] tracking-tight"></h3>
+          <div id="dpOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl"></div>
+          <div id="dpFeedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold max-w-2xl"></div>
         </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-rose-300/20 flex justify-end bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="nextDpRound()" class="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          Next Scenario →
+        </button>
       </div>
     </section>
 
-    <!-- ==================== 07: DECEMBER RSVP SWIPER (TINDER-STYLE INVITATIONS) ==================== -->
-    <section data-stage="6" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
+    <!-- ==================== 07: DECEMBER RSVP SWIPER (IMMERSIVE STAGE) ==================== -->
+    <section data-stage="6" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-rose-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-rose-500/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 right-10 w-80 h-80 rounded-full bg-sky-400/15 blur-3xl"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-rose-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 07 · Interactive December RSVP</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">December RSVP Swiper: Accept or Pass &amp; Explain Why</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-rose-300">
+            <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-rose-300"></i>
+            Stage 07 · Interactive December RSVP
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-rose-200 tracking-tight mt-0.5 leading-snug">December RSVP Swiper: Accept or Pass &amp; Explain Why</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="rsvpLevelPill" class="px-3 py-1.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">SWIPE OR TAP · B1</span>
-          <button type="button" onclick="resetRsvpDeck()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+          <span id="rsvpLevelPill" class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/40 text-rose-200 text-[10px] sm:text-[11px] font-extrabold">SWIPE OR TAP · B1</span>
+          <button type="button" onclick="resetRsvpDeck()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
             Reset Deck
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto w-full">
-        <!-- Left: Swipeable Invitation Card Stack (7 cols) -->
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         <div class="lg:col-span-7 space-y-4">
-          <div id="rsvpDeckViewport" class="relative min-h-[430px] flex items-center justify-center"></div>
+          <div id="rsvpDeckViewport" class="relative min-h-[410px] flex items-center justify-center"></div>
 
-          <!-- Action Buttons: Pass / Undo / Join -->
-          <div id="rsvpControls" class="flex items-center justify-center gap-4 pt-1">
+          <div id="rsvpControls" class="flex items-center justify-center gap-3 sm:gap-4 pt-1">
             <button
               type="button"
               onclick="triggerRsvpSwipe('pass')"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-[#0C1E33] border-2 border-rose-500/40 hover:border-rose-500 hover:bg-rose-500/10 text-rose-600 dark:text-rose-300 text-sm font-extrabold shadow-md transition"
+              class="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-rose-500/25 hover:bg-rose-500/35 backdrop-blur-md border-2 border-rose-400/60 text-rose-200 text-xs sm:text-sm font-extrabold transition"
               title="Pass on this plan"
             >
-              <span class="text-base leading-none">✕</span>
+              <span class="text-sm sm:text-base leading-none">✕</span>
               <span>PASS</span>
             </button>
 
@@ -510,7 +516,7 @@
               type="button"
               onclick="undoRsvpSwipe()"
               disabled
-              class="p-3.5 rounded-2xl bg-white dark:bg-[#0C1E33] border border-slate-300 dark:border-sky-400/25 disabled:opacity-35 text-slate-600 dark:text-slate-300 hover:border-rose-400 transition"
+              class="p-3 sm:p-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 disabled:opacity-35 text-white transition"
               title="Undo last swipe"
             >
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
@@ -519,26 +525,25 @@
             <button
               type="button"
               onclick="triggerRsvpSwipe('join')"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white text-sm font-extrabold shadow-md transition"
+              class="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041122] text-xs sm:text-sm font-extrabold shadow-lg transition"
               title="Accept this plan"
             >
-              <span class="text-base leading-none">♥</span>
+              <span class="text-sm sm:text-base leading-none">♥</span>
               <span>COUNT ME IN</span>
             </button>
           </div>
         </div>
 
-        <!-- Right: Spoken Reason Coach + Live RSVP Tally (5 cols) -->
         <div class="lg:col-span-5 space-y-4">
-          <div id="rsvpCoachBox" class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-6 shadow-lg space-y-3">
+          <div id="rsvpCoachBox" class="rounded-2xl bg-[#041224]/75 border border-rose-300/25 backdrop-blur-md p-5 sm:p-6 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Explain Your RSVP Out Loud</span>
-              <span id="rsvpProgressPill" class="px-2.5 py-0.5 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold">0 / 8</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-300">Explain Your RSVP Out Loud</span>
+              <span id="rsvpProgressPill" class="px-3 py-0.5 rounded-full bg-white text-[#002B5C] text-[11px] font-extrabold">0 / 8</span>
             </div>
-            <p id="rsvpCoachPrompt" class="text-sm font-bold text-[#002B5C] dark:text-white leading-snug">
+            <p id="rsvpCoachPrompt" class="text-sm sm:text-base font-bold text-white leading-snug">
               Swipe right (♥) to accept or left (✕) to pass on each December invitation, then explain your decision out loud!
             </p>
-            <div id="rsvpCoachFrames" class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 text-xs text-slate-700 dark:text-slate-200 space-y-1.5">
+            <div id="rsvpCoachFrames" class="p-3.5 sm:p-4 rounded-xl bg-white/8 border border-rose-300/20 text-xs sm:text-sm text-rose-100 space-y-1.5">
               <div><strong>• Accept:</strong> “I'd love to join because it sounds low-key and...”</div>
               <div><strong>• Pass:</strong> “Even though it sounds fun, I'm going to pass because...”</div>
             </div>
@@ -546,37 +551,36 @@
               id="btnSpeakRsvpSample"
               type="button"
               onclick="speakRsvpCoachSample()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold transition"
             >
               <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
               <span>Listen to Sample Reason</span>
             </button>
           </div>
 
-          <!-- Live Accepted vs Passed Summary -->
-          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-5 shadow-md space-y-3">
+          <div class="rounded-2xl bg-[#041224]/75 border border-rose-300/25 backdrop-blur-md p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[#002B5C] dark:text-sky-300">Your December Calendar</span>
-              <span id="rsvpBalanceTag" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">0 Accepted · 0 Passed</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-300">Your December Calendar</span>
+              <span id="rsvpBalanceTag" class="text-[11px] font-bold text-slate-300">0 Accepted · 0 Passed</span>
             </div>
-            <div id="rsvpMiniLists" class="grid grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
-                <div class="font-extrabold text-emerald-700 dark:text-emerald-300">♥ Accepted</div>
-                <ul id="rsvpAcceptedList" class="space-y-1 text-[11px] text-slate-700 dark:text-slate-200">
-                  <li class="text-slate-400 italic">None yet</li>
+            <div id="rsvpMiniLists" class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-emerald-400/15 border border-emerald-300/30 space-y-1">
+                <div class="font-extrabold text-emerald-300">♥ Accepted</div>
+                <ul id="rsvpAcceptedList" class="space-y-1 text-xs text-white">
+                  <li class="text-white/50 italic">None yet</li>
                 </ul>
               </div>
-              <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 space-y-1">
-                <div class="font-extrabold text-rose-700 dark:text-rose-300">✕ Passed</div>
-                <ul id="rsvpPassedList" class="space-y-1 text-[11px] text-slate-700 dark:text-slate-200">
-                  <li class="text-slate-400 italic">None yet</li>
+              <div class="p-3.5 rounded-xl bg-rose-400/15 border border-rose-300/30 space-y-1">
+                <div class="font-extrabold text-rose-300">✕ Passed</div>
+                <ul id="rsvpPassedList" class="space-y-1 text-xs text-white">
+                  <li class="text-white/50 italic">None yet</li>
                 </ul>
               </div>
             </div>
           </div>
 
           <div class="flex justify-end">
-            <button type="button" onclick="goStage(7)" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-[#002B5C] hover:bg-rose-600 text-white text-xs font-bold transition">
+            <button type="button" onclick="goStage(7)" class="w-full sm:w-auto px-5 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold transition">
               Next: Design Your Ideal December →
             </button>
           </div>
@@ -584,82 +588,87 @@
       </div>
     </section>
 
-    <!-- ==================== 08: WRITING STUDIO — DESIGN YOUR IDEAL DECEMBER ==================== -->
-    <section data-stage="7" class="stage hidden stage-anim space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rose-500/20 pb-3">
+    <!-- ==================== 08: WRITING STUDIO — DESIGN YOUR IDEAL DECEMBER RHYTHM ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-rose-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1800&q=85"
+        alt="Notebook and warm winter reflection"
+        class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/80 to-[#881337]/30"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-rose-300/20">
         <div>
-          <span class="text-xs font-bold tracking-widest text-rose-600 dark:text-rose-400 uppercase">Stage 08 · Winter Reflection Writing Studio</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">Design Your Ideal December Rhythm</h2>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-rose-300">
+            <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-rose-300"></i>
+            Stage 08 · Winter Reflection Writing Studio
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-rose-200 tracking-tight mt-0.5 leading-snug">Design Your Ideal December Rhythm</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-extrabold">Instant AI Check · Local Save</span>
+        <span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/40 text-rose-200 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">Instant AI Check · Local Save</span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto w-full">
-        <div class="lg:col-span-5 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-lg">
-          <img
-            src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80"
-            alt="Notebook and warm winter reflection"
-            class="h-36 w-full object-cover"
-          />
-          <div class="p-6 space-y-4">
-            <div class="space-y-1.5">
-              <label for="dpPromptSelect" class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400 block">
-                1. Choose a Writing Prompt
-              </label>
-              <select
-                id="dpPromptSelect"
-                onchange="renderDpPromptCard()"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#071324] border-[1.5px] border-rose-500/25 text-xs sm:text-sm font-bold outline-none focus:border-rose-400"
-              >
-                <option value="0">Prompt 1: My Ideal Low-Stress December</option>
-                <option value="1">Prompt 2: Saying “No” Politely in Holiday Season</option>
-                <option value="2">Prompt 3: Quiet Winter Rituals That Recharge Me</option>
-              </select>
-            </div>
-
-            <div id="dpPromptCard" class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border border-rose-500/25 space-y-2 text-xs sm:text-sm"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="space-y-1.5">
+            <label for="dpPromptSelect" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-rose-300 block">
+              1. Choose a Writing Prompt
+            </label>
+            <select
+              id="dpPromptSelect"
+              onchange="renderDpPromptCard()"
+              class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-white/95 backdrop-blur-md text-slate-900 border border-rose-300/50 text-xs sm:text-sm font-extrabold outline-none focus:ring-2 focus:ring-rose-400 cursor-pointer shadow-sm"
+            >
+              <option value="0" class="bg-white text-slate-900">Prompt 1: My Ideal Low-Stress December</option>
+              <option value="1" class="bg-white text-slate-900">Prompt 2: Saying “No” Politely in Holiday Season</option>
+              <option value="2" class="bg-white text-slate-900">Prompt 3: Quiet Winter Rituals That Recharge Me</option>
+            </select>
           </div>
+
+          <div id="dpPromptCard" class="p-4 sm:p-5 rounded-2xl bg-[#041224]/80 border border-rose-300/25 backdrop-blur-md space-y-2 text-xs sm:text-sm shadow-md"></div>
         </div>
 
-        <div class="lg:col-span-7 bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg">
+        <div class="lg:col-span-7 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="writingTargetLabel" class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">2. Write 90–130 Words (B1)</span>
-            <span id="dpWordBadge" class="px-3 py-1 rounded-full bg-[#EEF4F8] dark:bg-[#071324] border border-rose-500/20 text-xs font-extrabold">0 WORDS</span>
+            <span id="writingTargetLabel" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-rose-300">2. Write 90–130 Words (B1)</span>
+            <span id="dpWordBadge" class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/40 text-rose-200 text-[10px] sm:text-[11px] font-extrabold">0 WORDS</span>
           </div>
 
           <textarea
             id="dpDraftTextarea"
             rows="6"
             placeholder="Even though December can feel rushed, my ideal holiday season is calm and unhurried. While many people fill every evening with big dinners, I prefer..."
-            class="w-full p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#071324] border-[1.5px] border-rose-500/20 text-sm leading-relaxed outline-none focus:border-rose-400 resize-y"
+            class="w-full p-4 sm:p-5 rounded-2xl bg-[#041224]/80 border border-rose-300/30 text-white placeholder:text-slate-400 text-sm sm:text-base leading-relaxed outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-400/35 resize-y backdrop-blur-md"
           ></textarea>
 
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
             <button
               id="btnCheckDpAi"
               type="button"
               onclick="checkDpDraftWithAi()"
-              class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-600 text-white text-xs font-bold transition"
+              class="w-full sm:flex-1 sm:min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold shadow-md transition"
             >
               <i data-lucide="sparkles" class="w-4 h-4"></i>
               <span id="checkDpLabel">Check Writing</span>
             </button>
-            <button
-              type="button"
-              onclick="downloadDpTxt()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
-            >
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>Download .TXT</span>
-            </button>
-            <button
-              type="button"
-              onclick="copyDpText()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold transition"
-            >
-              <i data-lucide="copy" class="w-4 h-4"></i>
-              <span>Copy</span>
-            </button>
+            <div class="grid grid-cols-2 sm:flex gap-2">
+              <button
+                type="button"
+                onclick="downloadDpTxt()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-rose-300/30 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Download .TXT</span>
+              </button>
+              <button
+                type="button"
+                onclick="copyDpText()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-rose-300/30 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy</span>
+              </button>
+            </div>
           </div>
 
           <div id="dpFeedbackBox" class="hidden space-y-2.5"></div>
@@ -670,18 +679,18 @@
   </main>
 
   <!-- Bottom Navigation -->
-  <footer class="border-t border-rose-500/20 bg-white dark:bg-[#061322] py-4 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 hover:bg-slate-100 dark:hover:bg-[#132C4A] disabled:opacity-30 text-xs font-bold transition">
+  <footer class="border-t border-rose-500/20 bg-white py-3 px-4 sm:px-6">
+    <div class="w-[95%] max-w-[1520px] mx-auto flex items-center justify-between gap-4">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-300 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold transition">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Previous</span>
       </button>
 
-      <span id="stageCounter" class="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400">
+      <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-500">
         01 / 08
       </span>
 
-      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#002B5C] hover:bg-rose-700 disabled:opacity-30 text-xs font-bold text-white transition">
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[#002B5C] hover:bg-rose-700 disabled:opacity-30 text-xs font-bold text-white transition">
         <span>Next</span>
         <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
@@ -702,51 +711,47 @@
       "08 · WRITING + AI"
     ];
 
-    // Verified, unique Unsplash photo URLs (zero duplicates across cards/stages)
+    // Unique, topic-matched high-resolution Unsplash photo URLs (zero duplicates across cards/stages)
     const PHOTOS = {
-      c1: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=950&q=80",
-      c2: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=950&q=80",
-      c3: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=950&q=80",
-      c4: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=950&q=80",
-      c5: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=950&q=80",
-      c6: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=950&q=80",
-      c7: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=950&q=80",
-      c8: "https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=950&q=80",
-      c9: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=950&q=80",
-      c10: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=950&q=80",
-      v1: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80",
-      v2: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80",
-      v3: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80",
-      v4: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80",
-      v5: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
-      v6: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-      v7: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
-      v8: "https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=800&q=80",
-      v9: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
-      v10: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
-      v11: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80",
-      v12: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+      c1: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85", // Schedule & winter pace
+      c2: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85", // Social gathering & battery
+      c3: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1800&q=85", // Festive lights & crowds
+      c4: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85", // Cozy evening drink at home
+      c5: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=85", // Polite messages & boundaries
+      c6: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=85", // Crisp winter nature walk
+      c7: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85", // Small café catch-up
+      c8: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85", // Holiday shopping & commercial pressure
+      c9: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=85", // End-of-year work wrap-up
+      c10: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85", // Starry winter night & new year
+      v1: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=85", // Forced cheer / lively bar
+      v2: "https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=1800&q=85", // Social battery & time
+      v3: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=85", // Low-key quiet morning
+      v4: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1800&q=85", // Restful down-time at home
+      v5: "https://images.unsplash.com/photo-1435527173128-983b87201f4d?auto=format&fit=crop&w=1800&q=85", // Overbooked calendar / burnout
+      v6: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1800&q=85", // Clear personal boundaries
+      v7: "https://images.unsplash.com/photo-1513001900722-370f803f498d?auto=format&fit=crop&w=1800&q=85", // Winter hibernation & reading
+      v8: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1800&q=85", // Unhurried outdoor movement
+      v9: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1800&q=85", // Commitments & duties
+      v10: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85", // Sensory overstimulation
+      v11: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1800&q=85", // Opting out thoughtfully
+      v12: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1800&q=85"  // Comforting hot tea
     };
 
     let currentLevel = localStorage.getItem('provoDecemberPaceLevel') === 'B2' ? 'B2' : 'B1';
     let currentStage = 0;
     const stageSections = document.querySelectorAll('.stage');
 
-    /**
-     * Switches between B1 and B2 CEFR levels across all stages.
-     */
     function setLevel(lvl) {
       currentLevel = lvl === 'B2' ? 'B2' : 'B1';
       localStorage.setItem('provoDecemberPaceLevel', currentLevel);
 
       document.getElementById('btnLvlB1').className = currentLevel === 'B1'
-        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider bg-rose-600 text-white transition'
-        : 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider text-white/75 hover:text-white transition';
+        ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-rose-600 text-white transition'
+        : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-rose-100 hover:text-white transition';
       document.getElementById('btnLvlB2').className = currentLevel === 'B2'
-        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider bg-rose-600 text-white transition'
-        : 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider text-white/75 hover:text-white transition';
+        ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-rose-600 text-white transition'
+        : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-rose-100 hover:text-white transition';
 
-      document.getElementById('headerLevelTag').textContent = `${currentLevel} · WINTER PACE`;
       document.getElementById('heroEyebrow').textContent = currentLevel === 'B1'
         ? 'PROVO · B1 Intermediate Conversation'
         : 'PROVO · B2 Upper-Intermediate Nuanced Discussion';
@@ -809,22 +814,22 @@
       const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
 
       return `
-        <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/25 space-y-3 text-xs">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-rose-500/15">
-            <span class="font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">${title}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 font-extrabold">${level}</span>
+        <div class="p-4 rounded-2xl bg-white/15 border border-rose-200/35 backdrop-blur-md space-y-3 text-xs text-white">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+            <span class="font-extrabold uppercase tracking-wider text-rose-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 font-extrabold">${level}</span>
           </div>
           ${transcript ? `
-            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/15 text-slate-600 dark:text-slate-300">
-              <span class="font-extrabold text-[#002B5C] dark:text-white">Heard:</span> “${transcript}”
+            <div class="p-2.5 rounded-xl bg-black/25 border border-white/15 text-rose-100">
+              <span class="font-extrabold text-white">Heard:</span> “${transcript}”
             </div>
           ` : ''}
-          <ul class="space-y-1.5 text-slate-700 dark:text-slate-200 font-medium">
-            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-rose-600 dark:text-rose-400 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          <ul class="space-y-1.5 text-slate-100 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-rose-300 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
           </ul>
           ${bestLine ? `
-            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200 font-semibold">
-              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">${bestLabel}</span>
+            <div class="p-3 rounded-xl bg-emerald-400/15 border border-emerald-300/30 text-emerald-100 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-0.5">${bestLabel}</span>
               <span>${bestLine}</span>
             </div>
           ` : ''}
@@ -852,9 +857,6 @@
       return t ? t.split(/\s+/).filter(Boolean).length : 0;
     }
 
-    /**
-     * Navigates between lesson stages (0..7) and updates header/progress state.
-     */
     function goStage(idx) {
       if (idx < 0 || idx >= stageSections.length) return;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -866,34 +868,19 @@
       document.getElementById('btnPrev').disabled = currentStage === 0;
       document.getElementById('btnNext').disabled = currentStage === stageSections.length - 1;
       renderStagePills();
+      const hdr = document.getElementById('mainHeader');
+      if (hdr) hdr.style.transform = 'translateY(0)';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
 
     function renderStagePills() {
       document.getElementById('stagePills').innerHTML = STAGES.map((_, i) => `
-        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
-          i === currentStage ? 'bg-rose-600 text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
+        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition ${
+          i === currentStage ? 'bg-rose-600 text-white' : 'text-white/80 hover:text-white hover:bg-white/15'
         }">${String(i + 1).padStart(2, '0')}</button>
       `).join('');
     }
-
-    // Default: LIGHT mode; optional toggle to DARK mode
-    const themeBtn = document.getElementById('themeBtn');
-    const themeIcon = document.getElementById('themeIcon');
-    if (localStorage.getItem('provoDecemberPaceTheme') === 'dark') {
-      document.documentElement.classList.add('dark');
-      themeIcon.setAttribute('data-lucide', 'sun');
-    } else {
-      document.documentElement.classList.remove('dark');
-      themeIcon.setAttribute('data-lucide', 'moon');
-    }
-    themeBtn.addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('provoDecemberPaceTheme', dark ? 'dark' : 'light');
-      themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
-      lucide.createIcons();
-    });
 
     function mountPhoto(container, url, altText, fallbackTitle) {
       container.innerHTML = `<img src="${url}" alt="${altText}" class="w-full h-full object-cover" loading="lazy" />`;
@@ -1046,15 +1033,16 @@
 
     window.setDpView = (mode) => {
       document.getElementById('dpSingleWrap').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('dpBottomBar').classList.toggle('hidden', mode !== 'single');
       const g = document.getElementById('dpAllGrid');
       g.classList.toggle('hidden', mode !== 'grid');
       g.classList.toggle('grid', mode === 'grid');
       document.getElementById('btnDpSingle').className = mode === 'single'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-rose-500 to-pink-400 text-white transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-rose-100 hover:bg-white/15 backdrop-blur-md transition';
       document.getElementById('btnDpAll').className = mode === 'grid'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-rose-500 to-pink-400 text-white transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-rose-100 hover:bg-white/15 backdrop-blur-md transition';
       renderDpCards();
     };
 
@@ -1074,30 +1062,29 @@
       mountPhoto(document.getElementById('dpPhotoBox'), c.photo, c.tag, c.tag);
 
       document.getElementById('dpDots').innerHTML = DP_CARDS.map((_, i) => `
-        <button type="button" onclick="dpIdx=${i}; renderDpCards();" class="w-6 h-6 rounded-lg text-[11px] font-bold ${
-          i === dpIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'
+        <button type="button" onclick="dpIdx=${i}; renderDpCards();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === dpIdx
+            ? 'bg-gradient-to-r from-rose-500 to-pink-400 text-white shadow-sm'
+            : 'bg-white/15 hover:bg-white/25 border border-white/25 text-white'
         }">${i + 1}</button>
       `).join('');
 
       document.getElementById('dpAllGrid').innerHTML = DP_CARDS.map((item, i) => {
         const iq = currentLevel === 'B1' ? item.qB1 : item.qB2;
         const ifollow = currentLevel === 'B1' ? item.followB1 : item.followB2;
-        const istarters = currentLevel === 'B1' ? item.startersB1 : item.startersB2;
         return `
-          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <div class="rounded-2xl bg-[#081C33]/85 border border-rose-300/25 backdrop-blur-md overflow-hidden flex flex-col justify-between">
             <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
             <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
               <div class="space-y-1">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded-lg bg-[#002B5C] text-white text-[11px] font-extrabold">C${i + 1} · ${item.tag}</span>
-                  <button type="button" onclick="speakText('${(iq + ' ' + ifollow).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                  <span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold">C${i + 1} · ${item.tag}</span>
+                  <button type="button" onclick="speakText('${(iq + ' ' + ifollow).replace(/'/g, "\\'")}')" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
                 </div>
-                <h4 class="text-sm font-extrabold text-[#002B5C] dark:text-white">${iq}</h4>
-                <p class="text-xs text-slate-600 dark:text-slate-300">${ifollow}</p>
+                <h4 class="text-sm font-extrabold text-white">${iq}</h4>
+                <p class="text-xs text-rose-100/80">${ifollow}</p>
               </div>
-              <div class="p-2.5 rounded-xl bg-[#EEF4F8] dark:bg-[#081526] text-[11px] space-y-0.5">
-                ${istarters.map(s => `<div>${s}</div>`).join('')}
-              </div>
+              <button type="button" onclick="dpIdx=${i}; setDpView('single');" class="mt-2 w-full py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition">Open Slide →</button>
             </div>
           </div>
         `;
@@ -1115,12 +1102,7 @@
     dpNameEl.value = localStorage.getItem('provoStudentName') || '';
     dpNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', dpNameEl.value.trim()));
 
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let audioBlob = null;
-    let audioMime = 'audio/webm';
-    let recTimerId = null;
-    let recSeconds = 0;
+    let mediaRecorder = null, audioChunks = [], audioBlob = null, audioMime = 'audio/webm', recTimerId = null, recSeconds = 0;
 
     function showAudioCard(html) {
       const box = document.getElementById('audioFeedbackBox');
@@ -1130,23 +1112,14 @@
 
     document.getElementById('btnRecord').addEventListener('click', async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return showAudioCard(buildStructuredFeedbackCard({
-          title: 'Speaking Check',
-          level: currentLevel,
-          feedback: 'Microphone recording is not supported in this browser.'
-        }));
+        return showAudioCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: currentLevel, feedback: 'Microphone recording is not supported in this browser.' }));
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        audioBlob = null;
+        audioChunks = []; audioBlob = null;
         mediaRecorder = new MediaRecorder(stream);
         audioMime = mediaRecorder.mimeType || 'audio/webm';
-
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) audioChunks.push(e.data);
-        };
-
+        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
         mediaRecorder.onstop = () => {
           stream.getTracks().forEach(t => t.stop());
           audioBlob = new Blob(audioChunks, { type: audioMime });
@@ -1156,13 +1129,8 @@
           document.getElementById('btnCheckAudio').disabled = false;
           document.getElementById('btnDownloadAudio').disabled = false;
           document.getElementById('btnClearAudio').disabled = false;
-          showAudioCard(buildStructuredFeedbackCard({
-            title: 'Speaking Check',
-            level: currentLevel,
-            feedback: 'Audio recorded. Click Check AI for instant feedback or Save to download it.'
-          }));
+          showAudioCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: currentLevel, feedback: 'Audio recorded. Click Check AI for instant feedback or Save to download it.' }));
         };
-
         mediaRecorder.start();
         recSeconds = 0;
         document.getElementById('recTimer').textContent = '00:00';
@@ -1170,17 +1138,9 @@
         document.getElementById('btnStop').disabled = false;
         document.getElementById('btnCheckAudio').disabled = true;
         document.getElementById('audioFeedbackBox').classList.add('hidden');
-
-        recTimerId = setInterval(() => {
-          recSeconds++;
-          document.getElementById('recTimer').textContent = fmtClock(recSeconds);
-        }, 1000);
+        recTimerId = setInterval(() => { recSeconds++; document.getElementById('recTimer').textContent = fmtClock(recSeconds); }, 1000);
       } catch (err) {
-        showAudioCard(buildStructuredFeedbackCard({
-          title: 'Speaking Check',
-          level: currentLevel,
-          feedback: 'Please allow microphone access to record your answer.'
-        }));
+        showAudioCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: currentLevel, feedback: 'Please allow microphone access to record your answer.' }));
       }
     });
 
@@ -1192,11 +1152,9 @@
     });
 
     document.getElementById('btnClearAudio').addEventListener('click', () => {
-      audioBlob = null;
-      audioChunks = [];
+      audioBlob = null; audioChunks = [];
       const preview = document.getElementById('audioPreview');
-      preview.src = '';
-      preview.classList.add('hidden');
+      preview.src = ''; preview.classList.add('hidden');
       document.getElementById('recTimer').textContent = '00:00';
       document.getElementById('btnCheckAudio').disabled = true;
       document.getElementById('btnDownloadAudio').disabled = true;
@@ -1218,55 +1176,27 @@
       if (!audioBlob) return;
       const btn = document.getElementById('btnCheckAudio');
       const lbl = document.getElementById('checkAudioLabel');
-      btn.disabled = true;
-      lbl.textContent = 'Checking...';
-
+      btn.disabled = true; lbl.textContent = 'Checking...';
       const c = DP_CARDS[dpIdx];
       const activeQ = currentLevel === 'B1' ? c.qB1 : c.qB2;
       const activeStarter = (currentLevel === 'B1' ? c.startersB1[0] : c.startersB2[0]).replace(/^•\s*/, '');
       const b64 = await blobToBase64(audioBlob);
-
       if (AI_COACH_URL) {
         try {
           const res = await fetch(AI_COACH_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              mode: 'audio_check',
-              lesson: 'December at Your Own Pace: Quiet Winter vs. Forced Cheer',
-              level: currentLevel,
-              prompt: `${c.tag}: ${activeQ}`,
-              durationSeconds: recSeconds,
-              mimeType: audioMime,
-              audioBase64: b64
-            })
+            body: JSON.stringify({ mode: 'audio_check', lesson: 'December at Your Own Pace: Quiet Winter vs. Forced Cheer', level: currentLevel, prompt: `${c.tag}: ${activeQ}`, durationSeconds: recSeconds, mimeType: audioMime, audioBase64: b64 })
           });
           const data = await res.json();
           if (data && data.feedback) {
-            showAudioCard(buildStructuredFeedbackCard({
-              title: 'Speaking Check',
-              level: data.levelEstimate || currentLevel,
-              transcript: data.transcript || '',
-              feedback: data.feedback,
-              upgrade: data.upgrade || ''
-            }));
-            btn.disabled = false;
-            lbl.textContent = 'Check AI';
-            return;
+            showAudioCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: data.levelEstimate || currentLevel, transcript: data.transcript || '', feedback: data.feedback, upgrade: data.upgrade || '' }));
+            btn.disabled = false; lbl.textContent = 'Check AI'; return;
           }
-        } catch (e) {
-          // Fall through to local summary
-        }
+        } catch (e) {}
       }
-
-      showAudioCard(buildStructuredFeedbackCard({
-        title: 'Speaking Check',
-        level: `${currentLevel} · Local`,
-        feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Try contrasting two habits using 'whereas', 'even though', or 'despite'.`,
-        upgrade: activeStarter
-      }));
-      btn.disabled = false;
-      lbl.textContent = 'Check AI';
+      showAudioCard(buildStructuredFeedbackCard({ title: 'Speaking Check', level: `${currentLevel} · Local`, feedback: `Captured ${fmtClock(recSeconds)} for ${c.tag}. Try contrasting two habits using 'whereas', 'even though', or 'despite'.`, upgrade: activeStarter }));
+      btn.disabled = false; lbl.textContent = 'Check AI';
     });
 
     // ==================== 03: 12 VOCABULARY CARDS ====================
@@ -1288,15 +1218,16 @@
 
     window.setDvMode = (mode) => {
       document.getElementById('dvSingleBox').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('dvBottomBar').classList.toggle('hidden', mode !== 'single');
       const g = document.getElementById('dvGridBox');
       g.classList.toggle('hidden', mode !== 'grid');
       g.classList.toggle('grid', mode === 'grid');
       document.getElementById('btnDvSingle').className = mode === 'single'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-rose-500 to-pink-400 text-white transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-rose-100 hover:bg-white/15 backdrop-blur-md transition';
       document.getElementById('btnDvGrid').className = mode === 'grid'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-rose-500 to-pink-400 text-white transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-rose-100 hover:bg-white/15 backdrop-blur-md transition';
       renderDpVocab();
     };
 
@@ -1307,55 +1238,56 @@
       const ex = currentLevel === 'B1' ? w.exB1 : w.exB2;
       const safeEx = ex.replace(/'/g, "\\'");
 
-      document.getElementById('dvSingleBox').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 shadow-xl">
-          <div id="dvPhotoBox" class="lg:col-span-5 h-56 lg:h-auto bg-[#091726] relative overflow-hidden"></div>
-          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full bg-[#002B5C] text-white text-xs font-extrabold">TERM ${dvIdx + 1} / ${DP_VOCAB.length}</span>
-                  <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">${w.pos}</span>
-                </div>
-                <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">
-                  <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
-                </button>
-              </div>
-              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#002B5C] dark:text-white">${w.word}</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300">${def}</p>
-              <div class="p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20">
-                <p class="text-sm italic font-semibold text-[#002B5C] dark:text-rose-200">“${ex}”</p>
-              </div>
-            </div>
+      mountPhoto(document.getElementById('dvBgBackdrop'), w.photo, w.word, w.word.toUpperCase());
 
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-sky-400/15">
-              <button type="button" onclick="dvIdx--; renderDpVocab();" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">← Prev</button>
-              <div class="flex flex-wrap gap-1">
-                ${DP_VOCAB.map((_, i) => `<button type="button" onclick="dvIdx=${i}; renderDpVocab();" class="w-7 h-7 rounded-lg text-xs font-bold ${i === dvIdx ? 'bg-[#002B5C] text-white' : 'bg-slate-100 dark:bg-[#081526]'}">${i + 1}</button>`).join('')}
-              </div>
-              <button type="button" onclick="dvIdx++; renderDpVocab();" class="px-4 py-2 rounded-xl bg-[#002B5C] text-white text-xs font-bold">Next →</button>
-            </div>
+      document.getElementById('dvSingleBox').innerHTML = `
+        <div class="space-y-4 sm:space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold tracking-wider">TERM ${dvIdx + 1} / ${DP_VOCAB.length}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-300/40 text-rose-100 text-[10px] sm:text-[11px] font-bold">${w.pos}</span>
+            <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold shadow-md transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Listen</span>
+            </button>
+          </div>
+
+          <h3 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight">${w.word}</h3>
+          <p class="text-sm sm:text-xl text-rose-100/90 leading-relaxed max-w-2xl">${def}</p>
+
+          <div class="border-l-4 border-rose-400 bg-[#041224]/75 backdrop-blur-md rounded-r-2xl pl-4 pr-5 py-3.5 sm:py-4 max-w-2xl">
+            <div class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-rose-300 mb-1">Example Sentence</div>
+            <p class="text-sm sm:text-lg italic font-semibold text-white">“${ex}”</p>
           </div>
         </div>
       `;
-      mountPhoto(document.getElementById('dvPhotoBox'), w.photo, w.word, w.word.toUpperCase());
 
-      document.getElementById('dvGridBox').innerHTML = DP_VOCAB.map(item => {
+      document.getElementById('dvDots').innerHTML = DP_VOCAB.map((_, i) => `
+        <button type="button" onclick="dvIdx=${i}; renderDpVocab();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === dvIdx
+            ? 'bg-gradient-to-r from-rose-500 to-pink-400 text-white shadow-sm'
+            : 'bg-white/15 hover:bg-white/25 border border-white/25 text-white'
+        }">${i + 1}</button>
+      `).join('');
+
+      document.getElementById('dvGridBox').innerHTML = DP_VOCAB.map((item, i) => {
         const idef = currentLevel === 'B1' ? item.defB1 : item.defB2;
         const iex = currentLevel === 'B1' ? item.exB1 : item.exB2;
         return `
-          <div class="bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 rounded-3xl overflow-hidden shadow-md flex flex-col">
+          <div class="rounded-2xl bg-[#081C33]/85 border border-rose-300/25 backdrop-blur-md overflow-hidden flex flex-col justify-between">
             <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
-            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
+            <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+              <div class="space-y-1">
                 <div class="flex items-start justify-between gap-2">
-                  <h4 class="text-lg font-extrabold text-[#002B5C] dark:text-white">${item.word}</h4>
-                  <button type="button" onclick="speakText('${iex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-[#EEF4F8] dark:bg-[#081526] text-rose-600 dark:text-rose-300"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                  <h4 class="text-base font-extrabold text-white">${item.word}</h4>
+                  <button type="button" onclick="speakText('${iex.replace(/'/g, "\\'")}')" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
                 </div>
-                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">${item.pos}</span>
-                <p class="text-xs text-slate-600 dark:text-slate-300">${idef}</p>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-200">${item.pos}</span>
+                <p class="text-xs text-slate-200">${idef}</p>
               </div>
-              <p class="text-xs italic text-[#002B5C] dark:text-rose-200 border-t border-slate-100 dark:border-sky-400/15 pt-2">“${iex}”</p>
+              <div class="pt-2 border-t border-white/15 flex items-center justify-between gap-2">
+                <p class="text-[11px] italic text-rose-200 line-clamp-1">“${iex}”</p>
+                <button type="button" onclick="dvIdx=${i}; setDvMode('single');" class="text-[11px] font-extrabold text-rose-300 hover:underline shrink-0">View →</button>
+              </div>
             </div>
           </div>
         `;
@@ -1363,7 +1295,7 @@
       lucide.createIcons();
     }
 
-    // ==================== 04: READING & COMPREHENSION (B1 / B2 ADAPTIVE) ====================
+    // ==================== 04: READING & COMPREHENSION (B1 / B2 ADAPTIVE + ALTERNATING ANSWERS) ====================
     const READING_CONTENT = {
       B1: {
         paragraphs: [
@@ -1373,9 +1305,9 @@
         ],
         qs: [
           { q: "1. What problem can a packed December schedule cause for many people?", opts: ["Festive burnout instead of relaxation", "Too much free time in the evenings"], ans: 0 },
-          { q: "2. Why does our energy naturally feel lower in mid-December?", opts: ["Because they are the shortest days of the year", "Because shops close early every day"], ans: 0 },
+          { q: "2. Why does our energy naturally feel lower in mid-December?", opts: ["Because shops close early every day", "Because they are the shortest days of the year"], ans: 1 },
           { q: "3. Which example of 'down-time' is mentioned in the text?", opts: ["An unhurried walk in crisp winter air", "Going to a crowded shopping mall"], ans: 0 },
-          { q: "4. How does setting small boundaries help during the holidays?", opts: ["It protects your social battery so you enjoy chosen plans", "It means never seeing friends or family"], ans: 0 }
+          { q: "4. How does setting small boundaries help during the holidays?", opts: ["It means never seeing friends or family", "It protects your social battery so you enjoy chosen plans"], ans: 1 }
         ]
       },
       B2: {
@@ -1386,9 +1318,9 @@
         ],
         qs: [
           { q: "1. What contradiction does the article highlight about December?", opts: ["Social calendars accelerate right when shorter days invite us to slow down", "Shops become quieter while daylight hours grow longer"], ans: 0 },
-          { q: "2. How does 'forced cheer' create pressure during the holidays?", opts: ["It implies everyone should feel uniformly upbeat all month", "It forces people to stay indoors alone"], ans: 0 },
+          { q: "2. How does 'forced cheer' create pressure during the holidays?", opts: ["It forces people to stay indoors alone", "It implies everyone should feel uniformly upbeat all month"], ans: 1 },
           { q: "3. What contrasts with extroverted socializers in the second paragraph?", opts: ["People who feel overstimulated and need quiet down-time to recharge", "People who work longer hours in January"], ans: 0 },
-          { q: "4. According to the conclusion, what does reclaiming an unhurried December actually mean?", opts: ["Choosing depth over volume through clear boundaries and low-key plans", "Avoiding all social contact until spring"], ans: 0 }
+          { q: "4. According to the conclusion, what does reclaiming an unhurried December actually mean?", opts: ["Avoiding all social contact until spring", "Choosing depth over volume through clear boundaries and low-key plans"], ans: 1 }
         ]
       }
     };
@@ -1397,11 +1329,11 @@
       const data = READING_CONTENT[currentLevel];
       document.getElementById('dpReadingBody').innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
       document.getElementById('readingQuizBox').innerHTML = data.qs.map((item, qi) => `
-        <div class="p-3.5 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20 space-y-2">
-          <p class="text-xs sm:text-sm font-bold text-[#002B5C] dark:text-white">${item.q}</p>
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-[#041224]/75 border border-rose-300/25 backdrop-blur-md space-y-2">
+          <p class="text-xs sm:text-sm font-extrabold text-white">${item.q}</p>
           <div class="grid grid-cols-1 gap-1.5">
             ${item.opts.map((op, oi) => `
-              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3 py-2 rounded-xl bg-white dark:bg-[#0C1E33] border border-slate-200 dark:border-sky-400/20 hover:border-rose-400 text-xs font-semibold transition">${op}</button>
+              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-rose-200/30 text-white text-xs sm:text-sm font-semibold transition">${op}</button>
             `).join('')}
           </div>
           <div id="rqFb${qi}" class="hidden text-xs font-extrabold"></div>
@@ -1413,10 +1345,10 @@
       const fb = document.getElementById(`rqFb${qi}`);
       fb.classList.remove('hidden');
       if (oi === READING_CONTENT[currentLevel].qs[qi].ans) {
-        fb.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
+        fb.className = 'text-xs font-extrabold text-emerald-300';
         fb.textContent = '✓ Spot on!';
       } else {
-        fb.className = 'text-xs font-extrabold text-rose-600 dark:text-rose-400';
+        fb.className = 'text-xs font-extrabold text-rose-300';
         fb.textContent = '✗ Re-read that paragraph carefully.';
       }
     };
@@ -1467,8 +1399,8 @@
     function renderDpVisualGrammar() {
       const r = DP_VISUAL_RULES[dpRuleIdx];
       document.getElementById('dpRuleTabs').innerHTML = DP_VISUAL_RULES.map((item, i) => `
-        <button type="button" onclick="dpRuleIdx=${i}; renderDpVisualGrammar();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-          i === dpRuleIdx ? 'bg-rose-600 text-white' : 'bg-[#EEF4F8] dark:bg-[#081526] border border-rose-500/20'
+        <button type="button" onclick="dpRuleIdx=${i}; renderDpVisualGrammar();" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold backdrop-blur-md transition ${
+          i === dpRuleIdx ? 'bg-gradient-to-r from-rose-500 to-pink-400 text-white' : 'bg-white/15 hover:bg-white/25 border border-rose-200/30 text-white'
         }">${item.tab}</button>
       `).join('');
 
@@ -1485,16 +1417,16 @@
     }
     window.speakDpRuleExample = () => speakText(DP_VISUAL_RULES[dpRuleIdx].ex.replace(/[“”]/g, ''));
 
-    // Card-by-card Grammar Practice (8 cards)
+    // Alternating answer positions (0, 1, 0, 1...)
     const GRAM_CARDS = [
       { tag: "Despite vs. Although", prompt: "________ the crowded shopping streets, our neighborhood park stayed completely peaceful.", opts: ["Despite", "Although"], ans: 0, why: "'The crowded shopping streets' is a noun phrase, so 'Despite' is the right choice." },
-      { tag: "Even though + Clause", prompt: "________ I enjoy seeing close friends, three dinners in one week is too much for me.", opts: ["Even though", "In spite of"], ans: 0, why: "'I enjoy...' is a full clause (subject + verb), so we use 'Even though'." },
+      { tag: "Even though + Clause", prompt: "________ I enjoy seeing close friends, three dinners in one week is too much for me.", opts: ["In spite of", "Even though"], ans: 1, why: "'I enjoy...' is a full clause (subject + verb), so we use 'Even though'." },
       { tag: "Direct Contrast", prompt: "My brother loves loud New Year's parties, ________ I prefer a quiet dinner at home.", opts: ["whereas", "despite"], ans: 0, why: "'Whereas' contrasts two full clauses side by side." },
-      { tag: "Despite + -ing", prompt: "In spite of ________ tired after work, she went for a short evening walk to clear her head.", opts: ["feeling", "she felt"], ans: 0, why: "After 'in spite of' or 'despite', use a noun or verb-ing ('feeling')." },
+      { tag: "Despite + -ing", prompt: "In spite of ________ tired after work, she went for a short evening walk to clear her head.", opts: ["she felt", "feeling"], ans: 1, why: "After 'in spite of' or 'despite', use a noun or verb-ing ('feeling')." },
       { tag: "Measured Habits", prompt: "People with sensitive social batteries ________ need extra down-time in December.", opts: ["tend to", "are tend to"], ans: 0, why: "'Tend' is an active verb followed by 'to + base verb' (tend to need)." },
-      { tag: "Concession Clause", prompt: "We had a wonderful winter break ________ we didn't travel anywhere.", opts: ["although", "despite"], ans: 0, why: "'We didn't travel anywhere' has a subject and verb, so 'although' fits." },
+      { tag: "Concession Clause", prompt: "We had a wonderful winter break ________ we didn't travel anywhere.", opts: ["despite", "although"], ans: 1, why: "'We didn't travel anywhere' has a subject and verb, so 'although' fits." },
       { tag: "Despite + Noun", prompt: "________ all the ads telling us to buy more, simple plans often feel best.", opts: ["In spite of", "Even though"], ans: 0, why: "'All the ads...' is a noun phrase, so 'In spite of' (or 'Despite') works." },
-      { tag: "Direct Contrast", prompt: "________ downtown avenues get packed at 6 p.m., forest trails are almost empty.", opts: ["While", "Despite"], ans: 0, why: "'While' introduces a contrasting clause here ('downtown avenues get packed')." }
+      { tag: "Direct Contrast", prompt: "________ downtown avenues get packed at 6 p.m., forest trails are almost empty.", opts: ["Despite", "While"], ans: 1, why: "'While' introduces a contrasting clause here ('downtown avenues get packed')." }
     ];
     let gramIdx = 0;
     const gramSolved = {};
@@ -1511,16 +1443,16 @@
       fb.classList.add('hidden');
 
       document.getElementById('gramCardOpts').innerHTML = g.opts.map((op, oi) => `
-        <button type="button" onclick="pickGramCard(${oi})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-rose-500/20 hover:border-rose-400 text-sm font-extrabold transition">${op}</button>
+        <button type="button" onclick="pickGramCard(${oi})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-rose-200/35 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">${op}</button>
       `).join('');
 
       document.getElementById('gramCardDots').innerHTML = GRAM_CARDS.map((_, i) => `
-        <button type="button" onclick="gramIdx=${i}; renderGramCard();" class="w-7 h-7 rounded-lg text-xs font-bold ${
+        <button type="button" onclick="gramIdx=${i}; renderGramCard();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
           i === gramIdx
-            ? 'bg-[#002B5C] text-white'
+            ? 'bg-gradient-to-r from-rose-500 to-pink-400 text-white'
             : gramSolved[i]
-              ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-              : 'bg-slate-100 dark:bg-[#081526]'
+              ? 'bg-emerald-400/30 border border-emerald-300/40 text-emerald-200'
+              : 'bg-white/15 border border-rose-200/30 text-white'
         }">${i + 1}</button>
       `).join('');
     }
@@ -1531,26 +1463,26 @@
       fb.classList.remove('hidden');
       if (oi === g.ans) {
         gramSolved[gramIdx] = true;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100';
         fb.textContent = `✓ Correct! — ${g.why}`;
       } else {
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100';
         fb.textContent = `✗ Check the grammar rule — ${g.why}`;
       }
       document.getElementById('gramScorePill').textContent = `SOLVED: ${Object.keys(gramSolved).length} / ${GRAM_CARDS.length}`;
     };
     window.stepGramCard = (d) => { gramIdx += d; renderGramCard(); };
 
-    // ==================== 06: VISUAL CHALLENGE — "PACE DECODER" (8 ROUNDS) ====================
+    // ==================== 06: VISUAL CHALLENGE — "PACE DECODER" (8 ROUNDS · ALTERNATING ANSWERS) ====================
     const DP_ROUNDS = [
       { prompt: "You feel exhausted after three back-to-back holiday dinners and desperately need a silent night alone. What just ran out?", opts: ["Your social battery", "Forced cheer"], ans: 0, why: "Your social battery is your finite energy for socializing.", photo: PHOTOS.v2, tag: "ENERGY LIMITS" },
-      { prompt: "Everyone at the office lunch puts on a big fake smile even though they are stressed about deadlines. That's...", opts: ["forced cheer", "down-time"], ans: 0, why: "Forced cheer is performative enthusiasm when people are actually tired.", photo: PHOTOS.v1, tag: "SOCIAL PRESSURE" },
+      { prompt: "Everyone at the office lunch puts on a big fake smile even though they are stressed about deadlines. That's...", opts: ["down-time", "forced cheer"], ans: 1, why: "Forced cheer is performative enthusiasm when people are actually tired.", photo: PHOTOS.v1, tag: "SOCIAL PRESSURE" },
       { prompt: "Instead of a noisy club, you invite two close friends for soup and board games at home. That kind of plan is...", opts: ["low-key", "overstimulated"], ans: 0, why: "Low-key describes relaxed, simple plans without pressure or spectacle.", photo: PHOTOS.v3, tag: "ATMOSPHERE" },
-      { prompt: "You decide every December to keep Sunday evenings completely free with zero invitations. You are setting a healthy...", opts: ["boundary", "obligation"], ans: 0, why: "A boundary protects your personal time and energy.", photo: PHOTOS.v6, tag: "SELF-CARE" },
+      { prompt: "You decide every December to keep Sunday evenings completely free with zero invitations. You are setting a healthy...", opts: ["obligation", "boundary"], ans: 1, why: "A boundary protects your personal time and energy.", photo: PHOTOS.v6, tag: "SELF-CARE" },
       { prompt: "Loud music, flashing lights, and crowded department stores leave your brain feeling exhausted. You are...", opts: ["overstimulated", "unhurried"], ans: 0, why: "Overstimulated means mentally drained by too much noise and activity.", photo: PHOTOS.v10, tag: "SENSORY LOAD" },
-      { prompt: "Your colleagues organize an expensive Secret Santa, and you politely choose not to join this year. You decide to...", opts: ["opt out", "hibernate"], ans: 0, why: "To opt out means to politely decline participating in an activity.", photo: PHOTOS.v11, tag: "POLITE CHOICE" },
+      { prompt: "Your colleagues organize an expensive Secret Santa, and you politely choose not to join this year. You decide to...", opts: ["hibernate", "opt out"], ans: 1, why: "To opt out means to politely decline participating in an activity.", photo: PHOTOS.v11, tag: "POLITE CHOICE" },
       { prompt: "You block off an entire Saturday afternoon with no errands, no calls, and no schedule—pure unstructured rest called...", opts: ["down-time", "festive burnout"], ans: 0, why: "Down-time is free, unscheduled time to relax and reset.", photo: PHOTOS.v4, tag: "REST & RESET" },
-      { prompt: "A slow morning walk with no alarm clock and nowhere you have to rush to is best described as...", opts: ["unhurried", "obligatory"], ans: 0, why: "Unhurried means calm, slow-paced, and free from clock pressure.", photo: PHOTOS.v8, tag: "WINTER RHYTHM" }
+      { prompt: "A slow morning walk with no alarm clock and nowhere you have to rush to is best described as...", opts: ["obligatory", "unhurried"], ans: 1, why: "Unhurried means calm, slow-paced, and free from clock pressure.", photo: PHOTOS.v8, tag: "WINTER RHYTHM" }
     ];
     let dpRoundIdx = 0;
     let dpScore = 0;
@@ -1566,7 +1498,7 @@
       document.getElementById('dpFeedback').classList.add('hidden');
       mountPhoto(document.getElementById('dpGamePhotoBox'), r.photo, r.tag, r.tag);
       document.getElementById('dpOptions').innerHTML = r.opts.map((op, i) => `
-        <button type="button" onclick="pickDpOpt(${i})" class="w-full text-left p-4 rounded-2xl bg-[#EEF4F8] dark:bg-[#081526] border-[1.5px] border-rose-500/20 hover:border-rose-400 text-sm font-extrabold transition">${op}</button>
+        <button type="button" onclick="pickDpOpt(${i})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-rose-200/35 text-white text-xs sm:text-sm font-extrabold backdrop-blur-md transition">${op}</button>
       `).join('');
     }
 
@@ -1578,10 +1510,10 @@
       fb.classList.remove('hidden');
       if (picked === r.ans) {
         dpScore++;
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100 max-w-2xl';
         fb.textContent = `✓ Spot on! (+1 pt) — ${r.why}`;
       } else {
-        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100 max-w-2xl';
         fb.textContent = `✗ Not quite — ${r.why}`;
       }
       document.getElementById('dpScoreBadge').textContent = `SCORE: ${dpScore} / ${DP_ROUNDS.length}`;
@@ -1597,12 +1529,7 @@
     // ==================== 07: DECEMBER RSVP SWIPER (TINDER-STYLE INVITATIONS) ====================
     const RSVP_PLANS = [
       {
-        id: 1,
-        title: "Downtown Lights & Window Shopping",
-        when: "Friday · 7:00 PM · City Center",
-        vibe: "Busy & Festive",
-        batteryCost: "Medium Energy",
-        photo: PHOTOS.c3,
+        id: 1, title: "Downtown Lights & Window Shopping", when: "Friday · 7:00 PM · City Center", vibe: "Busy & Festive", batteryCost: "Medium Energy", photo: PHOTOS.c3,
         descB1: "Walk down the main shopping avenue to see the Christmas lights, browse store windows, and grab hot roasted chestnuts.",
         descB2: "Stroll along the illuminated downtown avenues at peak evening hour, browse holiday window displays, and navigate lively street crowds.",
         joinB1: "I'd love to go because seeing the lights puts me in a good mood, even though the streets are busy.",
@@ -1611,12 +1538,7 @@
         passB2: "Whereas I love seeing the decorations, pushing through peak-hour crowds drains my social battery too fast."
       },
       {
-        id: 2,
-        title: "Company Year-End Dinner & Karaoke",
-        when: "Thursday · 9:00 PM · Downtown Restaurant",
-        vibe: "Loud & Late",
-        batteryCost: "High Energy",
-        photo: PHOTOS.c9,
+        id: 2, title: "Company Year-End Dinner & Karaoke", when: "Thursday · 9:00 PM · Downtown Restaurant", vibe: "Loud & Late", batteryCost: "High Energy", photo: PHOTOS.c9,
         descB1: "A three-course dinner with 25 colleagues followed by late-night karaoke on a work night.",
         descB2: "A large corporate banquet followed by open-mic karaoke stretching past midnight ahead of a regular Friday workday.",
         joinB1: "Count me in! It's a fun chance to chat with coworkers outside the office, although I might leave before karaoke.",
@@ -1625,12 +1547,7 @@
         passB2: "In spite of wanting to support the team, a late-night banquet on a work night crosses my energy boundary."
       },
       {
-        id: 3,
-        title: "Soup, Hot Chocolate & Board Games",
-        when: "Saturday · 7:30 PM · Friend's Living Room",
-        vibe: "Cozy & Low-Key",
-        batteryCost: "Recharging",
-        photo: PHOTOS.c4,
+        id: 3, title: "Soup, Hot Chocolate & Board Games", when: "Saturday · 7:30 PM · Friend's Living Room", vibe: "Cozy & Low-Key", batteryCost: "Recharging", photo: PHOTOS.c4,
         descB1: "A small night in with three close friends, homemade soup, warm blankets, and relaxed board games.",
         descB2: "An intimate, screen-free evening at a friend's apartment with homemade soup, hot cocoa, and unhurried board games.",
         joinB1: "Yes please! A low-key night with close friends is my favorite way to spend a cold December evening.",
@@ -1639,12 +1556,7 @@
         passB2: "Despite how comforting that sounds, I've already committed to keeping Saturday night completely unscheduled."
       },
       {
-        id: 4,
-        title: "Office Secret Santa (€20 Limit)",
-        when: "Wednesday · 1:30 PM · Break Room",
-        vibe: "Gift Exchange",
-        batteryCost: "Low Energy",
-        photo: PHOTOS.v5,
+        id: 4, title: "Office Secret Santa (€20 Limit)", when: "Wednesday · 1:30 PM · Break Room", vibe: "Gift Exchange", batteryCost: "Low Energy", photo: PHOTOS.v5,
         descB1: "Draw a colleague's name, buy a small €20 gift, and guess who bought each present during lunch.",
         descB2: "Participate in an anonymous €20 workplace gift swap during a midday coffee break.",
         joinB1: "I'm in! With a €20 limit it's lighthearted and doesn't feel like a big shopping obligation.",
@@ -1653,12 +1565,7 @@
         passB2: "I tend to opt out of anonymous gift exchanges because they often create clutter rather than real connection."
       },
       {
-        id: 5,
-        title: "Sunday Morning Trail Hike",
-        when: "Sunday · 9:30 AM · Forest Hills",
-        vibe: "Crisp & Peaceful",
-        batteryCost: "Recharging",
-        photo: PHOTOS.c6,
+        id: 5, title: "Sunday Morning Trail Hike", when: "Sunday · 9:30 AM · Forest Hills", vibe: "Crisp & Peaceful", batteryCost: "Recharging", photo: PHOTOS.c6,
         descB1: "An unhurried two-hour morning walk in the hills with thermoses of tea and zero holiday music.",
         descB2: "A quiet, unhurried two-hour morning hike along forested trails with hot tea and total relief from city noise.",
         joinB1: "Definitely yes! Walking in fresh winter air is the best break from noisy shops and screens.",
@@ -1667,12 +1574,7 @@
         passB2: "Even though I love nature, I prefer hibernating under a blanket on cold Sunday mornings."
       },
       {
-        id: 6,
-        title: "Packed Christmas Market & Street Music",
-        when: "Saturday · 6:00 PM · Main Square",
-        vibe: "Crowded & Lively",
-        batteryCost: "High Energy",
-        photo: PHOTOS.v1,
+        id: 6, title: "Packed Christmas Market & Street Music", when: "Saturday · 6:00 PM · Main Square", vibe: "Crowded & Lively", batteryCost: "High Energy", photo: PHOTOS.v1,
         descB1: "Browse wooden craft stalls, listen to live carols, and stand in line for mulled wine in a packed square.",
         descB2: "Explore bustling wooden artisan stalls and live street performances in a shoulder-to-shoulder town square.",
         joinB1: "I'd love to go for an hour to hear the live music and support local craft stalls.",
@@ -1681,12 +1583,7 @@
         passB2: "In spite of the festive charm, shoulder-to-shoulder crowds and long queues drain me immediately."
       },
       {
-        id: 7,
-        title: "New Year's Eve Midnight Rooftop",
-        when: "Dec 31 · 10:30 PM · City Hotel Bar",
-        vibe: "High Expectation",
-        batteryCost: "Very High Energy",
-        photo: PHOTOS.c10,
+        id: 7, title: "New Year's Eve Midnight Rooftop", when: "Dec 31 · 10:30 PM · City Hotel Bar", vibe: "High Expectation", batteryCost: "Very High Energy", photo: PHOTOS.c10,
         descB1: "Dress up, pay an entry ticket, and count down to midnight with fireworks and loud DJ music.",
         descB2: "Dress formal for a ticketed rooftop countdown with fireworks, crowded bars, and a 3:00 AM taxi ride home.",
         joinB1: "Count me in—it's only once a year, so I enjoy celebrating midnight with friends.",
@@ -1695,12 +1592,7 @@
         passB2: "Whereas many people chase midnight spectacle, I much prefer starting January 1st rested and unhurried."
       },
       {
-        id: 8,
-        title: "Quiet January Coffee Catch-Up",
-        when: "January 11 · 11:00 AM · Corner Bakery",
-        vibe: "Calm & Easy",
-        batteryCost: "Recharging",
-        photo: PHOTOS.c2,
+        id: 8, title: "Quiet January Coffee Catch-Up", when: "January 11 · 11:00 AM · Corner Bakery", vibe: "Calm & Easy", batteryCost: "Recharging", photo: PHOTOS.c2,
         descB1: "Skip the December rush and meet one-on-one in January when streets and schedules are calm again.",
         descB2: "Postpone the holiday rush in favor of an unhurried January coffee catch-up once calendars return to normal.",
         joinB1: "100% yes! Catching up in January is so much more relaxed than squeezing into December.",
@@ -1710,7 +1602,7 @@
       }
     ];
 
-    let rsvpHistory = []; // [{ id, title, decision: 'join' | 'pass' }]
+    let rsvpHistory = [];
     let currentRsvpSample = "I'd love to join because it sounds low-key and relaxing.";
 
     function getRemainingRsvpPlans() {
@@ -1733,28 +1625,28 @@
 
       document.getElementById('rsvpAcceptedList').innerHTML = accepted.length
         ? accepted.map(a => `<li class="font-semibold">• ${a.title}</li>`).join('')
-        : '<li class="text-slate-400 italic">None yet</li>';
+        : '<li class="text-white/50 italic">None yet</li>';
 
       document.getElementById('rsvpPassedList').innerHTML = passed.length
         ? passed.map(p => `<li class="font-semibold">• ${p.title}</li>`).join('')
-        : '<li class="text-slate-400 italic">None yet</li>';
+        : '<li class="text-white/50 italic">None yet</li>';
 
       if (!remaining.length) {
         controls.classList.add('hidden');
         viewport.innerHTML = `
-          <div class="w-full rounded-3xl bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/25 p-8 text-center space-y-4 shadow-xl">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-300 mx-auto">
+          <div class="w-full rounded-3xl bg-[#041224]/80 border border-rose-300/25 backdrop-blur-md p-8 text-center space-y-4">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-rose-500/20 text-rose-200 mx-auto">
               <i data-lucide="calendar-check" class="w-7 h-7"></i>
             </div>
-            <h3 class="text-2xl font-extrabold text-[#002B5C] dark:text-white">All 8 Invitations Answered!</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+            <h3 class="text-2xl font-extrabold text-white">All 8 Invitations Answered!</h3>
+            <p class="text-sm text-rose-100 max-w-md mx-auto">
               You accepted <strong>${accepted.length}</strong> ${accepted.length === 1 ? 'plan' : 'plans'} and passed on <strong>${passed.length}</strong>. Summarize your ideal December balance out loud using <em>whereas</em>, <em>even though</em>, or <em>despite</em>!
             </p>
             <div class="pt-2 flex flex-wrap justify-center gap-3">
-              <button type="button" onclick="resetRsvpDeck()" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-sky-400/25 text-xs font-bold">
+              <button type="button" onclick="resetRsvpDeck()" class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
                 Swipe Again
               </button>
-              <button type="button" onclick="goStage(7)" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">
+              <button type="button" onclick="goStage(7)" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 hover:opacity-95 text-white text-xs font-extrabold transition">
                 Write Your December Blueprint →
               </button>
             </div>
@@ -1771,17 +1663,16 @@
 
       viewport.innerHTML = `
         ${next ? `
-          <div class="absolute inset-x-4 top-3 bottom-0 rounded-3xl bg-white/70 dark:bg-[#0C1E33]/70 border border-rose-500/15 scale-[0.96] pointer-events-none"></div>
+          <div class="absolute inset-x-4 top-3 bottom-0 rounded-3xl bg-white/10 border border-white/15 scale-[0.96] pointer-events-none"></div>
         ` : ''}
         <div
           id="activeRsvpCard"
-          class="rsvp-card relative w-full rounded-3xl overflow-hidden bg-white dark:bg-[#0C1E33] border-[1.5px] border-rose-500/30 shadow-xl cursor-grab"
+          class="rsvp-card relative w-full rounded-3xl overflow-hidden bg-[#0A1F38] border border-rose-300/30 shadow-2xl cursor-grab"
         >
-          <div class="relative h-56 sm:h-64 bg-[#091726] overflow-hidden">
+          <div class="relative h-56 sm:h-64 bg-[#041122] overflow-hidden">
             <img src="${top.photo}" alt="${top.title}" class="w-full h-full object-cover pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#061322]/90 via-[#061322]/20 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#041122]/95 via-[#041122]/25 to-transparent"></div>
 
-            <!-- Swipe Stamps -->
             <div id="stampJoin" class="opacity-0 absolute top-5 left-5 px-4 py-1.5 rounded-xl border-4 border-emerald-400 text-emerald-300 font-extrabold text-xl tracking-widest -rotate-12 pointer-events-none">
               COUNT ME IN
             </div>
@@ -1790,10 +1681,10 @@
             </div>
 
             <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
-              <span class="px-3 py-1 rounded-full bg-[#002B5C]/90 text-white text-[11px] font-extrabold">
+              <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[11px] font-extrabold">
                 PLAN ${rsvpHistory.length + 1} / ${RSVP_PLANS.length}
               </span>
-              <span class="px-3 py-1 rounded-full bg-black/60 text-rose-200 text-[11px] font-bold">
+              <span class="px-3 py-1 rounded-full bg-black/65 text-rose-200 text-[11px] font-bold">
                 ${top.batteryCost}
               </span>
             </div>
@@ -1804,12 +1695,12 @@
             </div>
           </div>
 
-          <div class="p-5 sm:p-6 space-y-3">
+          <div class="p-5 sm:p-6 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">${top.vibe}</span>
-              <span class="text-[11px] font-semibold text-slate-400">← Drag left to Pass · Drag right to Join →</span>
+              <span class="px-3 py-0.5 rounded-full bg-rose-500/20 text-rose-200 text-xs font-bold">${top.vibe}</span>
+              <span class="text-[11px] font-semibold text-slate-300">← Swipe left to Pass · Swipe right to Join →</span>
             </div>
-            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${desc}</p>
+            <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${desc}</p>
           </div>
         </div>
       `;
@@ -1819,9 +1710,7 @@
 
     function attachRsvpDrag(card) {
       if (!card) return;
-      let startX = 0;
-      let currentX = 0;
-      let isDragging = false;
+      let startX = 0, currentX = 0, isDragging = false;
       const stampJoin = document.getElementById('stampJoin');
       const stampPass = document.getElementById('stampPass');
 
@@ -1836,35 +1725,20 @@
         if (!isDragging) return;
         const x = e.clientX ?? (e.touches && e.touches[0].clientX) ?? startX;
         currentX = x - startX;
-        const rotate = currentX * 0.05;
-        card.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
-
+        card.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.05}deg)`;
         const ratio = Math.min(Math.abs(currentX) / 95, 1);
-        if (currentX > 12) {
-          stampJoin.style.opacity = ratio;
-          stampPass.style.opacity = 0;
-        } else if (currentX < -12) {
-          stampPass.style.opacity = ratio;
-          stampJoin.style.opacity = 0;
-        } else {
-          stampJoin.style.opacity = 0;
-          stampPass.style.opacity = 0;
-        }
+        if (currentX > 12) { stampJoin.style.opacity = ratio; stampPass.style.opacity = 0; }
+        else if (currentX < -12) { stampPass.style.opacity = ratio; stampJoin.style.opacity = 0; }
+        else { stampJoin.style.opacity = 0; stampPass.style.opacity = 0; }
       };
 
       const onUp = () => {
         if (!isDragging) return;
         isDragging = false;
         card.classList.remove('dragging');
-        if (currentX > 90) {
-          triggerRsvpSwipe('join');
-        } else if (currentX < -90) {
-          triggerRsvpSwipe('pass');
-        } else {
-          card.style.transform = '';
-          stampJoin.style.opacity = 0;
-          stampPass.style.opacity = 0;
-        }
+        if (currentX > 90) triggerRsvpSwipe('join');
+        else if (currentX < -90) triggerRsvpSwipe('pass');
+        else { card.style.transform = ''; stampJoin.style.opacity = 0; stampPass.style.opacity = 0; }
       };
 
       card.addEventListener('pointerdown', onDown);
@@ -1883,9 +1757,7 @@
       if (card) {
         if (decision === 'join' && stampJoin) stampJoin.style.opacity = 1;
         if (decision === 'pass' && stampPass) stampPass.style.opacity = 1;
-        card.style.transform = decision === 'join'
-          ? 'translateX(420px) rotate(18deg)'
-          : 'translateX(-420px) rotate(-18deg)';
+        card.style.transform = decision === 'join' ? 'translateX(420px) rotate(18deg)' : 'translateX(-420px) rotate(-18deg)';
         card.style.opacity = '0';
       }
 
@@ -1895,12 +1767,12 @@
       currentRsvpSample = sampleLine;
 
       document.getElementById('rsvpCoachPrompt').innerHTML = decision === 'join'
-        ? `You <span class="text-emerald-600 dark:text-emerald-400">ACCEPTED</span> “${plan.title}” — say why out loud!`
-        : `You <span class="text-rose-600 dark:text-rose-400">PASSED</span> on “${plan.title}” — explain politely why!`;
+        ? `You <span class="text-emerald-300">ACCEPTED</span> “${plan.title}” — say why out loud!`
+        : `You <span class="text-rose-300">PASSED</span> on “${plan.title}” — explain politely why!`;
 
       document.getElementById('rsvpCoachFrames').innerHTML = `
-        <div class="font-semibold text-[#002B5C] dark:text-rose-200">Sample ${currentLevel} response:</div>
-        <div class="italic">“${sampleLine}”</div>
+        <div class="font-semibold text-rose-300">Sample ${currentLevel} response:</div>
+        <div class="italic text-white">“${sampleLine}”</div>
       `;
 
       setTimeout(() => {
@@ -1953,9 +1825,9 @@
       const p = DP_WRITING_PROMPTS[idx];
       const guide = currentLevel === 'B1' ? p.guideB1 : p.guideB2;
       document.getElementById('dpPromptCard').innerHTML = `
-        <div class="text-xs font-extrabold uppercase text-rose-600 dark:text-rose-400">${p.title}</div>
-        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${guide}</p>
-        <div class="pt-2 border-t border-rose-500/15 text-[11px] text-slate-500 dark:text-slate-400">
+        <div class="text-xs font-extrabold uppercase text-rose-300">${p.title}</div>
+        <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">${guide}</p>
+        <div class="pt-2 border-t border-rose-300/20 text-[11px] text-rose-200">
           <strong>Target vocabulary &amp; grammar:</strong> <em>social battery, low-key, down-time, boundary, opt out, whereas, even though, despite</em>
         </div>
       `;
@@ -2026,9 +1898,7 @@
             lbl.textContent = 'Check Writing';
             return;
           }
-        } catch (e) {
-          // Fall through to local summary
-        }
+        } catch (e) {}
       }
 
       showDpWriteCard(buildStructuredFeedbackCard({
@@ -2042,35 +1912,19 @@
 
     window.copyDpText = async () => {
       if (!dpTa.value.trim()) {
-        return showDpWriteCard(buildStructuredFeedbackCard({
-          title: 'December Pace Writing Check',
-          level: currentLevel,
-          feedback: 'Write something first before copying.'
-        }));
+        return showDpWriteCard(buildStructuredFeedbackCard({ title: 'December Pace Writing Check', level: currentLevel, feedback: 'Write something first before copying.' }));
       }
       try {
         await navigator.clipboard.writeText(dpTa.value.trim());
-        showDpWriteCard(buildStructuredFeedbackCard({
-          title: 'December Pace Writing Check',
-          level: currentLevel,
-          feedback: 'Text copied to clipboard.'
-        }));
+        showDpWriteCard(buildStructuredFeedbackCard({ title: 'December Pace Writing Check', level: currentLevel, feedback: 'Text copied to clipboard.' }));
       } catch (e) {
-        showDpWriteCard(buildStructuredFeedbackCard({
-          title: 'December Pace Writing Check',
-          level: currentLevel,
-          feedback: 'Could not copy automatically.'
-        }));
+        showDpWriteCard(buildStructuredFeedbackCard({ title: 'December Pace Writing Check', level: currentLevel, feedback: 'Could not copy automatically.' }));
       }
     };
 
     window.downloadDpTxt = () => {
       if (!dpTa.value.trim()) {
-        return showDpWriteCard(buildStructuredFeedbackCard({
-          title: 'December Pace Writing Check',
-          level: currentLevel,
-          feedback: 'Write something first before downloading.'
-        }));
+        return showDpWriteCard(buildStructuredFeedbackCard({ title: 'December Pace Writing Check', level: currentLevel, feedback: 'Write something first before downloading.' }));
       }
       const student = (dpNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
       const idx = Number(document.getElementById('dpPromptSelect').value || 0);
@@ -2083,6 +1937,19 @@
       a.download = `PROVO-${currentLevel}-DecemberOwnPace-${student}-W${idx + 1}-${w}w.txt`;
       a.click();
     };
+
+    // Smart Auto-Hide Header on Scroll Down
+    let lastScrollY = window.scrollY;
+    const mainHeader = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > 70 && currentScrollY > lastScrollY) {
+        mainHeader.style.transform = 'translateY(-100%)';
+      } else {
+        mainHeader.style.transform = 'translateY(0)';
+      }
+      lastScrollY = currentScrollY;
+    }, { passive: true });
 
     // Init
     goStage(0);

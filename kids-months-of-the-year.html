@@ -10,7 +10,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -32,9 +31,6 @@
   <style>
     body, button, input, select, textarea, h1, h2, h3, h4, p, span, div, label, a {
       text-transform: uppercase;
-    }
-    .brand-logo-text {
-      text-transform: lowercase !important;
     }
 
     @keyframes stageIn {
@@ -89,15 +85,15 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(251, 191, 36, 0.5);
+      background: rgba(251, 191, 36, 0.55);
       border-radius: 9999px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#E6EEF6] dark:bg-[#081224] text-slate-900 dark:text-slate-100 font-sans uppercase transition-colors duration-200 selection:bg-amber-400/30">
+<body class="min-h-screen flex flex-col bg-[#EAF4FC] text-slate-900 font-sans uppercase transition-colors duration-200 selection:bg-amber-400/30">
 
   <!-- Smart Auto-Hide Header (PROVO LAB KIDS DESIGN SYSTEM) -->
-  <header id="mainHeader" class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-amber-400/35 shadow-md transition-transform duration-300">
+  <header id="mainHeader" class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-amber-400/40 shadow-md transition-transform duration-300">
     <div class="w-[95%] max-w-[1520px] mx-auto py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
 
       <!-- Group 1: Official PROVO LAB Logo + Kids Yellow Pill + Stage Title -->
@@ -119,22 +115,12 @@
       <nav id="stagePills" aria-label="LESSON STAGES" class="order-3 md:order-2 w-full md:w-auto pt-2 md:pt-0 border-t border-white/10 md:border-none flex items-center justify-between md:justify-center gap-1 sm:gap-1.5 overflow-x-auto">
       </nav>
 
-      <!-- Group 3: Stars Counter + Theme Toggle -->
+      <!-- Group 3: Stars Counter -->
       <div class="order-2 md:order-3 flex items-center gap-2 shrink-0">
         <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBBF24]/20 border border-[#FBBF24]/50 text-[#FBBF24] text-xs font-extrabold" title="STARS EARNED">
           <i data-lucide="star" class="w-3.5 h-3.5 fill-[#FBBF24] text-[#FBBF24]"></i>
           <span id="starCountBadge">0</span>
         </div>
-
-        <button
-          id="btnThemeToggle"
-          type="button"
-          aria-label="TOGGLE DARK MODE"
-          class="p-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-amber-200 transition focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
-        >
-          <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden"></i>
-          <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4"></i>
-        </button>
       </div>
     </div>
 
@@ -158,105 +144,105 @@
   <main class="w-[95%] max-w-[1520px] mx-auto py-3.5 sm:py-6 flex-1 flex flex-col">
 
     <!-- =======================================================
-         STAGE 01 (data-stage="0"): HERO WELCOME (IMMERSIVE STAGE)
+         STAGE 01 (data-stage="0"): BRIGHT KIDS WELCOME STAGE
          ======================================================= -->
-    <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-[#08264A] via-[#0E3A66] to-[#134E4A] text-white border border-amber-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
-      <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-amber-300/20 blur-3xl"></div>
-      <div class="pointer-events-none absolute bottom-0 left-10 w-80 h-80 rounded-full bg-sky-300/20 blur-3xl"></div>
+    <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-sky-100 via-[#FFFBEB] to-emerald-100 text-slate-900 border-2 border-amber-300 shadow-[0_20px_50px_rgba(0,43,92,0.12)]">
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-amber-300/35 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-10 w-80 h-80 rounded-full bg-sky-300/35 blur-3xl"></div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-200/25">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/70 bg-white/60 backdrop-blur-sm">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
-            <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-700">
+            <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-amber-600"></i>
             STAGE 01 · PROVO KIDS ADVENTURE
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5 leading-snug">
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-[#002B5C] tracking-tight mt-0.5 leading-snug">
             MONTHS OF THE YEAR · WHEN IS YOUR BIRTHDAY?
           </h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">
+        <span class="px-3.5 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold shadow-sm self-start sm:self-auto">
           12 MONTHS &amp; 4 SEASONS
         </span>
       </div>
 
       <div class="relative z-10 w-full px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center flex-1">
         <!-- Left 5 Cols: Illustrated Calendar Artwork -->
-        <div class="lg:col-span-5 rounded-3xl overflow-hidden bg-white/12 backdrop-blur-md border border-amber-200/30 p-3 sm:p-4 shadow-xl">
-          <svg viewBox="0 0 420 350" class="w-full h-auto" role="img" aria-label="FOUR SEASONS AND 12 MONTHS CALENDAR ILLUSTRATION">
+        <div class="lg:col-span-5 rounded-3xl overflow-hidden bg-white/90 backdrop-blur-md border-2 border-amber-300/80 p-3 sm:p-4 shadow-lg">
+          <svg viewBox="0 0 420 340" class="w-full h-auto" role="img" aria-label="FOUR SEASONS AND 12 MONTHS CALENDAR ILLUSTRATION">
             <path d="M 35 220 A 175 175 0 0 1 385 220" fill="none" stroke="#EF4444" stroke-width="11" stroke-linecap="round" opacity="0.85" />
             <path d="M 49 220 A 161 161 0 0 1 371 220" fill="none" stroke="#F59E0B" stroke-width="11" stroke-linecap="round" opacity="0.85" />
             <path d="M 63 220 A 147 147 0 0 1 357 220" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" opacity="0.85" />
             <path d="M 77 220 A 133 133 0 0 1 343 220" fill="none" stroke="#38BDF8" stroke-width="11" stroke-linecap="round" opacity="0.85" />
 
-            <circle cx="72" cy="72" r="30" fill="#E0F2FE" stroke="#0284C7" stroke-width="3" />
-            <text x="72" y="82" text-anchor="middle" font-size="28">⛄</text>
+            <circle cx="72" cy="70" r="30" fill="#E0F2FE" stroke="#0284C7" stroke-width="3" />
+            <text x="72" y="80" text-anchor="middle" font-size="28">⛄</text>
 
-            <circle cx="348" cy="72" r="30" fill="#DCFCE7" stroke="#16A34A" stroke-width="3" />
-            <text x="348" y="82" text-anchor="middle" font-size="28">🌸</text>
+            <circle cx="348" cy="70" r="30" fill="#DCFCE7" stroke="#16A34A" stroke-width="3" />
+            <text x="348" y="80" text-anchor="middle" font-size="28">🌸</text>
 
-            <circle cx="65" cy="235" r="28" fill="#FEF3C7" stroke="#D97706" stroke-width="3" />
-            <text x="65" y="244" text-anchor="middle" font-size="26">☀️</text>
+            <circle cx="65" cy="232" r="28" fill="#FEF3C7" stroke="#D97706" stroke-width="3" />
+            <text x="65" y="241" text-anchor="middle" font-size="26">☀️</text>
 
-            <circle cx="355" cy="235" r="28" fill="#FFEDD5" stroke="#EA580C" stroke-width="3" />
-            <text x="355" y="244" text-anchor="middle" font-size="26">🎃</text>
+            <circle cx="355" cy="232" r="28" fill="#FFEDD5" stroke="#EA580C" stroke-width="3" />
+            <text x="355" y="241" text-anchor="middle" font-size="26">🎃</text>
 
-            <rect x="112" y="96" width="196" height="196" rx="26" fill="#FFFFFF" stroke="#002B5C" stroke-width="5" />
-            <path d="M 112 122 Q 112 96 138 96 H 282 Q 308 96 308 122 V 144 H 112 Z" fill="#EF4444" />
-            <rect x="148" y="83" width="12" height="26" rx="6" fill="#FBBF24" stroke="#002B5C" stroke-width="3" />
-            <rect x="204" y="83" width="12" height="26" rx="6" fill="#FBBF24" stroke="#002B5C" stroke-width="3" />
-            <rect x="260" y="83" width="12" height="26" rx="6" fill="#FBBF24" stroke="#002B5C" stroke-width="3" />
-            <text x="210" y="127" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16">12 MONTHS</text>
+            <rect x="112" y="92" width="196" height="194" rx="26" fill="#FFFFFF" stroke="#002B5C" stroke-width="5" />
+            <path d="M 112 118 Q 112 92 138 92 H 282 Q 308 92 308 118 V 140 H 112 Z" fill="#EF4444" />
+            <rect x="148" y="79" width="12" height="26" rx="6" fill="#FBBF24" stroke="#002B5C" stroke-width="3" />
+            <rect x="204" y="79" width="12" height="26" rx="6" fill="#FBBF24" stroke="#002B5C" stroke-width="3" />
+            <rect x="260" y="79" width="12" height="26" rx="6" fill="#FBBF24" stroke="#002B5C" stroke-width="3" />
+            <text x="210" y="123" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16">12 MONTHS</text>
 
-            <rect x="130" y="158" width="34" height="24" rx="6" fill="#3B82F6" />
-            <rect x="172" y="158" width="34" height="24" rx="6" fill="#EC4899" />
-            <rect x="214" y="158" width="34" height="24" rx="6" fill="#22C55E" />
-            <rect x="256" y="158" width="34" height="24" rx="6" fill="#06B6D4" />
+            <rect x="130" y="154" width="34" height="24" rx="6" fill="#3B82F6" />
+            <rect x="172" y="154" width="34" height="24" rx="6" fill="#EC4899" />
+            <rect x="214" y="154" width="34" height="24" rx="6" fill="#22C55E" />
+            <rect x="256" y="154" width="34" height="24" rx="6" fill="#06B6D4" />
 
-            <rect x="130" y="190" width="34" height="24" rx="6" fill="#A855F7" />
-            <rect x="172" y="190" width="34" height="24" rx="6" fill="#F59E0B" />
-            <rect x="214" y="190" width="34" height="24" rx="6" fill="#EF4444" />
-            <rect x="256" y="190" width="34" height="24" rx="6" fill="#14B8A6" />
+            <rect x="130" y="186" width="34" height="24" rx="6" fill="#A855F7" />
+            <rect x="172" y="186" width="34" height="24" rx="6" fill="#F59E0B" />
+            <rect x="214" y="186" width="34" height="24" rx="6" fill="#EF4444" />
+            <rect x="256" y="186" width="34" height="24" rx="6" fill="#14B8A6" />
 
-            <rect x="130" y="222" width="34" height="24" rx="6" fill="#6366F1" />
-            <rect x="172" y="222" width="34" height="24" rx="6" fill="#F97316" />
-            <rect x="214" y="222" width="34" height="24" rx="6" fill="#EAB308" />
-            <rect x="256" y="222" width="34" height="24" rx="6" fill="#10B981" />
+            <rect x="130" y="218" width="34" height="24" rx="6" fill="#6366F1" />
+            <rect x="172" y="218" width="34" height="24" rx="6" fill="#F97316" />
+            <rect x="214" y="218" width="34" height="24" rx="6" fill="#EAB308" />
+            <rect x="256" y="218" width="34" height="24" rx="6" fill="#10B981" />
 
-            <text x="210" y="280" text-anchor="middle" font-size="28">🎂</text>
+            <text x="210" y="274" text-anchor="middle" font-size="28">🎂</text>
           </svg>
         </div>
 
-        <!-- Right 7 Cols: Title, Rainbow Month Pills & LET'S PLAY CTA -->
+        <!-- Right 7 Cols: Split Title, Rainbow Month Pills & LET'S PLAY CTA -->
         <div class="lg:col-span-7 space-y-5 sm:space-y-6">
           <div>
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-3">
-              <span class="text-white">MONTHS OF</span>
-              <span class="text-[#FBBF24]">THE YEAR</span>
+              <span class="text-[#002B5C]">MONTHS OF</span>
+              <span class="text-[#F59E0B]">THE YEAR</span>
             </h1>
 
-            <p class="text-xs sm:text-base font-bold leading-relaxed text-sky-100 max-w-2xl">
+            <p class="text-xs sm:text-base font-bold leading-relaxed text-slate-700 max-w-2xl">
               LEARN ALL 12 MONTHS, ASK “WHEN IS YOUR BIRTHDAY?”, ANSWER “MY BIRTHDAY IS IN...”, SING THE SONG, AND PLAY FUN GAMES!
             </p>
           </div>
 
           <div>
-            <div class="text-[11px] font-extrabold text-amber-200 tracking-wider mb-2.5">
+            <div class="text-[11px] font-extrabold text-[#002B5C] tracking-wider mb-2.5">
               TAP ANY MONTH TO HEAR IT! 🔊
             </div>
             <div id="heroRainbowPills" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <div id="heroTapFeedback" class="p-3.5 sm:p-4 rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-300/30 flex items-center justify-between gap-3">
+          <div id="heroTapFeedback" class="p-3.5 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border-2 border-amber-300 flex items-center justify-between gap-3 shadow-sm">
             <div class="flex items-center gap-2.5">
               <span id="heroTapEmoji" class="text-2xl sm:text-3xl">🎂</span>
-              <span id="heroTapText" class="text-xs sm:text-sm font-extrabold text-[#FBBF24]">
+              <span id="heroTapText" class="text-xs sm:text-sm font-extrabold text-[#002B5C]">
                 TAP A COLORFUL MONTH PILL ABOVE!
               </span>
             </div>
             <button
               type="button"
               onclick="speakText('JANUARY, FEBRUARY, MARCH, APRIL, MAY, JUNE, JULY, AUGUST, SEPTEMBER, OCTOBER, NOVEMBER, DECEMBER!')"
-              class="px-3.5 py-2 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs font-extrabold transition shrink-0 flex items-center gap-1.5"
+              class="px-3.5 py-2 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs font-extrabold transition shrink-0 flex items-center gap-1.5 shadow-sm"
             >
               <i data-lucide="volume-2" class="w-4 h-4"></i>
               <span>ALL 12</span>
@@ -267,7 +253,7 @@
             <button
               type="button"
               onclick="goToStage(1)"
-              class="px-7 py-3.5 sm:px-8 sm:py-4 rounded-full bg-gradient-to-r from-[#FBBF24] to-amber-300 hover:opacity-95 text-[#002B5C] text-xs sm:text-base font-extrabold shadow-lg transition inline-flex items-center gap-2.5"
+              class="px-7 py-3.5 sm:px-8 sm:py-4 rounded-full bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-amber-500 hover:opacity-95 text-white text-xs sm:text-base font-extrabold shadow-lg transition inline-flex items-center gap-2.5"
             >
               <span>LET'S PLAY!</span>
               <i data-lucide="arrow-right" class="w-5 h-5"></i>
@@ -276,64 +262,64 @@
         </div>
       </div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-amber-200/25 flex items-center justify-between gap-3 bg-[#041224]/65 backdrop-blur-md text-[11px] sm:text-xs text-amber-100">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-amber-300/70 flex items-center justify-between gap-3 bg-white/75 backdrop-blur-md text-[11px] sm:text-xs font-bold text-[#002B5C]">
         <span>8 FUN STAGES · STARS &amp; AUDIO · SING &amp; PLAY</span>
-        <button type="button" onclick="goToStage(1)" class="px-4 py-1.5 sm:py-2 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs font-extrabold transition shrink-0">
+        <button type="button" onclick="goToStage(1)" class="px-4 py-1.5 sm:py-2 rounded-full bg-[#002B5C] hover:bg-amber-500 hover:text-[#002B5C] text-white text-xs font-extrabold transition shrink-0">
           NEXT STAGE →
         </button>
       </div>
     </section>
 
     <!-- =======================================================
-         STAGE 02 (data-stage="1"): SUPER VISUAL 12 MONTHS EXPLORER
+         STAGE 02 (data-stage="1"): STARTS IN CARD-BY-CARD MODE
          ======================================================= -->
-    <section data-stage="1" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-[#08264A] via-[#0E3A66] to-[#134E4A] text-white border border-amber-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-amber-200/25">
+    <section data-stage="1" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-sky-100 via-[#FFFBEB] to-emerald-100 text-slate-900 border-2 border-amber-300 shadow-[0_20px_50px_rgba(0,43,92,0.12)]">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-amber-300/70 bg-white/60 backdrop-blur-sm">
         <div>
-          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
+          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-700">
             STAGE 02 · PICTURE FLASHCARDS
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5 leading-snug">
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-[#002B5C] tracking-tight mt-0.5 leading-snug">
             THE 12 MONTHS &amp; 4 SEASONS 🌈
           </h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex p-1 rounded-full bg-[#041224]/80 border border-amber-300/30 backdrop-blur-md">
-            <button
-              id="btnViewGrid"
-              type="button"
-              onclick="setVocabViewMode('GRID')"
-              class="px-3.5 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold flex items-center gap-1.5 transition"
-            >
-              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-              <span>GRID VIEW</span>
-            </button>
+          <div class="inline-flex p-1 rounded-full bg-white border border-amber-300 shadow-sm">
             <button
               id="btnViewSingle"
               type="button"
               onclick="setVocabViewMode('SINGLE')"
-              class="px-3.5 py-1 rounded-full text-amber-100 hover:bg-white/15 text-xs font-extrabold flex items-center gap-1.5 transition"
+              class="px-3.5 py-1 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold flex items-center gap-1.5 transition"
             >
               <i data-lucide="gallery-horizontal" class="w-3.5 h-3.5"></i>
               <span>CARD BY CARD</span>
             </button>
+            <button
+              id="btnViewGrid"
+              type="button"
+              onclick="setVocabViewMode('GRID')"
+              class="px-3.5 py-1 rounded-full text-slate-600 hover:bg-amber-400/20 text-xs font-extrabold flex items-center gap-1.5 transition"
+            >
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+              <span>GRID VIEW</span>
+            </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1" id="seasonFilterBar">
-            <button type="button" data-season="ALL" onclick="filterSeason('ALL')" class="season-filter-btn px-3 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-[11px] font-extrabold transition">
+          <div class="hidden flex-wrap items-center gap-1" id="seasonFilterBar">
+            <button type="button" data-season="ALL" onclick="filterSeason('ALL')" class="season-filter-btn px-3 py-1 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold transition">
               🌈 ALL 12
             </button>
-            <button type="button" data-season="WINTER" onclick="filterSeason('WINTER')" class="season-filter-btn px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[11px] font-extrabold transition">
+            <button type="button" data-season="WINTER" onclick="filterSeason('WINTER')" class="season-filter-btn px-3 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-slate-800 text-[11px] font-extrabold transition">
               ❄️ WINTER
             </button>
-            <button type="button" data-season="SPRING" onclick="filterSeason('SPRING')" class="season-filter-btn px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[11px] font-extrabold transition">
+            <button type="button" data-season="SPRING" onclick="filterSeason('SPRING')" class="season-filter-btn px-3 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-slate-800 text-[11px] font-extrabold transition">
               🌸 SPRING
             </button>
-            <button type="button" data-season="SUMMER" onclick="filterSeason('SUMMER')" class="season-filter-btn px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[11px] font-extrabold transition">
+            <button type="button" data-season="SUMMER" onclick="filterSeason('SUMMER')" class="season-filter-btn px-3 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-slate-800 text-[11px] font-extrabold transition">
               ☀️ SUMMER
             </button>
-            <button type="button" data-season="AUTUMN" onclick="filterSeason('AUTUMN')" class="season-filter-btn px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[11px] font-extrabold transition">
+            <button type="button" data-season="AUTUMN" onclick="filterSeason('AUTUMN')" class="season-filter-btn px-3 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-slate-800 text-[11px] font-extrabold transition">
               🍂 AUTUMN
             </button>
           </div>
@@ -341,16 +327,16 @@
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
-        <div id="monthsVocabGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        <div id="monthsVocabGrid" class="hidden grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
 
-        <div id="monthsSingleCardView" class="hidden max-w-3xl mx-auto w-full">
-          <div id="singleFlashcardContainer" class="rounded-3xl bg-[#041224]/80 border-2 border-amber-300/40 backdrop-blur-md shadow-2xl overflow-hidden"></div>
+        <div id="monthsSingleCardView" class="max-w-3xl mx-auto w-full">
+          <div id="singleFlashcardContainer" class="rounded-3xl bg-white border-2 border-amber-300 shadow-xl overflow-hidden"></div>
 
           <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
             <button
               type="button"
               onclick="prevVocabCard()"
-              class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white border-2 border-amber-300 hover:bg-amber-100 text-[#002B5C] text-xs sm:text-sm font-extrabold shadow-sm flex items-center justify-center gap-2 transition"
             >
               <i data-lucide="arrow-left" class="w-4 h-4"></i>
               <span>PREVIOUS CARD</span>
@@ -361,7 +347,7 @@
             <button
               type="button"
               onclick="nextVocabCard()"
-              class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#002B5C] hover:bg-amber-400 hover:text-[#002B5C] text-white text-xs sm:text-sm font-extrabold shadow-sm flex items-center justify-center gap-2 transition"
             >
               <span>NEXT CARD</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -374,20 +360,20 @@
     <!-- =======================================================
          STAGE 03 (data-stage="2"): MY BIRTHDAY IS IN... + THE 4 SEASONS
          ======================================================= -->
-    <section data-stage="2" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-[#08264A] via-[#0E3A66] to-[#134E4A] text-white border border-amber-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-200/25">
+    <section data-stage="2" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-sky-100 via-[#FFFBEB] to-emerald-100 text-slate-900 border-2 border-amber-300 shadow-[0_20px_50px_rgba(0,43,92,0.12)]">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/70 bg-white/60 backdrop-blur-sm">
         <div>
-          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
+          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-700">
             STAGE 03 · BIRTHDAY &amp; SEASONS
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5 leading-snug">
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-[#002B5C] tracking-tight mt-0.5 leading-snug">
             MY BIRTHDAY &amp; THE 4 SEASONS! 🎂🌈
           </h2>
         </div>
         <button
           type="button"
           onclick="speakText('THE FOUR SEASONS ARE: WINTER, SPRING, SUMMER, AND AUTUMN!')"
-          class="px-4 py-1.5 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs font-extrabold transition flex items-center gap-1.5 self-start sm:self-auto"
+          class="px-4 py-1.5 rounded-full bg-[#002B5C] hover:bg-amber-400 hover:text-[#002B5C] text-white text-xs font-extrabold transition flex items-center gap-1.5 self-start sm:self-auto"
         >
           <i data-lucide="volume-2" class="w-4 h-4"></i>
           <span>HEAR ALL 4 SEASONS</span>
@@ -395,28 +381,28 @@
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 space-y-6">
-        <div class="rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 p-5 sm:p-6">
+        <div class="rounded-3xl bg-white/95 border-2 border-amber-300 shadow-md p-5 sm:p-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-5 p-4 rounded-2xl bg-white/10 border border-amber-200/25 text-center flex flex-col items-center justify-center gap-3">
+            <div class="lg:col-span-5 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-center flex flex-col items-center justify-center gap-3">
               <svg viewBox="0 0 180 120" class="w-32 h-24" role="img" aria-label="BIRTHDAY CAKE ILLUSTRATION">
-                <ellipse cx="90" cy="106" rx="70" ry="10" fill="#FBBF24" opacity="0.25" />
-                <rect x="34" y="68" width="112" height="34" rx="12" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5" />
-                <path d="M 34 76 Q 52 88 70 76 Q 90 88 110 76 Q 128 88 146 76 V 70 Q 146 62 134 62 H 46 Q 34 62 34 70 Z" fill="#FFFFFF" />
-                <rect x="50" y="38" width="80" height="26" rx="10" fill="#EC4899" stroke="#FFFFFF" stroke-width="2.5" />
-                <rect x="68" y="18" width="8" height="20" rx="4" fill="#38BDF8" />
-                <rect x="86" y="14" width="8" height="24" rx="4" fill="#22C55E" />
-                <rect x="104" y="18" width="8" height="20" rx="4" fill="#A855F7" />
+                <ellipse cx="90" cy="106" rx="70" ry="10" fill="#002B5C" opacity="0.15" />
+                <rect x="34" y="68" width="112" height="34" rx="12" fill="#F59E0B" stroke="#002B5C" stroke-width="3" />
+                <path d="M 34 76 Q 52 88 70 76 Q 90 88 110 76 Q 128 88 146 76 V 70 Q 146 62 134 62 H 46 Q 34 62 34 70 Z" fill="#FFFFFF" stroke="#002B5C" stroke-width="2.5" />
+                <rect x="50" y="38" width="80" height="26" rx="10" fill="#EC4899" stroke="#002B5C" stroke-width="3" />
+                <rect x="68" y="18" width="8" height="20" rx="4" fill="#38BDF8" stroke="#002B5C" stroke-width="2" />
+                <rect x="86" y="14" width="8" height="24" rx="4" fill="#22C55E" stroke="#002B5C" stroke-width="2" />
+                <rect x="104" y="18" width="8" height="20" rx="4" fill="#A855F7" stroke="#002B5C" stroke-width="2" />
                 <circle cx="72" cy="12" r="4" fill="#FBBF24" />
                 <circle cx="90" cy="8" r="5" fill="#FBBF24" />
                 <circle cx="108" cy="12" r="4" fill="#FBBF24" />
               </svg>
 
               <div class="flex flex-wrap items-center justify-center gap-1.5">
-                <span class="px-3 py-1 rounded-xl bg-white/15 text-white text-xs font-extrabold">MY BIRTHDAY IS</span>
+                <span class="px-3 py-1 rounded-xl bg-[#002B5C] text-white text-xs font-extrabold">MY BIRTHDAY IS</span>
                 <span class="px-3 py-1 rounded-xl bg-[#FBBF24] text-[#002B5C] text-sm font-extrabold">IN</span>
-                <span class="px-3 py-1 rounded-xl bg-sky-400 text-[#041122] text-xs font-extrabold">MONTH!</span>
+                <span class="px-3 py-1 rounded-xl bg-sky-500 text-white text-xs font-extrabold">MONTH!</span>
               </div>
-              <p class="text-[11px] font-extrabold text-amber-200">
+              <p class="text-[11px] font-extrabold text-amber-800">
                 ALWAYS USE <span class="underline">IN</span> + BIG FIRST LETTER!
               </p>
             </div>
@@ -424,17 +410,17 @@
             <div class="lg:col-span-7 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[11px] font-extrabold">
+                  <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">
                     Q: WHEN IS YOUR BIRTHDAY? 🎂
                   </span>
-                  <h3 class="text-lg sm:text-xl font-extrabold text-white mt-1.5">
+                  <h3 class="text-lg sm:text-xl font-extrabold text-[#002B5C] mt-1.5">
                     TAP YOUR BIRTHDAY MONTH BELOW!
                   </h3>
                 </div>
                 <button
                   type="button"
                   onclick="speakBirthdayOnlySentence()"
-                  class="px-4 py-2 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs font-extrabold transition flex items-center gap-1.5"
+                  class="px-4 py-2 rounded-full bg-[#002B5C] hover:bg-amber-400 hover:text-[#002B5C] text-white text-xs font-extrabold transition flex items-center gap-1.5"
                 >
                   <i data-lucide="volume-2" class="w-4 h-4"></i>
                   <span>LISTEN</span>
@@ -443,12 +429,12 @@
 
               <div id="bdayOnlyMonthsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
 
-              <div class="p-4 rounded-2xl bg-white/12 border border-amber-200/30 flex items-center justify-between gap-3">
+              <div class="p-4 rounded-2xl bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-[#0089A7] text-white flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                   <span id="bdayOnlyEmoji" class="text-3xl sm:text-4xl">🎃</span>
                   <div>
                     <div class="text-[11px] font-extrabold text-[#FBBF24]">ANSWER OUT LOUD:</div>
-                    <div id="bdayOnlySentence" class="text-lg sm:text-2xl font-extrabold text-white">
+                    <div id="bdayOnlySentence" class="text-lg sm:text-2xl font-extrabold">
                       MY BIRTHDAY IS IN <span class="text-[#FBBF24] underline">OCTOBER</span>!
                     </div>
                   </div>
@@ -466,38 +452,38 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="fourSeasonsCardsGrid">
-          <div id="seasonCard-WINTER" onclick="speakText('WINTER! DECEMBER, JANUARY, FEBRUARY! IT IS COLD AND SNOWY!')" class="season-showcase-card cursor-pointer rounded-2xl p-4 bg-white/12 hover:bg-white/20 backdrop-blur-md border border-sky-300/35 text-center transition">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="fourSeasonsCardsGrid">
+          <div id="seasonCard-WINTER" onclick="speakText('WINTER! DECEMBER, JANUARY, FEBRUARY! IT IS COLD AND SNOWY!')" class="season-showcase-card cursor-pointer rounded-2xl p-4 bg-white/95 border-2 border-sky-300 hover:border-sky-500 text-center shadow-sm transition">
             <div class="text-4xl mb-1">⛄</div>
-            <h4 class="text-xl font-extrabold text-sky-200">WINTER</h4>
-            <p class="text-[11px] font-bold text-amber-100 mt-1">DEC · JAN · FEB</p>
+            <h4 class="text-xl font-extrabold text-sky-700">WINTER</h4>
+            <p class="text-[11px] font-bold text-slate-600 mt-1">DEC · JAN · FEB</p>
           </div>
 
-          <div id="seasonCard-SPRING" onclick="speakText('SPRING! MARCH, APRIL, MAY! FLOWERS BLOOM AND BIRDS SING!')" class="season-showcase-card cursor-pointer rounded-2xl p-4 bg-white/12 hover:bg-white/20 backdrop-blur-md border border-emerald-300/35 text-center transition">
+          <div id="seasonCard-SPRING" onclick="speakText('SPRING! MARCH, APRIL, MAY! FLOWERS BLOOM AND BIRDS SING!')" class="season-showcase-card cursor-pointer rounded-2xl p-4 bg-white/95 border-2 border-emerald-300 hover:border-emerald-500 text-center shadow-sm transition">
             <div class="text-4xl mb-1">🌸</div>
-            <h4 class="text-xl font-extrabold text-emerald-200">SPRING</h4>
-            <p class="text-[11px] font-bold text-amber-100 mt-1">MAR · APR · MAY</p>
+            <h4 class="text-xl font-extrabold text-emerald-700">SPRING</h4>
+            <p class="text-[11px] font-bold text-slate-600 mt-1">MAR · APR · MAY</p>
           </div>
 
-          <div id="seasonCard-SUMMER" onclick="speakText('SUMMER! JUNE, JULY, AUGUST! IT IS HOT AND SUNNY!')" class="season-showcase-card cursor-pointer rounded-2xl p-4 bg-white/12 hover:bg-white/20 backdrop-blur-md border border-amber-300/35 text-center transition">
+          <div id="seasonCard-SUMMER" onclick="speakText('SUMMER! JUNE, JULY, AUGUST! IT IS HOT AND SUNNY!')" class="season-showcase-card cursor-pointer rounded-2xl p-4 bg-white/95 border-2 border-amber-300 hover:border-amber-500 text-center shadow-sm transition">
             <div class="text-4xl mb-1">☀️</div>
-            <h4 class="text-xl font-extrabold text-amber-200">SUMMER</h4>
-            <p class="text-[11px] font-bold text-amber-100 mt-1">JUN · JUL · AUG</p>
+            <h4 class="text-xl font-extrabold text-amber-600">SUMMER</h4>
+            <p class="text-[11px] font-bold text-slate-600 mt-1">JUN · JUL · AUG</p>
           </div>
 
-          <div id="seasonCard-AUTUMN" onclick="speakText('AUTUMN! SEPTEMBER, OCTOBER, NOVEMBER! LEAVES FALL FROM THE TREES!')" class="season-showcase-card cursor-pointer rounded-2xl p-4 bg-white/12 hover:bg-white/20 backdrop-blur-md border border-orange-300/35 text-center transition">
+          <div id="seasonCard-AUTUMN" onclick="speakText('AUTUMN! SEPTEMBER, OCTOBER, NOVEMBER! LEAVES FALL FROM THE TREES!')" class="season-showcase-card cursor-pointer rounded-2xl p-4 bg-white/95 border-2 border-orange-300 hover:border-orange-500 text-center shadow-sm transition">
             <div class="text-4xl mb-1">🍂</div>
-            <h4 class="text-xl font-extrabold text-orange-200">AUTUMN</h4>
-            <p class="text-[11px] font-bold text-amber-100 mt-1">SEP · OCT · NOV</p>
+            <h4 class="text-xl font-extrabold text-orange-600">AUTUMN</h4>
+            <p class="text-[11px] font-bold text-slate-600 mt-1">SEP · OCT · NOV</p>
           </div>
         </div>
 
-        <div class="p-4 rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25">
+        <div class="p-4 rounded-2xl bg-white/95 border border-amber-300 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-            <span class="text-xs font-extrabold text-amber-200">
+            <span class="text-xs font-extrabold text-[#002B5C]">
               🔍 TAP ANY MONTH TO SEE WHICH SEASON IT IS IN:
             </span>
-            <span id="seasonFinderResult" class="text-xs sm:text-sm font-extrabold text-emerald-300">
+            <span id="seasonFinderResult" class="text-xs sm:text-sm font-extrabold text-emerald-700">
               🎃 OCTOBER IS IN AUTUMN!
             </span>
           </div>
@@ -509,13 +495,13 @@
     <!-- =======================================================
          STAGE 04 (data-stage="3"): ILLUSTRATED COMIC STORY TIME
          ======================================================= -->
-    <section data-stage="3" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-[#08264A] via-[#0E3A66] to-[#134E4A] text-white border border-amber-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-200/25">
+    <section data-stage="3" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-sky-100 via-[#FFFBEB] to-emerald-100 text-slate-900 border-2 border-amber-300 shadow-[0_20px_50px_rgba(0,43,92,0.12)]">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/70 bg-white/60 backdrop-blur-sm">
         <div>
-          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
+          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-700">
             STAGE 04 · COMIC STORY
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5 leading-snug">
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-[#002B5C] tracking-tight mt-0.5 leading-snug">
             THE CLASSROOM BIRTHDAY TREE! 🌳🎂
           </h2>
         </div>
@@ -523,7 +509,7 @@
         <button
           type="button"
           onclick="playFullComicStory()"
-          class="px-4 py-2 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs font-extrabold transition flex items-center gap-2 self-start sm:self-auto"
+          class="px-4 py-1.5 rounded-full bg-[#002B5C] hover:bg-amber-400 hover:text-[#002B5C] text-white text-xs font-extrabold transition flex items-center gap-2 self-start sm:self-auto"
         >
           <i data-lucide="play-circle" class="w-4 h-4"></i>
           <span>PLAY FULL STORY</span>
@@ -532,72 +518,72 @@
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div onclick="speakText('HELLO CLASS! WHAT MONTH IS IT NOW? IT IS MAY!')" class="cursor-pointer group rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-amber-200/25 overflow-hidden flex flex-col justify-between transition">
+          <div onclick="speakText('HELLO CLASS! WHAT MONTH IS IT NOW? IT IS MAY!')" class="cursor-pointer group rounded-2xl bg-white border-2 border-sky-200 hover:border-amber-400 overflow-hidden flex flex-col justify-between shadow-sm transition">
             <div class="p-4 text-center">
-              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#002B5C] text-[10px] font-extrabold">1 · TEACHER ANNA</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold">1 · TEACHER ANNA</span>
               <div class="text-5xl my-3 group-hover:scale-110 transition-transform">👩‍🏫🌸</div>
-              <p class="text-xs sm:text-sm font-extrabold leading-snug text-white">
+              <p class="text-xs sm:text-sm font-extrabold leading-snug text-[#002B5C]">
                 “HELLO CLASS! WHAT MONTH IS IT? IT IS MAY!”
               </p>
             </div>
           </div>
 
-          <div onclick="speakText('WHEN IS YOUR BIRTHDAY, LEO? MY BIRTHDAY IS IN DECEMBER! I LOVE SNOW!')" class="cursor-pointer group rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-amber-200/25 overflow-hidden flex flex-col justify-between transition">
+          <div onclick="speakText('WHEN IS YOUR BIRTHDAY, LEO? MY BIRTHDAY IS IN DECEMBER! I LOVE SNOW!')" class="cursor-pointer group rounded-2xl bg-white border-2 border-blue-200 hover:border-amber-400 overflow-hidden flex flex-col justify-between shadow-sm transition">
             <div class="p-4 text-center">
-              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#002B5C] text-[10px] font-extrabold">2 · LEO</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold">2 · LEO</span>
               <div class="text-5xl my-3 group-hover:scale-110 transition-transform">🦁⛄</div>
-              <p class="text-xs sm:text-sm font-extrabold leading-snug text-white">
+              <p class="text-xs sm:text-sm font-extrabold leading-snug text-[#002B5C]">
                 “MY BIRTHDAY IS IN DECEMBER! I LOVE SNOW!”
               </p>
             </div>
           </div>
 
-          <div onclick="speakText('MY BIRTHDAY IS IN AUGUST! WE EAT ICE CREAM AT THE BEACH!')" class="cursor-pointer group rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-amber-200/25 overflow-hidden flex flex-col justify-between transition">
+          <div onclick="speakText('MY BIRTHDAY IS IN AUGUST! WE EAT ICE CREAM AT THE BEACH!')" class="cursor-pointer group rounded-2xl bg-white border-2 border-amber-200 hover:border-amber-400 overflow-hidden flex flex-col justify-between shadow-sm transition">
             <div class="p-4 text-center">
-              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#002B5C] text-[10px] font-extrabold">3 · MIA</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">3 · MIA</span>
               <div class="text-5xl my-3 group-hover:scale-110 transition-transform">🐱🏖️🍦</div>
-              <p class="text-xs sm:text-sm font-extrabold leading-snug text-white">
+              <p class="text-xs sm:text-sm font-extrabold leading-snug text-[#002B5C]">
                 “MY BIRTHDAY IS IN AUGUST! WE EAT ICE CREAM AT THE BEACH!”
               </p>
             </div>
           </div>
 
-          <div onclick="speakText('MY BIRTHDAY IS IN OCTOBER! HALLOWEEN IS SO MUCH FUN!')" class="cursor-pointer group rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-amber-200/25 overflow-hidden flex flex-col justify-between transition">
+          <div onclick="speakText('MY BIRTHDAY IS IN OCTOBER! HALLOWEEN IS SO MUCH FUN!')" class="cursor-pointer group rounded-2xl bg-white border-2 border-orange-200 hover:border-amber-400 overflow-hidden flex flex-col justify-between shadow-sm transition">
             <div class="p-4 text-center">
-              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#002B5C] text-[10px] font-extrabold">4 · ZOE</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[10px] font-extrabold">4 · ZOE</span>
               <div class="text-5xl my-3 group-hover:scale-110 transition-transform">🦊🎃🎉</div>
-              <p class="text-xs sm:text-sm font-extrabold leading-snug text-white">
+              <p class="text-xs sm:text-sm font-extrabold leading-snug text-[#002B5C]">
                 “MY BIRTHDAY IS IN OCTOBER! HALLOWEEN IS FUN!”
               </p>
             </div>
           </div>
         </div>
 
-        <div class="rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 p-5">
-          <div class="text-xs font-extrabold text-amber-200 tracking-wider mb-3">
+        <div class="rounded-2xl bg-white/95 border-2 border-amber-300 p-5 shadow-sm">
+          <div class="text-xs font-extrabold text-[#002B5C] tracking-wider mb-3">
             🧠 QUICK STORY QUIZ — TAP THE RIGHT PICTURE!
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
-              <p class="text-xs sm:text-sm font-extrabold text-white mb-3">1. WHEN IS LEO'S 🦁 BIRTHDAY?</p>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <p class="text-xs sm:text-sm font-extrabold text-[#002B5C] mb-3">1. WHEN IS LEO'S 🦁 BIRTHDAY?</p>
               <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="checkStoryQuiz(1, 'DECEMBER', this)" class="p-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition">
+                <button type="button" onclick="checkStoryQuiz(1, 'DECEMBER', this)" class="p-3 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold transition">
                   ⛄ DECEMBER
                 </button>
-                <button type="button" onclick="checkStoryQuiz(1, 'AUGUST', this)" class="p-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition">
+                <button type="button" onclick="checkStoryQuiz(1, 'AUGUST', this)" class="p-3 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold transition">
                   🏖️ AUGUST
                 </button>
               </div>
               <p id="storyQuizFb1" class="text-xs font-extrabold mt-2 hidden"></p>
             </div>
 
-            <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
-              <p class="text-xs sm:text-sm font-extrabold text-white mb-3">2. WHEN IS ZOE'S 🦊 BIRTHDAY?</p>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <p class="text-xs sm:text-sm font-extrabold text-[#002B5C] mb-3">2. WHEN IS ZOE'S 🦊 BIRTHDAY?</p>
               <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="checkStoryQuiz(2, 'MAY', this)" class="p-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition">
+                <button type="button" onclick="checkStoryQuiz(2, 'MAY', this)" class="p-3 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold transition">
                   🌸 MAY
                 </button>
-                <button type="button" onclick="checkStoryQuiz(2, 'OCTOBER', this)" class="p-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition">
+                <button type="button" onclick="checkStoryQuiz(2, 'OCTOBER', this)" class="p-3 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold transition">
                   🎃 OCTOBER
                 </button>
               </div>
@@ -611,13 +597,13 @@
     <!-- =======================================================
          STAGE 05 (data-stage="4"): INTERACTIVE STAR GAME (2 MODES)
          ======================================================= -->
-    <section data-stage="4" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-[#08264A] via-[#0E3A66] to-[#134E4A] text-white border border-amber-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-amber-200/25">
+    <section data-stage="4" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-sky-100 via-[#FFFBEB] to-emerald-100 text-slate-900 border-2 border-amber-300 shadow-[0_20px_50px_rgba(0,43,92,0.12)]">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-amber-300/70 bg-white/60 backdrop-blur-sm">
         <div>
-          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
+          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-700">
             STAGE 05 · PLAY &amp; WIN STARS
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5 leading-snug">
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-[#002B5C] tracking-tight mt-0.5 leading-snug">
             MONTH TRAIN &amp; PICTURE DETECTIVE! 🚂🕵️
           </h2>
         </div>
@@ -627,7 +613,7 @@
             id="tabGameA"
             type="button"
             onclick="switchGameTab('A')"
-            class="px-3.5 py-1.5 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold transition"
+            class="px-3.5 py-1.5 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold transition"
           >
             🚂 WHAT COMES NEXT?
           </button>
@@ -635,7 +621,7 @@
             id="tabGameB"
             type="button"
             onclick="switchGameTab('B')"
-            class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition"
+            class="px-3.5 py-1.5 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold transition"
           >
             🕵️ PICTURE CLUES
           </button>
@@ -643,17 +629,17 @@
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
-        <div id="gamePanelA" class="rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 p-5 sm:p-8 max-w-4xl mx-auto w-full">
+        <div id="gamePanelA" class="rounded-3xl bg-white/95 border-2 border-amber-300 p-5 sm:p-8 max-w-4xl mx-auto w-full shadow-md">
           <div class="flex items-center justify-between mb-5">
-            <span class="px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-extrabold">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
               TRAIN <span id="seqQIndex">1</span> OF 6
             </span>
-            <span class="px-3 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold">
+            <span class="px-3 py-1 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold">
               ⭐ <span id="seqScore">0</span> / 6
             </span>
           </div>
 
-          <p class="text-center text-sm sm:text-lg font-extrabold text-white mb-6">
+          <p class="text-center text-sm sm:text-lg font-extrabold text-[#002B5C] mb-6">
             WHICH MONTH CAR COMES NEXT ON THE TRAIN? 🚂
           </p>
 
@@ -665,26 +651,26 @@
             <button
               type="button"
               onclick="nextSeqQuestion()"
-              class="px-6 py-2.5 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs sm:text-sm font-extrabold transition"
+              class="px-6 py-2.5 rounded-full bg-[#002B5C] hover:bg-amber-400 hover:text-[#002B5C] text-white text-xs sm:text-sm font-extrabold transition"
             >
               NEXT TRAIN →
             </button>
           </div>
         </div>
 
-        <div id="gamePanelB" class="hidden rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 p-5 sm:p-8 max-w-4xl mx-auto w-full">
+        <div id="gamePanelB" class="hidden rounded-3xl bg-white/95 border-2 border-amber-300 p-5 sm:p-8 max-w-4xl mx-auto w-full shadow-md">
           <div class="flex items-center justify-between mb-5">
-            <span class="px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-extrabold">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
               CLUE <span id="clueQIndex">1</span> OF 6
             </span>
-            <span class="px-3 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold">
+            <span class="px-3 py-1 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold">
               ⭐ <span id="clueScore">0</span> / 6
             </span>
           </div>
 
-          <div class="p-6 rounded-2xl bg-white/10 border border-white/15 text-center max-w-xl mx-auto mb-6">
+          <div class="p-6 rounded-2xl bg-amber-50 border border-amber-300 text-center max-w-xl mx-auto mb-6">
             <div id="clueEmoji" class="text-5xl sm:text-6xl mb-3 float-slow inline-block">🎄</div>
-            <p id="clueQuestionText" class="text-base sm:text-xl font-extrabold text-white">
+            <p id="clueQuestionText" class="text-base sm:text-xl font-extrabold text-[#002B5C]">
               SANTA CLAUS &amp; CHRISTMAS TREES!
             </p>
           </div>
@@ -696,7 +682,7 @@
             <button
               type="button"
               onclick="nextClueQuestion()"
-              class="px-6 py-2.5 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs sm:text-sm font-extrabold transition"
+              class="px-6 py-2.5 rounded-full bg-[#002B5C] hover:bg-amber-400 hover:text-[#002B5C] text-white text-xs sm:text-sm font-extrabold transition"
             >
               NEXT CLUE →
             </button>
@@ -708,13 +694,13 @@
     <!-- =======================================================
          STAGE 06 (data-stage="5"): YOUTUBE SONG THEATER (N0xRTIGfuoU)
          ======================================================= -->
-    <section data-stage="5" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-[#08264A] via-[#0E3A66] to-[#134E4A] text-white border border-amber-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-200/25">
+    <section data-stage="5" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-sky-100 via-[#FFFBEB] to-emerald-100 text-slate-900 border-2 border-amber-300 shadow-[0_20px_50px_rgba(0,43,92,0.12)]">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/70 bg-white/60 backdrop-blur-sm">
         <div>
-          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
+          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-700">
             STAGE 06 · SING &amp; WATCH
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5 leading-snug">
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-[#002B5C] tracking-tight mt-0.5 leading-snug">
             MONTHS OF THE YEAR SONG! 🎶🎬
           </h2>
         </div>
@@ -723,7 +709,7 @@
           href="https://youtu.be/N0xRTIGfuoU?si=52_5zFapLs_d6KcL"
           target="_blank"
           rel="noopener noreferrer"
-          class="px-4 py-1.5 rounded-full bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold transition flex items-center gap-1.5 self-start sm:self-auto"
+          class="px-4 py-1.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition flex items-center gap-1.5 self-start sm:self-auto"
         >
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           <span>OPEN ON YOUTUBE</span>
@@ -731,7 +717,7 @@
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-7 rounded-2xl overflow-hidden bg-[#041224]/80 border-2 border-[#FBBF24] shadow-2xl flex flex-col">
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden bg-white border-2 border-amber-300 shadow-lg flex flex-col">
           <div class="relative w-full aspect-video bg-black">
             <iframe
               class="absolute inset-0 w-full h-full"
@@ -744,43 +730,43 @@
             ></iframe>
           </div>
 
-          <div class="p-4 bg-[#041224]/90 text-white flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-amber-200">
+          <div class="p-4 bg-amber-50 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-[#002B5C]">
               ⭐ DID YOU SING THE WHOLE SONG?
             </span>
             <button
               type="button"
               onclick="addStar('song_watched', 2); showToast('AWESOME SINGING! +2 STARS EARNED! 🎶⭐');"
-              class="px-4 py-1.5 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-[#002B5C] text-xs font-extrabold transition"
+              class="px-4 py-1.5 rounded-full bg-[#002B5C] hover:bg-amber-400 hover:text-[#002B5C] text-white text-xs font-extrabold transition"
             >
               I SANG IT! (+2 ⭐)
             </button>
           </div>
         </div>
 
-        <div class="lg:col-span-5 rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 p-5 flex flex-col justify-between gap-4">
+        <div class="lg:col-span-5 rounded-3xl bg-white/95 border-2 border-amber-300 shadow-lg p-5 flex flex-col justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[11px] font-extrabold">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">
               TAP ALONG WITH THE MUSIC! 🥁
             </span>
-            <h3 class="text-lg font-extrabold text-white mt-2">
+            <h3 class="text-lg font-extrabold text-[#002B5C] mt-2">
               12-MONTH RHYTHM PAD
             </h3>
-            <p class="text-xs font-bold text-amber-100/80">
+            <p class="text-xs font-bold text-slate-600">
               LIGHT UP ALL 12 MONTHS AS THEY APPEAR IN THE VIDEO!
             </p>
           </div>
 
           <div id="songRhythmGrid" class="grid grid-cols-3 gap-2"></div>
 
-          <div class="flex items-center justify-between pt-2 border-t border-amber-200/20">
-            <span class="text-xs font-extrabold text-[#FBBF24]">
+          <div class="flex items-center justify-between pt-2 border-t border-amber-200">
+            <span class="text-xs font-extrabold text-[#002B5C]">
               LIT UP: <span id="songLitCount">0</span> / 12
             </span>
             <button
               type="button"
               onclick="resetSongPads()"
-              class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold transition"
+              class="px-3.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold transition"
             >
               RESET PADS
             </button>
@@ -792,88 +778,88 @@
     <!-- =======================================================
          STAGE 07 (data-stage="6"): SUPER VISUAL SPEAKING STUDIO
          ======================================================= -->
-    <section data-stage="6" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-[#08264A] via-[#0E3A66] to-[#134E4A] text-white border border-amber-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-200/25">
+    <section data-stage="6" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-sky-100 via-[#FFFBEB] to-emerald-100 text-slate-900 border-2 border-amber-300 shadow-[0_20px_50px_rgba(0,43,92,0.12)]">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/70 bg-white/60 backdrop-blur-sm">
         <div>
-          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
+          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-700">
             STAGE 07 · SPEAK OUT LOUD!
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5 leading-snug">
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-[#002B5C] tracking-tight mt-0.5 leading-snug">
             TALK WITH YOUR TEACHER &amp; FRIENDS! 🎤
           </h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-white/15 border border-amber-200/30 text-amber-100 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">
+        <span class="px-3 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">
           CARDS SPOKEN: <span id="speakingDoneCount">0</span> / 3 🌟
         </span>
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-8 space-y-3.5">
-          <div class="rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-sky-400/20 flex items-center justify-center text-4xl sm:text-5xl shrink-0">
+          <div class="rounded-2xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 shadow-sm">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-sky-100 flex items-center justify-center text-4xl sm:text-5xl shrink-0">
               📅
             </div>
             <div class="flex-1 text-center sm:text-left">
-              <span class="text-[11px] font-extrabold text-sky-300">QUESTION 01</span>
-              <h3 class="text-lg sm:text-2xl font-extrabold text-white">“WHAT MONTH IS IT NOW?”</h3>
-              <p class="text-xs sm:text-sm font-extrabold text-[#FBBF24] mt-1">ANSWER: “IT IS [MONTH]!”</p>
+              <span class="text-[11px] font-extrabold text-sky-700">QUESTION 01</span>
+              <h3 class="text-lg sm:text-2xl font-extrabold text-[#002B5C]">“WHAT MONTH IS IT NOW?”</h3>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-700 mt-1">ANSWER: “IT IS [MONTH]!”</p>
             </div>
             <div class="flex sm:flex-col gap-2 shrink-0">
-              <button type="button" onclick="speakText('WHAT MONTH IS IT NOW? IT IS DECEMBER!')" class="px-3.5 py-1.5 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold flex items-center gap-1.5">
+              <button type="button" onclick="speakText('WHAT MONTH IS IT NOW? IT IS DECEMBER!')" class="px-3.5 py-1.5 rounded-full bg-[#002B5C] text-white text-xs font-extrabold flex items-center gap-1.5">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> LISTEN
               </button>
-              <button type="button" onclick="markSpeakCard(1, this)" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold">
+              <button type="button" onclick="markSpeakCard(1, this)" class="px-3.5 py-1.5 rounded-full bg-emerald-100 hover:bg-emerald-200 border border-emerald-400 text-emerald-800 text-xs font-extrabold">
                 ✓ I SAID IT!
               </button>
             </div>
           </div>
 
-          <div class="rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-amber-400/20 flex items-center justify-center text-4xl sm:text-5xl shrink-0">
+          <div class="rounded-2xl bg-white/95 border-2 border-amber-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 shadow-sm">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-amber-100 flex items-center justify-center text-4xl sm:text-5xl shrink-0">
               🎂
             </div>
             <div class="flex-1 text-center sm:text-left">
-              <span class="text-[11px] font-extrabold text-amber-300">QUESTION 02</span>
-              <h3 class="text-lg sm:text-2xl font-extrabold text-white">“WHEN IS YOUR BIRTHDAY?”</h3>
-              <p class="text-xs sm:text-sm font-extrabold text-[#FBBF24] mt-1">ANSWER: “MY BIRTHDAY IS IN [MONTH]!”</p>
+              <span class="text-[11px] font-extrabold text-amber-700">QUESTION 02</span>
+              <h3 class="text-lg sm:text-2xl font-extrabold text-[#002B5C]">“WHEN IS YOUR BIRTHDAY?”</h3>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-700 mt-1">ANSWER: “MY BIRTHDAY IS IN [MONTH]!”</p>
             </div>
             <div class="flex sm:flex-col gap-2 shrink-0">
-              <button type="button" onclick="speakText('WHEN IS YOUR BIRTHDAY? MY BIRTHDAY IS IN MAY!')" class="px-3.5 py-1.5 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold flex items-center gap-1.5">
+              <button type="button" onclick="speakText('WHEN IS YOUR BIRTHDAY? MY BIRTHDAY IS IN MAY!')" class="px-3.5 py-1.5 rounded-full bg-[#002B5C] text-white text-xs font-extrabold flex items-center gap-1.5">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> LISTEN
               </button>
-              <button type="button" onclick="markSpeakCard(2, this)" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold">
+              <button type="button" onclick="markSpeakCard(2, this)" class="px-3.5 py-1.5 rounded-full bg-emerald-100 hover:bg-emerald-200 border border-emerald-400 text-emerald-800 text-xs font-extrabold">
                 ✓ I SAID IT!
               </button>
             </div>
           </div>
 
-          <div class="rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-pink-400/20 flex items-center justify-center text-4xl sm:text-5xl shrink-0">
+          <div class="rounded-2xl bg-white/95 border-2 border-pink-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 shadow-sm">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-pink-100 flex items-center justify-center text-4xl sm:text-5xl shrink-0">
               🌟
             </div>
             <div class="flex-1 text-center sm:text-left">
-              <span class="text-[11px] font-extrabold text-pink-300">QUESTION 03</span>
-              <h3 class="text-lg sm:text-2xl font-extrabold text-white">“WHAT IS YOUR FAVORITE MONTH?”</h3>
-              <p class="text-xs sm:text-sm font-extrabold text-[#FBBF24] mt-1">ANSWER: “MY FAVORITE MONTH IS [MONTH]!”</p>
+              <span class="text-[11px] font-extrabold text-pink-700">QUESTION 03</span>
+              <h3 class="text-lg sm:text-2xl font-extrabold text-[#002B5C]">“WHAT IS YOUR FAVORITE MONTH?”</h3>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-700 mt-1">ANSWER: “MY FAVORITE MONTH IS [MONTH]!”</p>
             </div>
             <div class="flex sm:flex-col gap-2 shrink-0">
-              <button type="button" onclick="speakText('WHAT IS YOUR FAVORITE MONTH? MY FAVORITE MONTH IS JULY!')" class="px-3.5 py-1.5 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold flex items-center gap-1.5">
+              <button type="button" onclick="speakText('WHAT IS YOUR FAVORITE MONTH? MY FAVORITE MONTH IS JULY!')" class="px-3.5 py-1.5 rounded-full bg-[#002B5C] text-white text-xs font-extrabold flex items-center gap-1.5">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> LISTEN
               </button>
-              <button type="button" onclick="markSpeakCard(3, this)" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold">
+              <button type="button" onclick="markSpeakCard(3, this)" class="px-3.5 py-1.5 rounded-full bg-emerald-100 hover:bg-emerald-200 border border-emerald-400 text-emerald-800 text-xs font-extrabold">
                 ✓ I SAID IT!
               </button>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-4 rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 p-6 flex flex-col items-center justify-center text-center gap-5">
+        <div class="lg:col-span-4 rounded-3xl bg-white/95 border-2 border-amber-300 p-6 flex flex-col items-center justify-center text-center gap-5 shadow-md">
           <div>
-            <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-extrabold">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
               MAGIC MICROPHONE 🎙️
             </span>
-            <h3 class="text-xl font-extrabold text-white mt-3">SPEAK &amp; SHINE!</h3>
-            <p class="text-xs font-bold text-amber-100/80 mt-1">
+            <h3 class="text-xl font-extrabold text-[#002B5C] mt-3">SPEAK &amp; SHINE!</h3>
+            <p class="text-xs font-bold text-slate-600 mt-1">
               TAP THE MIC AND SAY ALL 3 ANSWERS OUT LOUD!
             </p>
           </div>
@@ -883,12 +869,12 @@
               id="btnMicPractice"
               type="button"
               onclick="toggleMicPractice()"
-              class="relative w-24 h-24 rounded-full bg-gradient-to-br from-[#FBBF24] via-amber-400 to-orange-400 text-[#002B5C] flex items-center justify-center shadow-2xl hover:scale-105 transition"
+              class="relative w-24 h-24 rounded-full bg-gradient-to-br from-[#002B5C] via-amber-500 to-[#FBBF24] text-white flex items-center justify-center shadow-xl hover:scale-105 transition"
               aria-label="SPEAKING MICROPHONE"
             >
               <i data-lucide="mic" class="w-10 h-10"></i>
             </button>
-            <p id="micStatusText" class="text-xs font-extrabold text-[#FBBF24] mt-3">
+            <p id="micStatusText" class="text-xs font-extrabold text-[#002B5C] mt-3">
               TAP MIC TO SPEAK!
             </p>
           </div>
@@ -899,25 +885,25 @@
     <!-- =======================================================
          STAGE 08 (data-stage="7"): MY SUPER YEAR POSTER & DIPLOMA
          ======================================================= -->
-    <section data-stage="7" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-[#08264A] via-[#0E3A66] to-[#134E4A] text-white border border-amber-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-200/25">
+    <section data-stage="7" class="stage hidden relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[540px] lg:min-h-[75vh] bg-gradient-to-br from-sky-100 via-[#FFFBEB] to-emerald-100 text-slate-900 border-2 border-amber-300 shadow-[0_20px_50px_rgba(0,43,92,0.12)]">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/70 bg-white/60 backdrop-blur-sm">
         <div>
-          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
+          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-700">
             STAGE 08 · MY SUPER POSTER
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5 leading-snug">
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-[#002B5C] tracking-tight mt-0.5 leading-snug">
             MY BIRTHDAY &amp; FAVORITE MONTH POSTER! 🏆
           </h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">
+        <span class="px-3.5 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">
           OFFICIAL POSTER
         </span>
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-5 rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 p-5 sm:p-6 space-y-4">
+        <div class="lg:col-span-5 rounded-3xl bg-white/95 border-2 border-amber-300 p-5 sm:p-6 space-y-4 shadow-md">
           <div>
-            <label for="posterNameInput" class="block text-xs font-extrabold text-amber-200 mb-1">
+            <label for="posterNameInput" class="block text-xs font-extrabold text-[#002B5C] mb-1">
               1. TYPE YOUR NAME ✏️
             </label>
             <input
@@ -925,46 +911,46 @@
               type="text"
               placeholder="SUPER KID"
               oninput="updatePosterPreview()"
-              class="w-full px-4 py-2.5 rounded-full bg-white/95 text-slate-900 text-sm font-extrabold uppercase focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
+              class="w-full px-4 py-2.5 rounded-full bg-amber-50 border border-amber-300 text-slate-900 text-sm font-extrabold uppercase focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
             />
           </div>
 
           <div>
-            <label for="posterBdaySelect" class="block text-xs font-extrabold text-amber-200 mb-1">
+            <label for="posterBdaySelect" class="block text-xs font-extrabold text-[#002B5C] mb-1">
               2. MY BIRTHDAY MONTH 🎂
             </label>
             <select
               id="posterBdaySelect"
               onchange="updatePosterPreview()"
-              class="w-full px-4 py-2.5 rounded-full bg-white/95 text-slate-900 text-sm font-extrabold uppercase focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
+              class="w-full px-4 py-2.5 rounded-full bg-amber-50 border border-amber-300 text-slate-900 text-sm font-extrabold uppercase focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
             ></select>
           </div>
 
           <div>
-            <label for="posterFavSelect" class="block text-xs font-extrabold text-amber-200 mb-1">
+            <label for="posterFavSelect" class="block text-xs font-extrabold text-[#002B5C] mb-1">
               3. MY FAVORITE MONTH ⭐
             </label>
             <select
               id="posterFavSelect"
               onchange="updatePosterPreview()"
-              class="w-full px-4 py-2.5 rounded-full bg-white/95 text-slate-900 text-sm font-extrabold uppercase focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
+              class="w-full px-4 py-2.5 rounded-full bg-amber-50 border border-amber-300 text-slate-900 text-sm font-extrabold uppercase focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
             ></select>
           </div>
 
           <div>
-            <div class="text-xs font-extrabold text-amber-200 mb-1.5">
+            <div class="text-xs font-extrabold text-[#002B5C] mb-1.5">
               4. TAP YOUR FAVORITE SEASON 🌈
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="setPosterSeason('SPRING 🌸')" class="poster-season-btn p-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold">🌸 SPRING</button>
-              <button type="button" onclick="setPosterSeason('SUMMER ☀️')" class="poster-season-btn p-2.5 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold">☀️ SUMMER</button>
-              <button type="button" onclick="setPosterSeason('AUTUMN 🍂')" class="poster-season-btn p-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold">🍂 AUTUMN</button>
-              <button type="button" onclick="setPosterSeason('WINTER ❄️')" class="poster-season-btn p-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold">❄️ WINTER</button>
+              <button type="button" onclick="setPosterSeason('SPRING 🌸')" class="poster-season-btn p-2.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold">🌸 SPRING</button>
+              <button type="button" onclick="setPosterSeason('SUMMER ☀️')" class="poster-season-btn p-2.5 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold">☀️ SUMMER</button>
+              <button type="button" onclick="setPosterSeason('AUTUMN 🍂')" class="poster-season-btn p-2.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold">🍂 AUTUMN</button>
+              <button type="button" onclick="setPosterSeason('WINTER ❄️')" class="poster-season-btn p-2.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold">❄️ WINTER</button>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-7 rounded-3xl bg-[#041224]/80 border-2 border-[#FBBF24] backdrop-blur-md shadow-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden bg-gradient-to-br from-[#002B5C] via-[#005A8D] to-[#0089A7] text-white border-[3px] border-[#FBBF24] shadow-xl p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div class="flex items-center justify-between">
             <span class="px-3.5 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold tracking-wider">
               PROVO LAB KIDS · OFFICIAL POSTER
@@ -972,7 +958,7 @@
             <span class="text-3xl">🏅</span>
           </div>
 
-          <div class="p-5 sm:p-6 rounded-2xl bg-white/10 border border-white/20 space-y-3">
+          <div class="p-5 sm:p-6 rounded-2xl bg-white/12 border border-white/25 space-y-3">
             <h3 id="posterHeadline" class="text-2xl sm:text-3xl font-extrabold text-[#FBBF24]">
               HELLO! MY NAME IS SUPER KID!
             </h3>
@@ -1000,7 +986,7 @@
             <button
               type="button"
               onclick="celebrateCompletion()"
-              class="px-5 py-3 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2"
+              class="px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2"
             >
               <i data-lucide="award" class="w-4 h-4"></i>
               <span>FINISH LESSON (+5 ⭐)</span>
@@ -1013,20 +999,20 @@
   </main>
 
   <!-- Footer Navigation -->
-  <footer class="border-t border-sky-500/20 bg-white dark:bg-[#081224] py-3.5 px-4 sm:px-6">
+  <footer class="border-t border-sky-500/20 bg-white py-3.5 px-4 sm:px-6">
     <div class="w-[95%] max-w-[1520px] mx-auto flex items-center justify-between gap-4">
       <button
         id="btnPrev"
         type="button"
         onclick="prevStage()"
-        class="px-4 py-2 rounded-full border border-slate-300 dark:border-white/15 hover:bg-amber-400/15 disabled:opacity-40 disabled:pointer-events-none text-xs font-extrabold transition flex items-center gap-1.5"
+        class="px-4 py-2 rounded-full border border-slate-300 hover:bg-amber-100 disabled:opacity-40 disabled:pointer-events-none text-xs font-extrabold transition flex items-center gap-1.5"
       >
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>PREVIOUS</span>
       </button>
 
       <div class="flex items-center gap-2">
-        <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-600 dark:text-slate-300">
+        <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-600">
           01 / 08
         </span>
       </div>
@@ -1045,18 +1031,18 @@
 
   <script>
     const MONTHS_DATA = [
-      { num: 1, name: "JANUARY", short: "JAN", syllables: "JAN · U · AR · Y", season: "WINTER", emoji: "⛄", pillBg: "bg-[#EF4444]", cardTint: "from-sky-500/25 to-blue-500/15", clue: "NEW YEAR & SNOWMAN!", example: "JANUARY IS THE FIRST MONTH." },
-      { num: 2, name: "FEBRUARY", short: "FEB", syllables: "FEB · RU · AR · Y", season: "WINTER", emoji: "💝", pillBg: "bg-[#EC4899]", cardTint: "from-pink-500/25 to-rose-500/15", clue: "VALENTINE'S DAY HEARTS!", example: "VALENTINE'S DAY IS IN FEBRUARY." },
-      { num: 3, name: "MARCH", short: "MAR", syllables: "MARCH", season: "SPRING", emoji: "🌱", pillBg: "bg-[#22C55E]", cardTint: "from-emerald-500/25 to-green-500/15", clue: "SPRING BEGINS & GREEN LEAVES!", example: "SPRING STARTS IN MARCH." },
-      { num: 4, name: "APRIL", short: "APR", syllables: "A · PRIL", season: "SPRING", emoji: "🌧️", pillBg: "bg-[#3B82F6]", cardTint: "from-cyan-500/25 to-sky-500/15", clue: "SPRING RAIN & EASTER BUNNY!", example: "IT RAINS IN APRIL." },
-      { num: 5, name: "MAY", short: "MAY", syllables: "MAY", season: "SPRING", emoji: "🌸", pillBg: "bg-[#F43F5E]", cardTint: "from-fuchsia-500/25 to-pink-500/15", clue: "PRETTY FLOWERS & MOTHER'S DAY!", example: "FLOWERS BLOOM IN MAY." },
-      { num: 6, name: "JUNE", short: "JUN", syllables: "JUNE", season: "SUMMER", emoji: "☀️", pillBg: "bg-[#F59E0B]", cardTint: "from-amber-500/25 to-yellow-500/15", clue: "SUNNY DAYS & FATHER'S DAY!", example: "SUMMER BEGINS IN JUNE." },
-      { num: 7, name: "JULY", short: "JUL", syllables: "JU · LY", season: "SUMMER", emoji: "🍦", pillBg: "bg-[#06B6D4]", cardTint: "from-yellow-500/25 to-amber-500/15", clue: "ICE CREAM & SUMMER FUN!", example: "WE EAT ICE CREAM IN JULY." },
-      { num: 8, name: "AUGUST", short: "AUG", syllables: "AU · GUST", season: "SUMMER", emoji: "🏖️", pillBg: "bg-[#F97316]", cardTint: "from-orange-500/25 to-amber-500/15", clue: "HOT BEACH & SWIMMING!", example: "WE GO TO THE BEACH IN AUGUST." },
-      { num: 9, name: "SEPTEMBER", short: "SEP", syllables: "SEP · TEM · BER", season: "AUTUMN", emoji: "🎒", pillBg: "bg-[#6366F1]", cardTint: "from-indigo-500/25 to-violet-500/15", clue: "BACK TO SCHOOL WITH FRIENDS!", example: "SCHOOL STARTS IN SEPTEMBER." },
-      { num: 10, name: "OCTOBER", short: "OCT", syllables: "OC · TO · BER", season: "AUTUMN", emoji: "🎃", pillBg: "bg-[#EA580C]", cardTint: "from-orange-500/30 to-amber-500/20", clue: "HALLOWEEN PUMPKIN!", example: "HALLOWEEN IS IN OCTOBER." },
-      { num: 11, name: "NOVEMBER", short: "NOV", syllables: "NO · VEM · BER", season: "AUTUMN", emoji: "🍂", pillBg: "bg-[#A855F7]", cardTint: "from-amber-500/25 to-orange-500/15", clue: "FALLING AUTUMN LEAVES!", example: "LEAVES FALL IN NOVEMBER." },
-      { num: 12, name: "DECEMBER", short: "DEC", syllables: "DE · CEM · BER", season: "WINTER", emoji: "🎄", pillBg: "bg-[#14B8A6]", cardTint: "from-emerald-500/25 to-teal-500/15", clue: "CHRISTMAS TREE & HOLIDAYS!", example: "DECEMBER IS THE LAST MONTH." }
+      { num: 1, name: "JANUARY", short: "JAN", syllables: "JAN · U · AR · Y", season: "WINTER", emoji: "⛄", pillBg: "bg-[#EF4444]", cardTint: "from-sky-100 to-blue-50", clue: "NEW YEAR & SNOWMAN!", example: "JANUARY IS THE FIRST MONTH." },
+      { num: 2, name: "FEBRUARY", short: "FEB", syllables: "FEB · RU · AR · Y", season: "WINTER", emoji: "💝", pillBg: "bg-[#EC4899]", cardTint: "from-pink-100 to-rose-50", clue: "VALENTINE'S DAY HEARTS!", example: "VALENTINE'S DAY IS IN FEBRUARY." },
+      { num: 3, name: "MARCH", short: "MAR", syllables: "MARCH", season: "SPRING", emoji: "🌱", pillBg: "bg-[#22C55E]", cardTint: "from-emerald-100 to-green-50", clue: "SPRING BEGINS & GREEN LEAVES!", example: "SPRING STARTS IN MARCH." },
+      { num: 4, name: "APRIL", short: "APR", syllables: "A · PRIL", season: "SPRING", emoji: "🌧️", pillBg: "bg-[#3B82F6]", cardTint: "from-cyan-100 to-sky-50", clue: "SPRING RAIN & EASTER BUNNY!", example: "IT RAINS IN APRIL." },
+      { num: 5, name: "MAY", short: "MAY", syllables: "MAY", season: "SPRING", emoji: "🌸", pillBg: "bg-[#F43F5E]", cardTint: "from-fuchsia-100 to-pink-50", clue: "PRETTY FLOWERS & MOTHER'S DAY!", example: "FLOWERS BLOOM IN MAY." },
+      { num: 6, name: "JUNE", short: "JUN", syllables: "JUNE", season: "SUMMER", emoji: "☀️", pillBg: "bg-[#F59E0B]", cardTint: "from-amber-100 to-yellow-50", clue: "SUNNY DAYS & FATHER'S DAY!", example: "SUMMER BEGINS IN JUNE." },
+      { num: 7, name: "JULY", short: "JUL", syllables: "JU · LY", season: "SUMMER", emoji: "🍦", pillBg: "bg-[#06B6D4]", cardTint: "from-yellow-100 to-amber-50", clue: "ICE CREAM & SUMMER FUN!", example: "WE EAT ICE CREAM IN JULY." },
+      { num: 8, name: "AUGUST", short: "AUG", syllables: "AU · GUST", season: "SUMMER", emoji: "🏖️", pillBg: "bg-[#F97316]", cardTint: "from-orange-100 to-amber-50", clue: "HOT BEACH & SWIMMING!", example: "WE GO TO THE BEACH IN AUGUST." },
+      { num: 9, name: "SEPTEMBER", short: "SEP", syllables: "SEP · TEM · BER", season: "AUTUMN", emoji: "🎒", pillBg: "bg-[#6366F1]", cardTint: "from-indigo-100 to-violet-50", clue: "BACK TO SCHOOL WITH FRIENDS!", example: "SCHOOL STARTS IN SEPTEMBER." },
+      { num: 10, name: "OCTOBER", short: "OCT", syllables: "OC · TO · BER", season: "AUTUMN", emoji: "🎃", pillBg: "bg-[#EA580C]", cardTint: "from-orange-200 to-amber-100", clue: "HALLOWEEN PUMPKIN!", example: "HALLOWEEN IS IN OCTOBER." },
+      { num: 11, name: "NOVEMBER", short: "NOV", syllables: "NO · VEM · BER", season: "AUTUMN", emoji: "🍂", pillBg: "bg-[#A855F7]", cardTint: "from-amber-100 to-orange-50", clue: "FALLING AUTUMN LEAVES!", example: "LEAVES FALL IN NOVEMBER." },
+      { num: 12, name: "DECEMBER", short: "DEC", syllables: "DE · CEM · BER", season: "WINTER", emoji: "🎄", pillBg: "bg-[#14B8A6]", cardTint: "from-emerald-100 to-teal-50", clue: "CHRISTMAS TREE & HOLIDAYS!", example: "DECEMBER IS THE LAST MONTH." }
     ];
 
     const STAGE_TITLES = [
@@ -1105,24 +1091,6 @@
       banner.classList.remove("hidden");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => banner.classList.add("hidden"), 3200);
-    }
-
-    function initTheme() {
-      const saved = localStorage.getItem("provo_kids_theme");
-      if (saved === "dark") document.documentElement.classList.add("dark");
-      updateThemeIcons();
-
-      document.getElementById("btnThemeToggle").addEventListener("click", () => {
-        document.documentElement.classList.toggle("dark");
-        localStorage.setItem("provo_kids_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
-        updateThemeIcons();
-      });
-    }
-
-    function updateThemeIcons() {
-      const isDark = document.documentElement.classList.contains("dark");
-      document.getElementById("themeIconSun").classList.toggle("hidden", !isDark);
-      document.getElementById("themeIconMoon").classList.toggle("hidden", isDark);
     }
 
     function buildStagePills() {
@@ -1204,7 +1172,8 @@
       });
     }
 
-    let vocabViewMode = "GRID";
+    // Default to CARD BY CARD mode on Stage 02
+    let vocabViewMode = "SINGLE";
     let singleCardIndex = 0;
 
     function setVocabViewMode(mode) {
@@ -1214,16 +1183,18 @@
       document.getElementById("seasonFilterBar").classList.toggle("hidden", !isGrid);
       document.getElementById("monthsSingleCardView").classList.toggle("hidden", isGrid);
 
-      document.getElementById("btnViewGrid").className = isGrid
-        ? "px-3.5 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold flex items-center gap-1.5 transition"
-        : "px-3.5 py-1 rounded-full text-amber-100 hover:bg-white/15 text-xs font-extrabold flex items-center gap-1.5 transition";
-
       document.getElementById("btnViewSingle").className = !isGrid
-        ? "px-3.5 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold flex items-center gap-1.5 transition"
-        : "px-3.5 py-1 rounded-full text-amber-100 hover:bg-white/15 text-xs font-extrabold flex items-center gap-1.5 transition";
+        ? "px-3.5 py-1 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold flex items-center gap-1.5 transition"
+        : "px-3.5 py-1 rounded-full text-slate-600 hover:bg-amber-400/20 text-xs font-extrabold flex items-center gap-1.5 transition";
+
+      document.getElementById("btnViewGrid").className = isGrid
+        ? "px-3.5 py-1 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold flex items-center gap-1.5 transition"
+        : "px-3.5 py-1 rounded-full text-slate-600 hover:bg-amber-400/20 text-xs font-extrabold flex items-center gap-1.5 transition";
 
       if (!isGrid) {
         renderSingleCard();
+      } else {
+        renderVocabGrid("ALL");
       }
       lucide.createIcons();
     }
@@ -1240,9 +1211,9 @@
       const m = MONTHS_DATA[singleCardIndex];
       const container = document.getElementById("singleFlashcardContainer");
       container.innerHTML = `
-        <div class="bg-gradient-to-br ${m.cardTint} p-6 sm:p-8 relative text-center">
+        <div class="bg-gradient-to-br ${m.cardTint} p-6 sm:p-8 relative text-center border-b border-amber-200">
           <div class="flex items-center justify-between mb-3">
-            <span class="px-3.5 py-1 rounded-full bg-white text-[#002B5C] text-xs sm:text-sm font-extrabold">
+            <span class="px-3.5 py-1 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs sm:text-sm font-extrabold">
               MONTH ${String(m.num).padStart(2, "0")} / 12
             </span>
             <span class="px-3.5 py-1 rounded-full ${m.pillBg} text-white text-xs sm:text-sm font-extrabold shadow">
@@ -1252,17 +1223,17 @@
           <div class="text-6xl sm:text-8xl my-4 float-slow inline-block">${m.emoji}</div>
         </div>
 
-        <div class="p-6 sm:p-8 text-center space-y-3">
-          <h3 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        <div class="p-6 sm:p-8 text-center space-y-3 bg-white">
+          <h3 class="text-3xl sm:text-5xl font-extrabold text-[#002B5C] tracking-tight">
             ${m.name}
           </h3>
-          <div class="inline-block px-4 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs sm:text-sm font-extrabold tracking-widest">
+          <div class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs sm:text-sm font-extrabold tracking-widest">
             ${m.syllables}
           </div>
-          <p class="text-sm sm:text-lg font-extrabold text-sky-100 pt-1">
+          <p class="text-sm sm:text-lg font-extrabold text-slate-800 pt-1">
             ${m.clue}
           </p>
-          <p class="text-xs sm:text-sm font-bold text-amber-100/80">
+          <p class="text-xs sm:text-sm font-bold text-slate-500">
             “${m.example}”
           </p>
 
@@ -1270,7 +1241,7 @@
             <button
               type="button"
               onclick="speakText('${m.name}! ${m.example}'); addStar('vocab_${m.num}', 1);"
-              class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FBBF24] to-amber-300 hover:opacity-95 text-[#002B5C] text-xs sm:text-base font-extrabold shadow-lg inline-flex items-center gap-2.5 transition"
+              class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#002B5C] via-[#005A8D] to-amber-500 hover:opacity-95 text-white text-xs sm:text-base font-extrabold shadow-lg inline-flex items-center gap-2.5 transition"
             >
               <i data-lucide="volume-2" class="w-5 h-5"></i>
               <span>LISTEN TO ${m.name}</span>
@@ -1288,7 +1259,7 @@
         dot.title = item.name;
         dot.className = idx === singleCardIndex
           ? `w-8 h-8 rounded-full ${item.pillBg} text-white text-xs font-extrabold shadow-md scale-110 transition`
-          : "w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-extrabold text-white transition";
+          : "w-7 h-7 rounded-full bg-white border border-amber-300 text-xs font-extrabold text-[#002B5C] hover:bg-amber-100 transition";
         dot.onclick = () => {
           singleCardIndex = idx;
           renderSingleCard();
@@ -1325,7 +1296,7 @@
       list.forEach((m) => {
         const fullIdx = MONTHS_DATA.findIndex((item) => item.num === m.num);
         const card = document.createElement("div");
-        card.className = "rounded-2xl bg-[#041224]/75 backdrop-blur-md border border-amber-200/25 hover:border-[#FBBF24] shadow-lg overflow-hidden transition flex flex-col justify-between cursor-pointer group";
+        card.className = "rounded-2xl bg-white border-2 border-amber-200 hover:border-amber-400 shadow-md overflow-hidden transition flex flex-col justify-between cursor-pointer group";
         card.onclick = () => {
           speakText(`${m.name}! ${m.example}`);
           addStar("vocab_" + m.num, 1);
@@ -1333,8 +1304,8 @@
 
         card.innerHTML = `
           <div>
-            <div class="bg-gradient-to-br ${m.cardTint} p-4 relative text-center">
-              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#002B5C] text-[10px] font-extrabold">
+            <div class="bg-gradient-to-br ${m.cardTint} p-4 relative text-center border-b border-amber-100">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#002B5C] text-[#FBBF24] text-[10px] font-extrabold">
                 #${String(m.num).padStart(2, "0")}
               </span>
               <span class="ml-1.5 px-2.5 py-0.5 rounded-full ${m.pillBg} text-white text-[10px] font-extrabold">
@@ -1343,15 +1314,15 @@
               <div class="text-5xl my-3 group-hover:scale-110 transition-transform inline-block">${m.emoji}</div>
             </div>
 
-            <div class="p-4 text-center">
-              <h3 class="text-xl font-extrabold text-white">${m.name}</h3>
-              <div class="text-[11px] font-extrabold text-[#FBBF24] mt-0.5">${m.syllables}</div>
-              <p class="text-xs font-bold text-sky-100/90 mt-2">${m.clue}</p>
+            <div class="p-4 text-center bg-white">
+              <h3 class="text-xl font-extrabold text-[#002B5C]">${m.name}</h3>
+              <div class="text-[11px] font-extrabold text-amber-700 mt-0.5">${m.syllables}</div>
+              <p class="text-xs font-bold text-slate-600 mt-2">${m.clue}</p>
             </div>
           </div>
 
-          <div class="px-4 pb-4 flex items-center gap-2">
-            <div class="flex-1 py-2 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+          <div class="px-4 pb-4 bg-white flex items-center gap-2">
+            <div class="flex-1 py-2 rounded-full bg-[#002B5C] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
               <i data-lucide="volume-2" class="w-4 h-4"></i>
               <span>LISTEN</span>
             </div>
@@ -1359,7 +1330,7 @@
               type="button"
               onclick="event.stopPropagation(); openMonthInSingleCard(${fullIdx});"
               title="OPEN BIG CARD"
-              class="p-2 rounded-full bg-white/15 hover:bg-white/25 text-white transition"
+              class="p-2 rounded-full bg-amber-100 hover:bg-amber-300 text-[#002B5C] transition"
             >
               <i data-lucide="maximize-2" class="w-4 h-4"></i>
             </button>
@@ -1373,9 +1344,9 @@
     function filterSeason(season) {
       document.querySelectorAll(".season-filter-btn").forEach((btn) => {
         if (btn.dataset.season === season) {
-          btn.className = "season-filter-btn px-3 py-1 rounded-full bg-[#FBBF24] text-[#002B5C] text-[11px] font-extrabold transition";
+          btn.className = "season-filter-btn px-3 py-1 rounded-full bg-[#002B5C] text-white text-[11px] font-extrabold transition";
         } else {
-          btn.className = "season-filter-btn px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[11px] font-extrabold transition";
+          btn.className = "season-filter-btn px-3 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-slate-800 text-[11px] font-extrabold transition";
         }
       });
       renderVocabGrid(season);
@@ -1391,15 +1362,15 @@
         btn.dataset.bmonth = m.name;
         const isDefault = m.name === "OCTOBER";
         btn.className = isDefault
-          ? "bday-only-btn p-2 rounded-xl bg-[#FBBF24] text-[#002B5C] border-2 border-white text-xs font-extrabold flex flex-col items-center gap-0.5 shadow transition"
-          : "bday-only-btn p-2 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-white text-xs font-extrabold flex flex-col items-center gap-0.5 transition";
+          ? "bday-only-btn p-2 rounded-xl bg-[#002B5C] text-[#FBBF24] border-2 border-[#FBBF24] text-xs font-extrabold flex flex-col items-center gap-0.5 shadow transition"
+          : "bday-only-btn p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[#002B5C] text-xs font-extrabold flex flex-col items-center gap-0.5 transition";
         btn.innerHTML = `<span class="text-lg">${m.emoji}</span><span>${m.short}</span>`;
         btn.onclick = () => {
           selectedBdayOnlyMonth = m;
           document.querySelectorAll(".bday-only-btn").forEach((b) => {
-            b.className = "bday-only-btn p-2 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-white text-xs font-extrabold flex flex-col items-center gap-0.5 transition";
+            b.className = "bday-only-btn p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[#002B5C] text-xs font-extrabold flex flex-col items-center gap-0.5 transition";
           });
-          btn.className = "bday-only-btn p-2 rounded-xl bg-[#FBBF24] text-[#002B5C] border-2 border-white text-xs font-extrabold flex flex-col items-center gap-0.5 shadow transition";
+          btn.className = "bday-only-btn p-2 rounded-xl bg-[#002B5C] text-[#FBBF24] border-2 border-[#FBBF24] text-xs font-extrabold flex flex-col items-center gap-0.5 shadow transition";
           document.getElementById("bdayOnlyEmoji").textContent = m.emoji;
           document.getElementById("bdayOnlySentence").innerHTML =
             `MY BIRTHDAY IS IN <span class="text-[#FBBF24] underline">${m.name}</span>!`;
@@ -1449,13 +1420,13 @@
 
       if (chosen === correct) {
         fb.textContent = "✅ SUPER! THAT IS RIGHT!";
-        fb.className = "text-xs font-extrabold mt-2 text-emerald-300";
-        btn.classList.add("bg-emerald-400/25", "border-emerald-300");
+        fb.className = "text-xs font-extrabold mt-2 text-emerald-700";
+        btn.classList.add("bg-emerald-100", "border-emerald-500");
         speakText("SUPER! THAT IS RIGHT!");
         addStar("story_q" + qNum, 1);
       } else {
         fb.textContent = "❌ TRY AGAIN! LOOK AT THE PICTURE!";
-        fb.className = "text-xs font-extrabold mt-2 text-rose-300";
+        fb.className = "text-xs font-extrabold mt-2 text-rose-600";
         speakText("TRY AGAIN!");
       }
     }
@@ -1481,12 +1452,12 @@
         <div class="px-4 py-3 rounded-2xl ${q.train[0].pillBg} text-white font-extrabold text-xs sm:text-base shadow flex items-center gap-2">
           <span class="text-xl">${q.train[0].emoji}</span><span>${q.train[0].name}</span>
         </div>
-        <i data-lucide="arrow-right" class="w-5 h-5 text-[#FBBF24]"></i>
+        <i data-lucide="arrow-right" class="w-5 h-5 text-amber-600"></i>
         <div class="px-4 py-3 rounded-2xl ${q.train[1].pillBg} text-white font-extrabold text-xs sm:text-base shadow flex items-center gap-2">
           <span class="text-xl">${q.train[1].emoji}</span><span>${q.train[1].name}</span>
         </div>
-        <i data-lucide="arrow-right" class="w-5 h-5 text-[#FBBF24]"></i>
-        <div id="seqMysterySlot" class="px-6 py-3 rounded-2xl bg-amber-400/20 border-2 border-dashed border-[#FBBF24] text-[#FBBF24] font-extrabold text-base">?</div>
+        <i data-lucide="arrow-right" class="w-5 h-5 text-amber-600"></i>
+        <div id="seqMysterySlot" class="px-6 py-3 rounded-2xl bg-amber-100 border-2 border-dashed border-amber-500 text-[#002B5C] font-extrabold text-base">?</div>
       `;
 
       const optGrid = document.getElementById("seqOptionsGrid");
@@ -1494,7 +1465,7 @@
       q.options.forEach((opt) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "p-4 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/20 text-white font-extrabold text-sm flex flex-col items-center gap-1 transition";
+        btn.className = "p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-[#002B5C] font-extrabold text-sm flex flex-col items-center gap-1 transition";
         btn.innerHTML = `<span class="text-3xl">${opt.emoji}</span><span>${opt.name}</span>`;
         btn.onclick = () => handleSeqChoice(opt, btn);
         optGrid.appendChild(btn);
@@ -1514,15 +1485,15 @@
         seqScore++;
         document.getElementById("seqScore").textContent = seqScore;
         document.getElementById("seqMysterySlot").textContent = `${q.answer.emoji} ${q.answer.name} ✅`;
-        btn.className = "p-4 rounded-2xl bg-emerald-400 text-[#041118] font-extrabold text-sm flex flex-col items-center gap-1 shadow";
+        btn.className = "p-4 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm flex flex-col items-center gap-1 shadow";
         fbText.textContent = `🎉 AWESOME! ${q.train[0].name}, ${q.train[1].name}, ${q.answer.name}!`;
-        fbText.className = "text-sm sm:text-base font-extrabold mb-3 text-emerald-300";
+        fbText.className = "text-sm sm:text-base font-extrabold mb-3 text-emerald-700";
         speakText(`${q.train[0].name}, ${q.train[1].name}, ${q.answer.name}!`);
         addStar("seq_" + seqIdx, 1);
       } else {
-        btn.className = "p-4 rounded-2xl bg-rose-500/25 border-2 border-rose-400 text-rose-200 font-extrabold text-sm flex flex-col items-center gap-1";
+        btn.className = "p-4 rounded-2xl bg-rose-100 border-2 border-rose-400 text-rose-700 font-extrabold text-sm flex flex-col items-center gap-1";
         fbText.textContent = "OOPS! TRY ANOTHER TRAIN CAR!";
-        fbText.className = "text-sm sm:text-base font-extrabold mb-3 text-rose-300";
+        fbText.className = "text-sm sm:text-base font-extrabold mb-3 text-rose-600";
         speakText("TRY AGAIN!");
       }
     }
@@ -1557,7 +1528,7 @@
         const mObj = MONTHS_DATA.find((m) => m.name === opt);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "p-4 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/20 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition";
+        btn.className = "p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-[#002B5C] font-extrabold text-sm flex items-center justify-center gap-2 transition";
         btn.innerHTML = `<span class="text-xl">${mObj.emoji}</span><span>${opt}</span>`;
         btn.onclick = () => handleClueChoice(opt, btn);
         grid.appendChild(btn);
@@ -1575,15 +1546,15 @@
         clueAnswered = true;
         clueScore++;
         document.getElementById("clueScore").textContent = clueScore;
-        btn.className = "p-4 rounded-2xl bg-emerald-400 text-[#041118] font-extrabold text-sm flex items-center justify-center gap-2 shadow";
+        btn.className = "p-4 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow";
         fbText.textContent = `🌟 SUPER DETECTIVE! IT IS ${q.answer}!`;
-        fbText.className = "text-sm sm:text-base font-extrabold mb-3 text-emerald-300";
+        fbText.className = "text-sm sm:text-base font-extrabold mb-3 text-emerald-700";
         speakText(q.answer);
         addStar("clue_" + clueIdx, 1);
       } else {
-        btn.className = "p-4 rounded-2xl bg-rose-500/25 border-2 border-rose-400 text-rose-200 font-extrabold text-sm flex items-center justify-center gap-2";
+        btn.className = "p-4 rounded-2xl bg-rose-100 border-2 border-rose-400 text-rose-700 font-extrabold text-sm flex items-center justify-center gap-2";
         fbText.textContent = "NOT QUITE! TRY ANOTHER MONTH!";
-        fbText.className = "text-sm sm:text-base font-extrabold mb-3 text-rose-300";
+        fbText.className = "text-sm sm:text-base font-extrabold mb-3 text-rose-600";
       }
     }
 
@@ -1597,11 +1568,11 @@
       document.getElementById("gamePanelA").classList.toggle("hidden", !isA);
       document.getElementById("gamePanelB").classList.toggle("hidden", isA);
       document.getElementById("tabGameA").className = isA
-        ? "px-3.5 py-1.5 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold transition"
-        : "px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition";
+        ? "px-3.5 py-1.5 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold transition"
+        : "px-3.5 py-1.5 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold transition";
       document.getElementById("tabGameB").className = !isA
-        ? "px-3.5 py-1.5 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold transition"
-        : "px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition";
+        ? "px-3.5 py-1.5 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold transition"
+        : "px-3.5 py-1.5 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold transition";
     }
 
     const songLitSet = new Set();
@@ -1611,7 +1582,7 @@
         const pad = document.createElement("button");
         pad.type = "button";
         pad.dataset.mnum = m.num;
-        pad.className = "song-pad p-2.5 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/20 text-white font-extrabold text-xs flex flex-col items-center gap-1 transition";
+        pad.className = "song-pad p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[#002B5C] font-extrabold text-xs flex flex-col items-center gap-1 transition";
         pad.innerHTML = `<span class="text-xl">${m.emoji}</span><span>${m.short}</span>`;
         pad.onclick = () => {
           songLitSet.add(m.num);
@@ -1630,7 +1601,7 @@
       songLitSet.clear();
       document.getElementById("songLitCount").textContent = "0";
       document.querySelectorAll(".song-pad").forEach((pad) => {
-        pad.className = "song-pad p-2.5 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/20 text-white font-extrabold text-xs flex flex-col items-center gap-1 transition";
+        pad.className = "song-pad p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[#002B5C] font-extrabold text-xs flex flex-col items-center gap-1 transition";
       });
     }
 
@@ -1640,7 +1611,7 @@
     function markSpeakCard(num, btn) {
       speakDoneSet.add(num);
       btn.textContent = "🌟 GREAT!";
-      btn.className = "px-3.5 py-1.5 rounded-full bg-emerald-400 text-[#041118] text-xs font-extrabold";
+      btn.className = "px-3.5 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-extrabold";
       document.getElementById("speakingDoneCount").textContent = speakDoneSet.size;
       addStar("speak_" + num, 1);
       showToast("SUPER SPEAKING! +1 STAR ⭐");
@@ -1653,12 +1624,12 @@
       if (micActive) {
         btn.classList.add("rec-pulse");
         status.textContent = "LISTENING... SPEAK NOW! 🎙️";
-        status.className = "text-xs font-extrabold text-rose-300 mt-3";
+        status.className = "text-xs font-extrabold text-rose-600 mt-3";
         addStar("mic_used", 1);
       } else {
         btn.classList.remove("rec-pulse");
         status.textContent = "AWESOME JOB! TAP AGAIN ANYTIME ✨";
-        status.className = "text-xs font-extrabold text-emerald-300 mt-3";
+        status.className = "text-xs font-extrabold text-emerald-700 mt-3";
       }
     }
 
@@ -1681,9 +1652,9 @@
       selectedPosterSeason = seasonLabel;
       document.querySelectorAll(".poster-season-btn").forEach((btn) => {
         if (btn.textContent.trim().includes(seasonLabel.split(" ")[0])) {
-          btn.className = "poster-season-btn p-2.5 rounded-full bg-[#FBBF24] text-[#002B5C] text-xs font-extrabold";
+          btn.className = "poster-season-btn p-2.5 rounded-full bg-[#002B5C] text-[#FBBF24] text-xs font-extrabold";
         } else {
-          btn.className = "poster-season-btn p-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold";
+          btn.className = "poster-season-btn p-2.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-[#002B5C] text-xs font-extrabold";
         }
       });
       updatePosterPreview();
@@ -1729,10 +1700,9 @@
     }, { passive: true });
 
     window.addEventListener("DOMContentLoaded", () => {
-      initTheme();
       buildStagePills();
       initHeroRainbowPills();
-      renderVocabGrid("ALL");
+      setVocabViewMode("SINGLE");
       initStage3BirthdayAndSeasons();
       renderSeqQuestion();
       renderClueQuestion();

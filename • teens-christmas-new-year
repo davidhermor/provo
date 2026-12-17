@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEENS · CHRISTMAS &amp; NEW YEAR (A2–B2) | PROVO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stage-anim { animation: stageIn 0.24s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#E6EEF6] text-slate-900 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Smart Auto-Hide Top Bar -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-emerald-400/35 shadow-md transition-transform duration-300">
+    <div class="w-[95%] max-w-[1520px] mx-auto py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Row 1 Left: Logo + Stage Title -->
+      <div class="flex items-center gap-3 min-w-0 order-1">
+        <a href="index.html" class="flex items-center shrink-0" title="Back to PROVO Lab Portal">
+          <img
+            src="./provo-lab.svg"
+            alt="PROVO Lab"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
+            onerror="this.style.display='none'; document.getElementById('provoFallbackSvg').classList.remove('hidden');"
+          />
+          <svg id="provoFallbackSvg" class="hidden h-7 sm:h-8 w-auto" viewBox="0 0 185 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PROVO Lab">
+            <text x="2" y="29" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">provo</text>
+            <rect x="86" y="7" width="54" height="27" rx="13.5" fill="#34D399" fill-opacity="0.32" stroke="#34D399" stroke-width="1.8"/>
+            <text x="113" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" text-anchor="middle">lab</text>
+          </svg>
+        </a>
+        <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-emerald-200">
+          01 · BRIEFING
+        </span>
+      </div>
+
+      <!-- Row 2 Mobile / Center Desktop: Stage Pills -->
+      <div
+        id="stagePills"
+        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1 sm:gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+      ></div>
+
+      <!-- Row 1 Right: Triple Level Selector (A2 / B1 / B2) -->
+      <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
+        <div class="inline-flex items-center rounded-full p-0.5 bg-[#061830] border border-emerald-300/35" role="group" aria-label="Select CEFR level">
+          <button id="btnLvlA2" type="button" onclick="setLevel('A2')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-emerald-400 text-[#041118] transition">A2</button>
+          <button id="btnLvlB1" type="button" onclick="setLevel('B1')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-emerald-100 hover:text-white transition">B1</button>
+          <button id="btnLvlB2" type="button" onclick="setLevel('B2')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-emerald-100 hover:text-white transition">B2</button>
+        </div>
+      </div>
+    </div>
+    <div class="w-full h-1.5 bg-black/25">
+      <div id="stageProgress" class="h-full bg-emerald-400 transition-all duration-300" style="width: 12.5%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content: Full-Screen Immersive Stage Shell -->
+  <main class="w-[95%] max-w-[1520px] mx-auto py-3.5 sm:py-6 flex-1 flex flex-col">
+
+    <!-- ==================== 01: BRIEFING & WARM-UP ==================== -->
+    <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85"
+        alt="Festive Christmas lights and winter decorations"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#041118]/92 via-[#072633]/75 to-[#065F46]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#041118]/90 via-transparent to-[#041118]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 01 · Holiday Warm-Up
+          </span>
+          <h2 id="heroEyebrow" class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <span id="heroBadgeText" class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto"></span>
+      </div>
+
+      <div class="relative z-10 w-full px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center flex-1">
+        <div class="lg:col-span-8 space-y-4 sm:space-y-6">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
+            Christmas &amp; New Year: <span class="text-emerald-300">Traditions, Vibe &amp; Plans</span>
+          </h1>
+
+          <p id="heroIntroText" class="text-sm sm:text-base lg:text-xl text-slate-100 leading-relaxed max-w-3xl"></p>
+
+          <div class="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5">
+            <button
+              type="button"
+              onclick="goStage(1)"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs sm:text-base font-extrabold shadow-lg transition"
+            >
+              <span>Start Holiday Speaking</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button
+              type="button"
+              onclick="goStage(6)"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-bold transition"
+            >
+              <i data-lucide="flame" class="w-4 h-4"></i>
+              <span>Jump to Hot Takes</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-emerald-300/30 pt-4 sm:pt-6 lg:pt-0 lg:pl-8 space-y-2">
+          <div class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-300">Opening Question</div>
+          <p id="heroWarmupQ" class="text-base sm:text-xl font-extrabold leading-snug text-white"></p>
+          <p id="heroWarmupStarter" class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-emerald-300/20 flex items-center justify-between gap-3 bg-[#041118]/70 backdrop-blur-md text-[11px] sm:text-xs text-emerald-100">
+        <span class="hidden sm:inline">8 interactive stages · Christmas &amp; New Year · A2 / B1 / B2 levels</span>
+        <span class="sm:hidden">8 stages · A2 / B1 / B2</span>
+        <button type="button" onclick="goStage(1)" class="px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold transition shrink-0">
+          Next Stage →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 02: 10 CHRISTMAS & NEW YEAR SPEAKING CARDS + AI VOICE CHECK ==================== -->
+    <section data-stage="1" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="xmasPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/92 via-[#072633]/75 to-[#065F46]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041118]/90 via-transparent to-[#041118]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 02 · Holiday Speaking &amp; AI Check
+          </span>
+          <h2 id="s2Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <div class="inline-flex rounded-full p-1 bg-[#041118]/75 border border-emerald-300/30 backdrop-blur-md self-start sm:self-auto">
+          <button id="btnSpkSingle" type="button" onclick="setSpkView('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition">Stage View</button>
+          <button id="btnSpkAll" type="button" onclick="setSpkView('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/15 backdrop-blur-md transition">All Prompts</button>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="spkSingleWrap" class="max-w-4xl space-y-4 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="xmasBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold tracking-wider shadow-sm">CARD 1 / 10</span>
+            <span id="xmasTag" class="px-2.5 py-0.5 rounded-full bg-emerald-400/25 border border-emerald-300/45 text-emerald-200 text-[10px] sm:text-[11px] font-bold"></span>
+            <button type="button" onclick="speakXmasQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold shadow-md transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Listen</span>
+            </button>
+          </div>
+
+          <h3 id="xmasQuestion" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight max-w-3xl"></h3>
+          <p id="xmasFollow" class="text-sm sm:text-lg lg:text-xl text-emerald-100 leading-relaxed max-w-2xl"></p>
+
+          <div>
+            <button type="button" onclick="document.getElementById('xmasStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/35 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-200 transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-300"></i>
+              <span id="xmasStarterLabel">Helpful Starters</span>
+            </button>
+            <div id="xmasStarters" class="hidden mt-2.5 border-l-4 border-emerald-300 bg-[#041118]/75 backdrop-blur-md rounded-r-2xl pl-4 pr-4 py-2.5 text-xs sm:text-base text-white space-y-1 max-w-2xl"></div>
+          </div>
+
+          <!-- Compact Integrated Voice & AI Bar -->
+          <div class="pt-4 border-t border-emerald-300/20 max-w-4xl space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-300">Voice Practice &amp; AI Check</span>
+              <span id="recTimer" class="font-mono text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-emerald-300/35 text-emerald-200">00:00</span>
+            </div>
+
+            <div class="space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+              <input
+                id="xmasStudentName"
+                type="text"
+                placeholder="Your name (optional)"
+                class="w-full sm:w-48 px-3.5 py-2 rounded-full bg-white/95 text-slate-900 placeholder:text-slate-500 border border-emerald-300/50 text-xs sm:text-sm font-medium outline-none focus:ring-2 focus:ring-emerald-400"
+              />
+
+              <div class="grid grid-cols-2 sm:flex gap-2">
+                <button id="btnRecord" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold shadow-sm transition">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                  <span>Record</span>
+                </button>
+                <button id="btnStop" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+                  <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                  <span>Stop</span>
+                </button>
+              </div>
+
+              <button id="btnCheckAudio" type="button" disabled class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500/30 hover:bg-emerald-500/45 backdrop-blur-md border border-emerald-300/40 disabled:opacity-35 text-white text-xs font-extrabold transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="checkAudioLabel">Check AI</span>
+              </button>
+
+              <div class="grid grid-cols-2 sm:flex gap-2">
+                <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Save</span>
+                </button>
+                <button id="btnClearAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/30 disabled:opacity-35 text-white text-xs font-bold transition" title="Discard">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
+
+            <audio id="audioPreview" controls class="w-full max-w-md hidden h-9 rounded-lg"></audio>
+            <div id="audioFeedbackBox" class="hidden max-w-2xl space-y-2"></div>
+          </div>
+        </div>
+
+        <div id="spkAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"></div>
+      </div>
+
+      <div id="spkBottomBar" class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-emerald-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041118]/70 backdrop-blur-md">
+        <button type="button" onclick="stepXmas(-1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="xmasDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="stepXmas(1)" class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold transition">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 03: 12 CHRISTMAS & NEW YEAR VOCABULARY TERMS ==================== -->
+    <section data-stage="2" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="xvBgBackdrop" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/92 via-[#072633]/75 to-[#065F46]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041118]/90 via-transparent to-[#041118]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 03 · Christmas &amp; New Year Vocabulary
+          </span>
+          <h2 id="vocabStageHeading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <div class="inline-flex rounded-full p-1 bg-[#041118]/75 border border-emerald-300/30 backdrop-blur-md self-start sm:self-auto">
+          <button id="btnXvSingle" type="button" onclick="setXvMode('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition">Stage View</button>
+          <button id="btnXvGrid" type="button" onclick="setXvMode('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/15 backdrop-blur-md transition">All 12 Terms</button>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="xvSingleBox" class="max-w-4xl"></div>
+        <div id="xvGridBox" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div id="xvBottomBar" class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-emerald-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041118]/70 backdrop-blur-md">
+        <button type="button" onclick="xvIdx--; renderXmasVocab();" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="xvDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="xvIdx++; renderXmasVocab();" class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold transition">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 04: HOLIDAY READING & COMPREHENSION (HIGH OPACITY FOR READABILITY) ==================== -->
+    <section data-stage="3" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#041118] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1800&q=85"
+        alt="Christmas lights and winter celebration"
+        class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/96 via-[#072633]/92 to-[#041118]/96"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 04 · Holiday Reading
+          </span>
+          <h2 id="readingStageTitle" class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold self-start sm:self-auto shadow-md transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span>Listen to Story</span>
+        </button>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+        <article class="lg:col-span-7 space-y-4">
+          <div id="xmasReadingBody" class="space-y-4 text-sm sm:text-lg lg:text-xl text-white leading-relaxed border-l-4 border-emerald-300 pl-4 sm:pl-6"></div>
+        </article>
+
+        <div class="lg:col-span-5 space-y-3.5">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-300 block">Comprehension Check (4 Questions)</span>
+          <div id="readingQuizBox" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05: HOLIDAY EXPRESSIONS & QUICK PRACTICE ==================== -->
+    <section data-stage="4" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-gradient-to-br from-[#072633] via-[#083542] to-[#064E3B] text-white border border-emerald-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-emerald-400/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-10 w-80 h-80 rounded-full bg-teal-300/20 blur-3xl"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-200/25">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-200">
+            <i data-lucide="gift" class="w-3.5 h-3.5 text-emerald-200"></i>
+            Stage 05 · Holiday Phrasing &amp; Check
+          </span>
+          <h2 id="s5Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <span id="s5LevelPill" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-emerald-200/35 text-emerald-100 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto"></span>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 space-y-6">
+        <div id="s5PatternCards" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+
+        <div class="p-4 sm:p-6 rounded-2xl bg-[#041118]/75 border border-emerald-200/30 backdrop-blur-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="s5DrillBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">CHECK 1 / 6</span>
+              <span id="s5DrillTag" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/35 text-emerald-200 text-[10px] sm:text-[11px] font-bold"></span>
+            </div>
+            <span id="s5DrillScore" class="px-3 py-1 rounded-full bg-emerald-400/25 border border-emerald-200/40 text-emerald-100 text-[10px] sm:text-[11px] font-extrabold">SOLVED: 0 / 6</span>
+          </div>
+
+          <h3 id="s5DrillPrompt" class="text-lg sm:text-2xl font-extrabold text-white leading-snug"></h3>
+          <div id="s5DrillOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl"></div>
+          <div id="s5DrillFb" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-bold max-w-3xl"></div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-emerald-200/20 max-w-3xl">
+            <button type="button" onclick="stepS5Drill(-1)" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+            <div id="s5DrillDots" class="flex flex-wrap justify-center gap-1"></div>
+            <button type="button" onclick="stepS5Drill(1)" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] text-xs font-extrabold transition">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06: THIS OR THAT — CHRISTMAS & NEW YEAR EDITION ==================== -->
+    <section data-stage="5" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="totPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/92 via-[#072633]/75 to-[#065F46]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041118]/90 via-transparent to-[#041118]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 06 · Holiday Choice Game
+          </span>
+          <h2 id="s6Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="totRoundBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">ROUND 1 / 8</span>
+          <button type="button" onclick="randomTotRound()" class="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-emerald-300"></i>
+            <span>Shuffle</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center space-y-5">
+        <div class="max-w-4xl space-y-1">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-300">TAP YOUR PICK &amp; SAY WHY!</span>
+          <h3 id="totTopicTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight"></h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl">
+          <button
+            id="totBtnA"
+            type="button"
+            onclick="pickTotChoice('A')"
+            class="p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/30 bg-white/12 hover:bg-white/20 backdrop-blur-md text-left space-y-2 transition"
+          >
+            <span class="px-2.5 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">THIS</span>
+            <div id="totOptionAText" class="text-lg sm:text-2xl font-extrabold text-white pt-1"></div>
+            <p id="totOptionASub" class="text-xs sm:text-sm text-emerald-100/85"></p>
+          </button>
+
+          <button
+            id="totBtnB"
+            type="button"
+            onclick="pickTotChoice('B')"
+            class="p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/30 bg-white/12 hover:bg-white/20 backdrop-blur-md text-left space-y-2 transition"
+          >
+            <span class="px-2.5 py-1 rounded-full bg-emerald-400 text-[#041118] text-[10px] sm:text-[11px] font-extrabold">THAT</span>
+            <div id="totOptionBText" class="text-lg sm:text-2xl font-extrabold text-white pt-1"></div>
+            <p id="totOptionBSub" class="text-xs sm:text-sm text-emerald-100/85"></p>
+          </button>
+        </div>
+
+        <div id="totFollowBox" class="hidden p-4 rounded-2xl bg-[#041118]/80 border border-emerald-300/30 backdrop-blur-md space-y-1 max-w-4xl">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">FOLLOW-UP QUESTION</span>
+          <p id="totFollowQuestion" class="text-sm sm:text-base font-bold text-white"></p>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-emerald-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041118]/70 backdrop-blur-md">
+        <button type="button" onclick="stepTot(-1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="totDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="stepTot(1)" class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold transition">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 07: HOT TAKES & HOLIDAY WRITING STUDIO + AI CHECK ==================== -->
+    <section data-stage="6" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=1800&q=85"
+        alt="Warm holiday evening at home"
+        class="absolute inset-0 w-full h-full object-cover opacity-45 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/92 via-[#072633]/80 to-[#065F46]/35"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="flame" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 07 · Hot Takes &amp; Writing Studio
+          </span>
+          <h2 id="s7Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <span id="writingTargetPill" class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto"></span>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="space-y-2">
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-300 block">1. CHOOSE A HOLIDAY TAKE</span>
+            <div id="hotTakePicker" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-300 block">2. YOUR STANCE</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="stanceAgree" onclick="setHolidayStance('agree')" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition">I agree ✓</button>
+              <button type="button" id="stanceDepends" onclick="setHolidayStance('depends')" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white transition">It depends ~</button>
+              <button type="button" id="stanceDisagree" onclick="setHolidayStance('disagree')" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white transition">Not really ✕</button>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#041118]/80 border border-emerald-300/30 backdrop-blur-md space-y-3">
+            <p id="holidayOpinionOut" class="text-base sm:text-xl font-extrabold text-white leading-snug"></p>
+            <button type="button" onclick="speakHolidayOpinion()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold shadow transition">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+              <span>Listen &amp; Speak Out Loud</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-4 sm:p-6 rounded-2xl bg-[#041118]/80 border border-emerald-300/25 backdrop-blur-md space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="holidayWriteGuideLabel" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-300"></span>
+            <span id="holidayTakeWordBadge" class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/35 text-emerald-200 text-[10px] sm:text-[11px] font-extrabold">0 WORDS</span>
+          </div>
+          <textarea
+            id="holidayTakeTextarea"
+            rows="5"
+            placeholder="Write your Christmas or New Year thoughts and reasons here..."
+            class="w-full p-4 rounded-2xl bg-white/10 border border-emerald-300/30 text-white placeholder:text-slate-400 text-xs sm:text-base leading-relaxed outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-400/35 resize-y"
+          ></textarea>
+          <div class="space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
+            <button
+              id="btnCheckHolidayTake"
+              type="button"
+              onclick="checkHolidayTakeWithAi()"
+              class="w-full sm:flex-1 sm:min-w-[160px] inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold shadow-md transition"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="checkHolidayTakeLabel">Check Writing</span>
+            </button>
+            <div class="grid grid-cols-2 sm:flex gap-2">
+              <button
+                type="button"
+                onclick="downloadHolidayTakeTxt()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/30 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>.TXT</span>
+              </button>
+              <button
+                type="button"
+                onclick="copyHolidayTakeText()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-300/30 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+          <div id="holidayTakeFeedback" class="hidden space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08: HOLIDAY STREAK ARENA FINALE ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#061A24] text-white border border-emerald-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="arenaPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 scale-105 transition-transform duration-700"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041118]/92 via-[#072633]/75 to-[#065F46]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041118]/90 via-transparent to-[#041118]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-emerald-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-emerald-300">
+            <i data-lucide="trophy" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Stage 08 · Holiday Challenge Finale
+          </span>
+          <h2 id="s8Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-emerald-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span id="arenaXpBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">XP: 0</span>
+          <span id="arenaStreakBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/35 text-emerald-200 text-[10px] sm:text-[11px] font-extrabold">STREAK: 0 ⚡</span>
+          <button type="button" onclick="resetArenaGame()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 flex flex-col justify-center">
+        <div class="max-w-3xl space-y-4 sm:space-y-6">
+          <div class="space-y-2">
+            <span id="arenaMissionBadge" class="px-3 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] text-[10px] sm:text-[11px] font-extrabold inline-block">ROUND 1 / 6</span>
+            <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+              <div id="arenaXpBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <h3 id="arenaScenario" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight"></h3>
+
+          <div id="arenaChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl"></div>
+
+          <div id="arenaOutcome" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold max-w-2xl"></div>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-emerald-300/20 flex items-center justify-between gap-3 bg-[#041118]/70 backdrop-blur-md">
+        <button type="button" onclick="stepArena(-1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <button type="button" onclick="nextArenaMission()" class="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs sm:text-sm font-extrabold shadow-md transition">
+          Next Round →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-emerald-500/20 bg-white py-3 px-4 sm:px-6">
+    <div class="w-[95%] max-w-[1520px] mx-auto flex items-center justify-between gap-4">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-300 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold transition">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Previous</span>
+      </button>
+
+      <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-500">
+        01 / 08
+      </span>
+
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[#002B5C] hover:bg-emerald-700 disabled:opacity-30 text-xs font-bold text-white transition">
+        <span>Next</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const AI_COACH_URL = "https://script.google.com/macros/s/AKfycbxWQbXuStByDOvFa7iZz37bM7ILQ-KxysRZy8HKCpLZRNfW3juOI7FzlALYfRqCKIc/exec";
+
+    const STAGES = [
+      "01 · BRIEFING",
+      "02 · SPEAKING + AI",
+      "03 · 12 TERMS",
+      "04 · READING",
+      "05 · PHRASES & CHECK",
+      "06 · THIS OR THAT",
+      "07 · HOT TAKES + AI",
+      "08 · STREAK ARENA"
+    ];
+
+    // Unique, topic-matched high-resolution Unsplash photo URLs across stages and cards
+    const PHOTOS = {
+      c1: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85",
+      c2: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1800&q=85",
+      c3: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=1800&q=85",
+      c4: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85",
+      c5: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=85",
+      c6: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85",
+      c7: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=85",
+      c8: "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=1800&q=85",
+      c9: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85",
+      c10: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85",
+      v1: "https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=1800&q=85",
+      v2: "https://images.unsplash.com/photo-1545622783-b3e021951003?auto=format&fit=crop&w=1800&q=85",
+      v3: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=1800&q=85",
+      v4: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=85",
+      v5: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1800&q=85",
+      v6: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85",
+      v7: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85",
+      v8: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85",
+      v9: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85",
+      v10: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1800&q=85",
+      v11: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1800&q=85",
+      v12: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85",
+      p1: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=1800&q=85",
+      p2: "https://images.unsplash.com/photo-1545622783-b3e021951003?auto=format&fit=crop&w=1800&q=85",
+      p3: "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=1800&q=85",
+      t1: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85",
+      t2: "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=1800&q=85",
+      t3: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85",
+      t4: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=1800&q=85",
+      t5: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85",
+      t6: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=1800&q=85",
+      t7: "https://images.unsplash.com/photo-1545622783-b3e021951003?auto=format&fit=crop&w=1800&q=85",
+      t8: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85",
+      a1: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1800&q=85",
+      a2: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=85",
+      a3: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85",
+      a4: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=85",
+      a5: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85",
+      a6: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85"
+    };
+
+    let currentLevel = localStorage.getItem('provoTeensXmasLevel');
+    if (!['A2', 'B1', 'B2'].includes(currentLevel)) currentLevel = 'A2';
+    let currentStage = 0;
+    const stageSections = document.querySelectorAll('.stage');
+
+    const LEVEL_COPY = {
+      A2: {
+        eyebrow: "PROVO · A2 Teens Holiday Talk",
+        badge: "A2 · CLEAR & EVERYDAY",
+        intro: "Talk about <strong>Christmas</strong> and <strong>New Year's Eve</strong> in simple, clear English—family food, lights, presents, and your plans for the new year.",
+        warmupQ: "“What is your favorite thing about Christmas or New Year's Eve?”",
+        warmupStarter: "Starter: <em>“I like Christmas because we eat nice food with family.”</em>",
+        s2Heading: "10 Questions About Christmas & New Year",
+        starterLabel: "Helpful A2 Starters",
+        vocabHeading: "12 Christmas & New Year Words",
+        readingTitle: "A Cozy December & New Year's Eve",
+        s5Heading: "Holiday Wishes & Plans",
+        s5Pill: "A2 · Simple Phrases",
+        s6Heading: "This or That: Christmas & New Year!",
+        s7Heading: "Holiday Hot Takes & Writing",
+        writingPill: "A2 · 45–70 Words",
+        writeGuide: "2. Write a Short Note (45–70 Words · A2)",
+        s8Heading: "Holiday Streak Arena · A2"
+      },
+      B1: {
+        eyebrow: "PROVO · B1 Teens Holiday Talk",
+        badge: "B1 · TRADITIONS & PLANS",
+        intro: "Compare Christmas traditions, gift ideas, holiday movies, and New Year's resolutions with friends using natural <strong>B1</strong> connectors and opinions.",
+        warmupQ: "“Do you prefer Christmas Eve dinner or New Year's Eve celebrations?”",
+        warmupStarter: "Starter: <em>“I prefer Christmas Eve because it feels warmer, whereas New Year's is more about...”</em>",
+        s2Heading: "10 Questions About Holiday Traditions & Resolutions",
+        starterLabel: "Helpful B1 Starters",
+        vocabHeading: "12 Christmas & New Year Expressions",
+        readingTitle: "Two Sides of the Holiday Season",
+        s5Heading: "Comparing Traditions & Wishes",
+        s5Pill: "B1 · Contrast & Intentions",
+        s6Heading: "This or That: Holiday Edition!",
+        s7Heading: "Holiday Hot Takes & Opinion Lab",
+        writingPill: "B1 · 80–120 Words",
+        writeGuide: "2. Write Your Holiday Take (80–120 Words · B1)",
+        s8Heading: "Holiday Streak Arena · B1"
+      },
+      B2: {
+        eyebrow: "PROVO · B2 Teens Holiday Debate",
+        badge: "B2 · NUANCED & CRITICAL",
+        intro: "Explore holiday traditions, gift-giving habits, commercial hype, and New Year's resolutions with <strong>B2</strong> nuance, concession, and clear arguments.",
+        warmupQ: "“Do New Year's resolutions actually work for teens, or do people drop them by mid-January?”",
+        warmupStarter: "Frame: <em>“Even though starting fresh in January sounds motivating, most resolutions fade unless...”</em>",
+        s2Heading: "10 Questions on Christmas, Resolutions & Holiday Culture",
+        starterLabel: "B2 Discourse Frames",
+        vocabHeading: "12 Idiomatic Holiday & New Year Terms",
+        readingTitle: "Tradition, Hype & Starting Fresh in January",
+        s5Heading: "Nuance, Contrast & New Year Goals",
+        s5Pill: "B2 · Concession & Nuance",
+        s6Heading: "This or That: Holiday Showdown!",
+        s7Heading: "Holiday Hot Takes & Critique Studio",
+        writingPill: "B2 · 120–160 Words",
+        writeGuide: "2. Write a Balanced Opinion (120–160 Words · B2)",
+        s8Heading: "Holiday Streak Arena · B2"
+      }
+    };
+
+    function setLevel(lvl) {
+      currentLevel = ['A2', 'B1', 'B2'].includes(lvl) ? lvl : 'A2';
+      localStorage.setItem('provoTeensXmasLevel', currentLevel);
+
+      ['A2', 'B1', 'B2'].forEach(code => {
+        const btn = document.getElementById(`btnLvl${code}`);
+        btn.className = currentLevel === code
+          ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-emerald-400 text-[#041118] transition'
+          : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-emerald-100 hover:text-white transition';
+      });
+
+      const c = LEVEL_COPY[currentLevel];
+      document.getElementById('heroEyebrow').textContent = c.eyebrow;
+      document.getElementById('heroBadgeText').textContent = c.badge;
+      document.getElementById('heroIntroText').innerHTML = c.intro;
+      document.getElementById('heroWarmupQ').textContent = c.warmupQ;
+      document.getElementById('heroWarmupStarter').innerHTML = c.warmupStarter;
+      document.getElementById('s2Heading').textContent = c.s2Heading;
+      document.getElementById('xmasStarterLabel').textContent = c.starterLabel;
+      document.getElementById('vocabStageHeading').textContent = c.vocabHeading;
+      document.getElementById('readingStageTitle').textContent = c.readingTitle;
+      document.getElementById('s5Heading').textContent = c.s5Heading;
+      document.getElementById('s5LevelPill').textContent = c.s5Pill;
+      document.getElementById('s6Heading').textContent = c.s6Heading;
+      document.getElementById('s7Heading').textContent = c.s7Heading;
+      document.getElementById('writingTargetPill').textContent = c.writingPill;
+      document.getElementById('holidayWriteGuideLabel').textContent = c.writeGuide;
+      document.getElementById('s8Heading').textContent = c.s8Heading;
+
+      renderXmasCards();
+      renderXmasVocab();
+      renderReadingStage();
+      renderS5Stage();
+      renderTotRound();
+      renderHotTakes();
+      renderArenaMission();
+      lucide.createIcons();
+    }
+
+    function splitFeedbackBullets(text) {
+      if (!text) return [];
+      const parts = text
+        .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ])/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      return parts.length > 1 ? parts : [text.trim()];
+    }
+
+    function buildStructuredFeedbackCard({ title, level, transcript, feedback, improved, upgrade }) {
+      const points = splitFeedbackBullets(feedback);
+      const bestLine = improved || upgrade || '';
+      const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
+
+      return `
+        <div class="p-4 rounded-2xl bg-white/15 border border-emerald-200/35 backdrop-blur-md space-y-3 text-xs text-white">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+            <span class="font-extrabold uppercase tracking-wider text-emerald-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 font-extrabold">${level}</span>
+          </div>
+          ${transcript ? `
+            <div class="p-2.5 rounded-xl bg-black/25 border border-white/15 text-emerald-100">
+              <span class="font-extrabold text-white">Heard:</span> “${transcript}”
+            </div>
+          ` : ''}
+          <ul class="space-y-1.5 text-slate-100 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-emerald-300 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          </ul>
+          ${bestLine ? `
+            <div class="p-3 rounded-xl bg-emerald-400/15 border border-emerald-300/30 text-emerald-100 font-semibold">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-0.5">${bestLabel}</span>
+              <span>${bestLine}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function fmtClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve((reader.result || '').toString().split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function countWords(str) {
+      const t = str.trim();
+      return t ? t.split(/\s+/).filter(Boolean).length : 0;
+    }
+
+    function goStage(idx) {
+      if (idx < 0 || idx >= stageSections.length) return;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      currentStage = idx;
+      stageSections.forEach((s, i) => s.classList.toggle('hidden', i !== currentStage));
+      document.getElementById('stageTitleHeader').textContent = STAGES[currentStage];
+      document.getElementById('stageCounter').textContent = `${String(currentStage + 1).padStart(2, '0')} / ${String(stageSections.length).padStart(2, '0')}`;
+      document.getElementById('stageProgress').style.width = `${((currentStage + 1) / stageSections.length) * 100}%`;
+      document.getElementById('btnPrev').disabled = currentStage === 0;
+      document.getElementById('btnNext').disabled = currentStage === stageSections.length - 1;
+      renderStagePills();
+      const hdr = document.getElementById('mainHeader');
+      if (hdr) hdr.style.transform = 'translateY(0)';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderStagePills() {
+      document.getElementById('stagePills').innerHTML = STAGES.map((_, i) => `
+        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition ${
+          i === currentStage ? 'bg-emerald-400 text-[#041118]' : 'text-white/80 hover:text-white hover:bg-white/15'
+        }">${String(i + 1).padStart(2, '0')}</button>
+      `).join('');
+    }
+
+    function mountPhoto(container, url, altText, fallbackTitle) {
+      container.innerHTML = `<img src="${url}" alt="${altText}" class="w-full h-full object-cover" loading="lazy" />`;
+      const img = container.querySelector('img');
+      if (img) {
+        img.addEventListener('error', () => {
+          container.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center bg-[#002B5C] text-white p-6 text-center">
+              <i data-lucide="sparkles" class="w-8 h-8 text-emerald-300 mb-2"></i>
+              <span class="text-xs font-extrabold uppercase tracking-widest">${fallbackTitle}</span>
+            </div>
+          `;
+          lucide.createIcons();
+        }, { once: true });
+      }
+    }
+
+    function pickVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      return (
+        voices.find(v => /sonia/i.test(v.name)) ||
+        voices.find(v => /en[-_]GB/i.test(v.lang)) ||
+        voices.find(v => /^en/i.test(v.lang)) ||
+        null
+      );
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice();
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-GB'; }
+      u.rate = currentLevel === 'A2' ? 0.9 : currentLevel === 'B1' ? 0.94 : 0.98;
+      u.pitch = 1.03;
+      window.speechSynthesis.speak(u);
+    }
+
+    // ==================== 02: 10 CHRISTMAS & NEW YEAR SPEAKING CARDS ====================
+    const XMAS_CARDS = [
+      {
+        tag: "Christmas Vibe", photo: PHOTOS.c1,
+        qA2: "Do you like Christmas lights and decorations?", followA2: "Where do you see them?", startersA2: ["• Yes, I like lights in the street.", "• We have a tree at home."],
+        qB1: "What do you enjoy most about the Christmas atmosphere in December?", followB1: "Do you prefer staying at home or going out with friends?", startersB1: ["• I really like the lights and music, especially when I'm with friends.", "• I prefer cozy nights at home over busy streets."],
+        qB2: "How does the festive atmosphere around Christmas affect your mood?", followB2: "Do you find it uplifting or a bit overwhelming after a while?", startersB2: ["• It lifts my mood at first, though too much noise gets tiring.", "• I enjoy the warm atmosphere as long as it doesn't feel rushed."]
+      },
+      {
+        tag: "Family & Food", photo: PHOTOS.c2,
+        qA2: "What special food do you eat at Christmas?", followA2: "Do you eat with your family?", startersA2: ["• We eat big meals with family.", "• I like sweets and snacks."],
+        qB1: "What is your favorite food or dessert during the Christmas holidays?", followB1: "Who do you usually share holiday meals with?", startersB1: ["• My favorite part is the desserts and special dinners.", "• We usually celebrate with family and a few close friends."],
+        qB2: "Which food traditions at Christmas matter most to your family?", followB2: "Do you stick to classic dishes or try new things?", startersB2: ["• We keep the classic dishes every year because they feel traditional.", "• We mix family favorites with a few new recipes."]
+      },
+      {
+        tag: "Presents & Gifts", photo: PHOTOS.c3,
+        qA2: "Do you like giving presents or getting presents?", followA2: "What is a good gift for a teen?", startersA2: ["• I like getting gifts I need.", "• Headphones or clothes are good."],
+        qB1: "Is it easier for you to buy a present for a friend or choose one for yourself?", followB1: "What makes a gift actually useful?", startersB1: ["• Choosing a gift for a close friend is fun when I know their hobbies.", "• Useful gifts like books, games, or headphones are always good."],
+        qB2: "Do you think gift-giving at Christmas should focus on small thoughtful ideas or bigger wish lists?", followB2: "Why does the pressure around gifts sometimes feel awkward?", startersB2: ["• Small thoughtful gifts often mean more than expensive ones.", "• When expectations are too high, gift-giving can feel a bit stressful."]
+      },
+      {
+        tag: "Holiday Movies & Music", photo: PHOTOS.c4,
+        qA2: "Do you watch Christmas films or listen to holiday songs?", followA2: "Which one do you like?", startersA2: ["• Yes, I watch films with my family.", "• I like funny movies."],
+        qB1: "Do you enjoy classic Christmas movies and songs, or do you get tired of them quickly?", followB1: "What do you like to watch during the winter break?", startersB1: ["• Classic movies are nice once in a while, though some songs repeat too much.", "• During the break I like watching series or movies with friends."],
+        qB2: "Why do certain holiday films and songs become annual classics for teens?", followB2: "Do you watch them for nostalgia or just for background fun?", startersB2: ["• Nostalgia plays a big part—they feel familiar every December.", "• Mostly they're great for relaxing when school is out."]
+      },
+      {
+        tag: "New Year's Eve", photo: PHOTOS.c5,
+        qA2: "What do you do on New Year's Eve?", followA2: "Do you stay up until midnight?", startersA2: ["• We have dinner and count down.", "• Sometimes I stay up late."],
+        qB1: "How do you usually spend New Year's Eve, and do you stay up until midnight?", followB1: "Do you prefer a quiet night or a celebration?", startersB1: ["• I usually stay up until midnight with family or friends.", "• Sometimes a relaxed night is better than a huge crowd."],
+        qB2: "Does New Year's Eve live up to the hype, or is it often a bit overrated?", followB2: "What makes a New Year's Eve night genuinely fun?", startersB2: ["• It can feel a bit overhyped if expectations are too big.", "• Good company and a relaxed vibe matter far more than fireworks."]
+      },
+      {
+        tag: "Friends & Hangouts", photo: PHOTOS.c6,
+        qA2: "Do you meet friends during the holidays?", followA2: "What do you do together?", startersA2: ["• Yes, we walk or play games.", "• We hang out in town."],
+        qB1: "How do you usually hang out with friends during the Christmas holidays?", followB1: "Is it easier to meet in the afternoon or in the evening?", startersB1: ["• We usually meet in the afternoon for a walk, snacks, or gaming.", "• Afternoons are easier when everyone has family plans at night."],
+        qB2: "How do you fit seeing friends around family commitments during the holiday break?", followB2: "Why is planning ahead helpful in late December?", startersB2: ["• Everyone's schedule gets busy fast, so planning a few days ahead helps.", "• Short afternoon hangouts work well alongside family evenings."]
+      },
+      {
+        tag: "Winter Break & Free Time", photo: PHOTOS.c7,
+        qA2: "What do you like doing on your winter holidays?", followA2: "Do you sleep late?", startersA2: ["• I sleep late and play games.", "• I rest and go out."],
+        qB1: "How do you like to spend your free time once school stops for the winter break?", followB1: "Do you prefer having plans every day or taking it slow?", startersB1: ["• I like sleeping in a bit and having a mix of plans and rest.", "• Taking the first few days slow helps me recharge."],
+        qB2: "How do you strike a balance between sleeping in, socializing, and actually enjoying your break?", followB2: "What makes a holiday break feel wasted to you?", startersB2: ["• A good break has a bit of movement and fun, not just staying in bed all day.", "• Feeling like I didn't do anything I enjoyed makes the break fly by."]
+      },
+      {
+        tag: "New Year's Resolutions", photo: PHOTOS.c8,
+        qA2: "Do you make a goal for the new year?", followA2: "What is one small goal?", startersA2: ["• Yes, practice English or sport.", "• Read more or sleep better."],
+        qB1: "Do you usually set goals or resolutions for the new year?", followB1: "What makes a resolution realistic to keep?", startersB1: ["• I set one or two simple goals, like practicing English or staying active.", "• Small, realistic habits are much easier to keep than big promises."],
+        qB2: "Why do so many New Year's resolutions fail by February, and how can teens make better ones?", followB2: "Is setting goals in January helpful or stressful?", startersB2: ["• People often aim too high too fast instead of building a steady habit.", "• Focusing on one concrete habit makes a resolution much more realistic."]
+      },
+      {
+        tag: "Lucky Traditions", photo: PHOTOS.c9,
+        qA2: "Do you have any fun luck traditions for New Year?", followA2: "Like special food or colors?", startersA2: ["• Yes, special food or wishes.", "• We wish everyone good luck."],
+        qB1: "Do you know any fun New Year traditions from your country or another place?", followB1: "Do you do any of them for fun?", startersB1: ["• We have a few fun family traditions around midnight and good luck.", "• Even if it's just for fun, traditions make the night special."],
+        qB2: "Why do cultures around the world hold onto New Year luck customs and rituals?", followB2: "Do you treat them as serious beliefs or just playful traditions?", startersB2: ["• Most people treat them as playful rituals that create a shared moment.", "• Even when people don't take them literally, they add warmth to the night."]
+      },
+      {
+        tag: "Looking Ahead", photo: PHOTOS.c10,
+        qA2: "What are you looking forward to next year?", followA2: "A trip, a sport, or school?", startersA2: ["• I am looking forward to summer.", "• I want to learn new things."],
+        qB1: "What is one thing you are looking forward to in the new year?", followB1: "Why does it excite you?", startersB1: ["• I'm looking forward to trips, sport, and spending time with friends.", "• Having something to look forward to makes winter easier."],
+        qB2: "What are you most looking forward to over the coming year, and why?", followB2: "How do you stay motivated after the holiday excitement ends?", startersB2: ["• I'm looking forward to new experiences and improving my skills.", "• Setting short-term milestones keeps motivation going after January."]
+      }
+    ];
+    let xmasIdx = 0;
+
+    function getXmasQ(c) { return currentLevel === 'A2' ? c.qA2 : currentLevel === 'B1' ? c.qB1 : c.qB2; }
+    function getXmasFollow(c) { return currentLevel === 'A2' ? c.followA2 : currentLevel === 'B1' ? c.followB1 : c.followB2; }
+    function getXmasStarters(c) { return currentLevel === 'A2' ? c.startersA2 : currentLevel === 'B1' ? c.startersB1 : c.startersB2; }
+
+    window.setSpkView = (mode) => {
+      document.getElementById('spkSingleWrap').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('spkBottomBar').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('spkAllGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnSpkSingle').className = mode === 'single'
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/15 backdrop-blur-md transition';
+      document.getElementById('btnSpkAll').className = mode === 'grid'
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/15 backdrop-blur-md transition';
+      renderXmasCards();
+    };
+
+    function renderXmasCards() {
+      xmasIdx = ((xmasIdx % XMAS_CARDS.length) + XMAS_CARDS.length) % XMAS_CARDS.length;
+      const c = XMAS_CARDS[xmasIdx];
+      document.getElementById('xmasBadge').textContent = `CARD ${xmasIdx + 1} / ${XMAS_CARDS.length}`;
+      document.getElementById('xmasTag').textContent = c.tag;
+      document.getElementById('xmasQuestion').textContent = getXmasQ(c);
+      document.getElementById('xmasFollow').textContent = getXmasFollow(c);
+      document.getElementById('xmasStarters').innerHTML = getXmasStarters(c).map(s => `<div>${s}</div>`).join('');
+      document.getElementById('xmasStarters').classList.add('hidden');
+      mountPhoto(document.getElementById('xmasPhotoBox'), c.photo, c.tag, c.tag);
+
+      document.getElementById('xmasDots').innerHTML = XMAS_CARDS.map((_, i) => `
+        <button type="button" onclick="xmasIdx=${i}; renderXmasCards();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === xmasIdx
+            ? 'bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] shadow-sm'
+            : 'bg-white/15 hover:bg-white/25 border border-white/25 text-white'
+        }">${i + 1}</button>
+      `).join('');
+
+      document.getElementById('spkAllGrid').innerHTML = XMAS_CARDS.map((item, i) => `
+        <div class="rounded-2xl bg-[#072633]/85 border border-emerald-300/25 backdrop-blur-md overflow-hidden flex flex-col justify-between">
+          <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
+          <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-[#041118] text-[10px] font-extrabold">C${i + 1} · ${item.tag}</span>
+                <button type="button" onclick="speakText('${getXmasQ(item).replace(/'/g, "\\'")}')" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+              <h4 class="text-sm font-extrabold text-white">${getXmasQ(item)}</h4>
+              <p class="text-xs text-emerald-100/80">${getXmasFollow(item)}</p>
+            </div>
+            <button type="button" onclick="xmasIdx=${i}; setSpkView('single');" class="mt-2 w-full py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition">Open Slide →</button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+    window.stepXmas = (d) => { xmasIdx += d; renderXmasCards(); };
+    window.speakXmasQ = () => speakText(`${getXmasQ(XMAS_CARDS[xmasIdx])} ${getXmasFollow(XMAS_CARDS[xmasIdx])}`);
+
+    // Voice Recorder + Instant AI Speaking Check + Local Save
+    const xmasNameEl = document.getElementById('xmasStudentName');
+    xmasNameEl.value = localStorage.getItem('provoStudentName') || '';
+    xmasNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', xmasNameEl.value.trim()));
+
+    let mediaRec = null, audioChunks = [], audioBlob = null, audioMime = 'audio/webm', recInterval = null, recSecs = 0;
+
+    function showAudioCard(html) {
+      const box = document.getElementById('audioFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    document.getElementById('btnRecord').addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return showAudioCard(buildStructuredFeedbackCard({ title: 'Holiday Speaking Check', level: currentLevel, feedback: 'Microphone recording is not supported in this browser.' }));
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = []; audioBlob = null;
+        mediaRec = new MediaRecorder(stream);
+        audioMime = mediaRec.mimeType || 'audio/webm';
+        mediaRec.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+        mediaRec.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          audioBlob = new Blob(audioChunks, { type: audioMime });
+          const preview = document.getElementById('audioPreview');
+          preview.src = URL.createObjectURL(audioBlob);
+          preview.classList.remove('hidden');
+          document.getElementById('btnCheckAudio').disabled = false;
+          document.getElementById('btnDownloadAudio').disabled = false;
+          document.getElementById('btnClearAudio').disabled = false;
+          showAudioCard(buildStructuredFeedbackCard({ title: 'Holiday Speaking Check', level: currentLevel, feedback: 'Audio recorded. Click Check AI for feedback or Save to download it.' }));
+        };
+        mediaRec.start();
+        recSecs = 0;
+        document.getElementById('recTimer').textContent = '00:00';
+        document.getElementById('btnRecord').disabled = true;
+        document.getElementById('btnStop').disabled = false;
+        document.getElementById('btnCheckAudio').disabled = true;
+        document.getElementById('audioFeedbackBox').classList.add('hidden');
+        recInterval = setInterval(() => { recSecs++; document.getElementById('recTimer').textContent = fmtClock(recSecs); }, 1000);
+      } catch (err) {
+        showAudioCard(buildStructuredFeedbackCard({ title: 'Holiday Speaking Check', level: currentLevel, feedback: 'Please allow microphone access to record your answer.' }));
+      }
+    });
+
+    document.getElementById('btnStop').addEventListener('click', () => {
+      if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+      clearInterval(recInterval);
+      document.getElementById('btnRecord').disabled = false;
+      document.getElementById('btnStop').disabled = true;
+    });
+
+    document.getElementById('btnClearAudio').addEventListener('click', () => {
+      audioBlob = null; audioChunks = [];
+      const preview = document.getElementById('audioPreview');
+      preview.src = ''; preview.classList.add('hidden');
+      document.getElementById('recTimer').textContent = '00:00';
+      document.getElementById('btnCheckAudio').disabled = true;
+      document.getElementById('btnDownloadAudio').disabled = true;
+      document.getElementById('btnClearAudio').disabled = true;
+      document.getElementById('audioFeedbackBox').classList.add('hidden');
+    });
+
+    document.getElementById('btnDownloadAudio').addEventListener('click', () => {
+      if (!audioBlob) return;
+      const student = (xmasNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const ext = audioMime.includes('mp4') ? 'm4a' : audioMime.includes('ogg') ? 'ogg' : 'webm';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(audioBlob);
+      a.download = `PROVO-Teens-Xmas-${currentLevel}-${student}-C${xmasIdx + 1}.${ext}`;
+      a.click();
+    });
+
+    document.getElementById('btnCheckAudio').addEventListener('click', async () => {
+      if (!audioBlob) return;
+      const btn = document.getElementById('btnCheckAudio');
+      const lbl = document.getElementById('checkAudioLabel');
+      btn.disabled = true; lbl.textContent = 'Checking...';
+      const c = XMAS_CARDS[xmasIdx];
+      const b64 = await blobToBase64(audioBlob);
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ mode: 'audio_check', lesson: 'Teens: Christmas & New Year', level: currentLevel, prompt: `${c.tag}: ${getXmasQ(c)}`, durationSeconds: recSecs, mimeType: audioMime, audioBase64: b64 })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showAudioCard(buildStructuredFeedbackCard({ title: 'Holiday Speaking Check', level: data.levelEstimate || currentLevel, transcript: data.transcript || '', feedback: data.feedback, upgrade: data.upgrade || '' }));
+            btn.disabled = false; lbl.textContent = 'Check AI'; return;
+          }
+        } catch (e) {}
+      }
+      showAudioCard(buildStructuredFeedbackCard({ title: 'Holiday Speaking Check', level: `${currentLevel} · Local`, feedback: `Captured ${fmtClock(recSecs)} for ${c.tag}. Give a clear answer and add a detail or reason.`, upgrade: getXmasStarters(c)[0].replace(/^•\s*/, '') }));
+      btn.disabled = false; lbl.textContent = 'Check AI';
+    });
+
+    // ==================== 03: 12 CHRISTMAS & NEW YEAR VOCABULARY TERMS ====================
+    const XMAS_VOCAB = [
+      { word: "fairy lights / string lights", pos: "noun phrase", photo: PHOTOS.v1, mA2: "Small colorful or warm lights for Christmas.", eA2: "We put fairy lights in our room.", mB1: "Decorative lights used to brighten rooms, trees, or streets in winter.", eB1: "String lights make the room feel warm in December.", mB2: "Small decorative bulbs strung across trees or rooms to create a festive mood.", eB2: "Warm fairy lights add a cozy touch to winter evenings without being too bright." },
+      { word: "wrapping paper", pos: "noun phrase", photo: PHOTOS.v2, mA2: "Paper you put around a present.", eA2: "I need wrapping paper for a gift.", mB1: "Colorful paper used to cover gifts before giving them.", eB1: "We wrapped the presents with festive paper and ribbon.", mB2: "Decorative paper used to conceal gifts before opening them.", eB2: "Simple reusable gift bags often save time and waste compared to wrapping paper." },
+      { word: "holiday feast", pos: "noun phrase", photo: PHOTOS.v3, mA2: "A big, special meal with family.", eA2: "We have a big dinner on Christmas Eve.", mB1: "A special meal with lots of food shared with family or friends.", eB1: "Everyone looks forward to the holiday feast at night.", mB2: "An abundant, celebratory meal prepared for a special occasion.", eB2: "The holiday feast usually brings the whole family together around one table." },
+      { word: "hot cocoa / hot chocolate", pos: "noun phrase", photo: PHOTOS.v4, mA2: "A warm sweet drink in winter.", eA2: "I drink hot chocolate when it is cold.", mB1: "A warm drink made with chocolate, often enjoyed in cold weather.", eB1: "Hot cocoa after a cold walk is really nice.", mB2: "A rich, warm chocolate drink popular during winter evenings.", eB2: "Having a mug of hot cocoa while watching a film is a classic winter habit." },
+      { word: "countdown", pos: "noun", photo: PHOTOS.v5, mA2: "Counting 10, 9, 8... to midnight!", eA2: "We do the countdown at midnight.", mB1: "Counting numbers backward to zero before midnight on New Year's Eve.", eB1: "Everyone joined the countdown to midnight.", mB2: "A backward count marking the final seconds before a major moment like midnight.", eB2: "The final ten-second countdown creates a shared burst of energy before the new year." },
+      { word: "fireworks", pos: "plural noun", photo: PHOTOS.v6, mA2: "Bright lights and sounds in the night sky.", eA2: "We watch fireworks on New Year.", mB1: "Explosive lights and colors in the sky during celebrations.", eB1: "Fireworks light up the sky at midnight.", mB2: "Pyrotechnic displays used to celebrate festivals and New Year milestones.", eB2: "Some pets get scared by loud fireworks, even though people enjoy the lights." },
+      { word: "New Year's resolution", pos: "noun phrase", photo: PHOTOS.v7, mA2: "A goal for the new year.", eA2: "My resolution is to do more sport.", mB1: "A promise or goal you make to change a habit in the new year.", eB1: "My New Year's resolution is to read more books.", mB2: "A personal commitment made at the start of a year to improve habits or behavior.", eB2: "A realistic New Year's resolution focuses on steady habits rather than perfection." },
+      { word: "get together", pos: "phrasal verb", photo: PHOTOS.v8, mA2: "Meet with family or friends.", eA2: "We get together with cousins.", mB1: "Meet socially with friends or family to spend time together.", eB1: "We always get together for board games in December.", mB2: "To gather informally with others for social connection or celebration.", eB2: "Getting together with old friends over the break is one of the best parts of winter." },
+      { word: "festive mood", pos: "noun phrase", photo: PHOTOS.v9, mA2: "A happy, party feeling in December.", eA2: "Music puts me in a festive mood.", mB1: "A cheerful, celebratory feeling around the holidays.", eB1: "The town lights put everyone in a festive mood.", mB2: "A joyful, celebratory atmosphere associated with seasonal traditions.", eB2: "Even a small playlist can shift the room into a more festive mood." },
+      { word: "start fresh", pos: "verb phrase", photo: PHOTOS.v10, mA2: "Begin again with a clean start.", eA2: "January is a good time to start fresh.", mB1: "Begin again in a positive way with a clean slate.", eB1: "A new year is a nice chance to start fresh.", mB2: "To begin anew without carrying past mistakes or clutter forward.", eB2: "Many teens like the idea of starting fresh in January with clearer priorities." },
+      { word: "crowded square", pos: "noun phrase", photo: PHOTOS.v11, mA2: "A big place with lots of people.", eA2: "The square is very crowded at night.", mB1: "A public square full of many people gathered together.", eB1: "The main square gets crowded before midnight.", mB2: "A bustling public plaza packed with spectators or shoppers.", eB2: "We watched from a quieter side street rather than squeezing into the crowded square." },
+      { word: "wish someone well", pos: "verb phrase", photo: PHOTOS.v12, mA2: "Say 'Have a good year!' to someone.", eA2: "We wish our friends a happy year.", mB1: "Express hope that someone has happiness, health, or success.", eB1: "Everyone wished each other well for the new year.", mB2: "To express warm hopes for another person's happiness or success ahead.", eB2: "Sending a quick message to wish friends well goes a long way during the holidays." }
+    ];
+    let xvIdx = 0;
+
+    function getVocabMeaning(w) { return currentLevel === 'A2' ? w.mA2 : currentLevel === 'B1' ? w.mB1 : w.mB2; }
+    function getVocabExample(w) { return currentLevel === 'A2' ? w.eA2 : currentLevel === 'B1' ? w.eB1 : w.eB2; }
+
+    window.setXvMode = (mode) => {
+      document.getElementById('xvSingleBox').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('xvBottomBar').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('xvGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnXvSingle').className = mode === 'single'
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/15 backdrop-blur-md transition';
+      document.getElementById('btnXvGrid').className = mode === 'grid'
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/15 backdrop-blur-md transition';
+      renderXmasVocab();
+    };
+
+    function renderXmasVocab() {
+      xvIdx = ((xvIdx % XMAS_VOCAB.length) + XMAS_VOCAB.length) % XMAS_VOCAB.length;
+      const w = XMAS_VOCAB[xvIdx];
+      const meaning = getVocabMeaning(w);
+      const ex = getVocabExample(w);
+      const safeEx = ex.replace(/'/g, "\\'");
+
+      mountPhoto(document.getElementById('xvBgBackdrop'), w.photo, w.word, w.word.toUpperCase());
+
+      document.getElementById('xvSingleBox').innerHTML = `
+        <div class="space-y-4 sm:space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold tracking-wider">TERM ${xvIdx + 1} / ${XMAS_VOCAB.length}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 text-[10px] sm:text-[11px] font-bold">${w.pos}</span>
+            <button type="button" onclick="speakText('${safeEx}')" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-95 text-[#041118] text-xs font-extrabold shadow-md transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Listen</span>
+            </button>
+          </div>
+
+          <h3 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight">${w.word}</h3>
+          <p class="text-sm sm:text-xl text-emerald-100/90 leading-relaxed max-w-2xl">${meaning}</p>
+
+          <div class="border-l-4 border-emerald-300 bg-[#041118]/75 backdrop-blur-md rounded-r-2xl pl-4 pr-5 py-3.5 sm:py-4 max-w-2xl">
+            <div class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 mb-1">Example Sentence</div>
+            <p class="text-sm sm:text-lg italic font-semibold text-white">“${ex}”</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('xvDots').innerHTML = XMAS_VOCAB.map((_, i) => `
+        <button type="button" onclick="xvIdx=${i}; renderXmasVocab();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === xvIdx
+            ? 'bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] shadow-sm'
+            : 'bg-white/15 hover:bg-white/25 border border-white/25 text-white'
+        }">${i + 1}</button>
+      `).join('');
+
+      document.getElementById('xvGridBox').innerHTML = XMAS_VOCAB.map((item, i) => `
+        <div class="rounded-2xl bg-[#072633]/85 border border-emerald-300/25 backdrop-blur-md overflow-hidden flex flex-col justify-between">
+          <img src="${item.photo}" alt="${item.word}" class="h-32 w-full object-cover" loading="lazy" />
+          <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-base font-extrabold text-white">${item.word}</h4>
+                <button type="button" onclick="speakText('${getVocabExample(item).replace(/'/g, "\\'")}')" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/20 text-emerald-200">${item.pos}</span>
+              <p class="text-xs text-slate-200">${getVocabMeaning(item)}</p>
+            </div>
+            <div class="pt-2 border-t border-white/15 flex items-center justify-between gap-2">
+              <p class="text-[11px] italic text-emerald-200 line-clamp-1">“${getVocabExample(item)}”</p>
+              <button type="button" onclick="xvIdx=${i}; setXvMode('single');" class="text-[11px] font-extrabold text-emerald-300 hover:underline shrink-0">View →</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== 04: HOLIDAY READING & COMPREHENSION (ALTERNATING ANSWERS) ====================
+    const READING_BY_LEVEL = {
+      A2: {
+        paragraphs: [
+          "In late December, <strong>Leo</strong> and his sister decorate the living room with <strong>fairy lights</strong> and make <strong>hot cocoa</strong> after school. Their friends come to <strong>get together</strong> and play board games.",
+          "On Christmas Eve, the family has a big <strong>holiday feast</strong> and opens small gifts with <strong>wrapping paper</strong>.",
+          "On New Year's Eve, they watch <strong>fireworks</strong> and do the <strong>countdown</strong> to midnight. Leo's <strong>New Year's resolution</strong> is to play football every week."
+        ],
+        qs: [
+          { q: "1. What do Leo and his sister make after school?", opts: ["Hot cocoa", "Pizza"], ans: 0 },
+          { q: "2. What happens on Christmas Eve?", opts: ["School starts again", "The family has a holiday feast and opens gifts"], ans: 1 },
+          { q: "3. What do they do on New Year's Eve?", opts: ["They watch fireworks and do the countdown", "They go to sleep at 7 p.m."], ans: 0 },
+          { q: "4. What is Leo's New Year's resolution?", opts: ["To stay awake all night", "To play football every week"], ans: 1 }
+        ]
+      },
+      B1: {
+        paragraphs: [
+          "For many teens, December starts with a burst of <strong>festive mood</strong>—<strong>fairy lights</strong> in the streets, holiday playlists, and plans to <strong>get together</strong> with friends before winter break.",
+          "Some teens love big <strong>holiday feasts</strong> and busy <strong>crowded squares</strong> on New Year's Eve, while others prefer a quieter evening watching movies and doing the <strong>countdown</strong> at home.",
+          "When January arrives, many teens like to <strong>start fresh</strong> and pick one realistic <strong>New Year's resolution</strong> rather than ten impossible goals."
+        ],
+        qs: [
+          { q: "1. What helps create a festive mood in December?", opts: ["Fairy lights, holiday playlists, and meeting friends", "Rainy Monday mornings at school"], ans: 0 },
+          { q: "2. How do some teens spend New Year's Eve instead of going to a crowded square?", opts: ["They take an exam", "They prefer a quieter evening watching movies and doing the countdown at home"], ans: 1 },
+          { q: "3. Why do many teens pick one realistic resolution in January?", opts: ["Because realistic habits are easier to keep than ten big goals", "Because they don't like the new year"], ans: 0 },
+          { q: "4. What does 'start fresh' mean in the story?", opts: ["Eat cold food", "Begin again in a positive way"], ans: 1 }
+        ]
+      },
+      B2: {
+        paragraphs: [
+          "Every December, teens experience a mix of tradition and hype: <strong>string lights</strong> and <strong>festive mood</strong> on one hand, and packed schedules or <strong>crowded squares</strong> on the other.",
+          "While some groups treat New Year's Eve as a high-energy celebration with <strong>fireworks</strong> and a midnight <strong>countdown</strong>, others find that low-key hangouts and a relaxed <strong>get-together</strong> feel far more genuine.",
+          "Rather than chasing dramatic <strong>New Year's resolutions</strong> that fade by mid-January, many young people prefer to <strong>start fresh</strong> with small, sustainable habits they actually enjoy."
+        ],
+        qs: [
+          { q: "1. What contrast does the passage highlight in December?", opts: ["Festive mood and tradition vs. packed schedules or crowded squares", "Summer heat vs. winter rain"], ans: 0 },
+          { q: "2. Why do some teens prefer low-key hangouts on New Year's Eve?", opts: ["Because they have to work all night", "Because they find them more genuine than high-hype crowds"], ans: 1 },
+          { q: "3. What happens to many dramatic New Year's resolutions?", opts: ["They fade by mid-January", "They never change"], ans: 0 },
+          { q: "4. How do many young people choose to start fresh?", opts: ["By buying ten new gadgets", "With small, sustainable habits they actually enjoy"], ans: 1 }
+        ]
+      }
+    };
+
+    function renderReadingStage() {
+      const data = READING_BY_LEVEL[currentLevel];
+      document.getElementById('xmasReadingBody').innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('readingQuizBox').innerHTML = data.qs.map((item, qi) => `
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-[#041118]/75 border border-emerald-300/25 backdrop-blur-md space-y-2">
+          <p class="text-xs sm:text-sm font-extrabold text-white">${item.q}</p>
+          <div class="grid grid-cols-1 gap-1.5">
+            ${item.opts.map((op, oi) => `
+              <button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white text-xs sm:text-sm font-semibold transition">${op}</button>
+            `).join('')}
+          </div>
+          <div id="rqFb${qi}" class="hidden text-xs font-extrabold"></div>
+        </div>
+      `).join('');
+    }
+
+    window.checkReadQ = (qi, oi) => {
+      const fb = document.getElementById(`rqFb${qi}`);
+      fb.classList.remove('hidden');
+      if (oi === READING_BY_LEVEL[currentLevel].qs[qi].ans) {
+        fb.className = 'text-xs font-extrabold text-emerald-300';
+        fb.textContent = '✓ Spot on!';
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-300';
+        fb.textContent = '✗ Check the reading again.';
+      }
+    };
+
+    window.speakReadingText = () => speakText(document.getElementById('xmasReadingBody').innerText);
+
+    // ==================== 05: HOLIDAY PHRASING & QUICK CHECK (ALTERNATING ANSWERS) ====================
+    const S5_CONTENT = {
+      A2: {
+        cards: [
+          { photo: PHOTOS.p1, tag: "WISHES", text: "“Happy Christmas! Have a great holiday!”" },
+          { photo: PHOTOS.p2, tag: "PLANS", text: "“I'm going to visit my cousins for New Year.”" },
+          { photo: PHOTOS.p3, tag: "GOALS", text: "“My goal for next year is to play more sport.”" }
+        ],
+        drills: [
+          { tag: "HOLIDAY GREETING", prompt: "1. Wish your friend a nice break: “________ a great winter holiday!”", opts: ["Have", "Do"], ans: 0, why: "Use 'Have a great holiday!'." },
+          { tag: "FUTURE PLAN", prompt: "2. Say your New Year plan: “I ________ see my friends on January 2nd.”", opts: ["am going", "am going to"], ans: 1, why: "Use 'am going to + verb' for planned intentions." },
+          { tag: "NEW YEAR GOAL", prompt: "3. Talk about your goal: “My goal for this year ________ to read more.”", opts: ["is", "are"], ans: 0, why: "'My goal' is singular, so use 'is'." },
+          { tag: "TIME EXPRESSION", prompt: "4. Say when the party is: “We meet ________ New Year's Eve.”", opts: ["in", "on"], ans: 1, why: "Use 'on' for specific days like New Year's Eve." },
+          { tag: "FAVORITE THING", prompt: "5. Say what you like: “I really ________ Christmas lights.”", opts: ["like", "likes"], ans: 0, why: "With 'I', use the base verb 'like'." },
+          { tag: "MIDNIGHT COUNTDOWN", prompt: "6. Talk about midnight: “We count down ________ midnight.”", opts: ["before", "to"], ans: 1, why: "We count down 'to' midnight." }
+        ]
+      },
+      B1: {
+        cards: [
+          { photo: PHOTOS.p1, tag: "CONTRAST", text: "“I like Christmas food, whereas I prefer New Year's with friends.”" },
+          { photo: PHOTOS.p2, tag: "INTENTIONS", text: "“I'm planning to keep my New Year's resolution simple.”" },
+          { photo: PHOTOS.p3, tag: "OPINION", text: "“To be honest, I enjoy quiet days more than big crowds.”" }
+        ],
+        drills: [
+          { tag: "CONTRAST", prompt: "1. Contrast two preferences: “I like big dinners, ________ my brother prefers snacks.”", opts: ["whereas", "because"], ans: 0, why: "'Whereas' contrasts two different preferences." },
+          { tag: "PLANNING", prompt: "2. Talk about a plan: “We're planning ________ together on December 28th.”", opts: ["get", "to get"], ans: 1, why: "Use 'plan to + verb' ('planning to get together')." },
+          { tag: "PREPOSITION", prompt: "3. Talk about a month: “My birthday is ________ December.”", opts: ["at", "in"], ans: 1, why: "Use 'in' with months ('in December')." },
+          { tag: "REASON", prompt: "4. Give a reason: “I stay in when it's cold ________ I like being warm.”", opts: ["because", "although"], ans: 0, why: "'Because' introduces the reason." },
+          { tag: "HABIT SHIFT", prompt: "5. Compare past and present: “I ________ stay up really late, but now I sleep earlier.”", opts: ["used to", "use to is"], ans: 0, why: "'Used to + verb' describes a past habit." },
+          { tag: "RECOMMENDATION", prompt: "6. Give advice: “You ________ try a small goal instead of ten big ones.”", opts: ["should to", "should"], ans: 1, why: "After 'should', use the base verb without 'to'." }
+        ]
+      },
+      B2: {
+        cards: [
+          { photo: PHOTOS.p1, tag: "CONCESSION", text: "“Even though December gets busy, I still make time for friends.”" },
+          { photo: PHOTOS.p2, tag: "NUANCE", text: "“Fireworks look great, yet they can get pretty loud for some people.”" },
+          { photo: PHOTOS.p3, tag: "RESOLUTIONS", text: "“Rather than making big promises, I'm focusing on steady habits.”" }
+        ],
+        drills: [
+          { tag: "CONCESSION", prompt: "1. Show concession: “________ the square was packed, we had a great time.”", opts: ["Even though", "Despite of"], ans: 0, why: "'Even though' + clause is natural; 'despite of' is incorrect." },
+          { tag: "PREPOSITION + -ING", prompt: "2. After 'despite': “Despite ________ tired, she stayed until midnight.”", opts: ["feel", "feeling"], ans: 1, why: "'Despite' takes a noun or verb-ing ('feeling')." },
+          { tag: "ALTERNATIVE", prompt: "3. Express a preference: “________ staying out late, I'd rather have a cozy night in.”", opts: ["Rather than", "Instead"], ans: 0, why: "'Rather than + -ing' compares two choices smoothly." },
+          { tag: "NUANCE", prompt: "4. Add a counter-point: “New Year's Eve can be fun; ________, it's often overhyped.”", opts: ["that said", "so that"], ans: 0, why: "'That said' introduces a balanced counter-point." },
+          { tag: "SUSTAINABLE HABITS", prompt: "5. Describe lasting change: “Small habits tend ________ much longer than rushed resolutions.”", opts: ["last", "to last"], ans: 1, why: "'Tend to + verb' expresses a general tendency." },
+          { tag: "WORD ORDER", prompt: "6. Indirect question: “Do you know what time the fireworks ________?”", opts: ["start", "do start"], ans: 0, why: "Use simple present 'start' in a normal wh-question." }
+        ]
+      }
+    };
+
+    let s5DrillIdx = 0;
+    const s5Solved = {};
+
+    function renderS5Stage() {
+      const pack = S5_CONTENT[currentLevel];
+      document.getElementById('s5PatternCards').innerHTML = pack.cards.map(c => `
+        <div class="grid grid-cols-12 gap-3 items-center p-3.5 rounded-2xl bg-white/12 backdrop-blur-md border border-emerald-200/25">
+          <img src="${c.photo}" alt="${c.tag}" class="col-span-4 h-16 sm:h-20 w-full object-cover rounded-xl" loading="lazy" />
+          <div class="col-span-8 space-y-1">
+            <span class="px-2.5 py-0.5 rounded-full bg-white text-[#002B5C] text-[10px] font-extrabold inline-block">${c.tag}</span>
+            <p class="text-xs sm:text-sm font-bold text-white leading-snug">${c.text}</p>
+          </div>
+        </div>
+      `).join('');
+
+      s5DrillIdx = ((s5DrillIdx % pack.drills.length) + pack.drills.length) % pack.drills.length;
+      const d = pack.drills[s5DrillIdx];
+      document.getElementById('s5DrillBadge').textContent = `CHECK ${s5DrillIdx + 1} / ${pack.drills.length}`;
+      document.getElementById('s5DrillTag').textContent = d.tag;
+      document.getElementById('s5DrillPrompt').textContent = d.prompt;
+      const lvlSolvedCount = Object.keys(s5Solved).filter(k => k.startsWith(`${currentLevel}-`)).length;
+      document.getElementById('s5DrillScore').textContent = `SOLVED: ${lvlSolvedCount} / ${pack.drills.length}`;
+      document.getElementById('s5DrillFb').classList.add('hidden');
+
+      document.getElementById('s5DrillOpts').innerHTML = d.opts.map((op, oi) => `
+        <button type="button" onclick="pickS5Drill(${oi})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/35 text-white text-xs sm:text-sm font-extrabold transition">${op}</button>
+      `).join('');
+
+      document.getElementById('s5DrillDots').innerHTML = pack.drills.map((_, i) => `
+        <button type="button" onclick="s5DrillIdx=${i}; renderS5Stage();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === s5DrillIdx
+            ? 'bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118]'
+            : s5Solved[`${currentLevel}-${i}`]
+              ? 'bg-emerald-400/30 border border-emerald-300/40 text-emerald-200'
+              : 'bg-white/15 border border-emerald-200/30 text-white'
+        }">${i + 1}</button>
+      `).join('');
+    }
+
+    window.pickS5Drill = (oi) => {
+      const pack = S5_CONTENT[currentLevel];
+      const d = pack.drills[s5DrillIdx];
+      const fb = document.getElementById('s5DrillFb');
+      fb.classList.remove('hidden');
+      if (oi === d.ans) {
+        s5Solved[`${currentLevel}-${s5DrillIdx}`] = true;
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100 max-w-3xl';
+        fb.textContent = `✓ Great! — ${d.why}`;
+      } else {
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100 max-w-3xl';
+        fb.textContent = `✗ Try again — ${d.why}`;
+      }
+      const lvlSolvedCount = Object.keys(s5Solved).filter(k => k.startsWith(`${currentLevel}-`)).length;
+      document.getElementById('s5DrillScore').textContent = `SOLVED: ${lvlSolvedCount} / ${pack.drills.length}`;
+    };
+    window.stepS5Drill = (dir) => { s5DrillIdx += dir; renderS5Stage(); };
+
+    // ==================== 06: THIS OR THAT — CHRISTMAS & NEW YEAR EDITION ====================
+    const TOT_ROUNDS = [
+      { title: "Holiday Movies", photo: PHOTOS.t1, aText: "Classic Christmas movies", aSub: "Cozy, funny, and familiar", bText: "Action or comedy films", bSub: "Anything fun with friends", followA2: "Which movie do you like?", followB1: "Do you watch holiday movies every year or pick normal films?", followB2: "Do classic holiday films feel nostalgic or a bit predictable?" },
+      { title: "New Year's Eve Night", photo: PHOTOS.t2, aText: "Midnight countdown & lights", aSub: "Exciting start to the new year", bText: "Cozy night in with snacks", bSub: "Relaxed and low-key", followA2: "Do you stay up to midnight?", followB1: "What makes a New Year's Eve plan fun for you?", followB2: "Does New Year's Eve feel better with a crowd or a small circle?" },
+      { title: "Winter Drinks", photo: PHOTOS.t3, aText: "Hot chocolate", aSub: "Sweet and warm in winter", bText: "Hot tea or juice", bSub: "Light and easy", followA2: "What is your favorite drink?", followB1: "When do you usually have a warm drink in December?", followB2: "How do small winter routines help you unwind after school?" },
+      { title: "Gift Style", photo: PHOTOS.t4, aText: "Small thoughtful gifts", aSub: "Fun and personal", bText: "Pick what you really want", bSub: "Zero guessing", followA2: "What gift do you like?", followB1: "Is it easier to buy a gift for a friend or choose your own?", followB2: "Does gift-giving sometimes feel pressured around Christmas?" },
+      { title: "Holiday Hangouts", photo: PHOTOS.t5, aText: "Afternoon hangout with friends", aSub: "Walk, snacks, and laughs", bText: "Big family dinner at home", aSub: "Lots of food and chat", followA2: "What do you do with friends?", followB1: "How do you balance friends and family during the break?", followB2: "Why do daytime meetups often fit busy December schedules well?" },
+      { title: "Christmas Music", photo: PHOTOS.t6, aText: "Holiday songs all December", aSub: "Full festive vibe", bText: "Normal playlists", aSub: "Your usual music", followA2: "Do you like Christmas songs?", followB1: "Which holiday songs do you actually like?", followB2: "At what point do Christmas songs start repeating too much?" },
+      { title: "Decorations", photo: PHOTOS.t7, aText: "Lots of lights & tree", aSub: "Bright and colorful", bText: "Simple & minimal", aSub: "Clean and calm", followA2: "Do you decorate at home?", followB1: "Who decorates the tree or room in your house?", followB2: "Do decorations change how the house feels in winter?" },
+      { title: "January Goals", photo: PHOTOS.t8, aText: "One clear New Year goal", aSub: "Easy to keep", bText: "No big resolutions", aSub: "Just take each week as it comes", followA2: "What is your goal this year?", followB1: "Do you usually set a New Year's resolution?", followB2: "Why do small habits often beat big New Year resolutions?" }
+    ];
+    let totIdx = 0;
+
+    function getTotFollow(r) { return currentLevel === 'A2' ? r.followA2 : currentLevel === 'B1' ? r.followB1 : r.followB2; }
+
+    function renderTotRound() {
+      totIdx = ((totIdx % TOT_ROUNDS.length) + TOT_ROUNDS.length) % TOT_ROUNDS.length;
+      const r = TOT_ROUNDS[totIdx];
+      document.getElementById('totRoundBadge').textContent = `ROUND ${totIdx + 1} / ${TOT_ROUNDS.length}`;
+      document.getElementById('totTopicTitle').textContent = r.title;
+      document.getElementById('totOptionAText').textContent = r.aText;
+      document.getElementById('totOptionASub').textContent = r.aSub;
+      document.getElementById('totOptionBText').textContent = r.bText;
+      document.getElementById('totOptionBSub').textContent = r.bSub;
+      document.getElementById('totFollowQuestion').textContent = getTotFollow(r);
+      document.getElementById('totFollowBox').classList.add('hidden');
+      mountPhoto(document.getElementById('totPhotoBox'), r.photo, r.title, r.title.toUpperCase());
+
+      document.getElementById('totBtnA').className = 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/30 bg-white/12 hover:bg-white/20 backdrop-blur-md text-left space-y-2 transition';
+      document.getElementById('totBtnB').className = 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/30 bg-white/12 hover:bg-white/20 backdrop-blur-md text-left space-y-2 transition';
+
+      document.getElementById('totDots').innerHTML = TOT_ROUNDS.map((_, i) => `
+        <button type="button" onclick="totIdx=${i}; renderTotRound();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === totIdx ? 'bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118]' : 'bg-white/15 border border-white/25 text-white'
+        }">${i + 1}</button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.pickTotChoice = (side) => {
+      const r = TOT_ROUNDS[totIdx];
+      document.getElementById('totBtnA').className = side === 'A'
+        ? 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300 bg-emerald-400/25 backdrop-blur-md text-left space-y-2 transition shadow-md'
+        : 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/20 bg-white/8 opacity-55 backdrop-blur-md text-left space-y-2 transition';
+      document.getElementById('totBtnB').className = side === 'B'
+        ? 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300 bg-emerald-400/25 backdrop-blur-md text-left space-y-2 transition shadow-md'
+        : 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-300/20 bg-white/8 opacity-55 backdrop-blur-md text-left space-y-2 transition';
+
+      document.getElementById('totFollowBox').classList.remove('hidden');
+      const chosen = side === 'A' ? r.aText : r.bText;
+      speakText(`I pick ${chosen}.`);
+    };
+
+    window.stepTot = (d) => { totIdx += d; renderTotRound(); };
+    window.randomTotRound = () => { totIdx = Math.floor(Math.random() * TOT_ROUNDS.length); renderTotRound(); };
+
+    // ==================== 07: HOT TAKES & HOLIDAY WRITING STUDIO + AI CHECK ====================
+    const HOLIDAY_TAKES = [
+      { id: 0, short: "Christmas Eve > New Year's Eve", topic: "preferring Christmas Eve over New Year's Eve" },
+      { id: 1, short: "Small gifts > big gifts", topic: "small thoughtful gifts rather than big expensive ones" },
+      { id: 2, short: "Holiday films are a must", topic: "watching holiday movies in December" },
+      { id: 3, short: "One goal > ten resolutions", topic: "picking one simple New Year's resolution" }
+    ];
+    let selectedTakeId = 0;
+    let selectedStance = 'agree';
+
+    function renderHotTakes() {
+      document.getElementById('hotTakePicker').innerHTML = HOLIDAY_TAKES.map(t => `
+        <button type="button" onclick="selectedTakeId=${t.id}; renderHotTakes();" class="p-3.5 rounded-2xl text-left text-xs sm:text-sm font-extrabold border-2 backdrop-blur-md transition ${
+          selectedTakeId === t.id
+            ? 'bg-gradient-to-r from-emerald-400 to-teal-300 border-emerald-200 text-[#041118]'
+            : 'bg-white/12 hover:bg-white/20 border-emerald-200/25 text-white'
+        }">${t.short}</button>
+      `).join('');
+
+      const t = HOLIDAY_TAKES[selectedTakeId];
+      let out = "";
+      if (currentLevel === 'A2') {
+        if (selectedStance === 'agree') out = `“Yes, I agree about ${t.topic.toLowerCase()}. It is fun!”`;
+        else if (selectedStance === 'depends') out = `“Sometimes yes, sometimes no—it depends on the day.”`;
+        else out = `“No, I don't agree. I like something else.”`;
+      } else if (currentLevel === 'B1') {
+        if (selectedStance === 'agree') out = `“I agree with ${t.topic} because it feels more relaxed and enjoyable.”`;
+        else if (selectedStance === 'depends') out = `“It depends on who I'm with—${t.topic} works well sometimes.”`;
+        else out = `“I don't really agree with ${t.topic}—I see it a bit differently.”`;
+      } else {
+        if (selectedStance === 'agree') out = `“Even though people have different habits, I strongly back ${t.topic} because it keeps things meaningful.”`;
+        else if (selectedStance === 'depends') out = `“It really depends on the mood and company—${t.topic} can be great in the right moment.”`;
+        else out = `“While I see the appeal, I'm not convinced about ${t.topic} when compared with other ways to celebrate.”`;
+      }
+      document.getElementById('holidayOpinionOut').textContent = out;
+    }
+
+    window.setHolidayStance = (s) => {
+      selectedStance = s;
+      ['agree', 'depends', 'disagree'].forEach(k => {
+        const el = document.getElementById('stance' + k[0].toUpperCase() + k.slice(1));
+        el.className = k === s
+          ? 'px-3.5 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] transition'
+          : 'px-3.5 py-2 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/30 text-white transition';
+      });
+      renderHotTakes();
+    };
+    window.speakHolidayOpinion = () => speakText(document.getElementById('holidayOpinionOut').textContent.replace(/^[“”]+|[“”]+$/g, ''));
+
+    const holidayTakeTa = document.getElementById('holidayTakeTextarea');
+    if (localStorage.getItem('provoTeensXmasDraft')) holidayTakeTa.value = localStorage.getItem('provoTeensXmasDraft');
+
+    function updateHolidayTakeWords() {
+      const txt = holidayTakeTa.value;
+      localStorage.setItem('provoTeensXmasDraft', txt);
+      const w = countWords(txt);
+      document.getElementById('holidayTakeWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
+    }
+    holidayTakeTa.addEventListener('input', updateHolidayTakeWords);
+
+    function showHolidayTakeCard(html) {
+      const box = document.getElementById('holidayTakeFeedback');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    window.checkHolidayTakeWithAi = async () => {
+      const body = holidayTakeTa.value.trim();
+      if (!body) {
+        return showHolidayTakeCard(buildStructuredFeedbackCard({ title: 'Holiday Writing Check', level: currentLevel, feedback: 'Write your sentences first before clicking Check Writing.' }));
+      }
+
+      const btn = document.getElementById('btnCheckHolidayTake');
+      const lbl = document.getElementById('checkHolidayTakeLabel');
+      btn.disabled = true; lbl.textContent = 'Checking...';
+      const t = HOLIDAY_TAKES[selectedTakeId];
+      const w = countWords(body);
+
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ mode: 'text_check', lesson: 'Teens: Christmas & New Year', level: currentLevel, topic: `${t.short} (${w} words, stance: ${selectedStance})`, task: `Write about ${t.topic} at ${currentLevel} level.`, text: body })
+          });
+          const data = await res.json();
+          if (data && data.feedback) {
+            showHolidayTakeCard(buildStructuredFeedbackCard({ title: 'Holiday Writing Check', level: data.levelEstimate || currentLevel, feedback: data.feedback, improved: data.improved || '' }));
+            btn.disabled = false; lbl.textContent = 'Check Writing'; return;
+          }
+        } catch (e) {}
+      }
+
+      showHolidayTakeCard(buildStructuredFeedbackCard({ title: 'Holiday Writing Check', level: `${currentLevel} · Local`, feedback: `You wrote ${w} words on "${t.short}". Give clear reasons and check your verbs.` }));
+      btn.disabled = false; lbl.textContent = 'Check Writing';
+    };
+
+    window.copyHolidayTakeText = async () => {
+      if (!holidayTakeTa.value.trim()) {
+        return showHolidayTakeCard(buildStructuredFeedbackCard({ title: 'Holiday Writing Check', level: currentLevel, feedback: 'Write something first before copying.' }));
+      }
+      try {
+        await navigator.clipboard.writeText(holidayTakeTa.value.trim());
+        showHolidayTakeCard(buildStructuredFeedbackCard({ title: 'Holiday Writing Check', level: currentLevel, feedback: 'Text copied to clipboard.' }));
+      } catch (e) {
+        showHolidayTakeCard(buildStructuredFeedbackCard({ title: 'Holiday Writing Check', level: currentLevel, feedback: 'Could not copy automatically.' }));
+      }
+    };
+
+    window.downloadHolidayTakeTxt = () => {
+      if (!holidayTakeTa.value.trim()) {
+        return showHolidayTakeCard(buildStructuredFeedbackCard({ title: 'Holiday Writing Check', level: currentLevel, feedback: 'Write something first before downloading.' }));
+      }
+      const student = (xmasNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const t = HOLIDAY_TAKES[selectedTakeId];
+      const w = countWords(holidayTakeTa.value);
+      const content = `PROVO · TEENS CHRISTMAS & NEW YEAR (${currentLevel} · ${t.short})\nWords: ${w}\n\n${holidayTakeTa.value.trim()}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PROVO-Teens-Xmas-${currentLevel}-${student}-T${selectedTakeId + 1}-${w}w.txt`;
+      a.click();
+    };
+
+    // ==================== 08: HOLIDAY STREAK ARENA FINALE ====================
+    const ARENA_MISSIONS = [
+      { photo: PHOTOS.a1, xp: 25, scA2: "Your friend says: 'Happy Christmas!' What do you say?", scB1: "A friend asks what you're doing for New Year's Eve. Which reply is natural?", scB2: "You want to explain why you prefer a small New Year gathering over a huge crowd:", opts: ["Happy Christmas to you too!", "Merry Christmas! Have a great holiday!"], ans: 0, why: "Both are friendly; 'Happy Christmas to you too!' is a natural reply." },
+      { photo: PHOTOS.a2, xp: 25, scA2: "It is 11:55 p.m. on December 31st. What is happening?", scB1: "You want to say you're planning to do more sport in January:", scB2: "You want to note that holiday lights look great, even when streets are busy:", opts: ["The countdown to midnight!", "Breakfast in the morning!"], ans: 0, why: "At 11:55 p.m. on December 31st, people do the countdown to midnight." },
+      { photo: PHOTOS.a3, xp: 30, scA2: "You put a gift inside colorful paper. What is it?", scB1: "Your cousin asks when your birthday is:", scB2: "You want to say that starting fresh in January works best with small habits:", opts: ["Wrapping paper!", "Newspaper!"], ans: 0, why: "Gifts are wrapped in wrapping paper." },
+      { photo: PHOTOS.a4, xp: 30, scA2: "You meet your cousins for dinner. You...", scB1: "You want to ask if someone is going to the fireworks:", scB2: "You want to contrast Christmas Eve with New Year's Eve in one sentence:", opts: ["Stay home alone all day.", "Get together with family!"], ans: 1, why: "'Get together' means meet up with family or friends." },
+      { photo: PHOTOS.a5, xp: 35, scA2: "A goal for the new year is a...", scB1: "You want to say you have a warm drink when it's cold:", scB2: "You want to point out that New Year's resolutions often need realistic steps:", opts: ["New Year's resolution!", "New Year's homework!"], ans: 0, why: "A goal for the new year is called a New Year's resolution." },
+      { photo: PHOTOS.a6, xp: 40, scA2: "At midnight, people watch...", scB1: "You want to wish a classmate a good winter break:", scB2: "You want to say you're looking forward to catching up after the break:", opts: ["Fireworks in the sky!", "Rainbows in winter!"], ans: 0, why: "Fireworks light up the sky during New Year celebrations." }
+    ];
+
+    let arenaIdx = 0, arenaXp = 0, arenaStreak = 0;
+    const arenaCleared = new Set();
+
+    function getArenaScenario(m) { return currentLevel === 'A2' ? m.scA2 : currentLevel === 'B1' ? m.scB1 : m.scB2; }
+
+    function renderArenaMission() {
+      arenaIdx = ((arenaIdx % ARENA_MISSIONS.length) + ARENA_MISSIONS.length) % ARENA_MISSIONS.length;
+      const m = ARENA_MISSIONS[arenaIdx];
+      const maxXp = ARENA_MISSIONS.reduce((acc, item) => acc + item.xp, 0);
+      const pct = Math.min(100, Math.round((arenaXp / maxXp) * 100));
+
+      document.getElementById('arenaMissionBadge').textContent = `ROUND ${arenaIdx + 1} / ${ARENA_MISSIONS.length} · +${m.xp} XP`;
+      document.getElementById('arenaScenario').textContent = getArenaScenario(m);
+      document.getElementById('arenaXpBadge').textContent = `XP: ${arenaXp}`;
+      document.getElementById('arenaStreakBadge').textContent = `STREAK: ${arenaStreak} ⚡`;
+      document.getElementById('arenaXpBar').style.width = `${pct}%`;
+      document.getElementById('arenaOutcome').classList.add('hidden');
+      mountPhoto(document.getElementById('arenaPhotoBox'), m.photo, `Round ${arenaIdx + 1}`, `ROUND ${arenaIdx + 1}`);
+
+      document.getElementById('arenaChoices').innerHTML = m.opts.map((op, i) => `
+        <button type="button" onclick="pickArenaChoice(${i})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-emerald-200/35 text-white text-xs sm:text-sm font-extrabold transition">${op}</button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.pickArenaChoice = (picked) => {
+      const m = ARENA_MISSIONS[arenaIdx];
+      const out = document.getElementById('arenaOutcome');
+      out.classList.remove('hidden');
+      if (picked === m.ans) {
+        arenaStreak++;
+        if (!arenaCleared.has(arenaIdx)) {
+          arenaCleared.add(arenaIdx);
+          arenaXp += m.xp + (arenaStreak > 1 ? 10 : 0);
+        }
+        out.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100 max-w-2xl';
+        out.textContent = `✓ ${m.why}`;
+      } else {
+        arenaStreak = 0;
+        out.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100 max-w-2xl';
+        out.textContent = `✗ Try again — ${m.why}`;
+      }
+      document.getElementById('arenaXpBadge').textContent = `XP: ${arenaXp}`;
+      document.getElementById('arenaStreakBadge').textContent = `STREAK: ${arenaStreak} ⚡`;
+      const maxXp = ARENA_MISSIONS.reduce((acc, item) => acc + item.xp, 0);
+      document.getElementById('arenaXpBar').style.width = `${Math.min(100, Math.round((arenaXp / maxXp) * 100))}%`;
+    };
+
+    window.stepArena = (d) => { arenaIdx += d; renderArenaMission(); };
+    window.nextArenaMission = () => { arenaIdx++; renderArenaMission(); };
+    window.resetArenaGame = () => {
+      arenaIdx = 0; arenaXp = 0; arenaStreak = 0;
+      arenaCleared.clear();
+      renderArenaMission();
+    };
+
+    // Smart Auto-Hide Header on Scroll Down
+    let lastScrollY = window.scrollY;
+    const mainHeader = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > 70 && currentScrollY > lastScrollY) {
+        mainHeader.style.transform = 'translateY(-100%)';
+      } else {
+        mainHeader.style.transform = 'translateY(0)';
+      }
+      lastScrollY = currentScrollY;
+    }, { passive: true });
+
+    // Init
+    goStage(0);
+    setSpkView('single');
+    setXvMode('single');
+    setLevel(currentLevel);
+    updateHolidayTakeWords();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

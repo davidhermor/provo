@@ -946,4 +946,259 @@
     const XMAS_VOCAB = [
       { word: "fairy lights / string lights", pos: "noun phrase", photo: PHOTOS.v1, mA2: "Small lights for Christmas.", eA2: "We put fairy lights in our room.", mB1: "Decorative lights used to brighten rooms or streets.", eB1: "String lights make the room feel warm.", mB2: "Decorative bulbs strung across trees or rooms for a festive mood.", eB2: "Warm fairy lights add a cozy touch to winter evenings." },
       { word: "wrapping paper", pos: "noun phrase", photo: PHOTOS.v2, mA2: "Paper around a present.", eA2: "I need wrapping paper.", mB1: "Colorful paper used to cover gifts.", eB1: "We wrapped the presents neatly.", mB2: "Decorative paper used to conceal gifts before opening.", eB2: "Reusable gift bags often reduce waste." },
-      { word: "holiday feast", pos: "noun phrase", photo: PHOTOS.v3, mA2: "A big meal with family.", eA2: "We have a holiday feast.", mB1: "A special meal shared with family or friends.",
+      { word: "holiday feast", pos: "noun phrase", photo: PHOTOS.v3, mA2: "A big meal with family.", eA2: "We have a holiday feast.", mB1: "A special meal shared with family or friends.", eB1: "Everyone looks forward to the feast.", mB2: "An abundant celebratory meal for a special occasion.", eB2: "The holiday feast brings everyone together." },
+      { word: "hot cocoa", pos: "noun phrase", photo: PHOTOS.v4, mA2: "A warm chocolate drink.", eA2: "I drink hot cocoa in winter.", mB1: "A warm drink made with chocolate.", eB1: "Hot cocoa after a walk is nice.", mB2: "A rich warm chocolate drink for cold evenings.", eB2: "A mug of hot cocoa is a winter classic." },
+      { word: "countdown", pos: "noun", photo: PHOTOS.v5, mA2: "Counting 10, 9, 8... to midnight.", eA2: "We do the countdown.", mB1: "Counting backward before midnight.", eB1: "Everyone joined the countdown.", mB2: "A backward count marking the final seconds before midnight.", eB2: "The countdown builds energy before January." },
+      { word: "fireworks", pos: "plural noun", photo: PHOTOS.v6, mA2: "Lights in the night sky.", eA2: "We watch fireworks.", mB1: "Explosive lights during celebrations.", eB1: "Fireworks light up the sky.", mB2: "Pyrotechnic displays used in celebrations.", eB2: "Fireworks look bright, though pets can dislike the noise." },
+      { word: "New Year's resolution", pos: "noun phrase", photo: PHOTOS.v7, mA2: "A goal for the new year.", eA2: "My resolution is to run.", mB1: "A goal to change a habit in the new year.", eB1: "My resolution is to read more.", mB2: "A personal commitment made at the start of a year.", eB2: "Realistic resolutions focus on steady habits." },
+      { word: "get together", pos: "phrasal verb", photo: PHOTOS.v8, mA2: "Meet with family or friends.", eA2: "We get together with cousins.", mB1: "Meet socially to spend time together.", eB1: "We get together for games.", mB2: "To gather informally for celebration or connection.", eB2: "Getting together over the break is always nice." },
+      { word: "festive mood", pos: "noun phrase", photo: PHOTOS.v9, mA2: "A happy December feeling.", eA2: "Music puts me in a festive mood.", mB1: "A cheerful seasonal feeling.", eB1: "Lights create a festive mood.", mB2: "A joyful atmosphere tied to seasonal traditions.", eB2: "A playlist can shift the room into a festive mood." },
+      { word: "start fresh", pos: "verb phrase", photo: PHOTOS.v10, mA2: "Begin again cleanly.", eA2: "January helps us start fresh.", mB1: "Begin again with a clean slate.", eB1: "A new year lets us start fresh.", mB2: "To begin anew without carrying old clutter forward.", eB2: "Many teens enjoy starting fresh in January." },
+      { word: "crowded square", pos: "noun phrase", photo: PHOTOS.v11, mA2: "A square with lots of people.", eA2: "The square is crowded.", mB1: "A public square packed with people.", eB1: "The square gets crowded at midnight.", mB2: "A bustling plaza full of spectators.", eB2: "We watched from a quieter side street." },
+      { word: "wish someone well", pos: "verb phrase", photo: PHOTOS.v12, mA2: "Say 'Have a good year!'.", eA2: "We wish friends well.", mB1: "Express hope for someone's happiness.", eB1: "Everyone wished each other well.", mB2: "To express warm hopes for another person's future.", eB2: "Short messages wishing friends well matter." }
+    ];
+    let xvIdx = 0;
+    function getVocabMeaning(w) { return currentLevel === 'A2' ? w.mA2 : currentLevel === 'B1' ? w.mB1 : w.mB2; }
+    function getVocabExample(w) { return currentLevel === 'A2' ? w.eA2 : currentLevel === 'B1' ? w.eB1 : w.eB2; }
+    window.setXvMode = (mode) => { document.getElementById('xvSingleBox').classList.toggle('hidden', mode !== 'single'); document.getElementById('xvBottomBar').classList.toggle('hidden', mode !== 'single'); const g = document.getElementById('xvGridBox'); g.classList.toggle('hidden', mode !== 'grid'); g.classList.toggle('grid', mode === 'grid'); renderXmasVocab(); };
+    function renderXmasVocab() {
+      xvIdx = ((xvIdx % XMAS_VOCAB.length) + XMAS_VOCAB.length) % XMAS_VOCAB.length;
+      const w = XMAS_VOCAB[xvIdx];
+      mountPhoto(document.getElementById('xvBgBackdrop'), w.photo, w.word, w.word);
+      document.getElementById('xvSingleBox').innerHTML = `<div class="space-y-4"><div class="flex items-center gap-2"><span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">TERM ${xvIdx + 1} / 12</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-100 text-xs font-bold">${w.pos}</span><button type="button" onclick="speakText('${getVocabExample(w).replace(/'/g, "\\'")}')" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 text-[#041118] text-xs font-extrabold">Listen</button></div><h3 class="text-3xl sm:text-5xl font-extrabold text-white">${w.word}</h3><p class="text-lg text-emerald-100">${getVocabMeaning(w)}</p><div class="border-l-4 border-emerald-300 bg-[#041118]/75 rounded-r-2xl p-4 italic text-white">“${getVocabExample(w)}”</div></div>`;
+      document.getElementById('xvDots').innerHTML = XMAS_VOCAB.map((_, i) => `<button type="button" onclick="xvIdx=${i}; renderXmasVocab();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-xs font-extrabold ${i === xvIdx ? 'bg-emerald-400 text-[#041118]' : 'bg-white/15 text-white'}">${i + 1}</button>`).join('');
+      document.getElementById('xvGridBox').innerHTML = XMAS_VOCAB.map((item, i) => `<div class="rounded-2xl bg-[#072633]/85 border border-emerald-300/25 overflow-hidden"><img src="${item.photo}" alt="${item.word}" class="h-28 w-full object-cover" loading="lazy" /><div class="p-3.5 space-y-1"><h4 class="text-sm font-extrabold text-white">${item.word}</h4><p class="text-xs text-slate-200">${getVocabMeaning(item)}</p><button type="button" onclick="xvIdx=${i}; setXvMode('single');" class="text-[11px] font-extrabold text-emerald-300">Open →</button></div></div>`).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== 04: READING (EXPANDED B2 PASSAGE) ====================
+    const READING_BY_LEVEL = {
+      A2: {
+        paragraphs: [
+          "In late December, <strong>Leo</strong> and his sister decorate the living room with <strong>fairy lights</strong> and make <strong>hot cocoa</strong> after school. Their friends come to <strong>get together</strong> and play board games.",
+          "On Christmas Eve, the family has a big <strong>holiday feast</strong> and opens small gifts with <strong>wrapping paper</strong>.",
+          "On New Year's Eve, they watch <strong>fireworks</strong> and do the <strong>countdown</strong> to midnight. Leo's <strong>New Year's resolution</strong> is to play football every week."
+        ],
+        qs: [
+          { q: "1. What do Leo and his sister make after school?", opts: ["Hot cocoa", "Pizza"], ans: 0 },
+          { q: "2. What happens on Christmas Eve?", opts: ["School starts again", "The family has a holiday feast and opens gifts"], ans: 1 },
+          { q: "3. What do they do on New Year's Eve?", opts: ["They watch fireworks and do the countdown", "They go to sleep at 7 p.m."], ans: 0 },
+          { q: "4. What is Leo's New Year's resolution?", opts: ["To stay awake all night", "To play football every week"], ans: 1 }
+        ]
+      },
+      B1: {
+        paragraphs: [
+          "For many teens, December starts with a burst of <strong>festive mood</strong>—<strong>fairy lights</strong> in the streets, holiday playlists, and plans to <strong>get together</strong> with friends before winter break.",
+          "Some teens love big <strong>holiday feasts</strong> and busy <strong>crowded squares</strong> on New Year's Eve, while others prefer a quieter evening watching movies and doing the <strong>countdown</strong> at home.",
+          "When January arrives, many teens like to <strong>start fresh</strong> and pick one realistic <strong>New Year's resolution</strong> rather than ten impossible goals."
+        ],
+        qs: [
+          { q: "1. What helps create a festive mood in December?", opts: ["Fairy lights, holiday playlists, and meeting friends", "Rainy Monday mornings"], ans: 0 },
+          { q: "2. How do some teens spend New Year's Eve?", opts: ["Taking an exam", "A quieter evening at home with movies and the countdown"], ans: 1 },
+          { q: "3. Why do many teens pick one realistic resolution?", opts: ["Because realistic habits are easier to keep", "Because they dislike January"], ans: 0 },
+          { q: "4. What does 'start fresh' mean?", opts: ["Eat cold food", "Begin again in a positive way"], ans: 1 }
+        ]
+      },
+      B2: {
+        paragraphs: [
+          "Every December, teens navigate a tug-of-war between genuine <strong>festive mood</strong> and commercial fatigue. Shop windows light up in November, playlists recycle the same hooks, and group chats fill up with invites to <strong>get together</strong> before the term ends.",
+          "Music plays a huge role in that cycle. A song recorded decades ago can trigger instant nostalgia—even among teenagers who weren't born when it topped the charts—yet hearing the exact same chorus in every supermarket aisle can turn affection into mild exhaustion by mid-December.",
+          "New Year's Eve brings a similar contrast. While some friends chase <strong>fireworks</strong> and a midnight <strong>countdown</strong> in a <strong>crowded square</strong>, others find that a low-key <strong>holiday feast</strong> or a small board-game night feels far less performative.",
+          "When the calendar flips, the pressure to invent dramatic <strong>New Year's resolutions</strong> often backfires. Ambitious promises to overhaul sleep, study habits, and fitness overnight rarely survive past late January.",
+          "Increasingly, young people are choosing to <strong>start fresh</strong> on quieter terms: keeping one or two habits they can actually sustain, protecting rest, and wishing friends well without turning winter into a checklist."
+        ],
+        qs: [
+          { q: "1. Why can classic holiday songs cause exhaustion by mid-December?", opts: ["Because constant repetition in shops can wear down nostalgia", "Because teens never listen to music in winter"], ans: 0 },
+          { q: "2. How does the text describe New Year's Eve expectations?", opts: ["Everyone prefers massive crowds", "Some prefer low-key gatherings because big events can feel performative"], ans: 1 },
+          { q: "3. What usually happens to overly ambitious New Year's resolutions?", opts: ["They rarely last past late January", "They stay effortless all year"], ans: 0 },
+          { q: "4. What is the writer's takeaway on starting fresh?", opts: ["Buy more gifts", "Keep a few sustainable habits and protect rest"], ans: 1 }
+        ]
+      }
+    };
+
+    function renderReadingStage() {
+      const data = READING_BY_LEVEL[currentLevel];
+      document.getElementById('xmasReadingBody').innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('readingQuizBox').innerHTML = data.qs.map((item, qi) => `
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-[#041118]/75 border border-emerald-300/25 backdrop-blur-md space-y-2">
+          <p class="text-xs sm:text-sm font-extrabold text-white">${item.q}</p>
+          <div class="grid grid-cols-1 gap-1.5">
+            ${item.opts.map((op, oi) => `<button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-emerald-200/30 text-white text-xs sm:text-sm font-semibold transition">${op}</button>`).join('')}
+          </div>
+          <div id="rqFb${qi}" class="hidden text-xs font-extrabold"></div>
+        </div>
+      `).join('');
+    }
+    window.checkReadQ = (qi, oi) => { const fb = document.getElementById(`rqFb${qi}`); fb.classList.remove('hidden'); const ok = oi === READING_BY_LEVEL[currentLevel].qs[qi].ans; fb.className = ok ? 'text-xs font-extrabold text-emerald-300' : 'text-xs font-extrabold text-rose-300'; fb.textContent = ok ? '✓ Spot on!' : '✗ Check the reading again.'; };
+    window.speakReadingText = () => speakText(document.getElementById('xmasReadingBody').innerText);
+
+    // ==================== 05: PHRASES & CHECK ====================
+    const S5_CONTENT = {
+      A2: { cards: [{ keyWord: "HAVE A GREAT...", meaning: "Wish someone a fun break.", example: "“<strong>Have a great</strong> holiday!”" }, { keyWord: "GOING TO + VERB", meaning: "Talk about decided plans.", example: "“I'<strong>m going to</strong> visit cousins.”" }, { keyWord: "ON + DAY", meaning: "Before days and dates.", example: "“We meet <strong>on</strong> New Year's Eve.”" }], drills: [{ tag: "GREETING", prompt: "1. “________ a great winter holiday!”", opts: ["Have", "Do"], ans: 0, why: "Use 'Have a great holiday!'." }, { tag: "PLAN", prompt: "2. “I ________ see friends.”", opts: ["am going", "am going to"], ans: 1, why: "Use 'going to + verb'." }] },
+      B1: { cards: [{ keyWord: "WHEREAS", meaning: "Contrast two habits side by side.", example: "“I like dinner, <strong>whereas</strong> she likes parties.”" }, { keyWord: "PLANNING TO", meaning: "State an intention clearly.", example: "“We're <strong>planning to</strong> rest.”" }, { keyWord: "TO BE HONEST", meaning: "Introduce a candid view.", example: "“<strong>To be honest</strong>, I prefer quiet nights.”" }], drills: [{ tag: "CONTRAST", prompt: "1. “I like dinner, ________ he prefers snacks.”", opts: ["whereas", "because"], ans: 0, why: "'Whereas' contrasts two preferences." }, { tag: "INTENTION", prompt: "2. “We're planning ________ together.”", opts: ["get", "to get"], ans: 1, why: "Use 'planning to get'." }] },
+      B2: { cards: [{ keyWord: "EVEN THOUGH", meaning: "Contrast with a full clause.", example: "“<strong>Even though</strong> it's busy, we meet.”" }, { keyWord: "YET", meaning: "Add a contrasting twist.", example: "“It's catchy, <strong>yet</strong> repetitive.”" }, { keyWord: "RATHER THAN", meaning: "Prefer one option over another.", example: "“<strong>Rather than</strong> crowds, stay in.”" }], drills: [{ tag: "CONCESSION", prompt: "1. “________ it was loud, we stayed.”", opts: ["Even though", "Despite of"], ans: 0, why: "Use 'Even though' + clause." }, { tag: "CHOICE", prompt: "2. “________ rushing, take a walk.”", opts: ["Rather than", "Instead"], ans: 0, why: "Use 'Rather than + -ing'." }] }
+    };
+    let s5DrillIdx = 0; const s5Solved = {};
+    function renderS5Stage() {
+      const pack = S5_CONTENT[currentLevel];
+      document.getElementById('s5PatternCards').innerHTML = pack.cards.map(c => `<div class="p-4 rounded-2xl bg-white/10 border border-emerald-200/25 space-y-1.5"><span class="px-3 py-0.5 rounded-full bg-amber-300 text-[#041118] text-xs font-extrabold">${c.keyWord}</span><p class="text-sm text-emerald-100">${c.meaning}</p><p class="text-sm italic text-white pt-1 border-t border-white/10">${c.example}</p></div>`).join('');
+      const d = pack.drills[s5DrillIdx % pack.drills.length];
+      document.getElementById('s5DrillBadge').textContent = `CHECK ${(s5DrillIdx % pack.drills.length) + 1} / ${pack.drills.length}`;
+      document.getElementById('s5DrillTag').textContent = d.tag; document.getElementById('s5DrillPrompt').textContent = d.prompt;
+      document.getElementById('s5DrillScore').textContent = `SOLVED: ${Object.keys(s5Solved).filter(k => k.startsWith(currentLevel)).length} / ${pack.drills.length}`;
+      document.getElementById('s5DrillFb').classList.add('hidden');
+      document.getElementById('s5DrillOpts').innerHTML = d.opts.map((op, oi) => `<button type="button" onclick="pickS5Drill(${oi})" class="p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-emerald-200/35 text-white text-sm font-extrabold text-left">${op}</button>`).join('');
+      document.getElementById('s5DrillDots').innerHTML = pack.drills.map((_, i) => `<button type="button" onclick="s5DrillIdx=${i}; renderS5Stage();" class="w-6 h-6 rounded-full text-xs font-extrabold ${i === (s5DrillIdx % pack.drills.length) ? 'bg-emerald-400 text-[#041118]' : 'bg-white/15 text-white'}">${i + 1}</button>`).join('');
+    }
+    window.pickS5Drill = (oi) => { const pack = S5_CONTENT[currentLevel]; const idx = s5DrillIdx % pack.drills.length; const d = pack.drills[idx]; const fb = document.getElementById('s5DrillFb'); fb.classList.remove('hidden'); if (oi === d.ans) { s5Solved[`${currentLevel}-${idx}`] = true; fb.className = 'p-3.5 rounded-xl text-sm font-bold bg-emerald-400/20 text-emerald-100'; fb.textContent = `✓ ${d.why}`; } else { fb.className = 'p-3.5 rounded-xl text-sm font-bold bg-rose-400/20 text-rose-100'; fb.textContent = `✗ ${d.why}`; } };
+    window.stepS5Drill = (dir) => { s5DrillIdx += dir; renderS5Stage(); };
+
+    // ==================== 06: THIS OR THAT ====================
+    const TOT_ROUNDS = [
+      { title: "Holiday Movies", photo: PHOTOS.t1, aText: "Classic Christmas movies", aSub: "Cozy & familiar", bText: "Action or comedy films", bSub: "Anything fun", followA2: "Which movie do you like?", followB1: "Do you watch holiday films every year?", followB2: "Do classic holiday films feel nostalgic or predictable?" },
+      { title: "New Year's Eve Night", photo: PHOTOS.t2, aText: "Midnight countdown", aSub: "Big start", bText: "Cozy night in", aSub: "Relaxed", followA2: "Do you stay up to midnight?", followB1: "What makes New Year's fun?", followB2: "Is New Year's Eve better with a crowd or small group?" },
+      { title: "Winter Drinks", photo: PHOTOS.t3, aText: "Hot chocolate", aSub: "Sweet & warm", bText: "Tea or juice", bSub: "Light", followA2: "Favorite drink?", followB1: "When do you have warm drinks?", followB2: "How do winter routines help you unwind?" },
+      { title: "Gift Style", photo: PHOTOS.t4, aText: "Small thoughtful gifts", aSub: "Personal", bText: "Wish list picks", aSub: "Exact", followA2: "What gift do you like?", followB1: "Easier to buy or pick?", followB2: "Does gift pressure feel awkward?" },
+      { title: "Holiday Hangouts", photo: PHOTOS.t5, aText: "Afternoon with friends", aSub: "Daytime", bText: "Family dinner", aSub: "Evening", followA2: "What do you do?", followB1: "How do you balance both?", followB2: "Why do daytime meetups help?" },
+      { title: "Christmas Music", photo: PHOTOS.t6, aText: "Holiday songs all month", aSub: "Festive", bText: "Normal playlists", aSub: "Usual mix", followA2: "Do you like them?", followB1: "Which songs stay fun?", followB2: "When do they get repetitive?" },
+      { title: "Decorations", photo: PHOTOS.t7, aText: "Lights & tree", aSub: "Bright", bText: "Minimal", aSub: "Calm", followA2: "Do you decorate?", followB1: "Who decorates at home?", followB2: "Do lights shift the mood?" },
+      { title: "January Goals", photo: PHOTOS.t8, aText: "One clear goal", aSub: "Simple", bText: "No resolutions", aSub: "Flexible", followA2: "What is your goal?", followB1: "Do you set resolutions?", followB2: "Why do small habits last?" }
+    ];
+    let totIdx = 0;
+    function renderTotRound() {
+      totIdx = ((totIdx % TOT_ROUNDS.length) + TOT_ROUNDS.length) % TOT_ROUNDS.length;
+      const r = TOT_ROUNDS[totIdx];
+      document.getElementById('totRoundBadge').textContent = `ROUND ${totIdx + 1} / 8`; document.getElementById('totTopicTitle').textContent = r.title;
+      document.getElementById('totOptionAText').textContent = r.aText; document.getElementById('totOptionASub').textContent = r.aSub;
+      document.getElementById('totOptionBText').textContent = r.bText; document.getElementById('totOptionBSub').textContent = r.bSub;
+      document.getElementById('totFollowQuestion').textContent = currentLevel === 'A2' ? r.followA2 : currentLevel === 'B1' ? r.followB1 : r.followB2;
+      document.getElementById('totFollowBox').classList.add('hidden');
+      mountPhoto(document.getElementById('totPhotoBox'), r.photo, r.title, r.title);
+      document.getElementById('totDots').innerHTML = TOT_ROUNDS.map((_, i) => `<button type="button" onclick="totIdx=${i}; renderTotRound();" class="w-6 h-6 rounded-full text-xs font-extrabold ${i === totIdx ? 'bg-emerald-400 text-[#041118]' : 'bg-white/15 text-white'}">${i + 1}</button>`).join('');
+      lucide.createIcons();
+    }
+    window.pickTotChoice = (side) => { const r = TOT_ROUNDS[totIdx]; document.getElementById('totFollowBox').classList.remove('hidden'); speakText(`I pick ${side === 'A' ? r.aText : r.bText}.`); };
+    window.stepTot = (d) => { totIdx += d; renderTotRound(); };
+    window.randomTotRound = () => { totIdx = Math.floor(Math.random() * TOT_ROUNDS.length); renderTotRound(); };
+
+    // ==================== 07: HOT TAKES & WRITING ====================
+    const HOLIDAY_TAKES = [
+      { id: 0, short: "Christmas Eve > New Year's Eve", topic: "preferring Christmas Eve" },
+      { id: 1, short: "Small gifts > big gifts", topic: "small thoughtful gifts" },
+      { id: 2, short: "Holiday films are a must", topic: "watching holiday movies" },
+      { id: 3, short: "One goal > ten resolutions", topic: "one simple New Year resolution" }
+    ];
+    let selectedTakeId = 0, selectedStance = 'agree';
+    function renderHotTakes() {
+      document.getElementById('hotTakePicker').innerHTML = HOLIDAY_TAKES.map(t => `<button type="button" onclick="selectedTakeId=${t.id}; renderHotTakes();" class="p-3.5 rounded-2xl text-left text-xs sm:text-sm font-extrabold border-2 ${selectedTakeId === t.id ? 'bg-gradient-to-r from-emerald-400 to-teal-300 border-emerald-200 text-[#041118]' : 'bg-white/12 border-emerald-200/25 text-white'}">${t.short}</button>`).join('');
+      const t = HOLIDAY_TAKES[selectedTakeId];
+      document.getElementById('holidayOpinionOut').textContent = selectedStance === 'agree' ? `“I agree about ${t.topic}.”` : selectedStance === 'depends' ? `“It depends on the mood and people.”` : `“I don't really agree about ${t.topic}.”`;
+    }
+    window.setHolidayStance = (s) => { selectedStance = s; renderHotTakes(); };
+    window.speakHolidayOpinion = () => speakText(document.getElementById('holidayOpinionOut').textContent);
+    const holidayTakeTa = document.getElementById('holidayTakeTextarea');
+    if (localStorage.getItem('provoTeensXmasDraft')) holidayTakeTa.value = localStorage.getItem('provoTeensXmasDraft');
+    function updateHolidayTakeWords() { const txt = holidayTakeTa.value; localStorage.setItem('provoTeensXmasDraft', txt); const w = countWords(txt); document.getElementById('holidayTakeWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`; }
+    holidayTakeTa.addEventListener('input', updateHolidayTakeWords);
+    function showHolidayTakeCard(html) { const box = document.getElementById('holidayTakeFeedback'); box.classList.remove('hidden'); box.innerHTML = html; }
+    window.checkHolidayTakeWithAi = async () => {
+      const body = holidayTakeTa.value.trim();
+      if (!body) return showHolidayTakeCard(buildStructuredFeedbackCard({ title: 'Holiday Writing Check', level: currentLevel, feedback: 'Write your sentences first.' }));
+      const btn = document.getElementById('btnCheckHolidayTake'); const lbl = document.getElementById('checkHolidayTakeLabel'); btn.disabled = true; lbl.textContent = 'Checking...';
+      if (AI_COACH_URL) {
+        try { const res = await fetch(AI_COACH_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ mode: 'text_check', lesson: 'Teens: Christmas & New Year', level: currentLevel, text: body }) }); const data = await res.json(); if (data && data.feedback) { showHolidayTakeCard(buildStructuredFeedbackCard({ title: 'Holiday Writing Check', level: data.levelEstimate || currentLevel, feedback: data.feedback, improved: data.improved || '' })); btn.disabled = false; lbl.textContent = 'Check Writing'; return; } } catch (e) {}
+      }
+      showHolidayTakeCard(buildStructuredFeedbackCard({ title: 'Holiday Writing Check', level: `${currentLevel} · Local`, feedback: `Draft saved (${countWords(body)} words).` }));
+      btn.disabled = false; lbl.textContent = 'Check Writing';
+    };
+    window.copyHolidayTakeText = async () => { if (holidayTakeTa.value.trim()) await navigator.clipboard.writeText(holidayTakeTa.value.trim()); };
+    window.downloadHolidayTakeTxt = () => { if (!holidayTakeTa.value.trim()) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([holidayTakeTa.value.trim()], { type: 'text/plain;charset=utf-8' })); a.download = `PROVO-Teens-Xmas-${currentLevel}.txt`; a.click(); };
+
+    // ==================== 08: CHRISTMAS SONGS QUIZ ====================
+    const SONG_QUIZ = [
+      { era: "Pop Classic · 1994", clue: "“I don't want a lot for Christmas, there is just one thing I need...”", hint: "Upbeat pop anthem that returns every December.", query: "All I Want for Christmas Is You official", opts: ["All I Want for Christmas Is You", "Last Christmas", "Driving Home for Christmas", "Rockin' Around the Christmas Tree"], ans: 0, why: "Mariah Carey's 1994 hit is famous for that opening line.", photo: PHOTOS.c1 },
+      { era: "80s Synth-Pop · 1984", clue: "“Last Christmas, I gave you my heart, and the very next day you gave it away.”", hint: "Bittersweet synth-pop duo track.", query: "Last Christmas Wham official", opts: ["Feliz Navidad", "Last Christmas", "Santa Tell Me", "Merry Christmas Everyone"], ans: 1, why: "Wham!'s 'Last Christmas' is the classic example of a sad holiday song.", photo: PHOTOS.c5 },
+      { era: "Travel Classic · 1978", clue: "“I'm driving home for Christmas, oh, I can't wait to see those faces.”", hint: "Road-trip vibe in winter traffic.", query: "Driving Home for Christmas Chris Rea", opts: ["Jingle Bell Rock", "Let It Snow", "Driving Home for Christmas", "Fairytale of New York"], ans: 2, why: "Chris Rea's track fits winter journeys and heading home.", photo: PHOTOS.c7 },
+      { era: "Bilingual Classic · 1970", clue: "“Feliz Navidad, próspero año y felicidad.”", hint: "Short chorus that mixes Spanish and English.", query: "Feliz Navidad Jose Feliciano", opts: ["Feliz Navidad", "Blue Christmas", "Step into Christmas", "White Christmas"], ans: 0, why: "José Feliciano's song is known worldwide for its bilingual chorus.", photo: PHOTOS.c2 },
+      { era: "50s Rockabilly · 1957", clue: "“You'll get a sentimental feeling when you hear voices singing, let's be jolly.”", hint: "Retro guitar riff and party energy.", query: "Rockin Around the Christmas Tree Brenda Lee", opts: ["Stop the Cavalry", "Rockin' Around the Christmas Tree", "Snowman", "Wonderful Christmastime"], ans: 1, why: "Brenda Lee's track is one of the most-streamed 1950s holiday songs.", photo: PHOTOS.c4 },
+      { era: "Modern Pop · 2014", clue: "“Santa, tell me if you're really there, don't make me fall in love again.”", hint: "Popular with teens on playlists and edits.", query: "Santa Tell Me Ariana Grande", opts: ["Mistletoe", "Underneath the Tree", "Santa Tell Me", "It's Beginning to Look a Lot like Christmas"], ans: 2, why: "Ariana Grande's 'Santa Tell Me' is a modern holiday staple.", photo: PHOTOS.c3 }
+    ];
+
+    let songIdx = 0, songScore = 0, songStreak = 0;
+    const songSolved = new Set();
+
+    function renderSongQuiz() {
+      songIdx = ((songIdx % SONG_QUIZ.length) + SONG_QUIZ.length) % SONG_QUIZ.length;
+      const item = SONG_QUIZ[songIdx];
+      document.getElementById('songRoundBadge').textContent = `TRACK ${songIdx + 1} / ${SONG_QUIZ.length}`;
+      document.getElementById('songEraBadge').textContent = item.era;
+      document.getElementById('songClueText').textContent = item.clue;
+      document.getElementById('songHintText').textContent = `Hint: ${item.hint}`;
+      document.getElementById('songSearchLink').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.query)}`;
+      document.getElementById('songScoreBadge').textContent = `SCORE: ${songScore} / ${SONG_QUIZ.length}`;
+      document.getElementById('songStreakBadge').textContent = `STREAK: ${songStreak} 🔥`;
+      document.getElementById('songFeedbackBox').classList.add('hidden');
+      mountPhoto(document.getElementById('songQuizBackdrop'), item.photo, item.era, 'SONGS QUIZ');
+
+      document.getElementById('songOptionsGrid').innerHTML = item.opts.map((op, i) => `
+        <button type="button" onclick="pickSongAnswer(${i})" class="p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-emerald-200/35 text-white text-sm font-extrabold text-left transition">
+          ${op}
+        </button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.pickSongAnswer = (oi) => {
+      const item = SONG_QUIZ[songIdx];
+      const fb = document.getElementById('songFeedbackBox');
+      fb.classList.remove('hidden');
+      if (oi === item.ans) {
+        songStreak++;
+        if (!songSolved.has(songIdx)) { songSolved.add(songIdx); songScore++; }
+        fb.className = 'p-4 rounded-2xl text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100';
+        fb.textContent = `✓ Correct! ${item.why}`;
+      } else {
+        songStreak = 0;
+        fb.className = 'p-4 rounded-2xl text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100';
+        fb.textContent = `✗ Try again — Answer: ${item.opts[item.ans]}.`;
+      }
+      document.getElementById('songScoreBadge').textContent = `SCORE: ${songScore} / ${SONG_QUIZ.length}`;
+      document.getElementById('songStreakBadge').textContent = `STREAK: ${songStreak} 🔥`;
+    };
+
+    window.speakSongClue = () => speakText(`${SONG_QUIZ[songIdx].clue} ${SONG_QUIZ[songIdx].hint}`);
+    window.stepSongQuiz = (d) => { songIdx += d; renderSongQuiz(); };
+    window.nextSongQuiz = () => { songIdx++; renderSongQuiz(); };
+    window.resetSongQuiz = () => { songIdx = 0; songScore = 0; songStreak = 0; songSolved.clear(); renderSongQuiz(); };
+
+    const localSongFile = document.getElementById('localSongFile');
+    const localSongPlayer = document.getElementById('localSongPlayer');
+    if (localSongFile && localSongPlayer) {
+      localSongFile.addEventListener('change', () => {
+        const file = localSongFile.files && localSongFile.files[0];
+        if (!file) return;
+        localSongPlayer.src = URL.createObjectURL(file);
+        localSongPlayer.classList.remove('hidden');
+        localSongPlayer.play().catch(() => {});
+      });
+    }
+
+    // Smart Auto-Hide Header on Scroll Down
+    let lastScrollY = window.scrollY;
+    const mainHeader = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      mainHeader.style.transform = (currentScrollY > 70 && currentScrollY > lastScrollY) ? 'translateY(-100%)' : 'translateY(0)';
+      lastScrollY = currentScrollY;
+    }, { passive: true });
+
+    // Init
+    goStage(0);
+    setSpkView('single');
+    setXvMode('single');
+    setLevel(currentLevel);
+    updateHolidayTakeWords();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

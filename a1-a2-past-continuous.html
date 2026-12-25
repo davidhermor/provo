@@ -76,8 +76,8 @@
     <!-- ==================== 01: BRIEFING & WARM-UP ==================== -->
     <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
       <img
-        src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85"
-        alt="Past moments and timeline notes"
+        src="https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=1800&q=85"
+        alt="Clocks and ongoing past moments"
         class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
       />
       <div class="absolute inset-0 bg-gradient-to-r from-[#041224]/92 via-[#082647]/74 to-[#0369A1]/30"></div>
@@ -116,9 +116,9 @@
             <button
               type="button"
               onclick="goStage(6)"
-              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-bold transition"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-[#041224]/75 hover:bg-[#041224]/90 backdrop-blur-md border border-sky-300/40 text-white text-xs sm:text-sm font-bold transition"
             >
-              <i data-lucide="zap" class="w-4 h-4"></i>
+              <i data-lucide="zap" class="w-4 h-4 text-cyan-300"></i>
               <span>Crash Lab</span>
             </button>
           </div>
@@ -434,13 +434,11 @@
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        <!-- Left 6 Cols: Pick Background (Past Continuous) -->
         <div class="lg:col-span-6 min-w-0 space-y-3">
           <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">1. Background Scene (Past Continuous)</div>
           <div id="crBgList" class="space-y-2.5"></div>
         </div>
 
-        <!-- Right 6 Cols: Pick Interruption (Past Simple) + Live Sentence -->
         <div class="lg:col-span-6 min-w-0 space-y-4">
           <div class="space-y-3">
             <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">2. Sudden Event (Past Simple)</div>
@@ -1149,7 +1147,7 @@
       { type: "While", prompt: "While they ________, the train left.", opts: ["argued", "were arguing", "argue"], ans: 1, why: "While + Past Continuous.", photo: PHOTOS.c4 },
       { type: "Parallel", prompt: "I was cooking while he ________ music.", opts: ["listened", "was listening", "listen"], ans: 1, why: "Two simultaneous ongoing actions.", photo: PHOTOS.c1 },
       { type: "Alarm", prompt: "My phone ________ off during the film.", opts: ["went", "was going", "go"], ans: 0, why: "Single completed event.", photo: PHOTOS.v1 },
-      { type="button" ? "Chance" : "Chance", prompt: "She ________ an old friend in the park.", opts: ["ran into", "was running into", "runs into"], ans: 0, why: "Short accidental encounter.", photo: PHOTOS.c6 },
+      { type: "Chance", prompt: "She ________ an old friend in the park.", opts: ["ran into", "was running into", "runs into"], ans: 0, why: "Short accidental encounter.", photo: PHOTOS.c6 },
       { type: "Evening", prompt: "At 9:00 p.m., we ________ cards.", opts: ["played", "were playing", "play"], ans: 1, why: "In progress at a specific past time.", photo: PHOTOS.c5 },
       { type: "Power", prompt: "The Wi-Fi ________ out mid-call.", opts: ["cut", "was cutting", "cuts"], ans: 0, why: "Abrupt interruption.", photo: PHOTOS.c7 },
       { type: "Street", prompt: "Cars ________ slowly along the avenue.", opts: ["moved", "were moving", "move"], ans: 1, why: "Background description.", photo: PHOTOS.c8 },
@@ -1177,8 +1175,8 @@
       const r = RL_ROUNDS[rlIdx % RL_ROUNDS.length];
       const fb = document.getElementById('rlFeedback');
       fb.classList.remove('hidden');
-      if (picked === r.ans) { rlScore++; fb.className = 'p-3.5 rounded-2xl text-sm font-bold bg-emerald-400/20 text-emerald-100 max-w-2xl'; fb.textContent = `✓ ${r.why}`; }
-      else { fb.className = 'p-3.5 rounded-2xl text-sm font-bold bg-rose-400/20 text-rose-100 max-w-2xl'; fb.textContent = `✗ ${r.why}`; }
+      if (picked === r.ans) { rlScore++; fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 text-emerald-100 max-w-2xl'; fb.textContent = `✓ ${r.why}`; }
+      else { fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-400/20 text-rose-100 max-w-2xl'; fb.textContent = `✗ ${r.why}`; }
       document.getElementById('rlScoreBadge').textContent = `SCORE: ${rlScore} / ${RL_ROUNDS.length}`;
     };
     window.nextRlRound = () => { rlIdx++; renderRlRound(); };
@@ -1316,6 +1314,8 @@
 
     // Init
     goStage(0);
+    setPcView('single');
+    setPvMode('single');
     setLevel(currentLevel);
     updatePcWords();
     lucide.createIcons();

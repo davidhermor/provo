@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1–A2 · PAST CONTINUOUS &amp; PAST SIMPLE | PROVO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stage-anim { animation: stageIn 0.24s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#E6EEF6] text-slate-900 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Smart Auto-Hide Top Bar -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md transition-transform duration-300">
+    <div class="w-[95%] max-w-[1520px] mx-auto py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+      <!-- Row 1 Left: Logo + Stage Title -->
+      <div class="flex items-center gap-3 min-w-0 order-1">
+        <a href="index.html" class="flex items-center shrink-0" title="Back to PROVO Lab Portal">
+          <img
+            src="./provo-lab.svg"
+            alt="PROVO Lab"
+            class="h-7 sm:h-8 w-auto object-contain block translate-y-[3.5px]"
+            onerror="this.style.display='none'; document.getElementById('provoFallbackSvg').classList.remove('hidden');"
+          />
+          <svg id="provoFallbackSvg" class="hidden h-7 sm:h-8 w-auto" viewBox="0 0 185 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PROVO Lab">
+            <text x="2" y="29" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">provo</text>
+            <rect x="86" y="7" width="54" height="27" rx="13.5" fill="#7DD3FC" fill-opacity="0.32" stroke="#38BDF8" stroke-width="1.8"/>
+            <text x="113" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" text-anchor="middle">lab</text>
+          </svg>
+        </a>
+        <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-sky-200">
+          01 · BRIEFING
+        </span>
+      </div>
+
+      <!-- Row 2 Mobile / Center Desktop: Stage Pills -->
+      <div
+        id="stagePills"
+        class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1 sm:gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
+      ></div>
+
+      <!-- Row 1 Right: A1 / A2 Level Selector -->
+      <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
+        <div class="inline-flex items-center rounded-full p-0.5 bg-[#061830] border border-sky-300/35" role="group" aria-label="Select CEFR level">
+          <button id="btnLvlA1" type="button" onclick="setLevel('A1')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition">A1</button>
+          <button id="btnLvlA2" type="button" onclick="setLevel('A2')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition">A2</button>
+        </div>
+      </div>
+    </div>
+    <div class="w-full h-1.5 bg-black/25">
+      <div id="stageProgress" class="h-full bg-sky-400 transition-all duration-300" style="width: 12.5%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content: Full-Screen Immersive Stage Shell -->
+  <main class="w-[95%] max-w-[1520px] mx-auto py-3.5 sm:py-6 flex-1 flex flex-col">
+
+    <!-- ==================== 01: BRIEFING & WARM-UP ==================== -->
+    <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85"
+        alt="Past moments and timeline notes"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#041224]/92 via-[#082647]/74 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="film" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 01 · Grammar Briefing
+          </span>
+          <h2 id="heroEyebrow" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <span id="heroBadgeText" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">
+          A1–A2 · NARRATIVE PAST
+        </span>
+      </div>
+
+      <div class="relative z-10 w-full px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center flex-1">
+        <div class="lg:col-span-8 space-y-4 sm:space-y-6">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
+            Past Continuous &amp; Past Simple
+          </h1>
+
+          <p id="heroIntroText" class="text-sm sm:text-base lg:text-xl text-slate-100 leading-relaxed max-w-3xl"></p>
+
+          <div class="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5">
+            <button
+              type="button"
+              onclick="goStage(1)"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs sm:text-base font-extrabold shadow-lg transition"
+            >
+              <span>Start Speaking Lab</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button
+              type="button"
+              onclick="goStage(6)"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-bold transition"
+            >
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              <span>Crash Lab</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-sky-300/30 pt-4 sm:pt-6 lg:pt-0 lg:pl-8 space-y-2">
+          <div class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-sky-300">Core Formula</div>
+          <p id="heroFormulaText" class="text-base sm:text-xl font-extrabold leading-snug text-white"></p>
+          <p id="heroExampleText" class="text-xs sm:text-sm text-sky-100/90 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex items-center justify-between gap-3 bg-[#041224]/70 backdrop-blur-md text-[11px] sm:text-xs text-sky-100">
+        <span class="hidden sm:inline">8 interactive stages · A1 / A2 level switch · Voice &amp; AI check</span>
+        <span class="sm:hidden">8 stages · A1 / A2</span>
+        <button type="button" onclick="goStage(1)" class="px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition shrink-0">
+          Next Stage →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 02: SPEAKING CARDS + INSTANT AI VOICE CHECK ==================== -->
+    <section data-stage="1" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="pcPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 transition-opacity duration-500"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/72 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 02 · Speaking &amp; Instant AI Check
+          </span>
+          <h2 id="s2Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <div class="inline-flex rounded-full p-1 bg-[#041224]/75 border border-sky-300/30 backdrop-blur-md self-start sm:self-auto">
+          <button id="btnPcSingle" type="button" onclick="setPcView('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition">Stage View</button>
+          <button id="btnPcAll" type="button" onclick="setPcView('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition">All Prompts</button>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="pcSingleWrap" class="max-w-4xl min-w-0 space-y-4 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="pcBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold tracking-wider shadow-sm">CARD 1 / 8</span>
+            <span id="pcTag" class="px-2.5 py-0.5 rounded-full bg-sky-400/25 border border-sky-300/45 text-cyan-200 text-[10px] sm:text-[11px] font-bold"></span>
+            <button type="button" onclick="speakPcQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold shadow-md transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Listen</span>
+            </button>
+          </div>
+
+          <h3 id="pcQuestion" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight max-w-3xl"></h3>
+          <p id="pcFollow" class="text-sm sm:text-lg lg:text-xl text-sky-100 leading-relaxed max-w-2xl"></p>
+
+          <div>
+            <button type="button" onclick="document.getElementById('pcStarters').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/35 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-200 transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-cyan-300"></i>
+              <span id="pcStarterLabel">Helpful Starters</span>
+            </button>
+            <div id="pcStarters" class="hidden mt-2.5 border-l-4 border-cyan-300 bg-[#041224]/75 backdrop-blur-md rounded-r-2xl pl-4 pr-4 py-2.5 text-sm sm:text-base text-white space-y-1 max-w-2xl"></div>
+          </div>
+
+          <div class="pt-4 border-t border-sky-300/20 max-w-4xl space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Voice Practice &amp; AI Check</span>
+              <span id="recTimer" class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-sky-300/35 text-cyan-200">00:00</span>
+            </div>
+
+            <div class="space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+              <input
+                id="pcStudentName"
+                type="text"
+                placeholder="Your name (optional)"
+                class="w-full sm:w-48 px-3.5 py-2 rounded-full bg-white/95 text-slate-900 placeholder:text-slate-500 border border-sky-300/50 text-sm font-medium outline-none focus:ring-2 focus:ring-sky-400"
+              />
+
+              <div class="grid grid-cols-2 sm:flex gap-2">
+                <button id="btnRecord" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold shadow-sm transition">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                  <span>Record</span>
+                </button>
+                <button id="btnStop" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+                  <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                  <span>Stop</span>
+                </button>
+              </div>
+
+              <button id="btnCheckAudio" type="button" disabled class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-sky-500/30 hover:bg-sky-500/45 backdrop-blur-md border border-sky-300/40 disabled:opacity-35 text-white text-xs font-extrabold transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="checkAudioLabel">Check AI</span>
+              </button>
+
+              <div class="grid grid-cols-2 sm:flex gap-2">
+                <button id="btnDownloadAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs font-bold transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Save</span>
+                </button>
+                <button id="btnClearAudio" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 disabled:opacity-35 text-white text-xs font-bold transition" title="Discard">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
+
+            <audio id="audioPreview" controls class="w-full max-w-md hidden h-9 rounded-lg"></audio>
+            <div id="audioFeedbackBox" class="hidden max-w-2xl space-y-2"></div>
+          </div>
+        </div>
+
+        <div id="pcAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div id="pcBottomBar" class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="stepPc(-1)" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="pcDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="stepPc(1)" class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 03: GRAMMAR GUIDE & DRILL (TABLE + RULES) ==================== -->
+    <section data-stage="2" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-gradient-to-br from-[#0B2C52] via-[#0B3D6B] to-[#0E5E91] text-white border border-sky-300/35 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
+      <div class="pointer-events-none absolute -top-24 right-1/5 w-[420px] h-[420px] rounded-full bg-sky-300/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-10 w-[380px] h-[380px] rounded-full bg-cyan-300/15 blur-3xl"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-200/25">
+        <div class="min-w-0">
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-cyan-200">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-200"></i>
+            Stage 03 · Grammar Guide
+          </span>
+          <h2 id="s3Heading" class="text-lg sm:text-2xl lg:text-3xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <span id="s3LevelPill" class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-sky-200/35 text-cyan-100 text-xs font-extrabold self-start sm:self-auto shrink-0"></span>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="xl:col-span-7 min-w-0 space-y-4">
+          <div class="p-4 sm:p-6 rounded-3xl bg-[#041224]/75 border border-sky-200/25 backdrop-blur-md space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Background Action vs. Interruption (Tap Row to Hear)</span>
+              <span class="text-xs font-bold text-sky-200">WHEN · WHILE</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-sky-200/20 text-xs uppercase tracking-wider text-sky-200">
+                    <th class="py-2.5 pr-3">Tense / Marker</th>
+                    <th class="py-2.5 px-3">Form</th>
+                    <th class="py-2.5 pl-3">Example</th>
+                  </tr>
+                </thead>
+                <tbody id="s3TenseTableBody" class="divide-y divide-white/10 text-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="s3RuleCards" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <div class="xl:col-span-5 min-w-0 p-5 sm:p-7 rounded-3xl bg-[#041224]/82 border-2 border-sky-200/35 backdrop-blur-md shadow-xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-200/15">
+            <div class="flex items-center gap-2">
+              <span id="s3DrillBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">CHECK 1 / 6</span>
+              <span id="s3DrillTag" class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-xs font-extrabold"></span>
+            </div>
+            <span id="s3DrillScore" class="px-3 py-1 rounded-full bg-emerald-400 text-[#041122] text-xs font-extrabold">SOLVED: 0 / 6</span>
+          </div>
+
+          <h3 id="s3DrillPrompt" class="text-xl sm:text-2xl font-extrabold text-white leading-snug"></h3>
+          <div id="s3DrillOpts" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          <div id="s3DrillFb" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-sky-200/20">
+            <button type="button" onclick="stepS3Drill(-1)" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+            <div id="s3DrillDots" class="flex flex-wrap justify-center gap-1.5"></div>
+            <button type="button" onclick="stepS3Drill(1)" class="px-4 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04: EXTENDED READING & COMPREHENSION ==================== -->
+    <section data-stage="3" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#041122] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=85"
+        alt="Evening study and rain outside"
+        class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/96 via-[#07213E]/92 to-[#041224]/96"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 04 · Extended Reading
+          </span>
+          <h2 id="readingStageTitle" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <button type="button" onclick="speakReadingText()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold self-start sm:self-auto shadow-md transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span>Listen to Story</span>
+        </button>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+        <article class="lg:col-span-7 min-w-0 space-y-4">
+          <div id="pcReadingBody" class="space-y-3.5 text-sm sm:text-base lg:text-lg text-white leading-relaxed border-l-4 border-cyan-300 pl-4 sm:pl-6"></div>
+        </article>
+
+        <div class="lg:col-span-5 min-w-0 space-y-3.5">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-sky-300 block">Comprehension Check (4 Questions)</span>
+          <div id="readingQuizBox" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05: VOCABULARY — 12 CHUNKS + QUESTION PER CARD ==================== -->
+    <section data-stage="4" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="pvBgBackdrop" class="absolute inset-0 pointer-events-none opacity-50 transition-opacity duration-500"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/76 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="tag" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 05 · Story Vocabulary
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug">12 Narrative Phrases &amp; Questions</h2>
+        </div>
+        <div class="inline-flex rounded-full p-1 bg-[#041224]/75 border border-sky-300/30 backdrop-blur-md self-start sm:self-auto">
+          <button id="btnPvSingle" type="button" onclick="setPvMode('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition">Stage View</button>
+          <button id="btnPvGrid" type="button" onclick="setPvMode('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition">All Cards</button>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="pvSingleBox" class="max-w-4xl min-w-0"></div>
+        <div id="pvGridBox" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div id="pvBottomBar" class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex flex-wrap items-center justify-between gap-2.5 bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="pvIdx--; renderPvCards();" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">← Prev</button>
+        <div id="pvDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="pvIdx++; renderPvCards();" class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold transition">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 06: RULES LAB (12 ROUNDS) ==================== -->
+    <section data-stage="5" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="rlPhotoBox" class="absolute inset-0 pointer-events-none opacity-55 transition-opacity duration-500"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/72 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#041224]/90 via-transparent to-[#041224]/50"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="spell-check" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 06 · Rules Challenge
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug">Past Continuous vs. Past Simple Lab</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="rlScoreBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">SCORE: 0 / 12</span>
+          <button type="button" onclick="resetRlGame()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-bold transition">
+            Play Again
+          </button>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 flex flex-col justify-center">
+        <div class="max-w-3xl space-y-4 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="rlRoundBadge" class="px-3 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-[10px] sm:text-[11px] font-extrabold">ROUND 1 / 12</span>
+            <span id="rlRoundType" class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-sky-300/35 text-cyan-200 text-[10px] sm:text-[11px] font-bold"></span>
+          </div>
+
+          <h3 id="rlPrompt" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight"></h3>
+          <div id="rlOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl"></div>
+          <div id="rlFeedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold max-w-2xl"></div>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex justify-end bg-[#041224]/70 backdrop-blur-md">
+        <button type="button" onclick="nextRlRound()" class="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs sm:text-sm font-extrabold shadow-md transition">
+          Next Exercise →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 07: ORIGINAL — TIMELINE CRASH BUILDER ==================== -->
+    <section data-stage="6" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="crPhotoBox" class="absolute inset-0 pointer-events-none opacity-45 transition-opacity duration-500"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/80 to-[#041224]/90"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 07 · Timeline Crash Builder
+          </span>
+          <h2 id="s7Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug"></h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="crScoreBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">COMBOS: 0</span>
+          <button type="button" onclick="randomCrashCombo()" class="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-cyan-300"></i>
+            <span>Randomize</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <!-- Left 6 Cols: Pick Background (Past Continuous) -->
+        <div class="lg:col-span-6 min-w-0 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">1. Background Scene (Past Continuous)</div>
+          <div id="crBgList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Right 6 Cols: Pick Interruption (Past Simple) + Live Sentence -->
+        <div class="lg:col-span-6 min-w-0 space-y-4">
+          <div class="space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">2. Sudden Event (Past Simple)</div>
+            <div id="crEvList" class="space-y-2.5"></div>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-3xl bg-[#041224]/85 border-2 border-sky-300/35 backdrop-blur-md space-y-3.5 shadow-xl">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Your Story Line</div>
+            <p id="crSentenceOut" class="text-lg sm:text-2xl font-extrabold text-white leading-snug"></p>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="speakCrashSentence()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold transition">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span>Listen</span>
+              </button>
+              <button type="button" onclick="rateCrashCombo()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                <span>Log Combo</span>
+              </button>
+            </div>
+            <div id="crFeedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08: WRITING STUDIO + INSTANT AI CHECK ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img
+        src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85"
+        alt="Writing a short past story in a notebook"
+        class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
+      />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/80 to-[#0369A1]/35"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 08 · Writing Studio
+          </span>
+          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5 leading-snug">Write a Mini-Story With an Interruption</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto">Instant AI Check · Local Save</span>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-5 min-w-0 space-y-4">
+          <div class="space-y-1.5">
+            <label for="pcPromptSelect" class="text-xs font-extrabold uppercase tracking-wider text-sky-300 block">
+              1. Choose a Writing Prompt
+            </label>
+            <select
+              id="pcPromptSelect"
+              onchange="renderPcPromptCard()"
+              class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-white/95 backdrop-blur-md text-slate-900 border border-sky-300/50 text-xs sm:text-sm font-extrabold outline-none focus:ring-2 focus:ring-sky-400 cursor-pointer shadow-sm"
+            >
+              <option value="0" class="bg-white text-slate-900">Prompt 1: A Rainy Afternoon Surprise</option>
+              <option value="1" class="bg-white text-slate-900">Prompt 2: During My Last Trip</option>
+              <option value="2" class="bg-white text-slate-900">Prompt 3: Kitchen &amp; Homework Chaos</option>
+            </select>
+          </div>
+
+          <div id="pcPromptCard" class="p-4 sm:p-5 rounded-2xl bg-[#041224]/80 border border-sky-300/25 backdrop-blur-md space-y-2 text-sm shadow-md"></div>
+        </div>
+
+        <div class="lg:col-span-7 min-w-0 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="pcWriteGuideLabel" class="text-xs font-extrabold uppercase tracking-wider text-sky-300"></span>
+            <span id="pcWordBadge" class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-xs font-extrabold">0 WORDS</span>
+          </div>
+
+          <textarea
+            id="pcDraftTextarea"
+            rows="6"
+            placeholder="Yesterday at 6:00 p.m., I was making dinner when my phone rang..."
+            class="w-full p-4 sm:p-5 rounded-2xl bg-[#041224]/80 border border-sky-300/30 text-white placeholder:text-slate-400 text-sm sm:text-base leading-relaxed outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/35 resize-y backdrop-blur-md"
+          ></textarea>
+
+          <div class="space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
+            <button
+              id="btnCheckPcAi"
+              type="button"
+              onclick="checkPcDraftWithAi()"
+              class="w-full sm:flex-1 sm:min-w-[170px] inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 hover:opacity-95 text-[#041122] text-xs font-extrabold shadow-md transition"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="checkPcLabel">Check Writing</span>
+            </button>
+            <div class="grid grid-cols-2 sm:flex gap-2">
+              <button
+                type="button"
+                onclick="downloadPcTxt()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Download .TXT</span>
+              </button>
+              <button
+                type="button"
+                onclick="copyPcText()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-sky-300/30 text-white text-xs font-bold transition"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="pcFeedbackBox" class="hidden space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-sky-500/20 bg-white py-3 px-4 sm:px-6">
+    <div class="w-[95%] max-w-[1520px] mx-auto flex items-center justify-between gap-4">
+      <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-300 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold transition">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Previous</span>
+      </button>
+
+      <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-500">
+        01 / 08
+      </span>
+
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[#002B5C] hover:bg-sky-700 disabled:opacity-30 text-xs font-bold text-white transition">
+        <span>Next</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const AI_COACH_URL = "https://script.google.com/macros/s/AKfycbxWQbXuStByDOvFa7iZz37bM7ILQ-KxysRZy8HKCpLZRNfW3juOI7FzlALYfRqCKIc/exec";
+
+    const STAGES = [
+      "01 · BRIEFING",
+      "02 · SPEAKING + AI",
+      "03 · GRAMMAR",
+      "04 · READING",
+      "05 · VOCABULARY",
+      "06 · RULES LAB",
+      "07 · CRASH LAB",
+      "08 · WRITING + AI"
+    ];
+
+    const PHOTOS = {
+      c1: "https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=1800&q=85",
+      c2: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85",
+      c3: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=85",
+      c4: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1800&q=85",
+      c5: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85",
+      c6: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85",
+      c7: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1800&q=85",
+      c8: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1800&q=85",
+      v1: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1800&q=85",
+      v2: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1800&q=85",
+      v3: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85",
+      v4: "https://images.unsplash.com/photo-1513001900722-370f803f498d?auto=format&fit=crop&w=1800&q=85",
+      v5: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85",
+      v6: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=85"
+    };
+
+    let currentLevel = localStorage.getItem('provoPastContLevel') === 'A2' ? 'A2' : 'A1';
+    let currentStage = 0;
+    const stageSections = document.querySelectorAll('.stage');
+
+    const LEVEL_COPY = {
+      A1: {
+        eyebrow: "PROVO · A1 Core Basics",
+        badge: "A1 · CORE BASICS",
+        intro: "Learn how to say what was happening in the past with was/were + -ing, and connect it to a simple past action with when.",
+        formula: "was / were + -ing (background) + when + Past Simple",
+        example: "Example: “I was sleeping when the alarm rang.”",
+        s2Heading: "Past Actions & Interruptions (A1)",
+        starterLabel: "Helpful A1 Starters",
+        s3Heading: "Past Continuous & Past Simple (A1)",
+        s3Pill: "A1 · Core Rules",
+        readingTitle: "A Stormy Evening in Town (A1)",
+        s7Heading: "Build a Scene Crash (A1)",
+        writeGuide: "2. Write 3–4 Short Sentences (A1)"
+      },
+      A2: {
+        eyebrow: "PROVO · A2 Narrative Fluency",
+        badge: "A2 · NARRATIVE PAST",
+        intro: "Combine Past Continuous (ongoing scenes or parallel actions) with Past Simple (interruptions) using when, while, and sudden past verbs.",
+        formula: "while + Past Continuous · when + Past Simple",
+        example: "Example: “While we were waiting at the station, the train arrived early.”",
+        s2Heading: "Stories, Parallel Actions & Surprises (A2)",
+        starterLabel: "Helpful A2 Starters",
+        s3Heading: "Integrating Past Continuous & Past Simple (A2)",
+        s3Pill: "A2 · When & While",
+        readingTitle: "The Train That Changed Plans (A2)",
+        s7Heading: "Build a Scene Crash (A2)",
+        writeGuide: "2. Write 4–6 Connected Sentences (A2)"
+      }
+    };
+
+    function setLevel(lvl) {
+      currentLevel = lvl === 'A2' ? 'A2' : 'A1';
+      localStorage.setItem('provoPastContLevel', currentLevel);
+
+      document.getElementById('btnLvlA1').className = currentLevel === 'A1'
+        ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition'
+        : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
+      document.getElementById('btnLvlA2').className = currentLevel === 'A2'
+        ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition'
+        : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
+
+      const c = LEVEL_COPY[currentLevel];
+      document.getElementById('heroEyebrow').textContent = c.eyebrow;
+      document.getElementById('heroBadgeText').textContent = c.badge;
+      document.getElementById('heroIntroText').textContent = c.intro;
+      document.getElementById('heroFormulaText').textContent = c.formula;
+      document.getElementById('heroExampleText').textContent = c.example;
+      document.getElementById('s2Heading').textContent = c.s2Heading;
+      document.getElementById('pcStarterLabel').textContent = c.starterLabel;
+      document.getElementById('s3Heading').textContent = c.s3Heading;
+      document.getElementById('s3LevelPill').textContent = c.s3Pill;
+      document.getElementById('readingStageTitle').textContent = c.readingTitle;
+      document.getElementById('s7Heading').textContent = c.s7Heading;
+      document.getElementById('pcWriteGuideLabel').textContent = c.writeGuide;
+
+      renderPcCards();
+      renderS3Table();
+      renderS3Rules();
+      renderS3Drill();
+      renderReadingStage();
+      renderPvCards();
+      renderRlRound();
+      renderCrashBuilder();
+      renderPcPromptCard();
+      lucide.createIcons();
+    }
+
+    function splitFeedbackBullets(text) {
+      if (!text) return [];
+      const parts = text.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ])/).map(s => s.trim()).filter(Boolean);
+      return parts.length > 1 ? parts : [text.trim()];
+    }
+
+    function buildStructuredFeedbackCard({ title, level, transcript, feedback, improved, upgrade }) {
+      const points = splitFeedbackBullets(feedback);
+      const bestLine = improved || upgrade || '';
+      const bestLabel = improved ? 'Polished Version' : 'Natural Upgrade';
+      return `
+        <div class="p-4 rounded-2xl bg-white/15 border border-sky-200/35 backdrop-blur-md space-y-3 text-sm text-white">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+            <span class="font-extrabold uppercase tracking-wider text-sky-300">${title}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 font-extrabold text-xs">${level}</span>
+          </div>
+          ${transcript ? `<div class="p-2.5 rounded-xl bg-black/25 border border-white/15 text-sky-100"><span class="font-extrabold text-white">Heard:</span> “${transcript}”</div>` : ''}
+          <ul class="space-y-1.5 text-slate-100 font-medium">
+            ${points.map(pt => `<li class="flex items-start gap-2"><span class="text-sky-300 font-extrabold mt-0.5">•</span><span>${pt}</span></li>`).join('')}
+          </ul>
+          ${bestLine ? `<div class="p-3 rounded-xl bg-emerald-400/15 border border-emerald-300/30 text-emerald-100 font-semibold"><span class="block text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-0.5">${bestLabel}</span><span>${bestLine}</span></div>` : ''}
+        </div>
+      `;
+    }
+
+    function fmtClock(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve((reader.result || '').toString().split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function countWords(str) {
+      const t = str.trim();
+      return t ? t.split(/\s+/).filter(Boolean).length : 0;
+    }
+
+    function goStage(idx) {
+      if (idx < 0 || idx >= stageSections.length) return;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      currentStage = idx;
+      stageSections.forEach((s, i) => s.classList.toggle('hidden', i !== currentStage));
+      document.getElementById('stageTitleHeader').textContent = STAGES[currentStage];
+      document.getElementById('stageCounter').textContent = `${String(currentStage + 1).padStart(2, '0')} / ${String(stageSections.length).padStart(2, '0')}`;
+      document.getElementById('stageProgress').style.width = `${((currentStage + 1) / stageSections.length) * 100}%`;
+      document.getElementById('btnPrev').disabled = currentStage === 0;
+      document.getElementById('btnNext').disabled = currentStage === stageSections.length - 1;
+      renderStagePills();
+      const hdr = document.getElementById('mainHeader');
+      if (hdr) hdr.style.transform = 'translateY(0)';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderStagePills() {
+      document.getElementById('stagePills').innerHTML = STAGES.map((_, i) => `
+        <button type="button" onclick="goStage(${i})" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition ${
+          i === currentStage ? 'bg-sky-400 text-[#041122]' : 'text-white/80 hover:text-white hover:bg-white/15'
+        }">${String(i + 1).padStart(2, '0')}</button>
+      `).join('');
+    }
+
+    function mountPhoto(container, url, altText, fallbackTitle) {
+      if (!container) return;
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = altText;
+      img.className = 'w-full h-full object-cover';
+      img.loading = 'eager';
+      img.addEventListener('error', () => {
+        container.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center bg-[#072633] text-white/60 p-6 text-center"><span class="text-xs font-extrabold uppercase tracking-widest">${fallbackTitle}</span></div>`;
+      }, { once: true });
+      container.replaceChildren(img);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = currentLevel === 'A1' ? 0.88 : 0.94;
+      window.speechSynthesis.speak(u);
+    }
+
+    // ==================== 02: SPEAKING CARDS ====================
+    const PC_CARDS = [
+      { tag: "7:00 p.m.", qA1: "What were you doing at 7:00 p.m. yesterday?", fA1: "Use 'I was + -ing'.", sA1: ["• I was cooking dinner."], qA2: "What were you doing at 7:00 p.m. yesterday, and did anything interrupt you?", fA2: "Connect with 'when'.", sA2: ["• I was making tea when my friend called."], photo: PHOTOS.c1 },
+      { tag: "Sudden Call", qA1: "Were you sleeping when your phone rang?", fA1: "Yes or no + detail.", sA1: ["• No, I was watching TV."], qA2: "Tell a short story about a time your phone rang while you were busy.", fA2: "Use Past Continuous + Past Simple.", sA2: ["• I was studying for a test when my cousin texted."], photo: PHOTOS.c2 },
+      { tag: "Weather", qA1: "Was it raining this morning?", fA1: "Say what you were wearing.", sA1: ["• Yes, I was wearing a jacket."], qA2: "What were people doing in your street when the weather suddenly changed?", fA2: "Describe the scene.", sA2: ["• People were walking fast when the rain started."], photo: PHOTOS.c3 },
+      { tag: "Travel", qA1: "Were you listening to music on the bus?", fA1: "Answer clearly.", sA1: ["• Yes, I was listening to music."], qA2: "What happened the last time you were travelling and saw something funny?", fA2: "Use 'while' or 'when'.", sA2: ["• While we were waiting for the train, a dog jumped on the bench."], photo: PHOTOS.c4 },
+      { tag: "Last Night", qA1: "Were you studying at 10:00 p.m.?", fA1: "Say what you were doing.", sA1: ["• No, I was reading in bed."], qA2: "What were you and your family doing at the same time last night?", fA2: "Use 'were + -ing'.", sA2: ["• I was reading while my partner was answering messages."], photo: PHOTOS.c5 },
+      { tag: "School / Work", qA1: "Was your teacher talking when you arrived?", fA1: "Yes or no.", sA1: ["• Yes, she was talking."], qA2: "Have you ever walked into a room while people were talking about you?", fA2: "Explain what happened.", sA2: ["• Yes, they were laughing when I opened the door."], photo: PHOTOS.c6 },
+      { tag: "Weekend", qA1: "What were you doing on Sunday morning?", fA1: "Use 'was/were'.", sA1: ["• I was drinking coffee."], qA2: "What were you doing on Sunday when you got your best idea of the week?", fA2: "Add a short detail.", sA2: ["• I was walking in the hills when I thought of a new lesson."], photo: PHOTOS.c7 },
+      { tag: "Power Cut", qA1: "What do you do when the Wi-Fi stops?", fA1: "Simple past or continuous.", sA1: ["• I was working on my laptop."], qA2: "What were you doing the last time the internet or power stopped?", fA2: "Combine both tenses.", sA2: ["• I was saving a file when the screen went black."], photo: PHOTOS.c8 }
+    ];
+    let pcIdx = 0;
+
+    function getPcQ(c) { return currentLevel === 'A1' ? c.qA1 : c.qA2; }
+    function getPcF(c) { return currentLevel === 'A1' ? c.fA1 : c.fA2; }
+    function getPcS(c) { return currentLevel === 'A1' ? c.sA1 : c.sA2; }
+
+    window.setPcView = (mode) => {
+      document.getElementById('pcSingleWrap').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('pcBottomBar').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('pcAllGrid');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnPcSingle').className = mode === 'single'
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition';
+      document.getElementById('btnPcAll').className = mode === 'grid'
+        ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] transition'
+        : 'px-3.5 py-1 rounded-full text-xs font-bold text-sky-100 hover:bg-white/15 backdrop-blur-md transition';
+      renderPcCards();
+    };
+
+    function renderPcCards() {
+      pcIdx = ((pcIdx % PC_CARDS.length) + PC_CARDS.length) % PC_CARDS.length;
+      const c = PC_CARDS[pcIdx];
+      document.getElementById('pcBadge').textContent = `CARD ${pcIdx + 1} / ${PC_CARDS.length}`;
+      document.getElementById('pcTag').textContent = c.tag;
+      document.getElementById('pcQuestion').textContent = getPcQ(c);
+      document.getElementById('pcFollow').textContent = getPcF(c);
+      document.getElementById('pcStarters').innerHTML = getPcS(c).map(s => `<div>${s}</div>`).join('');
+      document.getElementById('pcStarters').classList.add('hidden');
+      mountPhoto(document.getElementById('pcPhotoBox'), c.photo, c.tag, c.tag);
+
+      document.getElementById('pcDots').innerHTML = PC_CARDS.map((_, i) => `
+        <button type="button" onclick="pcIdx=${i}; renderPcCards();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold backdrop-blur-md transition ${
+          i === pcIdx ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122]' : 'bg-white/15 hover:bg-white/25 border border-white/25 text-white'
+        }">${i + 1}</button>
+      `).join('');
+
+      document.getElementById('pcAllGrid').innerHTML = PC_CARDS.map((item, i) => `
+        <div class="rounded-2xl bg-[#081C33]/85 border border-sky-300/25 backdrop-blur-md overflow-hidden flex flex-col justify-between">
+          <img src="${item.photo}" alt="${item.tag}" class="h-32 w-full object-cover" loading="lazy" />
+          <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-400 text-[#041122] text-[10px] font-extrabold">C${i + 1} · ${item.tag}</span>
+              <h4 class="text-sm font-extrabold text-white">${getPcQ(item)}</h4>
+              <p class="text-xs text-sky-100/80">${getPcF(item)}</p>
+            </div>
+            <button type="button" onclick="pcIdx=${i}; setPcView('single');" class="mt-2 w-full py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition">Open Slide →</button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+    window.stepPc = (d) => { pcIdx += d; renderPcCards(); };
+    window.speakPcQ = () => speakText(`${getPcQ(PC_CARDS[pcIdx])} ${getPcF(PC_CARDS[pcIdx])}`);
+
+    // Voice Recorder + AI Check
+    const pcNameEl = document.getElementById('pcStudentName');
+    pcNameEl.value = localStorage.getItem('provoStudentName') || '';
+    pcNameEl.addEventListener('input', () => localStorage.setItem('provoStudentName', pcNameEl.value.trim()));
+    let mediaRecorder = null, audioChunks = [], audioBlob = null, audioMime = 'audio/webm', recTimerId = null, recSeconds = 0;
+
+    function renderAudioFeedbackHtml(data) {
+      const box = document.getElementById('audioFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = buildStructuredFeedbackCard({ title: 'Speaking Check', level: data.levelEstimate || currentLevel, transcript: data.transcript || '', feedback: data.feedback || 'Feedback ready.', upgrade: data.upgrade || '' });
+    }
+
+    document.getElementById('btnRecord').addEventListener('click', async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = []; audioBlob = null;
+        mediaRecorder = new MediaRecorder(stream);
+        audioMime = mediaRecorder.mimeType || 'audio/webm';
+        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          audioBlob = new Blob(audioChunks, { type: audioMime });
+          const preview = document.getElementById('audioPreview');
+          preview.src = URL.createObjectURL(audioBlob);
+          preview.classList.remove('hidden');
+          document.getElementById('btnCheckAudio').disabled = false;
+          document.getElementById('btnDownloadAudio').disabled = false;
+          document.getElementById('btnClearAudio').disabled = false;
+        };
+        mediaRecorder.start();
+        recSeconds = 0;
+        document.getElementById('recTimer').textContent = '00:00';
+        document.getElementById('btnRecord').disabled = true;
+        document.getElementById('btnStop').disabled = false;
+        recTimerId = setInterval(() => { recSeconds++; document.getElementById('recTimer').textContent = fmtClock(recSeconds); }, 1000);
+      } catch (e) {
+        renderAudioFeedbackHtml({ feedback: 'Please allow microphone access to record.' });
+      }
+    });
+
+    document.getElementById('btnStop').addEventListener('click', () => {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      clearInterval(recTimerId);
+      document.getElementById('btnRecord').disabled = false;
+      document.getElementById('btnStop').disabled = true;
+    });
+
+    document.getElementById('btnClearAudio').addEventListener('click', () => {
+      audioBlob = null;
+      const preview = document.getElementById('audioPreview');
+      preview.src = ''; preview.classList.add('hidden');
+      document.getElementById('recTimer').textContent = '00:00';
+      document.getElementById('btnCheckAudio').disabled = true;
+      document.getElementById('btnDownloadAudio').disabled = true;
+      document.getElementById('btnClearAudio').disabled = true;
+      document.getElementById('audioFeedbackBox').classList.add('hidden');
+    });
+
+    document.getElementById('btnDownloadAudio').addEventListener('click', () => {
+      if (!audioBlob) return;
+      const student = (pcNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(audioBlob);
+      a.download = `PROVO-PastCont-${currentLevel}-${student}-C${pcIdx + 1}.webm`;
+      a.click();
+    });
+
+    document.getElementById('btnCheckAudio').addEventListener('click', async () => {
+      if (!audioBlob) return;
+      const btn = document.getElementById('btnCheckAudio');
+      const lbl = document.getElementById('checkAudioLabel');
+      btn.disabled = true; lbl.textContent = 'Checking...';
+      const c = PC_CARDS[pcIdx];
+      const b64 = await blobToBase64(audioBlob);
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ mode: 'audio_check', lesson: 'Past Continuous & Past Simple', level: currentLevel, prompt: `${c.tag}: ${getPcQ(c)}`, durationSeconds: recSeconds, mimeType: audioMime, audioBase64: b64 }) });
+          const data = await res.json();
+          if (data && data.feedback) { renderAudioFeedbackHtml(data); btn.disabled = false; lbl.textContent = 'Check AI'; return; }
+        } catch (e) {}
+      }
+      renderAudioFeedbackHtml({ levelEstimate: `${currentLevel} · Local`, feedback: `Captured ${fmtClock(recSeconds)}. Check your was/were + -ing and past simple verbs.`, upgrade: getPcS(c)[0].replace(/^•\s*/, '') });
+      btn.disabled = false; lbl.textContent = 'Check AI';
+    });
+
+    // ==================== 03: GRAMMAR TABLE + RULES + DRILL ====================
+    const TENSE_ROWS = {
+      A1: [
+        { marker: "Past Continuous", form: "was / were + verb-ing", ex: "“I was reading at 8:00.”", speech: "I was reading at eight." },
+        { marker: "Past Simple", form: "verb-ed / irregular", ex: "“The phone rang.”", speech: "The phone rang." },
+        { marker: "when", form: "short interruption", ex: "“I was cooking when he arrived.”", speech: "I was cooking when he arrived." }
+      ],
+      A2: [
+        { marker: "while", form: "ongoing / parallel action", ex: "“While I was walking, it started to snow.”", speech: "While I was walking, it started to snow." },
+        { marker: "when", form: "sudden event", ex: "“We were talking when the lights went out.”", speech: "We were talking when the lights went out." },
+        { marker: "Past Simple chain", form: "finished sequence", ex: "“I stopped, opened the door, and smiled.”", speech: "I stopped, opened the door, and smiled." }
+      ]
+    };
+
+    function renderS3Table() {
+      document.getElementById('s3TenseTableBody').innerHTML = TENSE_ROWS[currentLevel].map(row => `
+        <tr onclick="speakText('${row.speech.replace(/'/g, "\\'")}')" class="cursor-pointer hover:bg-white/10 transition">
+          <td class="py-2.5 pr-3 font-extrabold text-sky-300">${row.marker}</td>
+          <td class="py-2.5 px-3 text-slate-200">${row.form}</td>
+          <td class="py-2.5 pl-3 italic text-amber-200">${row.ex}</td>
+        </tr>
+      `).join('');
+    }
+
+    const S3_RULES = {
+      A1: [
+        { chip: "WAS / WERE", cls: "bg-sky-300 text-[#041122]", border: "border-sky-300/35", desc: "I/he/she/it → was. You/we/they → were.", ex: "“They were playing football.”" },
+        { chip: "BACKGROUND", cls: "bg-amber-300 text-[#041122]", border: "border-amber-300/35", desc: "Shows an action in progress in the past.", ex: "“She was studying at 6 p.m.”" },
+        { chip: "INTERRUPTION", cls: "bg-emerald-300 text-[#041122]", border: "border-emerald-300/35", desc: "Past Simple cuts the ongoing scene.", ex: "“...when my dad called.”" }
+      ],
+      A2: [
+        { chip: "WHILE + CONT.", cls: "bg-sky-300 text-[#041122]", border: "border-sky-300/35", desc: "Usually introduces the longer action.", ex: "“While we were eating, it rained.”" },
+        { chip: "WHEN + SIMPLE", cls: "bg-amber-300 text-[#041122]", border: "border-amber-300/35", desc: "Usually introduces the short event.", ex: "“I was walking when I saw Leo.”" },
+        { chip: "NO STATE -ING", cls: "bg-emerald-300 text-[#041122]", border: "border-emerald-300/35", desc: "Avoid -ing with know, want, need, like.", ex: "“I knew the answer.”" }
+      ]
+    };
+
+    function renderS3Rules() {
+      document.getElementById('s3RuleCards').innerHTML = S3_RULES[currentLevel].map(r => `
+        <div class="p-4 sm:p-5 rounded-2xl bg-white/12 backdrop-blur-md border ${r.border} space-y-2.5">
+          <span class="px-3.5 py-1 rounded-full ${r.cls} text-xs sm:text-sm font-extrabold inline-block">${r.chip}</span>
+          <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${r.desc}</p>
+          <p class="text-sm italic font-bold text-white/95 pt-2 border-t border-white/15">${r.ex}</p>
+        </div>
+      `).join('');
+    }
+
+    const S3_DRILLS = {
+      A1: [
+        { tag: "Background", prompt: "1. At 8:00 p.m., I ________ dinner.", opts: ["cooked", "was cooking", "cook"], ans: 1, why: "Use Past Continuous for an action in progress at a past hour." },
+        { tag: "Interruption", prompt: "2. I was reading when the doorbell ________.", opts: ["rang", "was ringing", "rings"], ans: 0, why: "Past Simple for the sudden interruption." },
+        { tag: "Plural", prompt: "3. They ________ football when it started to rain.", opts: ["was playing", "were playing", "played"], ans: 1, why: "With 'they', use 'were playing'." },
+        { tag: "Negative", prompt: "4. He ________ sleeping when I called.", opts: ["wasn't", "weren't", "didn't"], ans: 0, why: "With 'he', use 'wasn't sleeping'." },
+        { tag: "Question", prompt: "5. What ________ you doing yesterday?", opts: ["was", "were", "did"], ans: 1, why: "With 'you', use 'were you doing'." },
+        { tag: "Short Event", prompt: "6. We were walking when we ________ a friend.", opts: ["met", "were meeting", "meet"], ans: 0, why: "Past Simple for a quick completed action." }
+      ],
+      A2: [
+        { tag: "While", prompt: "1. While I ________ for the bus, I saw Marta.", opts: ["waited", "was waiting", "wait"], ans: 1, why: "'While' normally takes Past Continuous." },
+        { tag: "Two Actions", prompt: "2. She was cooking while he ________ the table.", opts: ["set", "was setting", "sets"], ans: 1, why: "Two ongoing actions at the same time both use Past Continuous." },
+        { tag: "Sudden Cut", prompt: "3. We ________ the film when the Wi-Fi stopped.", opts: ["watched", "were watching", "watch"], ans: 1, why: "Ongoing scene in Past Continuous, cut by Past Simple." },
+        { tag: "Sequence", prompt: "4. I heard the noise, stood up, and ________ the window.", opts: ["opened", "was opening", "open"], ans: 0, why: "A finished sequence of actions uses Past Simple." },
+        { tag: "State Verb", prompt: "5. I ________ my keys when I left the flat.", opts: ["wasn't having", "didn't have", "weren't having"], ans: 1, why: "'Have' (possession) prefers Past Simple here." },
+        { tag: "When", prompt: "6. They were driving home when the battery ________.", opts: ["died", "was dying", "dies"], ans: 0, why: "Past Simple for the sudden event." }
+      ]
+    };
+    let s3DrillIdx = 0;
+    const s3Solved = {};
+
+    function renderS3Drill() {
+      const list = S3_DRILLS[currentLevel];
+      s3DrillIdx = ((s3DrillIdx % list.length) + list.length) % list.length;
+      const d = list[s3DrillIdx];
+      document.getElementById('s3DrillBadge').textContent = `CHECK ${s3DrillIdx + 1} / ${list.length}`;
+      document.getElementById('s3DrillTag').textContent = d.tag;
+      document.getElementById('s3DrillPrompt').textContent = d.prompt;
+      const solvedCount = Object.keys(s3Solved).filter(k => k.startsWith(`${currentLevel}-`)).length;
+      document.getElementById('s3DrillScore').textContent = `SOLVED: ${solvedCount} / ${list.length}`;
+      document.getElementById('s3DrillFb').classList.add('hidden');
+      document.getElementById('s3DrillOpts').innerHTML = d.opts.map((op, oi) => `<button type="button" onclick="pickS3Drill(${oi})" class="p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-sky-200/35 text-white text-sm font-extrabold transition">${op}</button>`).join('');
+      document.getElementById('s3DrillDots').innerHTML = list.map((_, i) => `<button type="button" onclick="s3DrillIdx=${i}; renderS3Drill();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-xs font-extrabold ${i === s3DrillIdx ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122]' : s3Solved[`${currentLevel}-${i}`] ? 'bg-emerald-400/30 text-emerald-200' : 'bg-white/15 text-white'}">${i + 1}</button>`).join('');
+    }
+    window.pickS3Drill = (oi) => {
+      const list = S3_DRILLS[currentLevel];
+      const d = list[s3DrillIdx];
+      const fb = document.getElementById('s3DrillFb');
+      fb.classList.remove('hidden');
+      if (oi === d.ans) {
+        s3Solved[`${currentLevel}-${s3DrillIdx}`] = true;
+        fb.className = 'p-4 rounded-2xl text-sm font-bold bg-emerald-400/20 border border-emerald-300/35 text-emerald-100';
+        fb.textContent = `✓ Correct! — ${d.why}`;
+      } else {
+        fb.className = 'p-4 rounded-2xl text-sm font-bold bg-rose-400/20 border border-rose-300/35 text-rose-100';
+        fb.textContent = `✗ Try again — ${d.why}`;
+      }
+      const solvedCount = Object.keys(s3Solved).filter(k => k.startsWith(`${currentLevel}-`)).length;
+      document.getElementById('s3DrillScore').textContent = `SOLVED: ${solvedCount} / ${list.length}`;
+    };
+    window.stepS3Drill = (dir) => { s3DrillIdx += dir; renderS3Drill(); };
+
+    // ==================== 04: EXTENDED READING (4 PARAGRAPHS) ====================
+    const READING_CONTENT = {
+      A1: {
+        paragraphs: [
+          "On Tuesday evening, <strong>Nora</strong> was doing her homework at her desk while her brother was playing the guitar in the next room.",
+          "At 7:15 p.m., heavy rain started and the lights went off. Nora opened her phone torch and looked out the window.",
+          "Outside, people were running to the bus stop with their bags. A dog was barking near the bakery.",
+          "Ten minutes later, the lights came back on. Nora smiled, closed her book, and went to help in the kitchen."
+        ],
+        qs: [
+          { q: "1. What was Nora doing at the start of the story?", opts: ["Doing her homework", "Washing the car"], ans: 0 },
+          { q: "2. What happened at 7:15 p.m.?", opts: ["The lights went off", "School started"], ans: 0 },
+          { q: "3. Where were people running?", opts: ["To the bus stop", "To the beach"], ans: 0 },
+          { q: "4. What did Nora do after the lights came back on?", opts: ["Went to sleep", "Closed her book and went to help in the kitchen"], ans: 1 }
+        ]
+      },
+      A2: {
+        paragraphs: [
+          "Last Friday, <strong>Nora</strong> was riding her bike along the river path while she was listening to a podcast. The air was cool and the sun was going down.",
+          "Suddenly, she heard a loud beep behind her. A cyclist stopped to ask for directions to the train station while two runners jogged past.",
+          "While Nora was showing the map on her phone, a light drizzle began, so they both moved under a bridge for a few minutes.",
+          "As soon as the rain eased, Nora thanked the cyclist, got back on her bike, and reached home just before dark."
+        ],
+        qs: [
+          { q: "1. What was Nora doing while riding her bike?", opts: ["Listening to a podcast", "Reading a newspaper"], ans: 0 },
+          { q: "2. Why did the cyclist stop?", opts: ["To fix a flat tyre", "To ask for directions to the train station"], ans: 1 },
+          { q: "3. Where did they wait when the drizzle began?", opts: ["Inside a shop", "Under a bridge"], ans: 1 },
+          { q: "4. When did Nora get home?", opts: ["Just before dark", "The next morning"], ans: 0 }
+        ]
+      }
+    };
+
+    function renderReadingStage() {
+      const pack = READING_CONTENT[currentLevel];
+      document.getElementById('pcReadingBody').innerHTML = pack.paragraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('readingQuizBox').innerHTML = pack.qs.map((item, qi) => `
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-[#041224]/75 border border-sky-300/25 backdrop-blur-md space-y-2">
+          <p class="text-xs sm:text-sm font-extrabold text-white">${item.q}</p>
+          <div class="grid grid-cols-1 gap-1.5">
+            ${item.opts.map((op, oi) => `<button type="button" onclick="checkReadQ(${qi}, ${oi})" class="text-left px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-sky-200/30 text-white text-xs sm:text-sm font-semibold transition">${op}</button>`).join('')}
+          </div>
+          <div id="rqFb${qi}" class="hidden text-xs font-extrabold"></div>
+        </div>
+      `).join('');
+    }
+    window.checkReadQ = (qi, oi) => {
+      const fb = document.getElementById(`rqFb${qi}`);
+      fb.classList.remove('hidden');
+      const ok = oi === READING_CONTENT[currentLevel].qs[qi].ans;
+      fb.className = ok ? 'text-xs font-extrabold text-emerald-300' : 'text-xs font-extrabold text-rose-300';
+      fb.textContent = ok ? '✓ Correct!' : '✗ Check the reading again.';
+    };
+    window.speakReadingText = () => speakText(document.getElementById('pcReadingBody').innerText);
+
+    // ==================== 05: VOCABULARY + QUESTION PER CARD ====================
+    const PV_ITEMS = [
+      { word: "at that exact moment", tag: "Time", def: "Right when something happened.", ex: "I was opening the door at that exact moment.", q: "What were you doing at 8:00 a.m. today?", photo: PHOTOS.c1 },
+      { word: "in the middle of", tag: "Phrase", def: "Busy doing something when interrupted.", ex: "We were in the middle of dinner.", q: "When were you last interrupted mid-task?", photo: PHOTOS.c3 },
+      { word: "all afternoon", tag: "Duration", def: "For the entire afternoon.", ex: "It was snowing all afternoon.", q: "What were you doing all last Sunday?", photo: PHOTOS.c5 },
+      { word: "go off (alarm)", tag: "Verb", def: "Ring or sound suddenly.", ex: "My alarm went off at 6:30.", q: "Do you wake up when your alarm goes off?", photo: PHOTOS.v1 },
+      { word: "go out (lights)", tag: "Verb", def: "Stop working or turn off.", ex: "The lights went out during the storm.", q: "What do you do if the lights go out?", photo: PHOTOS.c2 },
+      { word: "run into someone", tag: "Phrasal", def: "Meet by chance.", ex: "I ran into my cousin near the station.", q: "Who did you run into recently?", photo: PHOTOS.c4 },
+      { word: "spill / drop", tag: "Action", def: "Accidentally knock liquid or an object.", ex: "He was carrying coffee when he spilled it.", q: "Have you ever spilled a drink on your desk?", photo: PHOTOS.v3 },
+      { word: "look out the window", tag: "Scene", def: "Watch what is happening outside.", ex: "She was looking out the window when it started.", q: "What do you usually see out your window?", photo: PHOTOS.v4 },
+      { word: "cut out (Wi-Fi)", tag: "Tech", def: "Stop working abruptly.", ex: "The call cut out while we were talking.", q: "What happens when your Wi-Fi cuts out?", photo: PHOTOS.c7 },
+      { word: "on the way", tag: "Travel", def: "During a trip.", ex: "We were chatting on the way home.", q: "What were you thinking about on the way here?", photo: PHOTOS.c8 },
+      { word: "freeze (screen)", tag: "Tech", def: "Stop moving suddenly.", ex: "The video froze while I was taking notes.", q: "Does your screen freeze during calls?", photo: PHOTOS.v2 },
+      { word: "by surprise", tag: "Adverbial", def: "Unexpectedly.", ex: "The rain caught us by surprise.", q: "What caught you by surprise last month?", photo: PHOTOS.v6 }
+    ];
+    let pvIdx = 0;
+
+    window.setPvMode = (mode) => {
+      document.getElementById('pvSingleBox').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('pvBottomBar').classList.toggle('hidden', mode !== 'single');
+      const g = document.getElementById('pvGridBox');
+      g.classList.toggle('hidden', mode !== 'grid');
+      g.classList.toggle('grid', mode === 'grid');
+      document.getElementById('btnPvSingle').className = mode === 'single' ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122]' : 'px-3.5 py-1 rounded-full text-xs font-bold text-sky-100';
+      document.getElementById('btnPvGrid').className = mode === 'grid' ? 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122]' : 'px-3.5 py-1 rounded-full text-xs font-bold text-sky-100';
+      renderPvCards();
+    };
+
+    function renderPvCards() {
+      pvIdx = ((pvIdx % PV_ITEMS.length) + PV_ITEMS.length) % PV_ITEMS.length;
+      const w = PV_ITEMS[pvIdx];
+      mountPhoto(document.getElementById('pvBgBackdrop'), w.photo, w.word, w.word);
+      document.getElementById('pvSingleBox').innerHTML = `
+        <div class="space-y-4 sm:space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-[10px] sm:text-[11px] font-extrabold">CARD ${pvIdx + 1} / ${PV_ITEMS.length}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-100 text-[10px] sm:text-[11px] font-bold">${w.tag}</span>
+            <button type="button" onclick="speakText('${w.ex.replace(/'/g, "\\'")} ${w.q.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Listen</button>
+          </div>
+          <h3 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">${w.word}</h3>
+          <p class="text-sm sm:text-xl text-sky-100/90 max-w-2xl">${w.def}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 max-w-3xl">
+            <div class="border-l-4 border-cyan-300 bg-[#041224]/75 rounded-r-2xl pl-4 pr-4 py-3.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-1">Example</div>
+              <p class="text-sm sm:text-base italic font-semibold text-white">“${w.ex}”</p>
+            </div>
+            <div class="border-l-4 border-amber-300 bg-[#041224]/75 rounded-r-2xl pl-4 pr-4 py-3.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-1">Question</div>
+              <p class="text-sm sm:text-base font-bold text-white">${w.q}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('pvDots').innerHTML = PV_ITEMS.map((_, i) => `<button type="button" onclick="pvIdx=${i}; renderPvCards();" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] font-extrabold ${i === pvIdx ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122]' : 'bg-white/15 text-white'}">${i + 1}</button>`).join('');
+      document.getElementById('pvGridBox').innerHTML = PV_ITEMS.map((item, i) => `
+        <div class="rounded-2xl bg-[#081C33]/85 border border-sky-300/25 overflow-hidden flex flex-col justify-between">
+          <img src="${item.photo}" alt="${item.word}" class="h-28 w-full object-cover" loading="lazy" />
+          <div class="p-3.5 space-y-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-sky-400 text-[#041122] text-[10px] font-extrabold">${item.tag}</span>
+            <h4 class="text-sm font-extrabold text-white">${item.word}</h4>
+            <p class="text-xs text-sky-100/80">${item.def}</p>
+            <p class="text-xs text-amber-200 font-semibold pt-1">? ${item.q}</p>
+            <button type="button" onclick="pvIdx=${i}; setPvMode('single');" class="text-xs font-extrabold text-cyan-300 hover:underline">Open →</button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== 06: RULES LAB (12 ROUNDS) ====================
+    const RL_ROUNDS = [
+      { type: "Interrupt", prompt: "I ________ TV when my sister arrived.", opts: ["watched", "was watching", "watch"], ans: 1, why: "Ongoing action → Past Continuous.", photo: PHOTOS.c2 },
+      { type: "Event", prompt: "We were walking when it ________ to rain.", opts: ["started", "was starting", "start"], ans: 0, why: "Sudden event → Past Simple.", photo: PHOTOS.c3 },
+      { type: "While", prompt: "While they ________, the train left.", opts: ["argued", "were arguing", "argue"], ans: 1, why: "While + Past Continuous.", photo: PHOTOS.c4 },
+      { type: "Parallel", prompt: "I was cooking while he ________ music.", opts: ["listened", "was listening", "listen"], ans: 1, why: "Two simultaneous ongoing actions.", photo: PHOTOS.c1 },
+      { type: "Alarm", prompt: "My phone ________ off during the film.", opts: ["went", "was going", "go"], ans: 0, why: "Single completed event.", photo: PHOTOS.v1 },
+      { type="button" ? "Chance" : "Chance", prompt: "She ________ an old friend in the park.", opts: ["ran into", "was running into", "runs into"], ans: 0, why: "Short accidental encounter.", photo: PHOTOS.c6 },
+      { type: "Evening", prompt: "At 9:00 p.m., we ________ cards.", opts: ["played", "were playing", "play"], ans: 1, why: "In progress at a specific past time.", photo: PHOTOS.c5 },
+      { type: "Power", prompt: "The Wi-Fi ________ out mid-call.", opts: ["cut", "was cutting", "cuts"], ans: 0, why: "Abrupt interruption.", photo: PHOTOS.c7 },
+      { type: "Street", prompt: "Cars ________ slowly along the avenue.", opts: ["moved", "were moving", "move"], ans: 1, why: "Background description.", photo: PHOTOS.c8 },
+      { type: "Chain", prompt: "He stopped, smiled, and ________ hello.", opts: ["said", "was saying", "say"], ans: 0, why: "Action sequence in Past Simple.", photo: PHOTOS.v2 },
+      { type: "Rain", prompt: "The storm ________ us by surprise.", opts: ["caught", "was catching", "catch"], ans: 0, why: "Completed past result.", photo: PHOTOS.v4 },
+      { type: "Study", prompt: "What ________ you doing at noon?", opts: ["was", "were", "did"], ans: 1, why: "You + were + -ing.", photo: PHOTOS.v6 }
+    ];
+    let rlIdx = 0, rlScore = 0, rlDone = false;
+
+    function renderRlRound() {
+      const idx = rlIdx % RL_ROUNDS.length;
+      const r = RL_ROUNDS[idx];
+      rlDone = false;
+      document.getElementById('rlRoundBadge').textContent = `ROUND ${idx + 1} / ${RL_ROUNDS.length}`;
+      document.getElementById('rlRoundType').textContent = r.type;
+      document.getElementById('rlPrompt').textContent = r.prompt;
+      document.getElementById('rlFeedback').classList.add('hidden');
+      document.getElementById('rlScoreBadge').textContent = `SCORE: ${rlScore} / ${RL_ROUNDS.length}`;
+      mountPhoto(document.getElementById('rlPhotoBox'), r.photo, r.type, r.type);
+      document.getElementById('rlOptions').innerHTML = r.opts.map((op, i) => `<button type="button" onclick="pickRlOpt(${i})" class="p-3.5 sm:p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-sky-200/35 text-white text-sm sm:text-base font-extrabold transition">${op}</button>`).join('');
+    }
+    window.pickRlOpt = (picked) => {
+      if (rlDone) return;
+      rlDone = true;
+      const r = RL_ROUNDS[rlIdx % RL_ROUNDS.length];
+      const fb = document.getElementById('rlFeedback');
+      fb.classList.remove('hidden');
+      if (picked === r.ans) { rlScore++; fb.className = 'p-3.5 rounded-2xl text-sm font-bold bg-emerald-400/20 text-emerald-100 max-w-2xl'; fb.textContent = `✓ ${r.why}`; }
+      else { fb.className = 'p-3.5 rounded-2xl text-sm font-bold bg-rose-400/20 text-rose-100 max-w-2xl'; fb.textContent = `✗ ${r.why}`; }
+      document.getElementById('rlScoreBadge').textContent = `SCORE: ${rlScore} / ${RL_ROUNDS.length}`;
+    };
+    window.nextRlRound = () => { rlIdx++; renderRlRound(); };
+    window.resetRlGame = () => { rlIdx = 0; rlScore = 0; renderRlRound(); };
+
+    // ==================== 07: ORIGINAL — TIMELINE CRASH BUILDER ====================
+    const CRASH_BACKGROUNDS = [
+      { label: "I was making coffee", photo: PHOTOS.c3 },
+      { label: "We were waiting for the train", photo: PHOTOS.c4 },
+      { label: "She was studying in the library", photo: PHOTOS.v5 },
+      { label: "They were walking in the rain", photo: PHOTOS.c8 }
+    ];
+    const CRASH_EVENTS = [
+      { label: "the fire alarm went off", note: "Classic sudden interruption!" },
+      { label: "a cat jumped onto the table", note: "Unexpected plot twist." },
+      { label: "the power cut out", note: "Great for a mystery story." },
+      { label: "an old friend tapped my shoulder", note: "Friendly surprise!" }
+    ];
+    let crBgIdx = 0, crEvIdx = 0, crCombos = 0;
+
+    function renderCrashBuilder() {
+      const bg = CRASH_BACKGROUNDS[crBgIdx];
+      const ev = CRASH_EVENTS[crEvIdx];
+      mountPhoto(document.getElementById('crPhotoBox'), bg.photo, bg.label, 'CRASH LAB');
+
+      document.getElementById('crBgList').innerHTML = CRASH_BACKGROUNDS.map((b, i) => `
+        <button type="button" onclick="crBgIdx=${i}; renderCrashBuilder();" class="w-full p-3.5 rounded-2xl text-left text-sm font-extrabold border-2 transition ${
+          i === crBgIdx ? 'bg-sky-400 text-[#041122] border-cyan-200' : 'bg-white/10 hover:bg-white/18 border-sky-300/25 text-white'
+        }">${b.label}</button>
+      `).join('');
+
+      document.getElementById('crEvList').innerHTML = CRASH_EVENTS.map((e, i) => `
+        <button type="button" onclick="crEvIdx=${i}; renderCrashBuilder();" class="w-full p-3.5 rounded-2xl text-left text-sm font-extrabold border-2 transition ${
+          i === crEvIdx ? 'bg-amber-300 text-[#041122] border-amber-100' : 'bg-white/10 hover:bg-white/18 border-amber-300/25 text-white'
+        }">when ${e.label}</button>
+      `).join('');
+
+      const connector = currentLevel === 'A1' ? 'when' : 'just when';
+      document.getElementById('crSentenceOut').textContent = `“${bg.label} ${connector} ${ev.label}.”`;
+      document.getElementById('crFeedback').classList.add('hidden');
+      document.getElementById('crScoreBadge').textContent = `COMBOS: ${crCombos}`;
+    }
+
+    window.randomCrashCombo = () => {
+      crBgIdx = Math.floor(Math.random() * CRASH_BACKGROUNDS.length);
+      crEvIdx = Math.floor(Math.random() * CRASH_EVENTS.length);
+      renderCrashBuilder();
+    };
+    window.speakCrashSentence = () => speakText(document.getElementById('crSentenceOut').textContent.replace(/^[“”]+|[“”]+$/g, ''));
+    window.rateCrashCombo = () => {
+      crCombos++;
+      const fb = document.getElementById('crFeedback');
+      fb.classList.remove('hidden');
+      fb.textContent = `✓ ${CRASH_EVENTS[crEvIdx].note} Now retell it out loud in your own words.`;
+      document.getElementById('crScoreBadge').textContent = `COMBOS: ${crCombos}`;
+    };
+
+    // ==================== 08: WRITING STUDIO ====================
+    const PC_PROMPTS = [
+      { title: "A Rainy Afternoon Surprise", guideA1: "Write 3–4 short sentences using 'was/were + -ing' and 'when'.", guideA2: "Write 4–6 sentences combining 'while' + Past Continuous and 'when' + Past Simple." },
+      { title: "During My Last Trip", guideA1: "Describe one thing you were doing on a trip and what happened next.", guideA2: "Write 4–6 sentences about a journey using at least two Past Continuous and two Past Simple verbs." },
+      { title: "Kitchen & Homework Chaos", guideA1: "Write 3–4 sentences about a moment at home.", guideA2: "Write 4–6 sentences describing two actions happening at once before an interruption." }
+    ];
+    function renderPcPromptCard() {
+      const idx = Number(document.getElementById('pcPromptSelect').value || 0);
+      const p = PC_PROMPTS[idx];
+      const guide = currentLevel === 'A1' ? p.guideA1 : p.guideA2;
+      document.getElementById('pcPromptCard').innerHTML = `<div class="text-xs font-extrabold uppercase text-sky-300">${p.title}</div><p class="text-sm text-slate-100 leading-relaxed">${guide}</p>`;
+    }
+
+    const pcTa = document.getElementById('pcDraftTextarea');
+    if (localStorage.getItem('provoPastContDraft')) pcTa.value = localStorage.getItem('provoPastContDraft');
+    function updatePcWords() {
+      const txt = pcTa.value;
+      localStorage.setItem('provoPastContDraft', txt);
+      const w = countWords(txt);
+      document.getElementById('pcWordBadge').textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'}`;
+    }
+    pcTa.addEventListener('input', updatePcWords);
+
+    function showPcCard(html) {
+      const box = document.getElementById('pcFeedbackBox');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    window.checkPcDraftWithAi = async () => {
+      const body = pcTa.value.trim();
+      if (!body) return showPcCard(buildStructuredFeedbackCard({ title: 'Story Check', level: currentLevel, feedback: 'Write your story first before clicking Check Writing.' }));
+      const btn = document.getElementById('btnCheckPcAi');
+      const lbl = document.getElementById('checkPcLabel');
+      btn.disabled = true; lbl.textContent = 'Checking...';
+      const idx = Number(document.getElementById('pcPromptSelect').value || 0);
+      const p = PC_PROMPTS[idx];
+      const guide = currentLevel === 'A1' ? p.guideA1 : p.guideA2;
+      const w = countWords(body);
+      if (AI_COACH_URL) {
+        try {
+          const res = await fetch(AI_COACH_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ mode: 'text_check', lesson: 'Past Continuous & Past Simple', level: currentLevel, topic: `${p.title} (${w} words)`, task: guide, text: body }) });
+          const data = await res.json();
+          if (data && data.feedback) { showPcCard(buildStructuredFeedbackCard({ title: 'Story Check', level: data.levelEstimate || currentLevel, feedback: data.feedback, improved: data.improved || '' })); btn.disabled = false; lbl.textContent = 'Check Writing'; return; }
+        } catch (e) {}
+      }
+      showPcCard(buildStructuredFeedbackCard({ title: 'Story Check', level: `${currentLevel} · Local`, feedback: `You wrote ${w} words for "${p.title}". Check your was/were + -ing forms and past simple verbs.` }));
+      btn.disabled = false; lbl.textContent = 'Check Writing';
+    };
+
+    window.copyPcText = async () => {
+      if (!pcTa.value.trim()) return showPcCard(buildStructuredFeedbackCard({ title: 'Story Check', level: currentLevel, feedback: 'Write something first before copying.' }));
+      try { await navigator.clipboard.writeText(pcTa.value.trim()); showPcCard(buildStructuredFeedbackCard({ title: 'Story Check', level: currentLevel, feedback: 'Text copied to clipboard.' })); }
+      catch (e) { showPcCard(buildStructuredFeedbackCard({ title: 'Story Check', level: currentLevel, feedback: 'Could not copy automatically.' })); }
+    };
+
+    window.downloadPcTxt = () => {
+      if (!pcTa.value.trim()) return showPcCard(buildStructuredFeedbackCard({ title: 'Story Check', level: currentLevel, feedback: 'Write something first before downloading.' }));
+      const student = (pcNameEl.value.trim() || 'Student').replace(/\s+/g, '_');
+      const idx = Number(document.getElementById('pcPromptSelect').value || 0);
+      const p = PC_PROMPTS[idx];
+      const w = countWords(pcTa.value);
+      const blob = new Blob([`PROVO · ${currentLevel} PAST CONTINUOUS (${p.title})\nWords: ${w}\n\n${pcTa.value.trim()}`], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PROVO-${currentLevel}-PastCont-${student}-W${idx + 1}-${w}w.txt`;
+      a.click();
+    };
+
+    // Smart Auto-Hide Header on Scroll Down
+    let lastScrollY = window.scrollY;
+    const mainHeader = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      mainHeader.style.transform = (currentScrollY > 70 && currentScrollY > lastScrollY) ? 'translateY(-100%)' : 'translateY(0)';
+      lastScrollY = currentScrollY;
+    }, { passive: true });
+
+    // Init
+    goStage(0);
+    setLevel(currentLevel);
+    updatePcWords();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

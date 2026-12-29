@@ -29,9 +29,8 @@
 <body class="bg-[#E6EEF6] text-slate-900 min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- Smart Auto-Hide Top Bar -->
-  <header id="mainHeader" class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-amber-400/35 shadow-md transition-transform duration-300">
+  <header id="mainHeader" class="sticky top-0 z-40 bg-[#002B5C] text-white border-b border-sky-400/35 shadow-md transition-transform duration-300">
     <div class="w-[95%] max-w-[1520px] mx-auto py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
-      <!-- Row 1 Left: Logo + Stage Title -->
       <div class="flex items-center gap-3 min-w-0 order-1">
         <a href="index.html" class="flex items-center shrink-0" title="Back to PROVO Lab Portal">
           <img
@@ -42,342 +41,375 @@
           />
           <svg id="provoFallbackSvg" class="hidden h-7 sm:h-8 w-auto" viewBox="0 0 185 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PROVO Lab">
             <text x="2" y="29" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">provo</text>
-            <rect x="86" y="7" width="54" height="27" rx="13.5" fill="#FBBF24" fill-opacity="0.28" stroke="#FBBF24" stroke-width="1.8"/>
+            <rect x="86" y="7" width="54" height="27" rx="13.5" fill="#7DD3FC" fill-opacity="0.30" stroke="#38BDF8" stroke-width="1.8"/>
             <text x="113" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" text-anchor="middle">lab</text>
           </svg>
         </a>
-        <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-amber-200">
+        <span id="stageTitleHeader" class="hidden xl:inline-block text-xs font-bold tracking-wider text-sky-200">
           01 · BRIEFING
         </span>
       </div>
 
-      <!-- Row 2 Mobile / Center Desktop: Stage Pills -->
       <div
         id="stagePills"
         class="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-1 sm:gap-1.5 overflow-x-auto py-1 border-t border-white/10 md:border-t-0"
       ></div>
 
-      <!-- Row 1 Right: A2 / B1 / B2 Selector -->
       <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
-        <div class="inline-flex items-center rounded-full p-0.5 bg-[#061830] border border-amber-300/35" role="group" aria-label="Select CEFR level">
-          <button id="btnLvlA2" type="button" onclick="setLevel('A2')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-amber-300 text-[#071526] transition">A2</button>
-          <button id="btnLvlB1" type="button" onclick="setLevel('B1')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-amber-100 hover:text-white transition">B1</button>
-          <button id="btnLvlB2" type="button" onclick="setLevel('B2')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-amber-100 hover:text-white transition">B2</button>
+        <div class="inline-flex items-center rounded-full p-0.5 bg-[#061830] border border-sky-300/35" role="group" aria-label="Select CEFR level">
+          <button id="btnLvlA2" type="button" onclick="setLevel('A2')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition">A2</button>
+          <button id="btnLvlB1" type="button" onclick="setLevel('B1')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition">B1</button>
+          <button id="btnLvlB2" type="button" onclick="setLevel('B2')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition">B2</button>
         </div>
       </div>
     </div>
     <div class="w-full h-1.5 bg-black/25">
-      <div id="stageProgress" class="h-full bg-amber-300 transition-all duration-300" style="width: 12.5%"></div>
+      <div id="stageProgress" class="h-full bg-sky-400 transition-all duration-300" style="width: 12.5%"></div>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="w-[95%] max-w-[1520px] mx-auto py-3.5 sm:py-6 flex-1 flex flex-col">
 
     <!-- ==================== 01: BRIEFING ==================== -->
-    <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#07182E] text-white border border-amber-300/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
-      <img
-        src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85"
-        alt="Notes, messages, and reading preparation"
-        class="absolute inset-0 w-full h-full object-cover object-center opacity-45"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-[#041020]/94 via-[#0B2545]/80 to-[#92400E]/25"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#041020]/92 via-transparent to-[#041020]/55"></div>
+    <section data-stage="0" class="stage stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85" alt="Notices and short messages" class="absolute inset-0 w-full h-full object-cover opacity-50" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#041224]/94 via-[#082647]/78 to-[#0369A1]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#041224]/92 via-transparent to-[#041224]/55"></div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/20">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
-            <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="file-text" class="w-3.5 h-3.5 text-cyan-300"></i>
             OTE Prep · Reading Part 1
           </span>
-          <h2 id="heroEyebrow" class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5 leading-snug"></h2>
+          <h2 id="heroEyebrow" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5"></h2>
         </div>
-        <span id="heroBadgeText" class="px-3 py-1 rounded-full bg-amber-300/20 border border-amber-300/40 text-amber-200 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto"></span>
+        <span id="heroBadgeText" class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-[10px] sm:text-[11px] font-extrabold self-start sm:self-auto"></span>
       </div>
 
       <div class="relative z-10 w-full px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center flex-1">
         <div class="lg:col-span-8 space-y-4 sm:space-y-6">
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
-            Short Texts &amp; Notices: <span class="text-amber-300">Oxford Test of English</span>
+            Short Texts &amp; Notices: <span class="text-sky-300">OTE Reading Part 1</span>
           </h1>
           <p id="heroIntroText" class="text-sm sm:text-base lg:text-xl text-slate-100 leading-relaxed max-w-3xl"></p>
           <div class="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5">
-            <button type="button" onclick="goStage(1)" class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-amber-300 to-sky-300 hover:opacity-95 text-[#041122] text-xs sm:text-base font-extrabold shadow-lg transition">
+            <button type="button" onclick="goStage(1)" class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs sm:text-base font-extrabold shadow-lg transition">
               <span>Start Warm-Up Speaking</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
-            <button type="button" onclick="goStage(7)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-bold transition">
-              <i data-lucide="timer" class="w-4 h-4 text-amber-300"></i>
-              <span>Jump to Mock Test</span>
+            <button type="button" onclick="goStage(7)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-[#041224]/75 hover:bg-[#041224]/90 border border-sky-300/40 text-white text-xs sm:text-sm font-bold transition">
+              <i data-lucide="timer" class="w-4 h-4 text-sky-300"></i>
+              <span>1:20 Card Mock</span>
             </button>
           </div>
         </div>
 
-        <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-amber-300/30 pt-4 sm:pt-6 lg:pt-0 lg:pl-8 space-y-2">
-          <div class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-amber-300">Part 1 Snapshot</div>
-          <p class="text-base sm:text-xl font-extrabold leading-snug text-white">6 short texts · 3 options · ~8 min</p>
-          <p id="heroFocusText" class="text-xs sm:text-sm text-amber-100/90 leading-relaxed"></p>
+        <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-sky-300/30 pt-4 sm:pt-6 lg:pt-0 lg:pl-8 space-y-2">
+          <div class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-sky-300">Part 1 Snapshot</div>
+          <p class="text-base sm:text-xl font-extrabold leading-snug text-white">6 short texts · 3 options · 1:20/card</p>
+          <p id="heroFocusText" class="text-xs sm:text-sm text-sky-100/90 leading-relaxed"></p>
         </div>
       </div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-amber-300/20 flex items-center justify-between gap-3 bg-[#041020]/75 backdrop-blur-md text-[11px] sm:text-xs text-amber-100">
-        <span>8 stages · A2 / B1 / B2 · Modals, linkers, gamified traps &amp; full 6-item mock</span>
-        <button type="button" onclick="goStage(1)" class="px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-amber-300 to-sky-300 text-[#041122] text-xs font-extrabold transition shrink-0">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex items-center justify-between gap-3 bg-[#041224]/75 backdrop-blur-md text-[11px] sm:text-xs text-sky-100">
+        <span>8 stages · Level-adapted A2 / B1 / B2 · Voice &amp; AI check</span>
+        <button type="button" onclick="goStage(1)" class="px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold transition shrink-0">
           Next Stage →
         </button>
       </div>
     </section>
 
-    <!-- ==================== 02: SPEAKING WARM-UP (EVERYDAY LIFE, NEVER EXAM META) ==================== -->
-    <section data-stage="1" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#07182E] text-white border border-amber-300/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
-      <div id="spkPhotoBox" class="absolute inset-0 pointer-events-none opacity-45"></div>
-      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041020]/94 via-[#0B2545]/82 to-[#041020]/90"></div>
+    <!-- ==================== 02: SPEAKING (8 EVERYDAY CARDS) ==================== -->
+    <section data-stage="1" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="spkPhotoBox" class="absolute inset-0 pointer-events-none opacity-50"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/78 to-[#0369A1]/30"></div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/20">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
-            <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="mic" class="w-3.5 h-3.5 text-cyan-300"></i>
             Stage 02 · Everyday Speaking + AI
           </span>
-          <h2 id="s2Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5"></h2>
+          <h2 id="s2Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5"></h2>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="spkBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">CARD 1 / 6</span>
-          <button type="button" onclick="speakSpkQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-300 text-[#041122] text-xs font-extrabold">
-            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-            <span>Listen</span>
-          </button>
+        <div class="inline-flex rounded-full p-1 bg-[#041224]/75 border border-sky-300/30 self-start sm:self-auto">
+          <button id="btnSpkSingle" type="button" onclick="setSpkView('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122]">Stage View</button>
+          <button id="btnSpkGrid" type="button" onclick="setSpkView('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-sky-100">All 8</button>
         </div>
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
-        <div class="max-w-4xl space-y-5">
-          <span id="spkTag" class="inline-block px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 text-xs font-bold"></span>
+        <div id="spkSingleWrap" class="max-w-4xl space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="spkBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">CARD 1 / 8</span>
+            <span id="spkTag" class="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-xs font-bold"></span>
+            <button type="button" onclick="speakSpkQ()" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>Listen</span></button>
+          </div>
           <h3 id="spkQuestion" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.12]"></h3>
-          <p id="spkFollow" class="text-sm sm:text-lg text-amber-100/90"></p>
+          <p id="spkFollow" class="text-sm sm:text-lg text-sky-100/90"></p>
 
-          <div class="pt-4 border-t border-white/15 space-y-2.5">
+          <div class="pt-4 border-t border-sky-300/20 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Voice Practice &amp; AI Check</span>
-              <span id="recTimer" class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 text-amber-200">00:00</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Voice Practice &amp; AI Check</span>
+              <span id="recTimer" class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 text-cyan-200">00:00</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <input id="spkStudentName" type="text" placeholder="Your name (optional)" class="w-full sm:w-48 px-3.5 py-2 rounded-full bg-white/95 text-slate-900 text-sm font-medium outline-none" />
-              <button id="btnRecord" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-300 text-[#041122] text-xs font-extrabold"><i data-lucide="mic" class="w-3.5 h-3.5"></i><span>Record</span></button>
+              <button id="btnRecord" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold"><i data-lucide="mic" class="w-3.5 h-3.5"></i><span>Record</span></button>
               <button id="btnStop" type="button" disabled class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/15 disabled:opacity-35 text-white text-xs font-bold"><i data-lucide="square" class="w-3.5 h-3.5"></i><span>Stop</span></button>
-              <button id="btnCheckAudio" type="button" disabled class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-400/30 border border-sky-300/40 disabled:opacity-35 text-white text-xs font-extrabold"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span id="checkAudioLabel">Check AI</span></button>
+              <button id="btnCheckAudio" type="button" disabled class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-500/30 border border-sky-300/40 disabled:opacity-35 text-white text-xs font-extrabold"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span id="checkAudioLabel">Check AI</span></button>
             </div>
             <audio id="audioPreview" controls class="w-full max-w-md hidden h-9 rounded-lg"></audio>
             <div id="audioFeedbackBox" class="hidden max-w-2xl"></div>
           </div>
         </div>
+        <div id="spkAllGrid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-amber-300/20 flex items-center justify-between bg-[#041020]/75">
+      <div id="spkBottomBar" class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex items-center justify-between bg-[#041224]/75">
         <button type="button" onclick="stepSpk(-1)" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold">← Prev</button>
-        <div id="spkDots" class="flex gap-1.5"></div>
-        <button type="button" onclick="stepSpk(1)" class="px-5 py-2 rounded-full bg-amber-300 text-[#041122] text-xs font-extrabold">Next →</button>
+        <div id="spkDots" class="flex flex-wrap justify-center gap-1"></div>
+        <button type="button" onclick="stepSpk(1)" class="px-5 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold">Next →</button>
       </div>
     </section>
 
-    <!-- ==================== 03: GRAMMAR (MODALS, EXCEPTIONS & TIME MARKERS) ==================== -->
-    <section data-stage="2" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-gradient-to-br from-[#0B2545] via-[#133A63] to-[#1D4E78] text-white border border-amber-300/30 shadow-[0_24px_60px_rgba(0,22,48,0.22)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-white/15">
+    <!-- ==================== 03: GRAMMAR (VISUAL STRIP + CARD-BY-CARD DRILL) ==================== -->
+    <section data-stage="2" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85" alt="Planner and grammar reference" class="absolute inset-0 w-full h-full object-cover opacity-22 pointer-events-none" />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-br from-[#061D3A]/95 via-[#0B345E]/90 to-[#0C4E7A]/88"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
-            <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="scale" class="w-3.5 h-3.5 text-cyan-300"></i>
             Stage 03 · Grammar for Short Texts
           </span>
-          <h2 id="s3Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5"></h2>
+          <h2 id="s3Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5"></h2>
         </div>
-        <span id="s3LevelPill" class="px-3.5 py-1 rounded-full bg-amber-300 text-[#041122] text-xs font-extrabold self-start sm:self-auto"></span>
+        <span id="s3LevelPill" class="px-3.5 py-1 rounded-full bg-sky-400 text-[#041122] text-xs font-extrabold self-start sm:self-auto"></span>
       </div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 space-y-4">
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="xl:col-span-7 space-y-4">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="rounded-2xl overflow-hidden border border-sky-300/30 bg-[#041224]/70">
+              <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=600&q=80" alt="Checklist rules" class="w-full h-20 object-cover" />
+              <div class="px-3 py-2 text-xs font-extrabold text-sky-200">Obligation</div>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-sky-300/30 bg-[#041224]/70">
+              <img src="https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=600&q=80" alt="Time limits" class="w-full h-20 object-cover" />
+              <div class="px-3 py-2 text-xs font-extrabold text-cyan-200">Deadlines</div>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-sky-300/30 bg-[#041224]/70">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Exceptions" class="w-full h-20 object-cover" />
+              <div class="px-3 py-2 text-xs font-extrabold text-amber-200">Exceptions</div>
+            </div>
+          </div>
+
           <div id="s3GrammarCards" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-          <div class="p-5 rounded-3xl bg-[#041020]/75 border border-amber-300/25 space-y-2">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Why It Matters in Part 1</div>
+          <div class="p-4 sm:p-5 rounded-3xl bg-[#041224]/78 border border-sky-300/25">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300 mb-1">Exam Signal</div>
             <p id="s3WhyText" class="text-sm sm:text-base text-slate-100 leading-relaxed"></p>
           </div>
         </div>
 
-        <div class="lg:col-span-5 p-5 sm:p-6 rounded-3xl bg-[#041020]/85 border border-white/20 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Contrast Check</span>
-            <span id="s3CheckScore" class="px-3 py-0.5 rounded-full bg-emerald-400 text-[#041122] text-xs font-extrabold">0 / 4</span>
+        <!-- Card-by-Card Grammar Drill -->
+        <div class="xl:col-span-5 p-5 sm:p-7 rounded-3xl bg-[#041224]/85 border-2 border-sky-300/35 space-y-5">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
+            <span id="s3DrillBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">CARD 1 / 6</span>
+            <span id="s3DrillScore" class="px-3 py-1 rounded-full bg-sky-400 text-[#041122] text-xs font-extrabold">SCORE: 0 / 6</span>
           </div>
-          <div id="s3MiniChecks" class="space-y-3"></div>
+          <div id="s3DrillSnippet" class="p-3.5 rounded-2xl bg-white/10 border border-white/15 text-sm font-mono text-cyan-100"></div>
+          <h3 id="s3DrillPrompt" class="text-lg sm:text-xl font-extrabold text-white"></h3>
+          <div id="s3DrillOpts" class="grid grid-cols-1 gap-2.5"></div>
+          <div id="s3DrillFb" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/15">
+            <button type="button" onclick="stepS3Drill(-1)" class="px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-bold">← Prev</button>
+            <div id="s3DrillDots" class="flex gap-1"></div>
+            <button type="button" onclick="stepS3Drill(1)" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold">Next →</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 04: VOCABULARY (12 NOTICES & CHANGE CHUNKS) ==================== -->
-    <section data-stage="3" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#07182E] text-white border border-amber-300/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/20">
+    <!-- ==================== 04: VOCABULARY (12 CARDS WITH PHOTO BACKDROP) ==================== -->
+    <section data-stage="3" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="vocBgBox" class="absolute inset-0 pointer-events-none opacity-45 transition-opacity duration-500"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/78 to-[#0369A1]/30"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
-            <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="tag" class="w-3.5 h-3.5 text-cyan-300"></i>
             Stage 04 · Vocabulary Bank
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5">12 High-Frequency Notice &amp; Message Verbs</h2>
+          <h2 id="vocHeading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5"></h2>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="vocBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">1 / 12</span>
-          <button type="button" onclick="speakVocCard()" class="px-3.5 py-1 rounded-full bg-amber-300 text-[#041122] text-xs font-extrabold">Listen</button>
+        <div class="inline-flex rounded-full p-1 bg-[#041224]/75 border border-sky-300/30 self-start sm:self-auto">
+          <button id="btnVocSingle" type="button" onclick="setVocMode('single')" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122]">Stage View</button>
+          <button id="btnVocGrid" type="button" onclick="setVocMode('grid')" class="px-3.5 py-1 rounded-full text-xs font-bold text-sky-100">All 12</button>
         </div>
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
-        <div id="vocCardBox" class="max-w-4xl space-y-4"></div>
+        <div id="vocSingleWrap" class="max-w-4xl space-y-4"></div>
+        <div id="vocGridWrap" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
       </div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-amber-300/20 flex items-center justify-between bg-[#041020]/75">
+      <div id="vocBottomBar" class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex items-center justify-between bg-[#041224]/75">
         <button type="button" onclick="stepVoc(-1)" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold">← Prev</button>
         <div id="vocDots" class="flex flex-wrap justify-center gap-1"></div>
-        <button type="button" onclick="stepVoc(1)" class="px-5 py-2 rounded-full bg-amber-300 text-[#041122] text-xs font-extrabold">Next →</button>
+        <button type="button" onclick="stepVoc(1)" class="px-5 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold">Next →</button>
       </div>
     </section>
 
-    <!-- ==================== 05: GAMIFICATION (TRAP VS. MEANING ARENA) ==================== -->
-    <section data-stage="4" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#07182E] text-white border border-amber-300/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/20">
+    <!-- ==================== 05: GAMIFICATION (PHOTO BACKDROP + 9 ROUNDS) ==================== -->
+    <section data-stage="4" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="gamBgBox" class="absolute inset-0 pointer-events-none opacity-45"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/92 via-[#082647]/80 to-[#0369A1]/30"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
-            <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-cyan-300"></i>
             Stage 05 · Grammar &amp; Vocab Gamification
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5">Trap vs. Meaning Sprint</h2>
+          <h2 id="gamHeading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5"></h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="gamScoreBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">SCORE: 0 / 8</span>
-          <span id="gamStreakBadge" class="px-3 py-1 rounded-full bg-amber-300/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold">STREAK: 0 ⚡</span>
+          <span id="gamScoreBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">SCORE: 0 / 9</span>
+          <span id="gamStreakBadge" class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-xs font-extrabold">STREAK: 0 ⚡</span>
         </div>
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
         <div class="max-w-3xl space-y-5">
-          <span id="gamRoundBadge" class="px-3 py-1 rounded-full bg-amber-300 text-[#041122] text-xs font-extrabold inline-block">ROUND 1 / 8</span>
-          <h3 id="gamPrompt" class="text-2xl sm:text-4xl font-extrabold text-white leading-snug"></h3>
+          <span id="gamRoundBadge" class="px-3 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold inline-block">ROUND 1 / 9</span>
+          <div id="gamNoticeBox" class="p-4 rounded-2xl bg-[#041224]/80 border border-sky-300/30 font-mono text-sm sm:text-base text-cyan-100"></div>
+          <h3 id="gamPrompt" class="text-2xl sm:text-3xl font-extrabold text-white leading-snug"></h3>
           <div id="gamOpts" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
           <div id="gamFb" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
         </div>
       </div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-amber-300/20 flex justify-end bg-[#041020]/75">
-        <button type="button" onclick="nextGamRound()" class="px-5 py-2 rounded-full bg-amber-300 text-[#041122] text-xs font-extrabold">Next Round →</button>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex justify-between bg-[#041224]/75">
+        <button type="button" onclick="stepGam(-1)" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold">← Prev</button>
+        <button type="button" onclick="stepGam(1)" class="px-5 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold">Next Round →</button>
       </div>
     </section>
 
-    <!-- ==================== 06: DETAILED PART 1 EXPLANATION ==================== -->
-    <section data-stage="5" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#0B2545] text-white border border-amber-300/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-white/15">
+    <!-- ==================== 06: DETAILED OTE READING PART 1 EXPLANATION ==================== -->
+    <section data-stage="5" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85" alt="Study notes and exam breakdown" class="absolute inset-0 w-full h-full object-cover opacity-22 pointer-events-none" />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-br from-[#041224]/95 via-[#082647]/90 to-[#0C4E7A]/88"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
-            <i data-lucide="info" class="w-3.5 h-3.5"></i>
-            Stage 06 · How OTE Reading Part 1 Works
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 06 · Detailed OTE Anatomy
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5">Format, Scoring &amp; Task Mechanics</h2>
+          <h2 id="s6Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5"></h2>
         </div>
-        <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-extrabold">Oxford Test of English</span>
+        <span class="px-3.5 py-1 rounded-full bg-sky-400 text-[#041122] text-xs font-extrabold self-start sm:self-auto">Oxford Test of English</span>
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 space-y-4">
-          <div class="overflow-x-auto rounded-2xl bg-[#041020]/75 border border-white/15 p-4">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-white/15 text-xs uppercase text-amber-300">
-                  <th class="py-2 pr-3">Feature</th>
-                  <th class="py-2 pl-3">Real OTE Specification</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-white/10 text-slate-100">
-                <tr><td class="py-2.5 pr-3 font-bold text-sky-200">Task type</td><td class="py-2.5 pl-3">6 short texts from varied sources (notices, messages, emails, adverts, notes, blogs)</td></tr>
-                <tr><td class="py-2.5 pr-3 font-bold text-sky-200">Options</td><td class="py-2.5 pl-3">1 three-option multiple-choice question per text</td></tr>
-                <tr><td class="py-2.5 pr-3 font-bold text-sky-200">Pacing</td><td class="py-2.5 pl-3">~8 minutes total (about 1 min 20 s per text) inside the adaptive Reading module</td></tr>
-                <tr><td class="py-2.5 pr-3 font-bold text-sky-200">Testing focus</td><td class="py-2.5 pl-3">Main message, writer's purpose, and specific detail</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <div id="s6Cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
         </div>
-
-        <div class="lg:col-span-5 p-5 sm:p-6 rounded-3xl bg-[#041020]/80 border border-amber-300/25 space-y-3">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Adaptive Note</div>
-          <p class="text-sm sm:text-base text-slate-100 leading-relaxed">
-            In the live Oxford Test of English, Reading adjusts item difficulty to your responses across the module. That is why reading small qualifiers (<em>only, except, until, no longer</em>) matters more than guessing a topic from one word.
-          </p>
+        <div class="lg:col-span-5 p-5 sm:p-6 rounded-3xl bg-[#041224]/82 border border-sky-300/30 space-y-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Level Calibration</div>
+          <p id="s6LevelGuide" class="text-sm sm:text-base text-slate-100 leading-relaxed"></p>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-1.5 text-xs sm:text-sm text-sky-100">
+            <div class="font-extrabold text-cyan-300">Common Sources in Part 1</div>
+            <div>• Public signs, gym/library notices, lift alerts</div>
+            <div>• SMS/chat threads, calendar updates, emails</div>
+            <div>• Short adverts, product labels, blog updates</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 07: TECHNIQUES & TIPS (GAMIFIED) ==================== -->
-    <section data-stage="6" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#07182E] text-white border border-amber-300/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/20">
+    <!-- ==================== 07: TECHNIQUES & TIPS (GAMIFIED CARD BY CARD) ==================== -->
+    <section data-stage="6" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1800&q=85" alt="Reading tactics desk" class="absolute inset-0 w-full h-full object-cover opacity-22 pointer-events-none" />
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-br from-[#041224]/95 via-[#082647]/90 to-[#0C4E7A]/88"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
-            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-cyan-300"></i>
             Stage 07 · Tactics &amp; Gamified Drills
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5">Spot Distractors Before You Click</h2>
+          <h2 id="s7Heading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5"></h2>
         </div>
-        <span id="tipScoreBadge" class="px-3 py-1 rounded-full bg-emerald-400 text-[#041122] text-xs font-extrabold">DRILLS: 0 / 4</span>
+        <span id="tipScoreBadge" class="px-3 py-1 rounded-full bg-sky-400 text-[#041122] text-xs font-extrabold">DRILLS: 0 / 4</span>
       </div>
 
       <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-5 space-y-3">
-          <div class="p-4 rounded-2xl bg-white/10 border border-amber-300/25"><strong class="text-amber-300">1. Paraphrase over echo:</strong> Wrong options often copy a noun from the text with a different meaning.</div>
-          <div class="p-4 rounded-2xl bg-white/10 border border-amber-300/25"><strong class="text-amber-300">2. Guardrail words:</strong> <em>Only, before, unless,</em> and <em>no longer</em> flip truth value.</div>
-          <div class="p-4 rounded-2xl bg-white/10 border border-amber-300/25"><strong class="text-amber-300">3. Source first:</strong> An SMS asks for action; a notice sets a rule.</div>
-          <div class="p-4 rounded-2xl bg-white/10 border border-amber-300/25"><strong class="text-amber-300">4. Keep pace:</strong> Don't stall past ~80 seconds on one card.</div>
-        </div>
+        <div id="tipRulesCol" class="lg:col-span-5 space-y-3"></div>
 
-        <div class="lg:col-span-7 p-5 sm:p-6 rounded-3xl bg-[#041020]/85 border border-white/20 space-y-4">
+        <div class="lg:col-span-7 p-5 sm:p-7 rounded-3xl bg-[#041224]/85 border-2 border-sky-300/35 space-y-4">
           <div class="flex items-center justify-between">
-            <span id="tipDrillBadge" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">TACTIC DRILL 1 / 4</span>
-            <button type="button" onclick="stepTipDrill(1)" class="text-xs font-extrabold text-sky-300 hover:underline">Next Drill →</button>
+            <span id="tipBadge" class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">DRILL 1 / 4</span>
+            <span id="tipTag" class="text-xs font-extrabold text-cyan-300"></span>
           </div>
-          <div id="tipSnippet" class="p-4 rounded-2xl bg-white/10 border border-white/15 font-mono text-sm text-white"></div>
-          <p id="tipQuestion" class="text-base font-extrabold text-amber-200"></p>
-          <div id="tipOpts" class="grid grid-cols-1 gap-2"></div>
-          <div id="tipFb" class="hidden p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
+          <div id="tipSnippet" class="p-4 rounded-2xl bg-white/10 border border-white/15 font-mono text-sm sm:text-base text-white"></div>
+          <p id="tipQuestion" class="text-base sm:text-lg font-extrabold text-sky-200"></p>
+          <div id="tipOpts" class="grid grid-cols-1 gap-2.5"></div>
+          <div id="tipFb" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/15">
+            <button type="button" onclick="stepTip(-1)" class="px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-bold">← Prev</button>
+            <div id="tipDots" class="flex gap-1"></div>
+            <button type="button" onclick="stepTip(1)" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold">Next →</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 08: FULL 6-ITEM OTE READING PART 1 MOCK ==================== -->
-    <section data-stage="7" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#07182E] text-white border border-amber-300/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-amber-300/20">
+    <!-- ==================== 08: FULL MOCK (CARD BY CARD + AUTO 01:20 TIMER) ==================== -->
+    <section data-stage="7" class="stage hidden stage-anim relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden min-h-[520px] lg:min-h-[75vh] bg-[#071C36] text-white border border-sky-400/30 shadow-[0_24px_60px_rgba(0,22,48,0.24)]">
+      <div id="mockBgBox" class="absolute inset-0 pointer-events-none opacity-40"></div>
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#041224]/94 via-[#082647]/85 to-[#041224]/94"></div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-5 sm:pt-8 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-sky-300/20">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-amber-300">
-            <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
-            Stage 08 · Full Exam Simulation
+          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-sky-300">
+            <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Stage 08 · Card-by-Card Mock Test
           </span>
-          <h2 class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 tracking-tight mt-0.5">Oxford Test of English · Reading Part 1 Mock</h2>
+          <h2 id="mockHeading" class="text-base sm:text-xl lg:text-2xl font-extrabold text-cyan-200 tracking-tight mt-0.5"></h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span id="mockTimer" class="font-mono px-3 py-1 rounded-full bg-amber-300 text-[#041122] text-xs font-extrabold">08:00</span>
-          <button type="button" onclick="toggleMockTimer()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold">Start / Pause</button>
-          <button type="button" onclick="submitMockTest()" class="px-4 py-1 rounded-full bg-emerald-400 text-[#041122] text-xs font-extrabold">Grade Mock</button>
+          <span id="mockCardTimer" class="font-mono px-3.5 py-1 rounded-full bg-sky-400 text-[#041122] text-xs font-extrabold">01:20</span>
+          <button type="button" onclick="toggleMockPause()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold">Pause / Resume</button>
+          <button type="button" onclick="showMockSummary()" class="px-3.5 py-1 rounded-full bg-emerald-400 text-[#041122] text-xs font-extrabold">Summary</button>
         </div>
       </div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 flex-1 space-y-5">
-        <div id="mockSummaryBox" class="hidden p-4 rounded-2xl bg-emerald-400/20 border border-emerald-300/40 text-sm font-extrabold text-emerald-100"></div>
-        <div id="mockCardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-center">
+        <div id="mockSummaryBox" class="hidden mb-4 p-4 rounded-2xl bg-emerald-400/20 border border-emerald-300/40 text-sm font-extrabold text-emerald-100 max-w-4xl"></div>
+        <div id="mockSingleCard" class="max-w-4xl space-y-5"></div>
+      </div>
+
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-4 border-t border-sky-300/20 flex items-center justify-between bg-[#041224]/75">
+        <button type="button" onclick="stepMock(-1)" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold">← Prev Item</button>
+        <div id="mockDots" class="flex gap-1.5"></div>
+        <button type="button" onclick="stepMock(1)" class="px-5 py-2 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold">Next Item →</button>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-amber-500/20 bg-white py-3 px-4 sm:px-6">
+  <footer class="border-t border-sky-500/20 bg-white py-3 px-4 sm:px-6">
     <div class="w-[95%] max-w-[1520px] mx-auto flex items-center justify-between gap-4">
       <button id="btnPrev" type="button" onclick="goStage(currentStage - 1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold">
         <i data-lucide="arrow-left" class="w-4 h-4"></i><span>Previous</span>
       </button>
       <span id="stageCounter" class="text-xs font-extrabold tracking-widest text-slate-500">01 / 08</span>
-      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#002B5C] hover:bg-amber-600 disabled:opacity-30 text-xs font-bold text-white">
+      <button id="btnNext" type="button" onclick="goStage(currentStage + 1)" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#002B5C] hover:bg-sky-700 disabled:opacity-30 text-xs font-bold text-white">
         <span>Next</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
     </div>
@@ -385,39 +417,106 @@
 
   <script>
     const AI_COACH_URL = "https://script.google.com/macros/s/AKfycbxWQbXuStByDOvFa7iZz37bM7ILQ-KxysRZy8HKCpLZRNfW3juOI7FzlALYfRqCKIc/exec";
-    const STAGES = ["01 · BRIEFING","02 · SPEAKING","03 · GRAMMAR","04 · VOCAB","05 · GAMIFIED","06 · PART 1 GUIDE","07 · TIPS","08 · MOCK TEST"];
+    const STAGES = ["01 · BRIEFING","02 · SPEAKING","03 · GRAMMAR","04 · VOCAB","05 · GAMIFIED","06 · PART 1 GUIDE","07 · TIPS","08 · MOCK 1:20"];
     const PHOTOS = [
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80",
-      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1800&q=80",
-      "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=80",
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=80",
-      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1800&q=80",
-      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=80"
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1800&q=85"
     ];
 
     let currentLevel = ['A2','B1','B2'].includes(localStorage.getItem('oteR1Lvl')) ? localStorage.getItem('oteR1Lvl') : 'A2';
     let currentStage = 0;
 
     const LEVEL_COPY = {
-      A2: { eyebrow: "A2 · Clear Everyday Notices", badge: "A2 · CORE", intro: "Practice reading short notices, texts, and emails for main messages and basic changes.", focus: "Focus: don't have to, before, cancel, open to." },
-      B1: { eyebrow: "B1 · Practical Messages & Purpose", badge: "B1 · INTERMEDIATE", intro: "Spot writer purpose, exceptions, and paraphrased details across everyday messages.", focus: "Focus: unless, eligible, reschedule, no longer." },
-      B2: { eyebrow: "B2 · Implied Tone & Exceptions", badge: "B2 · UPPER-INTERMEDIATE", intro: "Catch subtle caveats, conditions, and attitude shifts in compact texts under time pressure.", focus: "Focus: provided that, exempt, supersede, caveat." }
+      A2: {
+        eyebrow: "A2 · Clear Everyday Notices",
+        badge: "A2 · CORE",
+        intro: "Build confidence reading short notices, texts, and emails for direct facts, opening hours, and simple changes.",
+        focus: "Focus: don't have to, before, cancel, open until.",
+        s2: "Everyday Prompts (A2)",
+        s3: "Modals, Deadlines & Simple Negatives (A2)",
+        s3Pill: "A2 · Core Rules",
+        voc: "12 Everyday Notice & Message Verbs (A2)",
+        gam: "Spot the Direct Rule (A2)",
+        s6: "How OTE Reading Part 1 Works · A2 Targets",
+        s6Guide: "At A2, prioritize literal facts, times, and who the notice is for. Watch out for distractors that copy a word from the text without matching the rule.",
+        s7: "Tactics & Card Drills (A2)",
+        mock: "OTE Reading Part 1 Mock · A2"
+      },
+      B1: {
+        eyebrow: "B1 · Practical Messages & Purpose",
+        badge: "B1 · INTERMEDIATE",
+        intro: "Identify writer purpose, exceptions, and paraphrased updates across realistic notes, chats, and schedules.",
+        focus: "Focus: unless, eligible, reschedule, no longer.",
+        s2: "Everyday Prompts (B1)",
+        s3: "Conditions, Exceptions & Linkers (B1)",
+        s3Pill: "B1 · Nuance",
+        voc: "12 Practical Change & Policy Chunks (B1)",
+        gam: "Paraphrase vs. Trap Sprint (B1)",
+        s6: "How OTE Reading Part 1 Works · B1 Targets",
+        s6Guide: "At B1, the correct option rarely repeats the same words as the notice. Map verbs like 'postpone' or 'no longer available' to their everyday paraphrase.",
+        s7: "Tactics & Card Drills (B1)",
+        mock: "OTE Reading Part 1 Mock · B1"
+      },
+      B2: {
+        eyebrow: "B2 · Implied Tone & Caveats",
+        badge: "B2 · UPPER-INTERMEDIATE",
+        intro: "Handle subtle conditions, restrictions, and shifted attitudes inside compact texts under tight pacing.",
+        focus: "Focus: provided that, exempt, supersede, caveat.",
+        s2: "Everyday Prompts (B2)",
+        s3: "Caveats, Scope & Formal Modals (B2)",
+        s3Pill: "B2 · Precision",
+        voc: "12 High-Precision Notice & Policy Terms (B2)",
+        gam: "Caveat & Scope Arena (B2)",
+        s6: "How OTE Reading Part 1 Works · B2 Targets",
+        s6Guide: "At B2, adaptive items test narrow boundaries—who is exempt, what supersedes an earlier rule, and whether a message warns, declines, or restricts.",
+        s7: "Tactics & Card Drills (B2)",
+        mock: "OTE Reading Part 1 Mock · B2"
+      }
     };
+
+    function mountBackdrop(el, idx) {
+      if (!el) return;
+      const u = PHOTOS[idx % PHOTOS.length];
+      el.innerHTML = `<img src="${u}" alt="" class="w-full h-full object-cover" loading="eager" />`;
+    }
+
+    function speakText(t) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
 
     function setLevel(lvl) {
       currentLevel = ['A2','B1','B2'].includes(lvl) ? lvl : 'A2';
       localStorage.setItem('oteR1Lvl', currentLevel);
       ['A2','B1','B2'].forEach(c => {
         document.getElementById(`btnLvl${c}`).className = currentLevel === c
-          ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-amber-300 text-[#071526] transition'
-          : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-amber-100 hover:text-white transition';
+          ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-sky-400 text-[#041122] transition'
+          : 'px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-sky-100 hover:text-white transition';
       });
       const cfg = LEVEL_COPY[currentLevel];
       document.getElementById('heroEyebrow').textContent = cfg.eyebrow;
       document.getElementById('heroBadgeText').textContent = cfg.badge;
       document.getElementById('heroIntroText').textContent = cfg.intro;
       document.getElementById('heroFocusText').textContent = cfg.focus;
-      renderSpk(); renderGrammar(); renderVoc(); renderGam(); renderTipDrill(); renderMock();
+      document.getElementById('s2Heading').textContent = cfg.s2;
+      document.getElementById('s3Heading').textContent = cfg.s3;
+      document.getElementById('s3LevelPill').textContent = cfg.s3Pill;
+      document.getElementById('vocHeading').textContent = cfg.voc;
+      document.getElementById('gamHeading').textContent = cfg.gam;
+      document.getElementById('s6Heading').textContent = cfg.s6;
+      document.getElementById('s6LevelGuide').textContent = cfg.s6Guide;
+      document.getElementById('s7Heading').textContent = cfg.s7;
+      document.getElementById('mockHeading').textContent = cfg.mock;
+
+      renderSpk(); renderGrammar(); renderVoc(); renderGam(); renderS6(); renderTip(); renderMockCard(false);
       lucide.createIcons();
     }
 
@@ -430,203 +529,330 @@
       document.getElementById('stageProgress').style.width = `${((i+1)/8)*100}%`;
       document.getElementById('btnPrev').disabled = i === 0;
       document.getElementById('btnNext').disabled = i === 7;
-      document.getElementById('stagePills').innerHTML = STAGES.map((_, idx) => `<button type="button" onclick="goStage(${idx})" class="px-2.5 py-1 rounded-full text-xs font-extrabold ${idx===i?'bg-amber-300 text-[#041122]':'text-white/80 hover:bg-white/15'}">${String(idx+1).padStart(2,'0')}</button>`).join('');
+      document.getElementById('stagePills').innerHTML = STAGES.map((_, idx) => `<button type="button" onclick="goStage(${idx})" class="px-2.5 py-1 rounded-full text-xs font-extrabold ${idx===i?'bg-sky-400 text-[#041122]':'text-white/80 hover:bg-white/15'}">${String(idx+1).padStart(2,'0')}</button>`).join('');
+      if (i === 7) startMockCardTimer(true); else stopMockCardTimer();
       lucide.createIcons();
     }
 
-    function speakText(t) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 0.95;
-      window.speechSynthesis.speak(u);
-    }
-
-    // 02: Speaking (everyday topics, no exam meta)
+    // 02: Speaking (8 everyday items)
     const SPK_ITEMS = [
-      { tag: "Plans", A2: "How do you usually tell a friend you are running late?", B1: "When do you prefer sending a voice note instead of a text?", B2: "How do you politely turn down a last-minute invite?" },
-      { tag: "Rules", A2: "What rules do you have at your gym or library?", B1: "What rule at work or school do people ignore most?", B2: "Which public notice or policy do you find clearest?" },
-      { tag: "Shopping", A2: "Do you check opening hours before going to a shop?", B1: "Have you ever arrived somewhere just after it closed?", B2: "How do refund terms affect where you buy online?" },
-      { tag: "Travel", A2: "What do you check before a train or bus trip?", B1: "How do you react when a schedule changes on the day?", B2: "What makes a delay notice genuinely helpful?" },
-      { tag: "Work/Study", A2: "How do you remember deadlines during a busy week?", B1: "Do you prefer short reminders or a calendar alert?", B2: "Why do people miss emails with 'updated' subjects?" },
-      { tag: "Neighbors", A2: "Do you read building notices in the lift or lobby?", B1: "Have you ever missed a water or power cut alert?", B2: "How should buildings announce maintenance?" }
+      { tag:"Plans", A2:"How do you tell a friend you are 10 minutes late?", B1:"When do you send a voice note instead of a text?", B2:"How do you decline a last-minute invite without sounding rude?" },
+      { tag:"Rules", A2:"What rules do you follow at your gym or library?", B1:"Which building rule do people ignore most?", B2:"What makes a public notice clear rather than confusing?" },
+      { tag:"Shopping", A2:"Do you check opening times before going out?", B1:"Have you ever arrived at a shop right after closing?", B2:"How do return policies change what you buy online?" },
+      { tag:"Travel", A2:"What do you check before a train or bus ride?", B1:"How do you adapt when a platform changes at the last minute?", B2:"What makes a delay update genuinely useful to commuters?" },
+      { tag:"Work/Study", A2:"How do you remember deadlines during a busy week?", B1:"Do you prefer calendar alerts or short notes?", B2:"Why do people overlook emails with 'updated' in the subject?" },
+      { tag: "Building", A2:"Do you read notices in your lift or entrance?", B1:"Have you ever missed a water or power cut notice?", B2:"How should communities announce urgent maintenance?" },
+      { tag:"Bookings", A2:"Do you book tickets early or on the day?", B1:"When is booking in advance worth the extra cost?", B2:"How do cancellation windows shape your travel plans?" },
+      { tag:"Errands", A2:"What errands do you usually do on Saturday?", B1:"How do you group errands to save time?", B2:"What annoys you most about customer service updates?" }
     ];
     let spkIdx = 0;
+    window.setSpkView = m => {
+      document.getElementById('spkSingleWrap').classList.toggle('hidden', m!=='single');
+      document.getElementById('spkBottomBar').classList.toggle('hidden', m!=='single');
+      const g = document.getElementById('spkAllGrid'); g.classList.toggle('hidden', m!=='grid'); g.classList.toggle('grid', m==='grid');
+      renderSpk();
+    };
     function renderSpk() {
       const it = SPK_ITEMS[spkIdx];
-      document.getElementById('s2Heading').textContent = `Everyday Prompts (${currentLevel})`;
-      document.getElementById('spkBadge').textContent = `CARD ${spkIdx+1} / 6`;
+      mountBackdrop(document.getElementById('spkPhotoBox'), spkIdx);
+      document.getElementById('spkBadge').textContent = `CARD ${spkIdx+1} / 8`;
       document.getElementById('spkTag').textContent = it.tag;
       document.getElementById('spkQuestion').textContent = it[currentLevel];
-      document.getElementById('spkFollow').textContent = "Give one real example from your week.";
-      document.getElementById('spkPhotoBox').innerHTML = `<img src="${PHOTOS[spkIdx]}" alt="" class="w-full h-full object-cover" />`;
-      document.getElementById('spkDots').innerHTML = SPK_ITEMS.map((_,i)=>`<button type="button" onclick="spkIdx=${i};renderSpk();" class="w-6 h-6 rounded-full text-xs font-extrabold ${i===spkIdx?'bg-amber-300 text-[#041122]':'bg-white/15 text-white'}">${i+1}</button>`).join('');
+      document.getElementById('spkFollow').textContent = "Answer with one concrete habit from your week.";
+      document.getElementById('spkDots').innerHTML = SPK_ITEMS.map((_,i)=>`<button type="button" onclick="spkIdx=${i};renderSpk();" class="w-6 h-6 rounded-full text-xs font-extrabold ${i===spkIdx?'bg-sky-400 text-[#041122]':'bg-white/15 text-white'}">${i+1}</button>`).join('');
+      document.getElementById('spkAllGrid').innerHTML = SPK_ITEMS.map((x,i)=>`<div class="p-4 rounded-2xl bg-[#041224]/85 border border-sky-300/25 space-y-2"><span class="px-2 py-0.5 rounded-full bg-sky-400 text-[#041122] text-[10px] font-extrabold">${x.tag}</span><p class="text-xs font-bold text-white">${x[currentLevel]}</p><button type="button" onclick="spkIdx=${i};setSpkView('single');" class="text-[11px] font-extrabold text-cyan-300">Open →</button></div>`).join('');
     }
-    window.stepSpk = d => { spkIdx = (spkIdx + d + 6) % 6; renderSpk(); };
+    window.stepSpk = d => { spkIdx=(spkIdx+d+8)%8; renderSpk(); };
     window.speakSpkQ = () => speakText(SPK_ITEMS[spkIdx][currentLevel]);
 
-    // Audio recorder + AI check
-    let rec=null, chunks=[], blob=null, recSec=0, recInt=null;
+    // Recorder
+    let rec=null, chunks=[], recSec=0, recInt=null;
     document.getElementById('btnRecord').onclick = async () => {
       try {
-        const st = await navigator.mediaDevices.getUserMedia({ audio:true });
-        chunks=[]; blob=null; rec=new MediaRecorder(st);
+        const st = await navigator.mediaDevices.getUserMedia({audio:true}); chunks=[]; rec=new MediaRecorder(st);
         rec.ondataavailable = e => e.data.size && chunks.push(e.data);
-        rec.onstop = () => {
-          st.getTracks().forEach(t=>t.stop());
-          blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
-          const p = document.getElementById('audioPreview'); p.src = URL.createObjectURL(blob); p.classList.remove('hidden');
-          document.getElementById('btnCheckAudio').disabled = false;
-        };
+        rec.onstop = () => { st.getTracks().forEach(t=>t.stop()); const b=new Blob(chunks,{type:rec.mimeType||'audio/webm'}); const p=document.getElementById('audioPreview'); p.src=URL.createObjectURL(b); p.classList.remove('hidden'); document.getElementById('btnCheckAudio').disabled=false; };
         rec.start(); recSec=0; document.getElementById('btnRecord').disabled=true; document.getElementById('btnStop').disabled=false;
-        recInt = setInterval(()=>{ recSec++; document.getElementById('recTimer').textContent = `${String(Math.floor(recSec/60)).padStart(2,'0')}:${String(recSec%60).padStart(2,'0')}`; },1000);
+        recInt = setInterval(()=>{ recSec++; document.getElementById('recTimer').textContent=`${String(Math.floor(recSec/60)).padStart(2,'0')}:${String(recSec%60).padStart(2,'0')}`; },1000);
       } catch(e){}
     };
     document.getElementById('btnStop').onclick = () => { if(rec && rec.state!=='inactive') rec.stop(); clearInterval(recInt); document.getElementById('btnRecord').disabled=false; document.getElementById('btnStop').disabled=true; };
-    document.getElementById('btnCheckAudio').onclick = async () => {
-      const box = document.getElementById('audioFeedbackBox'); box.classList.remove('hidden');
-      box.innerHTML = `<div class="p-3.5 rounded-2xl bg-white/15 border border-amber-300/30 text-xs text-amber-100">Recorded ${recSec}s for <strong>${currentLevel}</strong>. Ready for AI coach endpoint.</div>`;
-    };
+    document.getElementById('btnCheckAudio').onclick = () => { const box=document.getElementById('audioFeedbackBox'); box.classList.remove('hidden'); box.innerHTML=`<div class="p-3.5 rounded-2xl bg-white/15 border border-sky-300/35 text-xs text-sky-100">Recorded ${recSec}s at <strong>${currentLevel}</strong>.</div>`; };
 
-    // 03: Grammar
-    const GRAM_BY_LVL = {
-      A2: { title:"Modals & Time Limits", pill:"A2 · Must / Can't / Before", why:"Notices often use 'don't have to' (optional) vs. 'can't' (forbidden).", cards:[{h:"don't have to",d:"Not necessary."},{h:"must / have to",d:"Required rule."},{h:"before / until",d:"Deadline or limit."},{h:"can't",d:"Not allowed."}], checks:[{q:"'Tickets are free for under-12s.'",opts:["Must pay","No fee"],ans:1},{q:"'Arrive 10 min before.'",opts:["After start","Earlier"],ans:1},{q:"'No cycling inside.'",opts:["Can't ride","Slow down"],ans:0},{q:"'Booking not needed.'",opts:["Optional","Required"],ans:0}] },
-      B1: { title:"Exceptions & Conditions", pill:"B1 · Unless / No Longer", why:"A single condition word can reverse who a message applies to.", cards:[{h:"unless",d:"Except if."},{h:"no longer",d:"Stopped now."},{h:"provided that",d:"Only if."},{h:"instead of",d:"Replacement."}], checks:[{q:"'Refunds only with receipt.'",opts:["Receipt required","Any ticket"],ans:0},{q:"'Room 2 is no longer open.'",opts:["Closed now","Moved to 2"],ans:0},{q:"'Unless it rains, we meet.'",opts:["Rain cancels","Rain helps"],ans:0},{q:"'Email instead of calling.'",opts:["Use email","Call first"],ans:0}] },
-      B2: { title:"Caveats & Scope", pill:"B2 · Exempt / Prior To", why:"Short texts pack conditions into compact clauses.", cards:[{h:"exempt from",d:"Excluded from rule."},{h:"prior to",d:"Before."},{h:"subject to",d:"Depends on."},{h:"in lieu of",d:"In place of."}], checks:[{q:"'Members are exempt from the fee.'",opts:["Members pay less/0","Members lead"],ans:0},{q:"'Changes subject to demand.'",opts:["May alter","Fixed"],ans:0},{q:"'Prior to departure...'",opts:["Before leaving","After arrival"],ans:0},{q:"'Voucher in lieu of cash.'",opts:["Credit only","Cash back"],ans:0}] }
+    // 03: Grammar + Card-by-Card Drill
+    const GRAM_DATA = {
+      A2: {
+        why: "A2 notices rely on 'don't have to' (optional) vs. 'can't' (not allowed) and deadlines with 'before/until'.",
+        cards: [{h:"don't have to",d:"Optional, not needed."},{h:"must / have to",d:"Required by rule."},{h:"before / until",d:"Time limit."},{h:"can't",d:"Not allowed."}],
+        drills: [
+          {snip:"Tickets are free for students with ID.",q:"What does this mean?",opts:["Students pay nothing with ID","ID is not needed"],ans:0,why:"Free only when showing ID."},
+          {snip:"No bikes inside the lobby.",q:"Which rule applies?",opts:["Leave bikes outside","Park near lifts"],ans:0,why:"'No bikes inside' = forbidden inside."},
+          {snip:"Booking is not required on Tuesdays.",q:"Choose the match:",opts:["Walk-ins are fine","Tuesdays are closed"],ans:0,why:"Not required = optional."},
+          {snip:"Doors lock at 21:00.",q:"After 9 p.m. ...",opts:["You need a key/code","Entry is open"],ans:0,why:"Locked at 21:00."},
+          {snip:"Pay at desk before 17:00.",q:"Key detail:",opts:["Cash desk closes at 5","Open all evening"],ans:0,why:"Deadline before 17:00."},
+          {snip:"Drinks allowed only in plastic cups.",q:"What is banned?",opts:["Glass cups","Water"],ans:0,why:"Only plastic is allowed."}
+        ]
+      },
+      B1: {
+        why: "B1 items test 'unless' (except if), 'no longer' (stopped), and paraphrases of 'postpone' or 'eligible'.",
+        cards: [{h:"unless",d:"Except if."},{h:"no longer",d:"Stopped now."},{h:"eligible for",d:"Qualifies for."},{h:"instead of",d:"Replacement."}],
+        drills: [
+          {snip:"Refunds are unavailable unless you keep the receipt.",q:"When can you get a refund?",opts:["With a receipt","Any time this month"],ans:0,why:"Receipt is the condition."},
+          {snip:"Room B is no longer used for exams.",q:"What changed?",opts:["Exams moved elsewhere","Room B is larger"],ans:0,why:"No longer used there."},
+          {snip:"Email support instead of calling.",q:"Best action:",opts:["Write an email","Call the main line"],ans:0,why:"Replacement channel."},
+          {snip:"Only first-year students are eligible.",q:"Who qualifies?",opts:["New students","All staff"],ans:0,why:"Restricted eligibility."},
+          {snip:"The talk was postponed until June.",q:"Status now:",opts:["Happening later","Permanently cut"],ans:0,why:"Postponed = delayed."},
+          {snip:"Bring headphones; none are provided.",q:"Rule:",opts:["Supply your own","Borrow at desk"],ans:0,why:"None provided."}
+        ]
+      },
+      B2: {
+        why: "B2 texts hide restrictions inside 'provided that', 'exempt from', 'prior to', and 'subject to availability'.",
+        cards: [{h:"provided that",d:"Condition to meet."},{h:"exempt from",d:"Excluded from fee/rule."},{h:"prior to",d:"Before."},{h:"subject to",d:"Depends on."}],
+        drills: [
+          {snip:"Fee waivers apply provided renewal is on time.",q:"Condition:",opts:["Renew before deadline","Pay a deposit"],ans:0,why:"On-time renewal triggers waiver."},
+          {snip:"Visiting speakers are exempt from badge checks.",q:"Who skips checks?",opts:["Guest speakers","All contractors"],ans:0,why:"Exempt = excluded."},
+          {snip:"Submit forms prior to boarding.",q:"Timing:",opts:["Before getting on","After arrival"],ans:0,why:"Prior to = before."},
+          {snip:"Changes remain subject to capacity.",q:"Meaning:",opts:["May be refused if full","Guaranteed slot"],ans:0,why:"Capacity limits changes."},
+          {snip:"Credit only; cash refunds superseded.",q:"Current policy:",opts:["No cash back","Cash on Fridays"],ans:0,why:"Superseded = replaced."},
+          {snip:"Access ceases at dusk unless escorted.",q:"Evening rule:",opts:["Need an escort after dark","Open 24h"],ans:0,why:"Escort overrides dusk closure."}
+        ]
+      }
     };
-    const s3Pick = {};
+    let s3Idx = 0; const s3ScoreMap = {};
     function renderGrammar() {
-      const g = GRAM_BY_LVL[currentLevel];
-      document.getElementById('s3Heading').textContent = g.title;
-      document.getElementById('s3LevelPill').textContent = g.pill;
+      const g = GRAM_DATA[currentLevel];
       document.getElementById('s3WhyText').textContent = g.why;
-      document.getElementById('s3GrammarCards').innerHTML = g.cards.map(c=>`<div class="p-4 rounded-2xl bg-white/12 border border-white/15"><div class="text-sm font-extrabold text-amber-300">${c.h}</div><p class="text-xs text-slate-100 mt-1">${c.d}</p></div>`).join('');
-      let ok=0;
-      document.getElementById('s3MiniChecks').innerHTML = g.checks.map((ch,i)=>{
-        const k=`${currentLevel}-${i}`, sel=s3Pick[k]; if(sel===ch.ans) ok++;
-        return `<div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1.5"><div class="text-xs font-bold text-white">${ch.q}</div><div class="flex gap-2">${ch.opts.map((o,oi)=>`<button type="button" onclick="s3Pick['${k}']=${oi};renderGrammar();" class="px-2.5 py-1 rounded-lg text-xs font-bold ${sel===oi?(oi===ch.ans?'bg-emerald-400 text-[#041122]':'bg-rose-400 text-white'):'bg-white/15 text-white'}">${o}</button>`).join('')}</div></div>`;
-      }).join('');
-      document.getElementById('s3CheckScore').textContent = `${ok} / 4`;
+      document.getElementById('s3GrammarCards').innerHTML = g.cards.map(c=>`<div class="p-4 rounded-2xl bg-[#041224]/75 border border-sky-300/25"><div class="text-sm font-extrabold text-sky-300">${c.h}</div><p class="text-xs sm:text-sm text-slate-100 mt-1">${c.d}</p></div>`).join('');
+      const d = g.drills[s3Idx % g.drills.length];
+      document.getElementById('s3DrillBadge').textContent = `CARD ${(s3Idx%6)+1} / 6`;
+      document.getElementById('s3DrillSnippet').textContent = d.snip;
+      document.getElementById('s3DrillPrompt').textContent = d.q;
+      document.getElementById('s3DrillFb').classList.add('hidden');
+      document.getElementById('s3DrillOpts').innerHTML = d.opts.map((o,oi)=>`<button type="button" onclick="pickS3Drill(${oi})" class="p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-sky-300/30 text-sm font-extrabold text-left">${o}</button>`).join('');
+      document.getElementById('s3DrillDots').innerHTML = g.drills.map((_,i)=>`<button type="button" onclick="s3Idx=${i};renderGrammar();" class="w-6 h-6 rounded-full text-xs font-extrabold ${i===(s3Idx%6)?'bg-sky-400 text-[#041122]':'bg-white/15 text-white'}">${i+1}</button>`).join('');
+      const ok = Object.keys(s3ScoreMap).filter(k=>k.startsWith(currentLevel+'-')).length;
+      document.getElementById('s3DrillScore').textContent = `SCORE: ${ok} / 6`;
     }
+    window.pickS3Drill = oi => {
+      const g = GRAM_DATA[currentLevel]; const idx = s3Idx % 6; const d = g.drills[idx]; const fb = document.getElementById('s3DrillFb'); fb.classList.remove('hidden');
+      if (oi===d.ans) { s3ScoreMap[`${currentLevel}-${idx}`]=true; fb.className='p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400/20 text-emerald-100'; fb.textContent=`✓ ${d.why}`; }
+      else { fb.className='p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-400/20 text-rose-100'; fb.textContent=`✗ ${d.why}`; }
+      const ok = Object.keys(s3ScoreMap).filter(k=>k.startsWith(currentLevel+'-')).length;
+      document.getElementById('s3DrillScore').textContent = `SCORE: ${ok} / 6`;
+    };
+    window.stepS3Drill = d => { s3Idx=(s3Idx+d+6)%6; renderGrammar(); };
 
-    // 04: Vocab
-    const VOC_ITEMS = [
-      ["reschedule","change a planned time","We had to reschedule the workshop."],
-      ["postpone","delay to a later date","The match was postponed until May."],
-      ["notify","inform officially","Please notify reception if delayed."],
-      ["be eligible for","meet rules to get something","Students are eligible for a discount."],
-      ["sign up","register for an activity","Sign up before Friday noon."],
-      ["run out of","have none left","We ran out of printed maps."],
-      ["call off","cancel an event","They called off the outdoor talk."],
-      ["cap (places)","set a maximum limit","Attendance is capped at 25."],
-      ["waive","drop a fee or rule","Late fees are waived today."],
-      ["in advance","ahead of time","Book lockers in advance."],
-      ["on hold","temporarily paused","Applications are on hold."],
-      ["compulsory","mandatory, not optional","Safety talks are compulsory."]
-    ];
+    // 04: Vocab (12 cards)
+    const VOC_BANK = {
+      A2: [["cancel","stop a plan","They cancelled the afternoon trip."],["delay","be late","The bus is delayed by 10 minutes."],["closed","not open","The desk is closed on Sunday."],["free","no cost","Entry is free before noon."],["book","reserve a spot","Book a seat online."],["check","look at carefully","Check the time on your ticket."],["bring","take with you","Bring a pen to the room."],["leave","go away","Trains leave every hour."],["wait","stay in a place","Wait by the main door."],["full","no seats left","The class is full today."],["open","ready for visitors","The café opens at 8:00."],["change","make different","They changed the room number."]],
+      B1: [["reschedule","move to another time","We rescheduled the meeting to Friday."],["postpone","delay to a later date","The match was postponed."],["notify","inform officially","Notify staff if you arrive late."],["eligible","meeting rules to qualify","Students are eligible for a pass."],["sign up","register in advance","Sign up before noon."],["run out of","have none left","We ran out of forms."],["call off","cancel an event","They called off the walk."],["cap","set a maximum limit","Groups are capped at 12."],["waive","drop a fee","Late fees are waived today."],["in advance","ahead of time","Order lockers in advance."],["on hold","temporarily paused","Bookings are on hold."],["compulsory","required by rule","The briefing is compulsory."]],
+      B2: [["supersede","replace an older rule","This memo supersedes last week's notice."],["exempt","free from a duty/fee","Members are exempt from parking fees."],["caveat","warning or condition","Great offer, with one small caveat."],["stipulate","state as a requirement","Terms stipulate 24h notice."],["curtail","reduce or shorten","Hours were curtailed in winter."],["amend","modify officially","They amended the schedule."],["forfeit","lose due to a rule","Deposits are forfeited on no-shows."],["disclose","make known","Please disclose any allergies."],["waiver","official permission to skip","Sign the waiver at reception."],["defray","cover part of a cost","Grants defray travel costs."],["contingent","depending on conditions","Offers are contingent on checks."],["rescind","revoke formally","The policy was rescinded."]]
+    };
     let vocIdx = 0;
+    window.setVocMode = m => {
+      document.getElementById('vocSingleWrap').classList.toggle('hidden', m!=='single');
+      document.getElementById('vocBottomBar').classList.toggle('hidden', m!=='single');
+      const g = document.getElementById('vocGridWrap'); g.classList.toggle('hidden', m!=='grid'); g.classList.toggle('grid', m==='grid');
+      renderVoc();
+    };
     function renderVoc() {
-      const [w,d,ex] = VOC_ITEMS[vocIdx];
-      document.getElementById('vocBadge').textContent = `${vocIdx+1} / 12`;
-      document.getElementById('vocCardBox').innerHTML = `<span class="px-3 py-1 rounded-full bg-amber-300 text-[#041122] text-xs font-extrabold">${currentLevel} · PART 1 LEXIS</span><h3 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">${w}</h3><p class="text-lg text-sky-100">${d}</p><div class="border-l-4 border-amber-300 bg-white/10 rounded-r-2xl p-4 italic text-white">“${ex}”</div><p class="text-xs text-amber-200 font-bold">Quick question: Where might you see “${w}” in real life?</p>`;
-      document.getElementById('vocDots').innerHTML = VOC_ITEMS.map((_,i)=>`<button type="button" onclick="vocIdx=${i};renderVoc();" class="w-6 h-6 rounded-full text-xs font-extrabold ${i===vocIdx?'bg-amber-300 text-[#041122]':'bg-white/15 text-white'}">${i+1}</button>`).join('');
+      const list = VOC_BANK[currentLevel]; const [w,d,ex] = list[vocIdx%12];
+      mountBackdrop(document.getElementById('vocBgBox'), vocIdx);
+      document.getElementById('vocSingleWrap').innerHTML = `<div class="flex flex-wrap items-center gap-2"><span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">WORD ${(vocIdx%12)+1} / 12</span><span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-xs font-bold">${currentLevel}</span><button type="button" onclick="speakText('${w}. ${ex}')" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 text-[#041122] text-xs font-extrabold">Listen</button></div><h3 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">${w}</h3><p class="text-lg sm:text-xl text-sky-100">${d}</p><div class="border-l-4 border-cyan-300 bg-[#041224]/75 rounded-r-2xl p-4 italic text-white">“${ex}”</div><p class="text-sm text-amber-200 font-bold">Question: Where could you spot “${w}” on a short notice?</p>`;
+      document.getElementById('vocDots').innerHTML = list.map((_,i)=>`<button type="button" onclick="vocIdx=${i};renderVoc();" class="w-6 h-6 rounded-full text-xs font-extrabold ${i===(vocIdx%12)?'bg-sky-400 text-[#041122]':'bg-white/15 text-white'}">${i+1}</button>`).join('');
+      document.getElementById('vocGridWrap').innerHTML = list.map((x,i)=>`<div class="p-4 rounded-2xl bg-[#041224]/85 border border-sky-300/25 space-y-1.5"><h4 class="text-sm font-extrabold text-white">${x[0]}</h4><p class="text-xs text-sky-100">${x[1]}</p><button type="button" onclick="vocIdx=${i};setVocMode('single');" class="text-[11px] font-extrabold text-cyan-300">Open →</button></div>`).join('');
     }
-    window.stepVoc = d => { vocIdx = (vocIdx+d+12)%12; renderVoc(); };
-    window.speakVocCard = () => speakText(`${VOC_ITEMS[vocIdx][0]}. ${VOC_ITEMS[vocIdx][2]}`);
+    window.stepVoc = d => { vocIdx=(vocIdx+d+12)%12; renderVoc(); };
 
-    // 05: Gamified Trap vs Meaning
-    const GAM_ROUNDS = [
-      {q:"'Seats are limited; walk-ins aren't guaranteed.'",opts:["Booking is safer","Free entry for all"],ans:0},
-      {q:"'Lab passes expire at 18:00.'",opts:["Use before 6 p.m.","Valid all night"],ans:0},
-      {q:"'No longer taking card payments.'",opts:["Cash only now","Cards are cheaper"],ans:0},
-      {q:"'Free unless cancelled inside 24h.'",opts:["Late cancel costs","Always free"],ans:0},
-      {q:"'Session moved to Room B.'",opts:["Same room, later","Different room"],ans:1},
-      {q:"'Staff only beyond this door.'",opts:["Visitors restricted","Staff meeting now"],ans:0},
-      {q:"'Sign up by noon to join.'",opts:["Deadline at 12:00","Open all week"],ans:0},
-      {q:"'Extra copies at reception.'",opts:["Ask front desk","None available"],ans:0}
-    ];
-    let gamIdx=0, gamScore=0, gamStreak=0, gamAnswered=false;
+    // 05: Gamification (9 rounds per level)
+    const GAM_BANK = {
+      A2: [
+        {n:"Pool closes at 19:00 today.",q:"Match:",opts:["Last swim at 7 p.m.","Open till midnight","Closed all week"],ans:0},
+        {n:"No dogs except guide dogs.",q:"Match:",opts:["Assistance dogs OK","No animals at all","Dogs eat free"],ans:0},
+        {n:"Bus 5 stops here on Mondays.",q:"Match:",opts:["Monday stop","No buses ever","Extra fare"],ans:0}
+      ],
+      B1: [
+        {n:"Workshop moved from Room 3 to Lab 1.",q:"Match:",opts:["Different room now","Cancelled today","Online only"],ans:0},
+        {n:"Deposit returned if cancelled 48h ahead.",q:"Match:",opts:["Early cancel refunds","No refunds ever","Pay double"],ans:0},
+        {n:"Copies available at desk while stocks last.",q:"Match:",opts:["Limited supply","Unlimited print","Free delivery"],ans:0}
+      ],
+      B2: [
+        {n:"Policy applies save for emergency staff.",q:"Match:",opts:["Emergency staff excluded","Staff must pay extra","Applies to nobody"],ans:0},
+        {n:"Terms revised; previous notice void.",q:"Match:",opts:["New version replaces old","Old rules still bind","Draft pending"],ans:0},
+        {n:"Admission contingent on valid pass.",q:"Match:",opts:["Pass required to enter","Free for guests","Walk-ins welcome"],ans:0}
+      ]
+    };
+    const GAM_ALL = [].concat(
+      GAM_BANK.A2.map(x=>({...x,lvl:'A2'})),
+      GAM_BANK.B1.map(x=>({...x,lvl:'B1'})),
+      GAM_BANK.B2.map(x=>({...x,lvl:'B2'}))
+    );
+    let gamIdx=0, gamScore=0, gamStreak=0, gamDone=false;
     function renderGam() {
-      gamAnswered=false; const r=GAM_ROUNDS[gamIdx];
-      document.getElementById('gamRoundBadge').textContent=`ROUND ${gamIdx+1} / 8`;
-      document.getElementById('gamPrompt').textContent=r.q;
+      gamDone=false;
+      const base = GAM_BANK[currentLevel];
+      const item = base[gamIdx % base.length];
+      mountBackdrop(document.getElementById('gamBgBox'), gamIdx+2);
+      document.getElementById('gamRoundBadge').textContent = `ROUND ${(gamIdx%3)+1} / 3 · ${currentLevel}`;
+      document.getElementById('gamNoticeBox').textContent = item.n;
+      document.getElementById('gamPrompt').textContent = item.q;
       document.getElementById('gamFb').classList.add('hidden');
-      document.getElementById('gamOpts').innerHTML=r.opts.map((o,i)=>`<button type="button" onclick="pickGam(${i})" class="p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 text-sm font-extrabold text-left">${o}</button>`).join('');
+      document.getElementById('gamOpts').innerHTML = item.opts.map((o,i)=>`<button type="button" onclick="pickGam(${i})" class="p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-sky-300/30 text-sm font-extrabold text-left">${o}</button>`).join('');
+      document.getElementById('gamScoreBadge').textContent = `SCORE: ${gamScore} / 9`;
+      document.getElementById('gamStreakBadge').textContent = `STREAK: ${gamStreak} ⚡`;
     }
     window.pickGam = i => {
-      if(gamAnswered) return; gamAnswered=true; const r=GAM_ROUNDS[gamIdx]; const fb=document.getElementById('gamFb'); fb.classList.remove('hidden');
-      if(i===r.ans){ gamScore++; gamStreak++; fb.className='p-4 rounded-2xl text-sm font-bold bg-emerald-400/20 text-emerald-100'; fb.textContent='✓ Accurate reading.'; }
-      else{ gamStreak=0; fb.className='p-4 rounded-2xl text-sm font-bold bg-rose-400/20 text-rose-100'; fb.textContent=`✗ Correct match: ${r.opts[r.ans]}`; }
-      document.getElementById('gamScoreBadge').textContent=`SCORE: ${gamScore} / 8`;
-      document.getElementById('gamStreakBadge').textContent=`STREAK: ${gamStreak} ⚡`;
+      if(gamDone) return; gamDone=true;
+      const item = GAM_BANK[currentLevel][gamIdx % 3];
+      const fb = document.getElementById('gamFb'); fb.classList.remove('hidden');
+      if(i===item.ans){gamScore++;gamStreak++;fb.className='p-4 rounded-2xl text-sm font-bold bg-emerald-400/20 text-emerald-100';fb.textContent='✓ Accurate!';}
+      else{gamStreak=0;fb.className='p-4 rounded-2xl text-sm font-bold bg-rose-400/20 text-rose-100';fb.textContent=`✗ Best choice: ${item.opts[item.ans]}`;}
+      document.getElementById('gamScoreBadge').textContent = `SCORE: ${gamScore} / 9`;
+      document.getElementById('gamStreakBadge').textContent = `STREAK: ${gamStreak} ⚡`;
     };
-    window.nextGamRound = () => { gamIdx=(gamIdx+1)%8; renderGam(); };
+    window.stepGam = d => { gamIdx=(gamIdx+d+3)%3; renderGam(); };
 
-    // 07: Tip drills
-    const TIP_DRILLS = [
-      {snip:"Pool closes at 20:00 on Fridays (last entry 19:15).",q:"Avoid word-echo trap:",opts:["Swimmers must enter by 19:15","Pool stays open past 20:00"],ans:0,why:"'Pool' and 'Fridays' are distractors; the rule is last entry."},
-      {snip:"Ignore spam—only replies from @school.edu count.",q:"Spot the guardrail:",opts:["Check sender address","Reply to all emails"],ans:0,why:"'Only' restricts valid replies."},
-      {snip:"Bus 14 is cancelled; use tram line 2 instead.",q:"Identify purpose:",opts:["Alternative route advice","Ticket price rise"],ans:0,why:"Replaces the cancelled bus."},
-      {snip:"Returned books placed here; do not reshelve.",q:"Key action:",opts:["Leave on the trolley","Put back on shelves"],ans:0,why:"'Do not' flips the usual library habit."}
-    ];
+    // 06: Detailed Explanation
+    function renderS6() {
+      const cards = [
+        {t:"6 Varied Sources",b:"Each item comes from a real-world micro-text: signs, emails, chats, schedules, tickets, or short updates."},
+        {t:"1 Question, 3 Options",b:"No passages to skim; every prompt tests one tight inference, rule, or communicative purpose."},
+        {t:"~8-Min Reference Pace",b:"Budget roughly 80 seconds per card so you have buffer for tricky exceptions and paraphrases."},
+        {t:"Adaptive Difficulty",b:"In the live OTE test, accuracy shifts upcoming items across A2, B1, and B2 bands."}
+      ];
+      document.getElementById('s6Cards').innerHTML = cards.map(c=>`<div class="p-4 sm:p-5 rounded-2xl bg-[#041224]/78 border border-sky-300/25 space-y-1.5"><div class="text-sm font-extrabold text-sky-300">${c.t}</div><p class="text-xs sm:text-sm text-slate-100 leading-relaxed">${c.b}</p></div>`).join('');
+    }
+
+    // 07: Tips + Card-by-Card Gamified Drills
+    const TIP_BANK = {
+      A2: [
+        {tag:"Echo Trap",s:"Lift out of order until 16:00. Use stairs on Floor 1.",q:"What should visitors do?",opts:["Take the stairs","Wait until tomorrow"],ans:0,why:"'16:00' is a distractor; use the stairs now."},
+        {tag:"Time Limit",s:"Last food orders at 21:30; bar stays open.",q:"True statement:",opts:["Kitchen closes before bar","Bar shuts at 9:30"],ans:0,why:"Kitchen stops first."},
+        {tag:"Audience",s:"Free trial for first-time members only.",q:"Who gets it?",opts:["New members","Returning guests"],ans:0,why:"Only first-time members."},
+        {tag:"Action",s:"Leave keys in the drop box.",q:"Do not...",opts:["Hand them to security","Drop them inside"],ans:0,why:"Drop box is specified."}
+      ],
+      B1: [
+        {tag:"Paraphrase",s:"Session moved online due to rail works.",q:"What happened?",opts:["No in-person class","Rail works ended"],ans:0,why:"Moved online = not on site."},
+        {tag:"Exception",s:"Bikes allowed except during rush hour.",q:"Restriction:",opts:["Peak times excluded","Banned all day"],ans:0,why:"Exception applies at rush hour."},
+        {tag:"Purpose",s:"Reminder: confirm seats by Thursday.",q:"Why send this?",opts:["Prompt a reply","Announce a price cut"],ans:0,why:"Asks for confirmation."},
+        {tag:"Negation",s:"Card payments no longer accepted.",q:"Current rule:",opts:["Use cash/app","Cards give bonus"],ans:0,why:"No longer accepted."}
+      ],
+      B2: [
+        {tag:"Scope",s:"Discount excludes clearance lines.",q:"Meaning:",opts:["Sale items left out","Everything 50% off"],ans:0,why:"Excludes = outside scope."},
+        {tag:"Caveat",s:"Flexible tickets unless issued as promos.",q:"Key limit:",opts:["Promos are fixed","All tickets refundable"],ans:0,why:"Promo caveat overrides flexibility."},
+        {tag:"Supersede",s:"Updated roster replaces Friday's sheet.",q:"Action:",opts:["Discard Friday copy","Merge both sheets"],ans:0,why:"Replaces earlier sheet."},
+        {tag:"Inference",s:"Replies after noon roll to Monday.",q:"Implication:",opts:["Weekend silence","Instant Saturday reply"],ans:0,why:"No processing over weekend."}
+      ]
+    };
     let tipIdx=0, tipOk=0; const tipDone=new Set();
-    function renderTipDrill() {
-      const d=TIP_DRILLS[tipIdx];
-      document.getElementById('tipDrillBadge').textContent=`TACTIC DRILL ${tipIdx+1} / 4`;
-      document.getElementById('tipSnippet').textContent=d.snip;
-      document.getElementById('tipQuestion').textContent=d.q;
+    function renderTip() {
+      const rules = ["1. Paraphrase beats word-echoing.","2. Circle 'only, except, unless, no longer'.","3. Identify sender & intent first.","4. Lock an answer at ~01:20."];
+      document.getElementById('tipRulesCol').innerHTML = rules.map(r=>`<div class="p-4 rounded-2xl bg-[#041224]/78 border border-sky-300/25 text-sm font-bold text-sky-100">${r}</div>`).join('');
+      const d = TIP_BANK[currentLevel][tipIdx%4];
+      document.getElementById('tipBadge').textContent = `DRILL ${(tipIdx%4)+1} / 4`;
+      document.getElementById('tipTag').textContent = `${currentLevel} · ${d.tag}`;
+      document.getElementById('tipSnippet').textContent = d.s;
+      document.getElementById('tipQuestion').textContent = d.q;
       document.getElementById('tipFb').classList.add('hidden');
-      document.getElementById('tipOpts').innerHTML=d.opts.map((o,i)=>`<button type="button" onclick="pickTip(${i})" class="p-3 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold text-left">${o}</button>`).join('');
-      document.getElementById('tipScoreBadge').textContent=`DRILLS: ${tipOk} / 4`;
+      document.getElementById('tipOpts').innerHTML = d.opts.map((o,i)=>`<button type="button" onclick="pickTip(${i})" class="p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-sky-300/30 text-xs sm:text-sm font-bold text-left">${o}</button>`).join('');
+      document.getElementById('tipDots').innerHTML = [0,1,2,3].map(i=>`<button type="button" onclick="tipIdx=${i};renderTip();" class="w-6 h-6 rounded-full text-xs font-extrabold ${i===(tipIdx%4)?'bg-sky-400 text-[#041122]':'bg-white/15 text-white'}">${i+1}</button>`).join('');
+      document.getElementById('tipScoreBadge').textContent = `DRILLS: ${tipOk} / 4`;
     }
     window.pickTip = i => {
-      const d=TIP_DRILLS[tipIdx]; const fb=document.getElementById('tipFb'); fb.classList.remove('hidden');
-      if(i===d.ans){ if(!tipDone.has(tipIdx)){tipDone.add(tipIdx);tipOk++;} fb.className='p-3 rounded-xl text-xs font-bold bg-emerald-400/20 text-emerald-100'; fb.textContent=`✓ ${d.why}`; }
-      else{ fb.className='p-3 rounded-xl text-xs font-bold bg-rose-400/20 text-rose-100'; fb.textContent=`✗ ${d.why}`; }
-      document.getElementById('tipScoreBadge').textContent=`DRILLS: ${tipOk} / 4`;
+      const d = TIP_BANK[currentLevel][tipIdx%4]; const fb = document.getElementById('tipFb'); fb.classList.remove('hidden');
+      if(i===d.ans){const k=`${currentLevel}-${tipIdx%4}`;if(!tipDone.has(k)){tipDone.add(k);tipOk++;}fb.className='p-3.5 rounded-2xl text-xs font-bold bg-emerald-400/20 text-emerald-100';fb.textContent=`✓ ${d.why}`;}
+      else{fb.className='p-3.5 rounded-2xl text-xs font-bold bg-rose-400/20 text-rose-100';fb.textContent=`✗ ${d.why}`;}
+      document.getElementById('tipScoreBadge').textContent = `DRILLS: ${tipOk} / 4`;
     };
-    window.stepTipDrill = d => { tipIdx=(tipIdx+d+4)%4; renderTipDrill(); };
+    window.stepTip = d => { tipIdx=(tipIdx+d+4)%4; renderTip(); };
 
-    // 08: Full 6-item OTE Reading Part 1 Mock
-    const MOCK_ITEMS = [
-      {src:"Notice · Gym",txt:"Sauna maintenance Tue–Wed. Shower facilities remain open as usual.",q:"What can members still do?",opts:["Use the sauna","Have a shower","Book a trainer"],ans:1,why:"Only the sauna is under maintenance."},
-      {src:"SMS · Sam",txt:"Train's delayed 15m so I'll grab coffee at station. Text if you want one.",q:"Why is Sam writing?",opts:["To cancel meeting","To offer a drink","To change the date"],ans:1,why:"Sam asks if the reader wants coffee."},
-      {src:"Email · Admin",txt:"Upload ID scans before Friday or your enrolment stays on hold.",q:"What happens if you don't act?",opts:["Fee increases","Registration pauses","Class moves online"],ans:1,why:"Enrolment stays on hold without ID."},
-      {src:"Sign · Café",txt:"Table service starts at 12:00. Please order at counter before then.",q:"Before noon, customers must...",opts:["Wait outside","Order at counter","Pay by app"],ans:1,why:"Counter service applies before 12:00."},
-      {src:"Blog Note",txt:"I tried the new route—faster, though lighting is poor after dusk.",q:"What is the writer's warning?",opts:["It's longer","It's dark early","Tickets sell out"],ans:1,why:"Poor lighting after dusk."},
-      {src:"Poster · Lab",txt:"Bring headphones. Shared sets are no longer provided.",q:"What has changed?",opts:["Session is shorter","Bring your own audio","No booking needed"],ans:1,why:"Shared sets are no longer provided."}
-    ];
-    const mockSel={}; let mockSec=480, mockInt=null;
-    function renderMock() {
-      document.getElementById('mockCardsGrid').innerHTML = MOCK_ITEMS.map((m,i)=>`
-        <div class="p-4 rounded-2xl bg-[#041020]/80 border border-white/15 space-y-3">
-          <div class="text-[11px] font-extrabold uppercase text-amber-300">${i+1}. ${m.src}</div>
-          <p class="text-sm text-white bg-white/10 p-3 rounded-xl border border-white/10">${m.txt}</p>
-          <p class="text-xs font-bold text-sky-200">${m.q}</p>
-          <div class="space-y-1.5">${m.opts.map((o,oi)=>`<button type="button" onclick="mockSel[${i}]=${oi};renderMock();" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold border ${mockSel[i]===oi?'bg-amber-300 text-[#041122] border-amber-200':'bg-white/10 text-white border-white/15'}">${o}</button>`).join('')}</div>
-          <div id="mFb${i}" class="hidden text-xs font-bold"></div>
-        </div>
-      `).join('');
+    // 08: Card-by-Card Mock Test with Auto-Starting 01:20 Timer
+    const MOCK_BANK = {
+      A2: [
+        {src:"Gym Notice",txt:"Pool closes at 20:00. Changing rooms stay open until 20:30.",q:"What can you do at 20:15?",opts:["Swim laps","Get changed","Buy a pass"],ans:1,why:"Changing rooms close 30 min later."},
+        {src:"SMS · Leo",txt:"Bus is full, so I'm walking. Meet at café door.",q:"Where is Leo going?",opts:["To the café","Back home","To the station"],ans:0,why:"He's walking to meet at the café."},
+        {src:"Email · Shop",txt:"Your order is ready. Collect before Friday evening.",q:"Key instruction:",opts:["Pick it up soon","Pay online again","Cancel delivery"],ans:0,why:"Collect before Friday evening."},
+        {src:"Library Sign",txt:"Quiet zone upstairs. Group work downstairs.",q:"For a team project, go...",opts:["Downstairs","Upstairs","Outside"],ans:0,why:"Group work is downstairs."},
+        {src:"Note · Maya",txt:"Left your charger on the kitchen table.",q:"Why did Maya write?",opts:["To tell you where it is","To borrow it","To throw it away"],ans:0,why:"Informative reminder."},
+        {src:"Poster",txt:"Museum free on first Sunday of the month.",q:"On that Sunday...",opts:["No ticket fee","Closed early","Booking needed"],ans:0,why:"Free entry."}
+      ],
+      B1: [
+        {src:"Portal Alert",txt:"Lab booking now opens 48h ahead instead of one week.",q:"What changed?",opts:["Shorter booking window","Higher room fee","No labs left"],ans:0,why:"48h is shorter than a week."},
+        {src:"Chat · Sam",txt:"Flight's delayed; I won't make the 18:00 briefing.",q:"Sam is...",opts:["Missing the meeting","Changing airlines","Booking a hotel"],ans:0,why:"Cannot attend the briefing."},
+        {src:"Notice · Park",txt:"Paths closed after dusk while lighting is repaired.",q:"Reason for closure:",opts:["Maintenance work","Private event","Winter season"],ans:0,why:"Lighting repairs."},
+        {src:"Email · HR",txt:"Submit receipts by noon for this month's payroll.",q:"Deadline rule:",opts:["Miss noon = next month","Paper copies only","No limit"],ans:0,why:"Cut-off affects payroll cycle."},
+        {src:"Sign · Clinic",txt:"Walk-ins only for urgent cases today.",q:"Routine check-ups...",opts:["Need another day","Go straight in","Free today"],ans:0,why:"Only urgent cases walk in."},
+        {src:"Blog Update",txt:"New app version fixes login bugs but drops offline mode.",q:"Trade-off:",opts:["No offline access","Slower login","Higher price"],ans:0,why:"Offline mode removed."}
+      ],
+      B2: [
+        {src:"Memo · Ops",txt:"Vendor switch takes effect Monday; pending POs remain under prior terms.",q:"Pending orders...",opts:["Keep old terms","Auto-cancel","Switch currency"],ans:0,why:"Prior terms still apply."},
+        {src:"Notice · Rail",txt:"Replacement coaches run hourly save for the 22:15 service.",q:"Exception:",opts:["22:15 has no coach","All trains cancelled","Fares double"],ans:0,why:"Save for = except."},
+        {src:"Email · Grants",txt:"Applicants with prior funding are ineligible this cycle.",q:"Who cannot apply?",opts:["Past recipients","New graduates","Part-time staff"],ans:0,why:"Ineligible due to prior funding."},
+        {src:"Terms Box",txt:"Cancellations within 12h incur a 50% fee unless medically certified.",q:"When is there no fee?",opts:["With medical proof","Any morning cancel","Group bookings"],ans:0,why:"Medical exception."},
+        {src:"Bulletin",txt:"Draft schedule circulated for comment; final version pending sign-off.",q:"Current status:",opts:["Provisional","Locked in","Archived"],ans:0,why:"Pending sign-off."},
+        {src:"Lobby Notice",txt:"Access cards deactivate at midnight pending annual audit.",q:"After midnight...",opts:["Cards stop working","Reception stays open","Guests enter free"],ans:0,why:"Cards deactivate."}
+      ]
+    };
+    let mockIdx=0, mockLeft=80, mockInt=null, mockPaused=false;
+    const mockAnswers = {};
+
+    function stopMockCardTimer() { clearInterval(mockInt); mockInt=null; }
+    function startMockCardTimer(reset=false) {
+      stopMockCardTimer();
+      if (reset) mockLeft = 80;
+      mockPaused = false;
+      updateMockTimerText();
+      mockInt = setInterval(()=>{
+        if (mockPaused) return;
+        if (mockLeft > 0) { mockLeft--; updateMockTimerText(); }
+        else { stopMockCardTimer(); }
+      }, 1000);
     }
-    window.toggleMockTimer = () => {
-      if(mockInt){clearInterval(mockInt);mockInt=null;return;}
-      mockInt=setInterval(()=>{ if(mockSec<=0){clearInterval(mockInt);return;} mockSec--; document.getElementById('mockTimer').textContent=`${String(Math.floor(mockSec/60)).padStart(2,'0')}:${String(mockSec%60).padStart(2,'0')}`; },1000);
-    };
-    window.submitMockTest = () => {
-      clearInterval(mockInt); mockInt=null; let ok=0;
-      MOCK_ITEMS.forEach((m,i)=>{
-        const fb=document.getElementById(`mFb${i}`); fb.classList.remove('hidden');
-        if(mockSel[i]===m.ans){ok++;fb.className='text-xs font-bold text-emerald-300';fb.textContent=`✓ ${m.why}`;}
-        else{fb.className='text-xs font-bold text-rose-300';fb.textContent=`✗ ${m.opts[m.ans]} — ${m.why}`;}
-      });
-      const sum=document.getElementById('mockSummaryBox'); sum.classList.remove('hidden');
-      sum.textContent=`Mock Score: ${ok} / 6 (${currentLevel} view). Review any red items above.`;
+    function updateMockTimerText() {
+      const el = document.getElementById('mockCardTimer');
+      if (el) el.textContent = `${String(Math.floor(mockLeft/60)).padStart(2,'0')}:${String(mockLeft%60).padStart(2,'0')}`;
+    }
+    window.toggleMockPause = () => { mockPaused = !mockPaused; };
+
+    function renderMockCard(startTimer=false) {
+      const list = MOCK_BANK[currentLevel];
+      const m = list[mockIdx % 6];
+      const key = `${currentLevel}-${mockIdx%6}`;
+      mountBackdrop(document.getElementById('mockBgBox'), mockIdx+3);
+      document.getElementById('mockSingleCard').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-white text-[#002B5C] text-xs font-extrabold">ITEM ${(mockIdx%6)+1} / 6</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-xs font-bold">${currentLevel} · ${m.src}</span>
+        </div>
+        <div class="p-5 sm:p-6 rounded-3xl bg-[#041224]/85 border border-sky-300/30 font-mono text-base sm:text-xl text-white">${m.txt}</div>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-sky-200">${m.q}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          ${m.opts.map((o,oi)=>`<button type="button" onclick="pickMockAns(${oi})" class="p-4 rounded-2xl border-2 text-sm font-extrabold text-left transition ${mockAnswers[key]===oi?(oi===m.ans?'bg-emerald-400/25 border-emerald-300 text-emerald-100':'bg-rose-400/25 border-rose-300 text-rose-100'):'bg-white/12 hover:bg-white/20 border-sky-300/30 text-white'}">${o}</button>`).join('')}
+        </div>
+        ${mockAnswers[key]!==undefined?`<div class="p-4 rounded-2xl bg-white/10 border border-sky-300/25 text-sm font-bold text-cyan-100">${mockAnswers[key]===m.ans?'✓ Correct — ':'✗ Answer: '+m.opts[m.ans]+' — '}${m.why}</div>`:''}
+      `;
+      document.getElementById('mockDots').innerHTML = list.map((_,i)=>{
+        const done = mockAnswers[`${currentLevel}-${i}`]!==undefined;
+        return `<button type="button" onclick="mockIdx=${i};renderMockCard(true);" class="w-6 h-6 rounded-full text-xs font-extrabold ${i===(mockIdx%6)?'bg-sky-400 text-[#041122]':done?'bg-emerald-400/40 text-white':'bg-white/15 text-white'}">${i+1}</button>`;
+      }).join('');
+      if (startTimer && currentStage===7) startMockCardTimer(true);
+    }
+    window.pickMockAns = oi => { mockAnswers[`${currentLevel}-${mockIdx%6}`]=oi; renderMockCard(false); };
+    window.stepMock = d => { mockIdx=(mockIdx+d+6)%6; renderMockCard(true); };
+    window.showMockSummary = () => {
+      const list = MOCK_BANK[currentLevel];
+      let ok=0, ans=0;
+      list.forEach((m,i)=>{ const v=mockAnswers[`${currentLevel}-${i}`]; if(v!==undefined){ans++;if(v===m.ans)ok++;} });
+      const box = document.getElementById('mockSummaryBox'); box.classList.remove('hidden');
+      box.textContent = `${currentLevel} Mock Summary: ${ok} / 6 correct (${ans} answered).`;
     };
 
-    // Auto-hide header
-    let lastY=window.scrollY;
+    let lastY = window.scrollY;
     window.addEventListener('scroll',()=>{const y=window.scrollY;document.getElementById('mainHeader').style.transform=(y>70&&y>lastY)?'translateY(-100%)':'translateY(0)';lastY=y;},{passive:true});
 
-    goStage(0); setLevel(currentLevel); lucide.createIcons();
+    goStage(0);
+    setLevel(currentLevel);
+    lucide.createIcons();
   </script>
 </body>
 </html>
